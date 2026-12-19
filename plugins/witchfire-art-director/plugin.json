@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "witchfire-art-director",
+  "version": "1.0.1",
+  "description": "The local Witchfire art workflow for ink-painted game assets, card illustrations, wearable jewelry, UI, animation and VFX.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Witchfire Art Director",
+        "shortDescription": "Paint and verify Witchfire assets, UI and wearables",
+        "longDescription": "A project art desk for the painted crypt, original card illustrations, equipment on animated hands, UI, monster sprite sheets and spell effects. Selects local references and checks the result in Godot.",
+        "developerName": "FrankFloydus",
+        "category": "Design",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Create a Witchfire spell icon.",
+          "Prepare a ring for the left middle finger.",
+          "Make a matching enemy sprite sheet."
+        ]
+      }
+    }
+  }
+}

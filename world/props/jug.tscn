@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/facing.gd" id="face"]
+[ext_resource type="Material" path="res://world/props/materials/paint/clay.tres" id="surface"]
+[ext_resource type="PackedScene" path="res://world/props/contact_shadow.tscn" id="shadow"]
+[ext_resource type="ArrayMesh" path="res://world/props/meshes/jug_sprite.res" id="drawing"]
+
+[node name="Jug" type="Node3D"]
+
+[node name="Shadow" parent="." instance=ExtResource("shadow")]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(0.6, 1, 0.6)
+
+[node name="Facing" type="Node3D" parent="."]
+script = ExtResource("face")
+follow_pitch = 0.19
+
+[node name="Artwork" type="MeshInstance3D" parent="Facing"]
+position = Vector3(0, 0.003, 0)
+mesh = ExtResource("drawing")
+material_override = ExtResource("surface")
+cast_shadow = 0

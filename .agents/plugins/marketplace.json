@@ -1,0 +1,20 @@
+{
+  "name": "witchfire-local",
+  "interface": {
+    "displayName": "Witchfire Studio"
+  },
+  "plugins": [
+    {
+      "name": "witchfire-art-director",
+      "source": {
+        "source": "local",
+        "path": "./plugins/witchfire-art-director"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

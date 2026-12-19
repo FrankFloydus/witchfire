@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://ui/icons/pip.svg" id="pip"]
+[ext_resource type="Texture2D" path="res://ui/icons/charge.svg" id="ring"]
+
+[node name="Reticle" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Charge" type="TextureProgressBar" parent="."]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 4
+texture_progress = ExtResource("ring")
+modulate = Color(1, 0.9098, 0.6706, 1)
+
+[node name="Sight" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("pip")
+stretch_mode = 3
+modulate = Color(0.9333, 0.902, 0.8078, 1)
+
+[node name="HeartShadow" type="ColorRect" parent="."]
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 27.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(0.0667, 0.0471, 0.0157, 0.7529)
+
+[node name="Heart" type="ColorRect" parent="."]
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(1, 0.949, 0.7451, 1)

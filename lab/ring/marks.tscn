@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/ring/marks.gd" id="1"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/moons.png" id="2"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/moths.png" id="3"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/witches.png" id="4"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/bones.png" id="5"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/eyes.png" id="6"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/keys.png" id="7"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/blades.png" id="8"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/thorns.png" id="9"]
+[ext_resource type="Texture2D" path="res://lab/ring/marks/flames.png" id="10"]
+
+[node name="Grimoire" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+sheets = Array[Texture2D]([ExtResource("2"),ExtResource("3"),ExtResource("4"),ExtResource("5"),ExtResource("6"),ExtResource("7"),ExtResource("8"),ExtResource("9"),ExtResource("10")])

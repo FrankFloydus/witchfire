@@ -1,0 +1,41 @@
+# Godot editor and export work directories
+.godot/
+.import/
+.mono/
+export_credentials.cfg
+*.tmp
+*.tmp.*
+*.log
+*.pck
+*.translation
+/builds/
+/exports/
+/android/build/
+/ios/build/
+# Local renders and unlicensed historical studies stay outside the distribution
+/proof/*
+!/proof/.gdignore
+/docs/private/
+/.witchfire/
+/.codex/local/
+/.codex/config.local.toml
+# Machines, credentials, editor state
+*.lnk
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.keystore
+*.jks
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+# Keep .uid and *.import next to their source files

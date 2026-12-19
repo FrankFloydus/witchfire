@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://world/props/maps/reliquary.png" id="map"]
+
+[resource]
+resource_name = "Wax"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("map")
+albedo_color = Color(0.97, 0.91, 0.79, 1)
+texture_filter = 2
+roughness = 0.74
+metallic = 0.01
+emission_enabled = true
+emission = Color(0.95, 0.48, 0.18, 1)
+emission_energy_multiplier = 0.11
+emission_texture = ExtResource("map")
+transparency = 2
+alpha_scissor_threshold = 0.41
+cull_mode = 2
+texture_repeat = false
+uv1_scale = Vector3(0.39553429027113235, 0.42503987240829344, 1)
+uv1_offset = Vector3(0.051036682615629984, 0.007974481658692184, 0)

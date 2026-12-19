@@ -1,0 +1,24 @@
+Generate one square game texture atlas, a sheet of exactly NINE original tattoo sigils. Fill an invisible regular grid of precisely THREE COLUMNS and THREE ROWS with ONE solid black mark in each cell. The field behind the marks is uniform fully opaque pure white (#FFFFFF) right out to every edge. Use only black (#000000) ink.
+
+Place the nine glyphs at exact centers of equal thirds. Use horizontal and vertical centers at 16.67%, 50%, 83.33%. Each mark must fit inside the central 77% of its own tile in both directions. Protect the even white margins, including the outermost edges. Give all nine marks equal optical weight and similar size. The nine silhouettes must be immediately distinguishable at 30 pixels.
+
+Art direction is dark medieval folk horror. Each symbol is a grim primitive witch's seal, hand-cut like a bold woodcut stencil to wear on the back of a hand. Limit each to a few joined, substantial black masses with large white openings, chiseled hooked ends and sharp tapered cuts. Clear graphic contour.
+
+Theme of the nine designs is the Daughters of the Pyre. Distill a faceless widow's veil, coronet, briar and ritual gown into a single abstract silhouette per glyph. Never show a face, portrait or eyes. Vary the overall shape radically between the marks. All upright.
+
+Top row from left to right
+A pointed mourning veil opening around one hollow white teardrop and splitting into two long trailing barbs.
+A broad three-point thorn crown with its sides curled down into a small empty mantle.
+An angular bent crone's cowl in profile with one long hooked peak and a torn hem.
+
+Middle row from left to right
+Two opposing briar branches growing out of a long tapering shroud like raised arms.
+A broad bell-shaped ritual skirt with a narrow thorn waist, short spire and a single white forked cut through the hem.
+A pair of mirrored black veils joined at the throat, their folds enclosing a white lozenge.
+
+Bottom row from left to right
+A black pyre stake with an empty peaked hood and a jagged split cloak swept sideways by the wind.
+A severe four-pointed crown growing from a single downward thorn like a mourning pendant, inset with one bold white slit.
+A widow's knotted mantle with a tall double-horned hood and two heavy sickle-shaped folds crossed at the chest.
+
+Only these nine isolated black sigils. No extra marks, stray dots, speckles, floor, body mockups, captions, text, letters, digits, watermarks, borders, boxes, lines separating the cells, grid lines, shading, halftones, paper texture, gradients, color or gray background.

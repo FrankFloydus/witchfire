@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
+
+[node name="Frame" type="Panel"]
+offset_right = 304.0
+offset_bottom = 304.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="InnerRim" type="Panel" parent="."]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"InnerRim"

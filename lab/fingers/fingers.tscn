@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/main.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://lab/fingers/articulation.tscn" id="2"]
+
+[node name="Witchfire" instance=ExtResource("1")]
+
+[node name="Fingers" parent="." instance=ExtResource("2")]

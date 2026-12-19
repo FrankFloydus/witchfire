@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/props/skulls.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://world/props/barrel_and_jug.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://world/props/candle_cluster.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://world/tiles/bay.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://world/architecture/ashlar.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://world/lighting/ambience.tscn" id="6"]
+
+[node name="Props" type="Node3D"]
+
+[node name="Ambience" parent="." instance=ExtResource("6")]
+
+[node name="Bay" parent="." instance=ExtResource("4")]
+
+[node name="Wall" parent="." instance=ExtResource("5")]
+position = Vector3(0,0,-2)
+
+[node name="FarWall" parent="." instance=ExtResource("5")]
+position = Vector3(4,0,-2)
+
+[node name="East" parent="." instance=ExtResource("5")]
+position = Vector3(6,0,0)
+rotation = Vector3(0,-1.57079633,0)
+
+[node name="Behind" parent="." instance=ExtResource("5")]
+position = Vector3(0,0,2)
+rotation = Vector3(0,3.1415926,0)
+
+[node name="End" parent="." instance=ExtResource("5")]
+position = Vector3(-2,0,0)
+rotation = Vector3(0,1.57079633,0)
+
+[node name="FloorEast" parent="." instance=ExtResource("4")]
+position = Vector3(4,0,0)
+
+[node name="FloorSouth" parent="." instance=ExtResource("4")]
+position = Vector3(0,0,4)
+
+[node name="Skulls" parent="." instance=ExtResource("1")]
+position = Vector3(-0.49,0,0.28)
+
+[node name="Barrel" parent="." instance=ExtResource("2")]
+position = Vector3(0.55,0,-0.36)
+
+[node name="Candles" parent="." instance=ExtResource("3")]
+position = Vector3(-1.04,0,-0.83)
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0.78,1.6,1.25)
+light_color = Color(1,0.9,0.82,1)
+light_energy = 1.8
+omni_range = 5.2
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0.8,1.23,1.8)
+rotation = Vector3(-0.38,0.4,0)
+fov = 48.0
+current = true

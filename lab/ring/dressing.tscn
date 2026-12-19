@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://lab/ring/fitting.tscn" id="base"]
+[ext_resource type="Script" path="res://lab/ring/wardrobe.gd" id="script"]
+[ext_resource type="Resource" path="res://lab/ring/slots/left.tres" id="left"]
+[ext_resource type="Resource" path="res://lab/ring/slots/right.tres" id="right"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/skin.png" id="skin"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/skin-channel.png" id="skin_channel"]
+[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+
+[ext_resource type="Texture2D" path="res://lab/ring/art/fabric.png" id="cloth"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/fabric-channel.png" id="cloth_charge"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/ink-a6.png" id="a6"]
+
+[node name="Fitting" instance=ExtResource("base")]
+script = ExtResource("script")
+left = ExtResource("left")
+right = ExtResource("right")
+hands_sheet = ExtResource("cloth")
+casting_sheet = ExtResource("cloth_charge")
+painted_skin = ExtResource("a6")
+clean_dorsum = ExtResource("skin")
+clean_channel = ExtResource("skin_channel")
+
+[node name="Equip" parent="Label" index="0"]
+offset_left = 22.0
+offset_top = 150.0
+offset_right = 152.0
+offset_bottom = 186.0
+text = "Clear"
+
+[node name="Pieces" type="GridContainer" parent="Label"]
+offset_left = 22.0
+offset_top = 65.0
+columns = 4
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+
+[node name="LeftIndex" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "L index"
+key_text = "1"
+toggle_mode = true
+
+[node name="LeftMiddle" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "L middle"
+key_text = "2"
+toggle_mode = true
+
+[node name="LeftThumb" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "L thumb"
+key_text = "3"
+toggle_mode = true
+
+[node name="LeftCuff" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "L wrist"
+key_text = "4"
+toggle_mode = true
+
+[node name="RightIndex" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "R index"
+key_text = "5"
+toggle_mode = true
+
+[node name="RightMiddle" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "R middle"
+key_text = "6"
+toggle_mode = true
+
+[node name="RightThumb" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "R thumb"
+key_text = "7"
+toggle_mode = true
+
+[node name="RightCuff" parent="Label/Pieces" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 36)
+text = "R wrist"
+key_text = "8"
+toggle_mode = true

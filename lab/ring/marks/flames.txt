@@ -1,0 +1,24 @@
+Generate one square game texture atlas, a sheet of exactly NINE original tattoo sigils. Fill an invisible regular grid of precisely THREE COLUMNS and THREE ROWS with ONE solid black mark in each cell. The field behind the marks is uniform fully opaque pure white (#FFFFFF) right out to every edge. Use only black (#000000) ink.
+
+Place the nine glyphs at exact centers of equal thirds. Use horizontal and vertical centers at 16.67%, 50%, 83.33%. Each mark must fit inside the central 77% of its own tile in both directions. Protect the even white margins, including the outermost edges. Give all nine marks equal optical weight and similar size. The nine silhouettes must be immediately distinguishable at 30 pixels.
+
+Art direction is dark medieval folk horror. Each symbol is a grim primitive witch's seal, hand-cut like a bold woodcut stencil to wear on the back of a hand. Limit each to a few joined, substantial black masses with large white openings, chiseled hooked ends and sharp tapered cuts. Clear graphic contour.
+
+Theme of the nine designs is black witchfire. Combine split tongues of fire, bony fingers and hooked spirals into very simple graphic marks. Vary each outer silhouette radically. Every flame has a substantial black core or base.
+
+Top row from left to right
+An upright black blaze with two tall hooked tongues curling away from a white thorn-shaped cut.
+A single skeletal hand reaching up with five bony fingers whose tips taper into fire, thick united palm with two sharply cut negative spaces.
+A round clockwise witchfire spiral with a fat coil and three sharp flame tips trailing off its outer curve.
+
+Middle row from left to right
+Two low opposed black flames twisting into a horizontal knot with one white eye-shaped opening.
+A dark candle flame that forks at its tip and burns inside the silhouette of a three-fingered claw rising from below.
+A slanted comet of black fire with a hooked head, one white winding cut and two long swept tails.
+
+Bottom row from left to right
+Two mirrored bony hands cupping one central black flame, all joined at a single pointed wrist.
+A broad blazing cauldron silhouette with a deep white crescent cut beneath three crooked flame tips.
+A tall inverted black flame descending from a curled arch of fire like a forked pendant.
+
+Only these nine isolated black sigils. No extra marks, stray dots, speckles, floor, body mockups, captions, text, letters, digits, watermarks, borders, boxes, lines separating the cells, grid lines, shading, halftones, paper texture, gradients, color or gray background.

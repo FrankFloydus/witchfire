@@ -1,0 +1,466 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cgbn6tmfuxlkh"]
+
+[sub_resource type="Animation" id="Animation_RESET"]
+resource_name = "RESET"
+length = 0.001
+step = 0.005
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wrist:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-563.22, -68)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wrist:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wrist:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wrist/Paint:material:shader_parameter/pose")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wrist/Paint:material:shader_parameter/heat")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:reach")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cast"]
+resource_name = "cast"
+length = 0.3
+step = 0.005
+markers = [{
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Windup",
+"time": 0.0
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Open",
+"time": 0.076
+}, {
+"color": Color(1, 0.56, 0.15, 1),
+"name": &"Release",
+"time": 0.115
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Recover",
+"time": 0.165
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wrist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.003, 0.006, 0.012, 0.024, 0.02625, 0.0285, 0.03075, 0.033, 0.0355, 0.038, 0.0405, 0.043, 0.0455, 0.048, 0.053, 0.058, 0.063, 0.068, 0.073, 0.07825, 0.0835, 0.08875, 0.094, 0.096625, 0.09925, 0.101875, 0.1045, 0.107125, 0.10975, 0.112375, 0.115, 0.165, 0.169219, 0.173438, 0.177656, 0.181875, 0.186094, 0.190313, 0.194531, 0.19875, 0.202969, 0.207187, 0.215625, 0.224063, 0.2325, 0.240937, 0.249375, 0.257813, 0.262031, 0.26625, 0.270469, 0.274688, 0.278906, 0.283125, 0.287344, 0.291562, 0.295781, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-563.2222, -68), Vector2(-563.5483, -67.580765), Vector2(-564.4424, -66.43125), Vector2(-567.42957, -62.590534), Vector2(-574.66626, -53.28625), Vector2(-575.27246, -52.129604), Vector2(-574.8125, -51.614452), Vector2(-573.2767, -51.791325), Vector2(-570.65515, -52.710747), Vector2(-566.55304, -54.541245), Vector2(-561.3531, -57.075546), Vector2(-555.15594, -60.236305), Vector2(-548.0622, -63.946182), Vector2(-540.1724, -68.12784), Vector2(-531.58734, -72.70392), Vector2(-512.73364, -82.73003), Vector2(-492.30618, -93.40577), Vector2(-471.10992, -104.11241), Vector2(-449.94992, -114.23122), Vector2(-429.63123, -123.143456), Vector2(-409.29608, -131.53735), Vector2(-389.88107, -139.55145), Vector2(-371.93832, -146.95784), Vector2(-356.01987, -153.52863), Vector2(-348.99228, -156.42946), Vector2(-342.6778, -159.03593), Vector2(-337.14545, -161.31958), Vector2(-332.46423, -163.25188), Vector2(-328.70316, -164.80437), Vector2(-325.9312, -165.94856), Vector2(-324.21744, -166.65598), Vector2(-323.63086, -166.8981), Vector2(-323.63086, -166.8981), Vector2(-324.31818, -166.6144), Vector2(-326.3216, -165.78743), Vector2(-329.55338, -164.45341), Vector2(-333.9258, -162.64857), Vector2(-339.3511, -160.40912), Vector2(-345.74158, -157.77127), Vector2(-353.00946, -154.77126), Vector2(-361.06702, -151.44527), Vector2(-369.82648, -147.82956), Vector2(-379.20013, -143.96031), Vector2(-399.43906, -135.60612), Vector2(-421.08185, -126.672455), Vector2(-443.42654, -117.44905), Vector2(-465.77124, -108.22565), Vector2(-487.41403, -99.29198), Vector2(-507.65292, -90.93779), Vector2(-517.0266, -87.06855), Vector2(-525.7861, -83.45283), Vector2(-533.8436, -80.12685), Vector2(-541.1115, -77.12682), Vector2(-547.50195, -74.48898), Vector2(-552.9273, -72.24953), Vector2(-557.2997, -70.44469), Vector2(-560.5315, -69.11067), Vector2(-562.5349, -68.28371), Vector2(-563.2222, -68)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wrist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.003, 0.006, 0.009, 0.012, 0.018, 0.024, 0.02625, 0.0285, 0.03075, 0.033, 0.0355, 0.038, 0.0405, 0.043, 0.048, 0.053, 0.058, 0.063, 0.068, 0.0705, 0.073, 0.0835, 0.094, 0.1045, 0.10975, 0.115, 0.165, 0.173438, 0.181875, 0.19875, 0.215625, 0.2325, 0.249375, 0.26625, 0.283125, 0.291562, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.001537, -0.005752, -0.01205, -0.019835, -0.037488, -0.05395, -0.058732, -0.062206, -0.064133, -0.064273, -0.062495, -0.059149, -0.054447, -0.048595, -0.034282, -0.017884, -0.001071, 0.014483, 0.027107, 0.031797, 0.035127, 0.04558, 0.054483, 0.060677, 0.062395, 0.063, 0.063, 0.062292, 0.060293, 0.053156, 0.043066, 0.0315, 0.019934, 0.009844, 0.002707, 0.000708, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wrist:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.006, 0.012, 0.024, 0.0285, 0.033, 0.038, 0.043, 0.053, 0.063, 0.068, 0.073, 0.094, 0.1045, 0.115, 0.165, 0.181875, 0.19875, 0.2325, 0.26625, 0.283125, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.002876, 1.002876), Vector2(1.009917, 1.009917), Vector2(1.026975, 1.026975), Vector2(1.031014, 1.031014), Vector2(1.031794, 1.031794), Vector2(1.028778, 1.028778), Vector2(1.02289, 1.02289), Vector2(1.005942, 1.005942), Vector2(0.987838, 0.987838), Vector2(0.980505, 0.980505), Vector2(0.975467, 0.975467), Vector2(0.961948, 0.961948), Vector2(0.957622, 0.957622), Vector2(0.956, 0.956), Vector2(0.956, 0.956), Vector2(0.957891, 0.957891), Vector2(0.962875, 0.962875), Vector2(0.978, 0.978), Vector2(0.993125, 0.993125), Vector2(0.998109, 0.998109), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wrist/Paint:material:shader_parameter/pose")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.015, 0.076, 0.231, 0.293),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wrist/Paint:material:shader_parameter/heat")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.015, 0.02075, 0.0265, 0.03225, 0.038, 0.0495, 0.061, 0.0725, 0.084, 0.08975, 0.0955, 0.10125, 0.107, 0.135, 0.144188, 0.153375, 0.162563, 0.17175, 0.190125, 0.2085, 0.226875, 0.24525, 0.254437, 0.263625, 0.272813, 0.282, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.01123, 0.042969, 0.092285, 0.15625, 0.316406, 0.5, 0.683594, 0.84375, 0.907715, 0.957031, 0.98877, 1, 1, 0.98877, 0.957031, 0.907715, 0.84375, 0.683594, 0.5, 0.316406, 0.15625, 0.092285, 0.042969, 0.01123, 0, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:reach")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.024, 0.0285, 0.033, 0.038, 0.043, 0.048, 0.053, 0.058, 0.063, 0.073, 0.07825, 0.0835, 0.08875, 0.094, 0.09925, 0.1045, 0.107125, 0.10975, 0.112375, 0.115, 0.165, 0.169219, 0.173438, 0.177656, 0.181875, 0.186094, 0.190313, 0.19875, 0.207187, 0.215625, 0.2325, 0.249375, 0.257813, 0.26625, 0.274688, 0.278906, 0.283125, 0.287344, 0.291562, 0.295781, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.007094, 0.027409, 0.063723, 0.112577, 0.171981, 0.239944, 0.314476, 0.393586, 0.557579, 0.642453, 0.723487, 0.798376, 0.864816, 0.920502, 0.963132, 0.978829, 0.990399, 0.997552, 1, 1, 0.997131, 0.98877, 0.975281, 0.957031, 0.934387, 0.907715, 0.84375, 0.768066, 0.683594, 0.5, 0.316406, 0.231934, 0.15625, 0.092285, 0.065613, 0.042969, 0.024719, 0.01123, 0.002869, 0]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.115),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_release"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_charge"]
+resource_name = "charge"
+length = 0.83
+step = 0.005
+markers = [{
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Gather",
+"time": 0.0
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Channel",
+"time": 0.27
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Charged",
+"time": 0.83
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wrist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.003705, 0.007411, 0.014821, 0.022232, 0.029643, 0.037054, 0.044464, 0.051875, 0.059286, 0.066696, 0.074107, 0.081518, 0.088929, 0.096339, 0.10375, 0.111161, 0.118571, 0.127895, 0.137218, 0.146541, 0.155864, 0.165187, 0.17451, 0.183834, 0.193157, 0.211803, 0.230449, 0.267742, 0.408306, 0.548871, 0.689435, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-563.2222, -68), Vector2(-549.63324, -65.466225), Vector2(-536.6193, -63.01218), Vector2(-512.0755, -58.337772), Vector2(-489.34613, -53.965782), Vector2(-468.30182, -49.885345), Vector2(-448.84244, -46.085716), Vector2(-430.88193, -42.556274), Vector2(-414.3426, -39.28651), Vector2(-399.15253, -36.26604), Vector2(-385.24402, -33.48461), Vector2(-372.55258, -30.932077), Vector2(-361.01648, -28.598421), Vector2(-350.57617, -26.473743), Vector2(-341.17413, -24.54827), Vector2(-332.75452, -22.812344), Vector2(-325.26312, -21.25643), Vector2(-318.6471, -19.871115), Vector2(-310.61935, -18.356295), Vector2(-303.74185, -17.078556), Vector2(-297.9285, -16.019976), Vector2(-293.09473, -15.162926), Vector2(-289.15756, -14.490088), Vector2(-286.03537, -13.984443), Vector2(-283.64783, -13.629279), Vector2(-281.91577, -13.408184), Vector2(-280.10718, -13.304079), Vector2(-279.9978, -13.546909), Vector2(-282.50458, -14.596774), Vector2(-293.2811, -19.11008), Vector2(-302.46762, -23.623386), Vector2(-310.65198, -28.136694), Vector2(-318.13, -32.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wrist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.014821, 0.029643, 0.044464, 0.059286, 0.074107, 0.088929, 0.10375, 0.118571, 0.137218, 0.155864, 0.17451, 0.193157, 0.230449, 0.267742, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.084, -0.070808, -0.059075, -0.048715, -0.039644, -0.031775, -0.025022, -0.019302, -0.014527, -0.009732, -0.006129, -0.003547, -0.001816, -0.000227, 0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wrist:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.83),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.025, 1.025)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wrist/Paint:material:shader_parameter/pose")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wrist/Paint:material:shader_parameter/heat")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.000116, 0.000232, 0.000463, 0.000926, 0.001853, 0.003705, 0.007411, 0.014821, 0.029643, 0.044464, 0.059286, 0.088929, 0.118571, 0.155864, 0.193157, 0.267742, 0.338024, 0.408306, 0.548871, 0.689435, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.011811, 0.016704, 0.023623, 0.033408, 0.047246, 0.066815, 0.094491, 0.133631, 0.188982, 0.231455, 0.267261, 0.327327, 0.377964, 0.433345, 0.482409, 0.567962, 0.638168, 0.701381, 0.813198, 0.911397, 1]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:reach")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.007411, 0.014821, 0.022232, 0.029643, 0.037054, 0.044464, 0.051875, 0.059286, 0.066696, 0.074107, 0.081518, 0.088929, 0.096339, 0.10375, 0.111161, 0.118571, 0.127895, 0.137218, 0.146541, 0.155864, 0.165187, 0.17451, 0.183834, 0.193157, 0.211803, 0.230449, 0.249096, 0.267742, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.080759, 0.157048, 0.228995, 0.296727, 0.360371, 0.420055, 0.475906, 0.528051, 0.576617, 0.621731, 0.663521, 0.702114, 0.737637, 0.770217, 0.799982, 0.827058, 0.8575, 0.884143, 0.907238, 0.92704, 0.943802, 0.957778, 0.96922, 0.978382, 0.99088, 0.997298, 0.999662, 1, 1]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 3.6
+loop_mode = 1
+step = 0.005
+markers = [{
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Inhale",
+"time": 0.0
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Exhale",
+"time": 1.8
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wrist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.8, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-563.2222, -68), Vector2(-563.2222, -68), Vector2(-563.2222, -68)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wrist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.8, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wrist:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wrist/Paint:material:shader_parameter/pose")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wrist/Paint:material:shader_parameter/heat")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:reach")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_release"]
+resource_name = "release"
+length = 0.35
+step = 0.005
+markers = [{
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Windup",
+"time": 0.0
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Open",
+"time": 0.076
+}, {
+"color": Color(1, 0.56, 0.15, 1),
+"name": &"Release",
+"time": 0.115
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Recover",
+"time": 0.165
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wrist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.003, 0.006, 0.012, 0.024, 0.02625, 0.0285, 0.03075, 0.033, 0.0355, 0.038, 0.0405, 0.043, 0.048, 0.053, 0.063, 0.068, 0.073, 0.0835, 0.08875, 0.094, 0.09925, 0.1045, 0.10975, 0.112375, 0.115, 0.165, 0.169813, 0.174625, 0.179438, 0.18425, 0.189063, 0.193875, 0.198688, 0.2035, 0.213125, 0.22275, 0.232375, 0.237188, 0.242, 0.245375, 0.24875, 0.252125, 0.2555, 0.258875, 0.26225, 0.265625, 0.269, 0.272375, 0.27575, 0.2825, 0.28925, 0.296, 0.30275, 0.3095, 0.31625, 0.319625, 0.323, 0.326375, 0.32975, 0.333125, 0.3365, 0.339875, 0.34325, 0.346625, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-318.13, -32.65), Vector2(-318.13, -32.230766), Vector2(-318.13, -31.081255), Vector2(-318.13, -27.240534), Vector2(-318.13, -17.93625), Vector2(-318.13992, -16.843367), Vector2(-318.16904, -16.515232), Vector2(-318.2163, -16.995964), Vector2(-318.28076, -18.329674), Vector2(-318.37134, -20.742208), Vector2(-318.48053, -23.978165), Vector2(-318.60696, -27.951405), Vector2(-318.74927, -32.57579), Vector2(-319.07605, -43.433453), Vector2(-319.4499, -55.862057), Vector2(-320.29507, -82.675674), Vector2(-320.74448, -95.682495), Vector2(-321.19717, -107.50386), Vector2(-322.1098, -129.7767), Vector2(-322.52176, -139.83041), Vector2(-322.88724, -148.74986), Vector2(-323.19354, -156.2257), Vector2(-323.42804, -161.94858), Vector2(-323.57803, -165.60916), Vector2(-323.6174, -166.56943), Vector2(-323.63086, -166.8981), Vector2(-323.63086, -166.8981), Vector2(-323.63086, -166.17438), Vector2(-323.63086, -164.05446), Vector2(-323.63086, -160.61665), Vector2(-323.63086, -155.94344), Vector2(-323.63086, -150.1252), Vector2(-323.63086, -143.26437), Vector2(-323.63086, -135.47903), Vector2(-323.63086, -126.90581), Vector2(-323.63086, -108.04294), Vector2(-323.63086, -88.15721), Vector2(-323.63086, -68.943184), Vector2(-323.63086, -60.12756), Vector2(-323.63086, -52.105465), Vector2(-324.31818, -47.045704), Vector2(-326.3216, -42.510025), Vector2(-329.55338, -38.538597), Vector2(-333.9258, -35.161503), Vector2(-339.3511, -32.39806), Vector2(-345.74158, -30.256516), Vector2(-353.00946, -28.733988), Vector2(-361.06702, -27.81676), Vector2(-369.82648, -27.48088), Vector2(-379.20013, -27.693031), Vector2(-399.43906, -29.58816), Vector2(-421.08185, -33.094845), Vector2(-443.42654, -37.74214), Vector2(-465.77124, -43.043232), Vector2(-487.41403, -48.537453), Vector2(-507.65292, -53.821342), Vector2(-517.0266, -56.278465), Vector2(-525.7861, -58.565685), Vector2(-533.8436, -60.653877), Vector2(-541.1115, -62.518204), Vector2(-547.50195, -64.13755), Vector2(-552.9273, -65.49392), Vector2(-557.2997, -66.571724), Vector2(-560.5315, -67.35709), Vector2(-562.5349, -67.837265), Vector2(-563.2222, -68)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wrist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.024, 0.033, 0.043, 0.053, 0.073, 0.0835, 0.094, 0.1045, 0.10975, 0.115, 0.165, 0.18425, 0.2035, 0.22275, 0.242, 0.296, 0.3095, 0.323, 0.3365, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.001727, 0.007092, 0.015116, 0.035127, 0.04558, 0.054483, 0.060677, 0.062395, 0.063, 0.063, 0.061096, 0.05595, 0.048416, 0.039343, 0.012969, 0.007736, 0.003634, 0.000957, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wrist:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.006, 0.012, 0.024, 0.0285, 0.033, 0.038, 0.043, 0.053, 0.063, 0.068, 0.073, 0.0835, 0.094, 0.1045, 0.115, 0.165, 0.18425, 0.2035, 0.242, 0.296, 0.323, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.025, 1.025), Vector2(1.027876, 1.027876), Vector2(1.034917, 1.034917), Vector2(1.051975, 1.051975), Vector2(1.055837, 1.055837), Vector2(1.056109, 1.056109), Vector2(1.052185, 1.052185), Vector2(1.045076, 1.045076), Vector2(1.024944, 1.024944), Vector2(1.002999, 1.002999), Vector2(0.993623, 0.993623), Vector2(0.986527, 0.986527), Vector2(0.975079, 0.975079), Vector2(0.965328, 0.965328), Vector2(0.958544, 0.958544), Vector2(0.956, 0.956), Vector2(0.956, 0.956), Vector2(0.95733, 0.95733), Vector2(0.960924, 0.960924), Vector2(0.972522, 0.972522), Vector2(0.990942, 0.990942), Vector2(0.997462, 0.997462), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wrist/Paint:material:shader_parameter/pose")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.076, 0.267),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [3, 2, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wrist/Paint:material:shader_parameter/heat")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.135, 0.144188, 0.153375, 0.162563, 0.17175, 0.190125, 0.2085, 0.226875, 0.24525, 0.254437, 0.263625, 0.272813, 0.282, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 0.98877, 0.957031, 0.907715, 0.84375, 0.683594, 0.5, 0.316406, 0.15625, 0.092285, 0.042969, 0.01123, 0, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:reach")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.024, 0.033, 0.073, 0.115, 0.165, 0.242, 0.245375, 0.24875, 0.252125, 0.2555, 0.258875, 0.26225, 0.269, 0.27575, 0.2825, 0.296, 0.3095, 0.31625, 0.323, 0.32975, 0.333125, 0.3365, 0.339875, 0.34325, 0.346625, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 1, 1, 1, 1, 1, 0.997131, 0.98877, 0.975281, 0.957031, 0.934387, 0.907715, 0.84375, 0.768066, 0.683594, 0.5, 0.316406, 0.231934, 0.15625, 0.092285, 0.065613, 0.042969, 0.024719, 0.01123, 0.002869, 0]
+}
+
+[resource]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"cast": SubResource("Animation_cast"),
+&"charge": SubResource("Animation_charge"),
+&"idle": SubResource("Animation_idle"),
+&"release": SubResource("Animation_release")
+}

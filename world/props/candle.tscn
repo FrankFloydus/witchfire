@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/props/candle_body.tscn" id="candle"]
+
+
+[node name="Candle" type="Node3D"]
+
+[node name="Candle" parent="." instance=ExtResource("candle")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.559, 0.034)
+light_color = Color(1, 0.69, 0.398, 1)
+light_energy = 0.50
+omni_range = 1.8
+omni_attenuation = 1.26
+light_specular = 0.66

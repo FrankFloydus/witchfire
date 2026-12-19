@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="Lantern" type="OmniLight3D"]
+light_color = Color(0.445, 0.713, 0.63, 1)
+light_energy = 1.13
+omni_range = 9.5
+omni_attenuation = 1.22
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_length = 7.0

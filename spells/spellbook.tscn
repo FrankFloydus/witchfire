@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://spells/spellbook.gd" id="1"]
+[ext_resource type="PackedScene" path="res://effects/death/death.tscn" id="2"]
+[ext_resource type="Resource" path="res://spells/void.tres" id="void"]
+[ext_resource type="Resource" path="res://spells/witchfire.tres" id="witchfire"]
+[ext_resource type="Resource" path="res://spells/combined.tres" id="combined"]
+[ext_resource type="Resource" path="res://spells/enemy.tres" id="enemy"]
+
+[node name="Spellbook" type="Node3D"]
+script = ExtResource("1")
+spells = Array[Resource]([ExtResource("void"), ExtResource("witchfire"), ExtResource("combined"), ExtResource("enemy")])
+shatter = ExtResource("2")

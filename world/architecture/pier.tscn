@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/architecture/models/pier.gltf" id="1_source"]
+[ext_resource type="Shape3D" path="res://world/architecture/collisions/pier.res" id="2_shape"]
+
+[ext_resource type="ShaderMaterial" path="res://world/architecture/materials/paint/masonry.tres" id="m_masonry"]
+[ext_resource type="ShaderMaterial" path="res://world/architecture/materials/paint/paving.tres" id="m_paving"]
+[ext_resource type="ShaderMaterial" path="res://world/architecture/materials/paint/carved.tres" id="m_carved"]
+[ext_resource type="ShaderMaterial" path="res://world/architecture/materials/paint/iron.tres" id="m_iron"]
+
+[node name="Pier" instance=ExtResource("1_source")]
+
+[node name="Pier" parent="." index="0"]
+surface_material_override/0 = ExtResource("m_masonry")
+surface_material_override/1 = ExtResource("m_paving")
+surface_material_override/2 = ExtResource("m_carved")
+surface_material_override/3 = ExtResource("m_iron")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Solid"]
+shape = ExtResource("2_shape")

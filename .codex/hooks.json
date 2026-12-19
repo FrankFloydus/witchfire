@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$(git rev-parse --show-toplevel)/tools/wf.py\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

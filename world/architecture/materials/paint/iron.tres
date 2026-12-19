@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/lighting/stone.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://world/architecture/textures/iron.png" id="2"]
+[ext_resource type="Texture2D" path="res://world/architecture/textures/iron-normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://world/architecture/textures/iron-orm.png" id="4"]
+
+[resource]
+resource_name = "Painted iron"
+shader = ExtResource("1")
+shader_parameter/atlas = ExtResource("2")
+shader_parameter/detail = ExtResource("3")
+shader_parameter/orm_map = ExtResource("4")

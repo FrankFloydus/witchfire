@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://lab/ring/middle_setting.gd" id="1"]
+[ext_resource type="Resource" path="res://lab/ring/middle_fit.tres" id="2"]
+
+[resource]
+resource_name = "Silver band"
+script = ExtResource("1")
+fit = ExtResource("2")
+item_name = "silver band"
+band_width = 13.0

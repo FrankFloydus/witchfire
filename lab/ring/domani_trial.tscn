@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/main.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://lab/ring/fitting.tscn" id="2"]
+[ext_resource type="Resource" path="res://lab/ring/domani.tres" id="3"]
+
+[node name="DomaniTrial" instance=ExtResource("1")]
+
+[node name="Fitting" parent="." instance=ExtResource("2")]
+setting = ExtResource("3")

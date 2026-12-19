@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://player/hands/materials/plasma.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://player/hands/art/hellfire.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/fire = ExtResource("2")
+shader_parameter/witchfire = Vector3(0.035, 1, 0.555)
+shader_parameter/void_tint = Vector3(0.52, 0.105, 1)

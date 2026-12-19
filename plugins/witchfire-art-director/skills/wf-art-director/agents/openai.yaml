@@ -1,0 +1,4 @@
+interface:
+  display_name: "Witchfire Art Director"
+  short_description: "Create painted Witchfire art and verify it in Godot"
+  default_prompt: "Use $wf-art-director to create a Witchfire asset using the matching approved references."

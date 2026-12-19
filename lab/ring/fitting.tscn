@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/ring/fitting.gd" id="1"]
+[ext_resource type="Shader" path="res://lab/ring/hand.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/hands.png" id="5"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/channel.png" id="6"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/hands-relief.png" id="7"]
+[ext_resource type="Texture2D" path="res://lab/ring/art/channel-relief.png" id="8"]
+[ext_resource type="PackedScene" path="res://ui/button.tscn" id="9"]
+
+
+[node name="Fitting" type="Node"]
+process_mode = 1
+script = ExtResource("1")
+wear_shader = ExtResource("2")
+hands_sheet = ExtResource("5")
+casting_sheet = ExtResource("6")
+hands_volume = ExtResource("7")
+casting_volume = ExtResource("8")
+
+[node name="Label" type="CanvasLayer" parent="."]
+layer = 11
+
+[node name="Equip" parent="Label" instance=ExtResource("9")]
+offset_left = 22.
+offset_top = 65.
+offset_right = 234.
+offset_bottom = 101.
+toggle_mode = true
+key_text = "I"
+text = "Equip emerald"

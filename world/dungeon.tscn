@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/dungeon.gd" id="script"]
+[ext_resource type="PackedScene" path="res://world/tiles/vestibule.tscn" id="Vestibule"]
+[ext_resource type="PackedScene" path="res://world/rooms/narthex.tscn" id="Entrance"]
+[ext_resource type="PackedScene" path="res://world/tiles/passages.tscn" id="Passages"]
+[ext_resource type="PackedScene" path="res://world/rooms/chapel.tscn" id="Chapel"]
+[ext_resource type="PackedScene" path="res://world/rooms/shrine.tscn" id="Shrine"]
+[ext_resource type="PackedScene" path="res://world/rooms/cistern.tscn" id="Cistern"]
+[ext_resource type="PackedScene" path="res://world/rooms/treasury.tscn" id="Treasury"]
+[ext_resource type="PackedScene" path="res://world/rooms/gallery.tscn" id="Gallery"]
+[ext_resource type="PackedScene" path="res://world/rooms/ossuary.tscn" id="Ossuary"]
+[ext_resource type="PackedScene" path="res://world/rooms/sanctum.tscn" id="Sanctum"]
+
+[node name="Catacombs" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Vestibule" parent="." instance=ExtResource("Vestibule")]
+position = Vector3(0, 0, 0)
+
+[node name="Entrance" parent="." instance=ExtResource("Entrance")]
+position = Vector3(0, 0, -8)
+
+[node name="Wings" type="Node3D" parent="."]
+
+[node name="Passages" parent="Wings" instance=ExtResource("Passages")]
+position = Vector3(0, 0, 0)
+
+[node name="Chapel" parent="Wings" instance=ExtResource("Chapel")]
+position = Vector3(-24, 0, -8)
+
+[node name="Shrine" parent="Wings" instance=ExtResource("Shrine")]
+position = Vector3(-32, 0, -40)
+
+[node name="Cistern" parent="Wings" instance=ExtResource("Cistern")]
+position = Vector3(-4, 0, -36)
+
+[node name="Treasury" parent="Wings" instance=ExtResource("Treasury")]
+position = Vector3(28, 0, -36)
+
+[node name="Gallery" parent="Wings" instance=ExtResource("Gallery")]
+position = Vector3(-24, 0, -68)
+
+[node name="Ossuary" parent="Wings" instance=ExtResource("Ossuary")]
+position = Vector3(0, 0, -68)
+
+[node name="Sanctum" parent="Wings" instance=ExtResource("Sanctum")]
+position = Vector3(32, 0, -68)

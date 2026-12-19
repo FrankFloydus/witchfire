@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/architecture/sconce.tscn" id="sconce"]
+[ext_resource type="PackedScene" path="res://world/props/flame.tscn" id="flame"]
+[ext_resource type="PackedScene" path="res://world/props/embers.tscn" id="embers"]
+[ext_resource type="AnimationLibrary" path="res://world/props/torch_light.tres" id="animation"]
+
+
+[node name="Torch" type="Node3D"]
+
+[node name="Sconce" parent="." instance=ExtResource("sconce")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Flame" parent="." instance=ExtResource("flame")]
+position = Vector3(0, 1.738, 0.48)
+scale = Vector3(0.69, 0.69, 0.69)
+
+[node name="Embers" parent="." instance=ExtResource("embers")]
+position = Vector3(0, 1.965, 0.476)
+scale = Vector3(1, 1, 1)
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.038, 0.584)
+light_color = Color(1, 0.667, 0.385, 1)
+light_energy = 1.38
+omni_range = 3.75
+omni_attenuation = 1.26
+light_specular = 0.66
+
+[node name="Flicker" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("animation")}
+autoplay = "Flicker"

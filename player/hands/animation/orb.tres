@@ -1,0 +1,159 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dc8avn32opjnw"]
+
+[sub_resource type="Animation" id="Animation_RESET"]
+resource_name = "RESET"
+length = 0.001
+step = 0.005
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame/Rig/Orb:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frame/Rig/Orb:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -180)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Frame/Rig/Orb:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.05, 0.05)]
+}
+
+[sub_resource type="Animation" id="Animation_charge"]
+resource_name = "charge"
+length = 0.83
+step = 0.005
+markers = [{
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Gather",
+"time": 0.0
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Charged",
+"time": 0.83
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame/Rig/Orb:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frame/Rig/Orb:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.83),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -180), Vector2(0, -211)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Frame/Rig/Orb:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.000116, 0.000232, 0.000463, 0.000926, 0.001853, 0.003705, 0.007411, 0.014821, 0.029643, 0.044464, 0.059286, 0.088929, 0.118571, 0.163036, 0.2075, 0.296429, 0.385357, 0.474286, 0.652143, 0.83),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.0001, 0.0001), Vector2(0.010198, 0.010198), Vector2(0.014507, 0.014507), Vector2(0.020686, 0.020686), Vector2(0.029596, 0.029596), Vector2(0.042536, 0.042536), Vector2(0.061518, 0.061518), Vector2(0.089726, 0.089726), Vector2(0.132345, 0.132345), Vector2(0.19807, 0.19807), Vector2(0.252834, 0.252834), Vector2(0.301924, 0.301924), Vector2(0.390278, 0.390278), Vector2(0.470608, 0.470608), Vector2(0.52613, 0.52613), Vector2(0.574468, 0.574468), Vector2(0.657544, 0.657544), Vector2(0.728838, 0.728838), Vector2(0.79228, 0.79228), Vector2(0.903324, 0.903324), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_release"]
+resource_name = "release"
+length = 0.35
+step = 0.005
+markers = [{
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Windup",
+"time": 0.0
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Open",
+"time": 0.076
+}, {
+"color": Color(1, 0.56, 0.15, 1),
+"name": &"Release",
+"time": 0.115
+}, {
+"color": Color(0.26, 0.9, 0.76, 1),
+"name": &"Recover",
+"time": 0.165
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame/Rig/Orb:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.115),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frame/Rig/Orb:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.024, 0.029688, 0.035375, 0.041063, 0.04675, 0.052438, 0.058125, 0.0695, 0.080875, 0.086563, 0.09225, 0.097938, 0.103625, 0.109313, 0.115),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -211), Vector2(0, -211), Vector2(0, -211.75244), Vector2(0, -213.8789), Vector2(0, -217.1831), Vector2(0, -221.46875), Vector2(0, -226.53955), Vector2(0, -232.19922), Vector2(0, -244.5), Vector2(0, -256.80078), Vector2(0, -262.46045), Vector2(0, -267.53125), Vector2(0, -271.8169), Vector2(0, -275.1211), Vector2(0, -277.24756), Vector2(0, -278)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.115),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_fire_combined"
+}]
+}
+
+[resource]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"charge": SubResource("Animation_charge"),
+&"release": SubResource("Animation_release")
+}

@@ -1,0 +1,3 @@
+name = "wf_godot"
+description = "Godot scenes, asset import, rendering and performance."
+developer_instructions = "For visual work invoke $wf-art-director (witchfire-art-director:wf-art-director) first. If unavailable, read plugins/witchfire-art-director/skills/wf-art-director/SKILL.md. Choose the affected topic and open one matching guide. Read docs/architecture.md. Preserve editable scenes, external dependencies and resource IDs. Test cold import or profile a representative scene. For visual changes use the project director. Stay within assigned files. No subdelegation. Return evidence, any reusable correction and unresolved issues concisely to the parent."

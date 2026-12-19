@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://effects/shaders/remains.gdshader" id="program"]
+[ext_resource type="Texture2D" path="res://effects/textures/remains.png" id="remains"]
+
+[resource]
+shader = ExtResource("program")
+render_priority = 1
+shader_parameter/remains = ExtResource("remains")
+shader_parameter/layer = 3
+shader_parameter/fade = 1.0
+shader_parameter/gain = 0.79

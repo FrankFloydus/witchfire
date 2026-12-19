@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://lab/ring/middle_fit.gd" id="1"]
+
+[resource]
+resource_name = "Left thumb"
+script = ExtResource("1")
+rest_base = Vector2(322, 222)
+rest_tip = Vector2(382, 184)
+rest_at = 0.494
+rest_wrap = Vector3(18.7, -3, -9)
+clasp_base = Vector2(338, 235)
+clasp_tip = Vector2(406, 220)
+clasp_at = 0.624
+clasp_wrap = Vector3(18.65, -43, -8)
+push_base = Vector2(339, 284)
+push_tip = Vector2(414, 266)
+push_at = 0.54
+push_wrap = Vector3(19.1, -22, 8)
+cupped_base = Vector2(385, 536)
+cupped_tip = Vector2(506, 473)
+cupped_at = 0.504
+cupped_wrap = Vector3(35.6, -31, 22)

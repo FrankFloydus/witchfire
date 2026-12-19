@@ -1,0 +1,18 @@
+[gd_resource type="ParticleProcessMaterial" format=3]
+
+
+
+[resource]
+emission_shape = 3
+emission_box_extents = Vector3(0.21, 0.46, 0.21)
+direction = Vector3(0, 1, 0)
+spread = 109.0
+gravity = Vector3(0, -12.1, 0)
+initial_velocity_min = 1.36
+initial_velocity_max = 6.9
+scale_min = 0.12
+scale_max = 0.36
+particle_flag_align_y = true
+lifetime_randomness = 0.46
+anim_offset_min = 0.0
+anim_offset_max = 1.0

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://enemies/cantor/halo.gdshader" id="1_halo"]
+
+[resource]
+resource_name = "Gaze"
+render_priority = 3
+shader = ExtResource("1_halo")
+shader_parameter/tint = Vector3(0.035, 1, 0.72)
+shader_parameter/forward_offset = 0.06

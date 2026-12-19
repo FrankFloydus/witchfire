@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/facing.gd" id="face"]
+[ext_resource type="Material" path="res://world/props/materials/paint/wax.tres" id="surface"]
+[ext_resource type="PackedScene" path="res://world/props/contact_shadow.tscn" id="shadow"]
+[ext_resource type="PackedScene" path="res://world/props/flame.tscn" id="fire"]
+
+[sub_resource type="QuadMesh" id="drawing"]
+size = Vector2(0.47546, 0.505)
+
+[node name="CandleBody" type="Node3D"]
+
+[node name="Shadow" parent="." instance=ExtResource("shadow")]
+position = Vector3(0, 0.012, 0)
+scale = Vector3(0.305, 1, 0.305)
+
+[node name="Facing" type="Node3D" parent="."]
+script = ExtResource("face")
+follow_pitch = 0.2
+
+[node name="Artwork" type="MeshInstance3D" parent="Facing"]
+position = Vector3(0, 0.2525, 0)
+mesh = SubResource("drawing")
+material_override = ExtResource("surface")
+cast_shadow = 0
+
+[node name="Flame" parent="Facing" instance=ExtResource("fire")]
+position = Vector3(0.052, 0.4747, 0.006)
+scale = Vector3(0.21715, 0.21715, 0.21715)

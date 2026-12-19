@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://world/props/materials/halo.tres" id="aura"]
+[ext_resource type="Material" path="res://world/props/materials/fire.tres" id="sheet"]
+
+
+[sub_resource type="QuadMesh" id="fire"]
+size = Vector2(0.88, 1)
+
+[sub_resource type="QuadMesh" id="halo"]
+size = Vector2(2.85, 2.85)
+
+[node name="Flame" type="Node3D"]
+
+[node name="Fire" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.426, 0)
+mesh = SubResource("fire")
+material_override = ExtResource("sheet")
+cast_shadow = 0
+
+[node name="Halo" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.28, 0)
+mesh = SubResource("halo")
+material_override = ExtResource("aura")
+cast_shadow = 0

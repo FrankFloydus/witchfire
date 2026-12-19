@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/ring/guide.gd" id="1"]
+[ext_resource type="PackedScene" path="res://lab/ring/study.tscn" id="2"]
+[ext_resource type="Resource" path="res://lab/ring/vesper.tres" id="4"]
+
+[node name="MiddleFinger" type="Control"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+setting = ExtResource("4")
+
+[node name="RestSource" parent="." instance=ExtResource("2")]
+offset_left = 24.0
+offset_top = 100.0
+offset_right = 324.0
+offset_bottom = 249.0
+
+[node name="RestGuide" parent="." instance=ExtResource("2")]
+offset_left = 24.0
+offset_top = 257.0
+offset_right = 324.0
+offset_bottom = 481.0
+
+[node name="RestWorn" parent="." instance=ExtResource("2")]
+offset_left = 24.0
+offset_top = 489.0
+offset_right = 324.0
+offset_bottom = 655.0
+
+[node name="ClaspSource" parent="." instance=ExtResource("2")]
+offset_left = 335.0
+offset_top = 100.0
+offset_right = 635.0
+offset_bottom = 249.0
+
+[node name="ClaspGuide" parent="." instance=ExtResource("2")]
+offset_left = 335.0
+offset_top = 257.0
+offset_right = 635.0
+offset_bottom = 481.0
+
+[node name="ClaspWorn" parent="." instance=ExtResource("2")]
+offset_left = 335.0
+offset_top = 489.0
+offset_right = 635.0
+offset_bottom = 655.0
+
+[node name="PushSource" parent="." instance=ExtResource("2")]
+offset_left = 646.0
+offset_top = 100.0
+offset_right = 946.0
+offset_bottom = 249.0
+
+[node name="PushGuide" parent="." instance=ExtResource("2")]
+offset_left = 646.0
+offset_top = 257.0
+offset_right = 946.0
+offset_bottom = 481.0
+
+[node name="PushWorn" parent="." instance=ExtResource("2")]
+offset_left = 646.0
+offset_top = 489.0
+offset_right = 946.0
+offset_bottom = 655.0
+
+[node name="ChannelSource" parent="." instance=ExtResource("2")]
+offset_left = 957.0
+offset_top = 100.0
+offset_right = 1257.0
+offset_bottom = 249.0
+
+[node name="ChannelGuide" parent="." instance=ExtResource("2")]
+offset_left = 957.0
+offset_top = 257.0
+offset_right = 1257.0
+offset_bottom = 481.0
+
+[node name="ChannelWorn" parent="." instance=ExtResource("2")]
+offset_left = 957.0
+offset_top = 489.0
+offset_right = 1257.0
+offset_bottom = 655.0
+
+[node name="Guides" type="Control" parent="."]
+z_index = 1
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2

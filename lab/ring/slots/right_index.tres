@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://lab/ring/middle_fit.gd" id="1"]
+
+[resource]
+resource_name = "Right index finger"
+script = ExtResource("1")
+rest_base = Vector2(296, 154)
+rest_tip = Vector2(357, 95)
+rest_at = 0.457
+rest_wrap = Vector3(19.5, -41, 13)
+clasp_base = Vector2(309, 173)
+clasp_tip = Vector2(386, 127)
+clasp_at = 0.461
+clasp_wrap = Vector3(19.1, -46, 10)
+push_base = Vector2(304, 197)
+push_tip = Vector2(347, 121)
+push_at = 0.321
+push_wrap = Vector3(20.2, -9, 10)
+cupped_base = Vector2(356, 370)
+cupped_tip = Vector2(426, 251)
+cupped_at = 0.358
+cupped_wrap = Vector3(35.6, -49, 8)

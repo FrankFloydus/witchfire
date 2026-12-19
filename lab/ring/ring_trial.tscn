@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://lo4e3ljmcwsw"]
+
+[ext_resource type="PackedScene" uid="uid://crf2y044ms72u" path="res://game/main.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://lab/ring/fitting.tscn" id="2"]
+
+[node name="RubyTrial" unique_id=1459771094 instance=ExtResource("1")]
+
+[node name="Ambience" parent="Stage" parent_id_path=PackedInt32Array(936340946) index="0" unique_id=1927711780]
+world_energy = 0.7
+
+[node name="Fitting" parent="." index="3" unique_id=2092038340 instance=ExtResource("2")]

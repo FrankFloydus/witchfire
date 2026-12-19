@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="code"]
+[ext_resource type="PackedScene" path="res://ui/header.tscn" id="header"]
+[ext_resource type="PackedScene" path="res://ui/settings.tscn" id="settings"]
+[ext_resource type="PackedScene" path="res://ui/map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://ui/health.tscn" id="health"]
+[ext_resource type="PackedScene" path="res://ui/hints.tscn" id="hints"]
+[ext_resource type="PackedScene" path="res://ui/reticle.tscn" id="reticle"]
+[ext_resource type="PackedScene" path="res://ui/outcome.tscn" id="end"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+process_mode = 3
+script = ExtResource("code")
+
+[node name="Play" type="Control" parent="."]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Reticle" parent="Play" instance=ExtResource("reticle")]
+
+[node name="Hints" parent="Play" instance=ExtResource("hints")]
+
+[node name="Health" parent="Play" instance=ExtResource("health")]
+
+[node name="Header" parent="Play" instance=ExtResource("header")]
+
+[node name="Map" parent="Play" instance=ExtResource("map")]
+visible = false
+
+[node name="Settings" parent="Play" instance=ExtResource("settings")]
+visible = false
+
+[node name="Outcome" parent="." instance=ExtResource("end")]
+visible = false
+
+[connection signal="pressed" from="Play/Header/Map" to="." method="_request" binds=[&"map"]]
+[connection signal="pressed" from="Play/Header/New" to="." method="_request" binds=[&"new"]]
+[connection signal="pressed" from="Play/Header/Textures" to="." method="_request" binds=[&"textures"]]
+[connection signal="pressed" from="Play/Header/Nearest" to="." method="_request" binds=[&"nearest"]]
+[connection signal="pressed" from="Play/Header/Retro" to="." method="_request" binds=[&"settings"]]
+[connection signal="pressed" from="Play/Settings/Power" to="." method="_request" binds=[&"retro"]]
+[connection signal="pressed" from="Play/Settings/Close" to="." method="_request" binds=[&"settings"]]
+[connection signal="pressed" from="Outcome/Center/Retry" to="." method="_request" binds=[&"retry"]]
+[connection signal="pressed" from="Outcome/Center/NewDescent" to="." method="_request" binds=[&"new"]]
+[connection signal="adjusted" from="Play/Settings" to="." method="_adjust"]

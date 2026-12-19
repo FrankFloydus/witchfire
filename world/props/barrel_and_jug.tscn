@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/facing.gd" id="face"]
+[ext_resource type="Material" path="res://world/props/materials/paint/storage.tres" id="surface"]
+
+[sub_resource type="QuadMesh" id="drawing"]
+size = Vector2(1.18045, 1.09)
+
+[sub_resource type="CylinderShape3D" id="bounds"]
+radius = 0.378
+height = 1.07
+
+[node name="BarrelAndJug" type="Node3D"]
+
+[node name="Facing" type="Node3D" parent="."]
+script = ExtResource("face")
+follow_pitch = 0.2
+
+[node name="Artwork" type="MeshInstance3D" parent="Facing"]
+position = Vector3(0, 0.545, 0)
+mesh = SubResource("drawing")
+material_override = ExtResource("surface")
+cast_shadow = 0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Bounds" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.535, 0)
+shape = SubResource("bounds")

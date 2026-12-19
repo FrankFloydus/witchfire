@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/props/materials/gate.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://world/props/maps/beyond.png" id="atlas"]
+
+[resource]
+resource_name = "Gate"
+shader = ExtResource("shader")
+shader_parameter/atlas = ExtResource("atlas")

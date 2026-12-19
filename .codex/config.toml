@@ -1,0 +1,3 @@
+# Project scope. The checked-in skill path is also usable without plugin discovery.
+[plugins."witchfire-art-director@witchfire-local"]
+enabled = true

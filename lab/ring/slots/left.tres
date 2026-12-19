@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://lab/ring/loadout.gd" id="1"]
+[ext_resource type="Resource" path="res://lab/ring/slots/left_index.tres" id="2"]
+[ext_resource type="Resource" path="res://lab/ring/middle_fit.tres" id="3"]
+[ext_resource type="Resource" path="res://lab/ring/slots/left_thumb.tres" id="4"]
+[ext_resource type="Resource" path="res://lab/ring/band.tres" id="5"]
+[ext_resource type="Resource" path="res://lab/ring/vesper.tres" id="6"]
+[ext_resource type="Resource" path="res://lab/ring/domani.tres" id="7"]
+
+[resource]
+resource_name = "Left jewelry"
+script = ExtResource("1")
+index_fit = ExtResource("2")
+middle_fit = ExtResource("3")
+thumb_fit = ExtResource("4")
+index = ExtResource("5")
+middle = ExtResource("6")
+thumb = ExtResource("7")
+cuff = true

@@ -1,0 +1,19 @@
+[gd_resource type="ParticleProcessMaterial" format=3]
+
+
+
+[resource]
+emission_shape = 1
+emission_sphere_radius = 0.26
+direction = Vector3(0, 1, 0)
+spread = 97.0
+gravity = Vector3(0, -1.2, 0)
+initial_velocity_min = 0.48
+initial_velocity_max = 2.0
+scale_min = 0.66
+scale_max = 1.18
+lifetime_randomness = 0.27
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -92.0
+angular_velocity_max = 94.0

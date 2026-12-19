@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[node name="Study" type="ColorRect"]
+clip_contents = true
+offset_right = 300.0
+offset_bottom = 180.0
+color = Color(0.077, 0.073, 0.092, 1)
+mouse_filter = 2
+
+[node name="Illustration" type="ColorRect" parent="."]
+offset_right = 800.0
+offset_bottom = 840.0
+mouse_filter = 2

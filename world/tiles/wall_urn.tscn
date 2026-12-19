@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/architecture/ashlar.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://world/props/reliquary_candles.tscn" id="2"]
+
+[node name="WallUrn" type="Node3D"]
+
+
+[node name="Ashlar" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="Decoration" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0, 0)
