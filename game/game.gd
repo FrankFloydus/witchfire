@@ -56,6 +56,10 @@ func _release() -> void:
 	hud.set_aiming(false)
 
 func _input(event: InputEvent) -> void:
+	# Jump is polled in physics. A focused HUD button also accepts Space.
+	if not (ended or panel or atlas) and event.is_action(&"jump"):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		for key in SHORTCUTS:
 			if event.is_action_pressed(key):

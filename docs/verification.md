@@ -9,7 +9,7 @@ godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script res://tests/verify.gd -- --test-no-mouse-capture
 ```
 
-[The suite](../tests/verify.gd) audits scenes, inherited models, collisions and external maps. It checks paths across 16 generated seeds, then exercises the HUD, texture switches, movement, casts, damage, defeat, replay, victory and regeneration. Expect exit code zero and `Gameplay tests complete. Errors 0`.
+[The suite](../tests/verify.gd) audits scenes, inherited models, collisions and external maps. It checks paths across 16 generated seeds, then exercises the HUD, jumping with focus on the texture toggle, texture switches, movement, casts, damage, defeat, replay, victory and regeneration. Expect exit code zero and `Gameplay tests complete. Errors 0`.
 
 After replacing architecture, prop or enemy textures, regenerate the derived `small/` and `point/` folders with `godot --headless --path . --script res://presentation/bake_variants.gd`. Repeat import and verification. Reduced enemy frames are 256 × 256 each within a 1024 × 512 atlas.
 

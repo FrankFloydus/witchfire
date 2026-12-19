@@ -198,7 +198,25 @@ func run() -> void:
 	await frames(10)
 	game = current_scene
 	check(not paused and game.dungeon.layout_seed != old_seed, "New seed")
+	# Clicking a HUD control leaves keyboard focus there. Space must only jump.
+	game.player.awakened.disconnect(game._start)
+	var preset: bool = game.display.low
+	var toggle: Button = game.hud.get_node("Play/Header/Textures")
+	toggle.grab_focus()
+	check(toggle.has_focus(), "Focus for jump regression")
+	for down in [true, false]:
+		var space := InputEventKey.new()
+		space.keycode = KEY_SPACE
+		space.physical_keycode = KEY_SPACE
+		space.pressed = down
+		Input.parse_input_event(space)
+		await frames(6)
+	check(game.player.position.y > 0.4, "Space while HUD focused")
+	check(game.display.low == preset, "Space also toggled textures")
 	game.queue_free()
-	await frames(22)
+	# Give the realtime audio mixer time to retire the jump sample in fast headless tests.
+	for i in 12:
+		await process_frame
+		OS.delay_msec(10)
 	print("Gameplay tests complete. Errors ", faults)
 	quit(1 if faults else 0)
