@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/characters/witch/atelier/paint/wardrobe.gd" id="1"]
+[ext_resource type="Resource" path="res://game/characters/witch/atelier/paint/BAKE_WardrobePages.tres" id="2"]
+[ext_resource type="ShaderMaterial" path="res://game/characters/witch/atelier/paint/MAT_Wardrobe.tres" id="3"]
+
+[node name="Wardrobe" type="Node2D"]
+visible = false
+material = ExtResource("3")
+script = ExtResource("1")
+pages = ExtResource("2")

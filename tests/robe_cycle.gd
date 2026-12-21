@@ -1,6 +1,6 @@
 extends SceneTree
 ## Exercise the Play shortcuts through the viewport without taking the desktop pointer.
-const FITS := preload("res://player/atelier/paint/wardrobe.json")
+const FITS := preload("res://game/characters/witch/atelier/paint/BAKE_Wardrobe.json")
 const OUT := "res://proof/hand_axes/game/"
 var errors := 0
 
@@ -48,7 +48,7 @@ func _proof(game: Node, name: String) -> void:
 	game.display.post.set_shader_parameter("retro", saved)
 
 func _run() -> void:
-	var game := preload("res://game/main.tscn").instantiate()
+	var game := preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await process_frame

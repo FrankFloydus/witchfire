@@ -1,6 +1,6 @@
 extends SceneTree
 ## Death belongs to the victim's current state, including kills from the other wrist.
-const PLAY := preload("res://game/main.tscn")
+const PLAY := preload("res://game/environments/catacombs/LVL_Main.tscn")
 const BURST := "res://game/abilities/shared/frozen/shatter/VFX_Frozen_Shatter.tscn"
 var game
 var errors := 0

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/abilities/shared/spellbook.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/characters/enemies/shared/death/VFX_Death_Death.tscn" id="2"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Void.tres" id="void"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Witchfire.tres" id="witchfire"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Combined.tres" id="combined"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Enemy.tres" id="enemy"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Rimebind_L.tres" id="rime_left"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Rimebind_R.tres" id="rime_right"]
+[ext_resource type="Script" path="res://game/abilities/shared/scorch/scorches.gd" id="soot"]
+
+[ext_resource type="Resource" path="res://data/delivery/areas/AOE_PressureWave.tres" id="pressure_wave"]
+
+[node name="Spellbook" type="Node3D"]
+script = ExtResource("1")
+spells = Array[Resource]([ExtResource("void"), ExtResource("witchfire"), ExtResource("combined"), ExtResource("enemy"), ExtResource("rime_left"), ExtResource("rime_right"), ExtResource("pressure_wave")])
+shatter = ExtResource("2")
+
+[node name="Scorches" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("soot")

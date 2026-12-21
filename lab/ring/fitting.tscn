@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://lab/ring/art/channel.png" id="6"]
 [ext_resource type="Texture2D" path="res://lab/ring/art/hands-relief.png" id="7"]
 [ext_resource type="Texture2D" path="res://lab/ring/art/channel-relief.png" id="8"]
-[ext_resource type="PackedScene" path="res://ui/button.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="9"]
 
 
 [node name="Fitting" type="Node"]

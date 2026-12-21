@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dcd33ytod181n"]
+
+[ext_resource type="PackedScene" uid="uid://h7dta8s67smt" path="res://game/environments/catacombs/architecture/models/MDL_Architecture_Paving.gltf" id="1_source"]
+[ext_resource type="Shape3D" path="res://game/environments/catacombs/architecture/collisions/MSH_Architecture_Paving.res" id="2_shape"]
+
+[ext_resource type="ShaderMaterial" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Paving.tres" id="m_paving"]
+
+[node name="Paving" unique_id=1525240808 instance=ExtResource("1_source")]
+
+[node name="Paving" parent="." index="0"]
+surface_material_override/0 = ExtResource("m_paving")
+
+[node name="Solid" type="StaticBody3D" parent="." index="1" unique_id=581471898]
+
+[node name="Collision" type="CollisionShape3D" parent="Solid" index="0" unique_id=119927900]
+shape = ExtResource("2_shape")

@@ -1,8 +1,8 @@
 extends SceneTree
 ## F6 proof. The only gameplay difference between 5 and 7 is a second on-hit resource.
-const Calculator := preload("res://spells/combat/damage_calculator.gd")
+const Calculator := preload("res://framework/combat/damage/damage_calculator.gd")
 const Freeze := preload("res://data/combat/effects/EFF_ApplyFrozen.tres")
-const Damage := preload("res://spells/combat/damage.tres")
+const Damage := preload("res://data/combat/effects/EFF_Damage.tres")
 var game
 var errors := 0
 var launches := []
@@ -118,7 +118,7 @@ func _custom() -> void:
 	await _ticks(44)
 	_check(_frozen().is_empty(), "In-flight duration was overwritten")
 	# A temporary Warden in front of Quintet exercises the real survivor path.
-	var enemy = preload("res://enemies/warden/warden.tscn").instantiate()
+	var enemy = preload("res://game/characters/enemies/warden/SCN_Warden.tscn").instantiate()
 	enemy.position = Vector3(-4.5, 0, 4.5)
 	game.get_node("Stage").add_child(enemy)
 	enemy._windup = true
@@ -154,10 +154,10 @@ func _custom() -> void:
 		"Hands-only mode leaked gameplay")
 
 func _run() -> void:
-	var settings: Dictionary = (load("res://game/tuning.json") as JSON).data.duplicate(true)
+	var settings: Dictionary = (load("res://data/tuning/TUN_Game.json") as JSON).data.duplicate(true)
 	settings.video.retro = true
 	set_meta(&"witchfire_tuning_cache", settings)
-	game = preload("res://world/rooms/practice_hall.tscn").instantiate()
+	game = preload("res://game/environments/training_ground/LVL_PracticeHall.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _ticks(12)

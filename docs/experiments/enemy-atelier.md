@@ -4,7 +4,7 @@
 
 ## First experiment
 
-Start with one body, one melee moveset and eight unique drawings. The [Warden](../../enemies/warden/warden.tscn) and [Cantor](../../enemies/cantor/cantor.tscn) already use 4 × 2 sprite sheets on camera-facing Sprite3D nodes. The Warden is a useful timing reference. Its [walk](../../enemies/warden/walk.tres) uses cells 0–3, [idle](../../enemies/warden/idle.tres) uses 4, [attack](../../enemies/warden/attack.tres) reuses 4 → 5 → 6 → 5 → 4, and [hurt](../../enemies/warden/hurt.tres) uses 7. Fit each drawing once, wherever it appears in the timeline.
+Start with one body, one melee moveset and eight unique drawings. The [Warden](../../game/characters/enemies/warden/SCN_Warden.tscn) and [Cantor](../../game/characters/enemies/cantor/SCN_Cantor.tscn) already use 4 × 2 sprite sheets on camera-facing Sprite3D nodes. The Warden is a useful timing reference. Its [walk](../../game/characters/enemies/warden/AN_Warden_Walk.tres) uses cells 0–3, [idle](../../game/characters/enemies/warden/AN_Warden_Idle.tres) uses 4, [attack](../../game/characters/enemies/warden/AN_Warden_Attack.tres) reuses 4 → 5 → 6 → 5 → 4, and [hurt](../../game/characters/enemies/warden/AN_Warden_Hurt.tres) uses 7. Fit each drawing once, wherever it appears in the timeline.
 
 1. Paint the eight body drawings in the game's dark fantasy style. Keep scale, lighting and anatomy consistent. Start by testing the raised weapon and contact poses, where overlaps are hardest.
 2. Try three heads, three helmets, three chest pieces, three compatible weapons, two shields, two shoulder sets and one corruption effect. These counts define a small trial and can change.
@@ -37,6 +37,6 @@ Later families could include emaciated, brute, skeletal, caster, hunched and spe
 
 ## Godot integration to evaluate
 
-Keep an editable scene per body family and a resource per variant. Export separate body and gear atlases with matching relief data for the [enemy lighting shader](../../enemies/painting.gdshader). Drive all layers from one animation clock. Compare live composition with caching only the outfits selected for a dungeon. Measure draw calls, frame time, texture memory and first-spawn cost. Eyes, flames and animated runes can stay independent.
+Keep an editable scene per body family and a resource per variant. Export separate body and gear atlases with matching relief data for the [enemy lighting shader](../../game/characters/enemies/shared/SHD_Enemy_Painting.gdshader). Drive all layers from one animation clock. Compare live composition with caching only the outfits selected for a dungeon. Measure draw calls, frame time, texture memory and first-spawn cost. Eyes, flames and animated runes can stay independent.
 
 **Possible loot connection.** A recognizable legendary bracelet could telegraph an enemy ability or resistance and enter that enemy's drop pool. The enemy sprite and first-person wrist could share an item ID with separate painted views. Drop rules, balance and the rendering strategy remain open.

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Material" path="res://lab/fingers/sustained/hand/ink.tres" id="1_q0g6x"]
-[ext_resource type="Texture2D" path="res://player/hands/art/bare/hands.png" id="2_0jlni"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Hands.png" id="2_0jlni"]
 
 [node name="Paint" type="Polygon2D" unique_id=1925236467]
 material = ExtResource("1_q0g6x")

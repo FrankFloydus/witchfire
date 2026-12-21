@@ -1,0 +1,7 @@
+[gd_resource type="QuadMesh" format=3]
+
+[ext_resource type="Material" path="res://game/characters/enemies/shared/death/MAT_Death_MistDraw.tres" id="paint"]
+
+[resource]
+size = Vector2(1.0, 1.0)
+material = ExtResource("paint")

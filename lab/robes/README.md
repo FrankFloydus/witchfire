@@ -1,6 +1,6 @@
 # Left Idle dressing study
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
 Open [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/robes/play.tscn) in Godot 4.8 and press F6. This scene alone fits the left Expressive Idle. It opens in Crimson Vespers with the jewelry off. The outfit lasts for this play session. During a cast the game uses the regular cast painting, then restores the selected outfit at Idle. The right hand keeps its game material.
 

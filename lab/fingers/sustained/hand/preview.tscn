@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://player/hands/left_hand.tscn" id="1_hand"]
+[ext_resource type="PackedScene" path="res://game/characters/witch/hands/SCN_LegacyHand_LeftHand.tscn" id="1_hand"]
 [ext_resource type="AnimationLibrary" path="res://lab/fingers/sustained/hand/wrist.tres" id="2_wrist"]
-[ext_resource type="AnimationLibrary" path="res://player/hands/animation/left.tres" id="3_base"]
+[ext_resource type="AnimationLibrary" path="res://game/characters/witch/hands/animation/ANL_LegacyHand_Animation_Left.tres" id="3_base"]
 
 [node name="Preview" instance=ExtResource("1_hand")]
 

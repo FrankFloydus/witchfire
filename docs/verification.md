@@ -2,7 +2,11 @@
 
 Run from the repository root with the Godot 4.8 editor executable available as `godot`. Start with [import and gameplay checks](#headless-checks). Keep project arguments after the standalone `--`. Use `--test-no-mouse-capture` for every gameplay test to keep the pointer free and isolate saved settings.
 
+Run rendered Play and Training tests one at a time. Focus loss pauses gameplay and cancels held input, which can invalidate mode switches and contact assertions. If a capture is interrupted, repeat the complete take in isolation at the same fixed rate. Investigate any repeatable failure and compare with headless results.
+
 ## Project structure
+
+After a domain move, run a clean import in a separate copy without the editor cache. Use `godot --headless --editor --import --path . -- --test-no-mouse-capture`. Check for regenerated paths and UID changes before running the scene suite. Compare the [three inventory sets](standards/inventory.md#dependency-checks) by mapping each old path to its new owner. Equal counts alone can hide a missing asset. The inventory test checks both entry points against the real tree, including their catalog, Atelier, lab isolation and unresolved production references. For glTF, check buffer and image URIs, material names and the importer's extraction paths. Rebuild generated outputs in isolation. Compare tuning and track bytes and check both render modes. Run atelier_retro and glove_overlay with Forward+.
 
 Run `python -B tests/naming.py` and `python -B tests/project_inventory.py` for [placement](standards/naming.md), lookup, graph coverage and [inventory](standards/inventory.md). Run `python -B tests/guide_review.py` and `python -B tests/guide_links.py` for review receipts and links. Use `python -B tools/wf.py check` for the working tree and `python -B tools/wf.py check --staged` for a prepared index. Each public Markdown page under docs should be reachable in at most two links from the [index](index.md). Keep the handoff within 1,600 characters.
 
@@ -12,7 +16,7 @@ Use the [visual library](creative/gallery.md) for paired casts and reactions in 
 
 ## Playable Hand Atelier
 
-**F5** and the local **Play.lnk** shortcut use [game/main.tscn](../game/main.tscn). Run the [input](../tests/play_input.gd), [camera](../tests/play_camera.gd), [wrist](../tests/atelier_motion.gd) and [dungeon](../tests/atelier_game.gd) checks. The final command captures the dungeon in Forward+ under `proof/hand_axes/game/`.
+**F5** and the local **Play.lnk** shortcut use [game/environments/catacombs/LVL_Main.tscn](../game/environments/catacombs/LVL_Main.tscn). Run the [input](../tests/play_input.gd), [camera](../tests/play_camera.gd), [wrist](../tests/atelier_motion.gd) and [dungeon](../tests/atelier_game.gd) checks. The final command captures the dungeon in Forward+ under `proof/hand_axes/game/`.
 
 ```sh
 godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/play_input.gd -- --test-no-mouse-capture
@@ -33,14 +37,16 @@ Run these scripts with the same Godot flags. Use Forward+ for visual checks.
 - [Hand position](../tests/hand_settings.gd) checks bare and dressed wrists, changing robes, extreme height and spacing, and reset with Retro disabled. Compare `hands-panel.png`, `hands-neutral.png`, `hands-tuned.png`, `hands-native.png` and the `hands-*-in.png` and `hands-*-out.png` corners.
 - [Robe cycle](../tests/robe_cycle.gd) covers the initial level 1 robe, both wheel directions, legendary jump, hidden state, menus and HUD. Compare `proof/hand_axes/game/robe-hud-*.png` at 1280 × 720 and 1024 × 768 with Retro on and off.
 - [Base colors and seams](../tests/atelier_native_robes.py) checks 124 bases and dye migration. Compare the shadow before and after at the same time in the four shadow sheets under `proof/robe_bases/`. Inspect catalog and worn pages, then [render Rest and Ward](../tests/robe_bases.gd) for both wrists including the nine Ritual replacements. Follow [the robe checks](../lab/robes/wide/README.md#verification).
-- Follow the [glove guide](../player/atelier/gloves/README.md) for the [overlay test](../tests/glove_overlay.gd) in minimized Forward+ with the capture guard. Compare each model sheet with `proof/glove_overlay/bare.png` and review the labeled crops in `comparison.png`. Require zero alpha differences across 120 static and 40 flexed drawings and unchanged nail samples on the static drawings. Linen Wraps stay outside this test.
-- [Glove selector](../tests/atelier_gloves.gd) checks H, Y, Tab, simultaneous equipment and Ward. [Gothic robes](../tests/gothic_picker.gd) and [robe glow](../tests/robe_glow.gd) cover the catalog and per-robe settings.
+- Follow the [glove guide](gloves.md) for the [overlay test](../tests/glove_overlay.gd) in minimized Forward+ with the capture guard. Compare each model sheet with `proof/glove_overlay/bare.png` and review the labeled crops in `comparison.png`. Require zero alpha differences across 120 static and 40 flexed drawings and unchanged nail samples on the static drawings. Linen Wraps stay outside this test.
+- [Glove selector](../tests/atelier_gloves.gd) uses the [full test catalog](../tests/full_casts.tres) to check H, Y, Tab, simultaneous equipment and Ward. Keep the smaller Play catalog intact. [Gothic robes](../tests/gothic_picker.gd) and [robe glow](../tests/robe_glow.gd) cover the catalog and per-robe settings.
 - The [hand effects test](../tests/hand_cast_fx.gd) checks holds, gestures, cancellation and five glove sets. Compare `single-held`, `both`, `both-bare`, `both-alt` and `release` in `proof/hand_axes/glove-study/game/`.
 - [Scorch](../tests/scorch.gd) checks projectile contact, beam path, release between damage ticks, two wrists, recycling and fade. See [visual checks](scorch.md).
 
 ## Cast definitions
 
-Run the [foundation check](../tests/cast_foundation.gd) and [picker check](../tests/cast_picker.gd) with the Play checks above. Expect zero errors. The isolated loadout fires on Grasp closure without a captive, checks delayed emissions and wrist restrictions and rejects unsafe early exits. Keep the editable [catalog](../spells/casting/play.tres) separate from the [regression library](../tests/full_casts.tres) with nine wrist spells and paired charge. Check Rimebind below when changing any shared marker or origin.
+Run [ability_migration](../tests/ability_migration.gd) headless at 60 Hz with `-- --test-no-mouse-capture`. It checks the Play catalog UID, spell order, defaults, wrist payloads, both levels and all seven paired slots against `c90d2d9`, including assembled sample counts, impact times and durations. Rebuild [the tracks](../lab/hand_library/README.md#training-gesture-trials) in a disposable copy and compare the 14 JSON files. Verify [browser samples](../tools/hand_axes/README.md#game-preview) when IDs or filenames change.
+
+Run the [foundation check](../tests/cast_foundation.gd) and [picker check](../tests/cast_picker.gd) with the Play checks above. Expect zero errors. The isolated loadout fires on Grasp closure without a captive, checks delayed emissions and wrist restrictions and rejects unsafe early exits. Keep the editable [catalog](../data/catalogs/CAT_Play.tres) separate from the [regression library](../tests/full_casts.tres) with nine wrist spells and paired charge. Check Rimebind below when changing any shared marker or origin.
 
 ```sh
 godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/cast_foundation.gd -- --test-no-mouse-capture
@@ -61,7 +67,7 @@ godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tes
 
 ## Dual casting trial
 
-Use [these controls](../spells/casting/README.md#dual-casting-trial) in Play. Face the practice target on the right before moving. Compare DPS with both wrists held through at least ten seconds. At 100% Quick Cast expect about 33–34 hits per hand per ten seconds. Check the first two markers for each start mode. Use Backspace during sustained firing, then Reset DPS meter in R. Both should clear samples without changing the profile. Change speed and confirm a fresh measurement with no delayed damage from the previous profile. Verify that only C charges both hands. Turn back to the corridor for combat. Repeat with V.
+Use [these controls](cast-authoring.md#dual-casting-trial) in Play. Face the practice target on the right before moving. Compare DPS with both wrists held through at least ten seconds. At 100% Quick Cast expect about 33–34 hits per hand per ten seconds. Check the first two markers for each start mode. Use Backspace during sustained firing, then Reset DPS meter in R. Both should clear samples without changing the profile. Change speed and confirm a fresh measurement with no delayed damage from the previous profile. Verify that only C charges both hands. Turn back to the corridor for combat. Repeat with V.
 
 Run [cadence](../tests/cadence.gd), [DPS attribution](../tests/cast_meter.gd), [entrance practice](../tests/training_dummy.gd), [tuning layout](../tests/casting_ui.gd) and [persistence](../tests/tuning_persistence.gd) using the command above with the respective script path. For rendered evidence, omit `--headless` and use `--minimized --resolution 1280x720` with the guard. For a sustained comparison, add `--compare-rhythms` after the guard on the practice check and allow at least 10,000 frames. It measures 30 seconds per mode after a one-second warm-up with a two-tick input offset at 60 Hz. The practice check writes entrance, settings, target, native and live frames under `proof/dummy-*.png`.
 
@@ -79,14 +85,14 @@ Run the last command again with `--native` after the guard. Use real elapsed tim
 
 ## Training Ground
 
-Open [practice_hall.tscn](../world/rooms/practice_hall.tscn) in the Godot 3D editor before F6. Check Practice, Pair, Trio and Quintet under Stage. Expand Stage → Dungeon to inspect Floor, Vaults, walls and Lamps. Check the center sightline to each station with and without Retro. For a fresh measurement use Backspace.
+Open [LVL_PracticeHall.tscn](../game/environments/training_ground/LVL_PracticeHall.tscn) in the Godot 3D editor before F6. Check Practice, Pair, Trio and Quintet under Stage. Expand Stage → Dungeon to inspect Floor, Vaults, walls and Lamps. Check the center sightline to each station with and without Retro. For a fresh measurement use Backspace.
 
 ```sh
 godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/training_ground.gd -- --test-no-mouse-capture
 godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/training_ground.gd -- --test-no-mouse-capture
 ```
 
-The [test](../tests/training_ground.gd) inspects saved architecture, player and target meshes before tree entry in both paths. It plays practice_hall.tscn by default. Append `--legacy-path` after the guard to exercise the inherited training_ground.tscn too. It checks clear sightlines and uses a 3.5 m sphere at each station to find 1, 2, 3 and 5 distinct targets. This probe deals no damage. The headless pass shoots every target, checks DPS attribution, reset and tuning isolation. Forward+ captures the stations, ceiling, wall and live meter under `proof/training-*.png`. Run the [F5 entrance regression](../tests/training_dummy.gd) alongside it.
+The [test](../tests/training_ground.gd) inspects saved architecture, player and target meshes before tree entry in both paths. It plays LVL_PracticeHall.tscn by default. Append `--legacy-path` after the guard to exercise the inherited LVL_TrainingGround.tscn too. It checks clear sightlines and uses a 3.5 m sphere at each station to find 1, 2, 3 and 5 distinct targets. This probe deals no damage. The headless pass shoots every target, checks DPS attribution, reset and tuning isolation. Forward+ captures the stations, ceiling, wall and live meter under `proof/training-*.png`. Run the [F5 entrance regression](../tests/training_dummy.gd) alongside it.
 
 ### Cast camera motion
 
@@ -129,7 +135,7 @@ godot --minimized --rendering-method forward_plus --resolution 1280x720 --path .
 
 ## Rimebind
 
-Open [Play](../game/main.tscn) with F5. From two Quick Casts equip Rimebind on the right in Tab, tap LMB on the Warden and hold RMB until the third hit. Look for a single frozen kill. In a separate run equip Rimebind on the left as well, aim the left wrist at the Cantor and let both thaw. V switches Retro. Check the [dart](images/rime-flight.png), [paired freeze](images/rimebind.png) and [shatter](images/rime-shatter.png).
+Open [Play](../game/environments/catacombs/LVL_Main.tscn) with F5. From two Quick Casts equip Rimebind on the right in Tab, tap LMB on the Warden and hold RMB until the third hit. Look for a single frozen kill. In a separate run equip Rimebind on the left as well, aim the left wrist at the Cantor and let both thaw. V switches Retro. Check the [dart](images/rime-flight.png), [paired freeze](images/rimebind.png) and [shatter](images/rime-shatter.png).
 
 Run the following scripts with the same guard as the [Atelier checks](#playable-hand-atelier).
 
@@ -140,7 +146,7 @@ Run the following scripts with the same guard as the [Atelier checks](#playable-
 | [rime_aim](../tests/rime_aim.gd) | Both wrists on a slanted plane at 0.75, 1.3, 3.5, 9 and 24 m. Ten shots isolate fixed aim and recoil. Ten more measure drift at contact with idle breathing active. Repeat in Forward+ at 1280 × 720 for the Play aspect ratio. |
 | [rime_enemy](../tests/rime_enemy.gd) | Attack cancellation, reapplication, grip, pause and fresh windup after thaw. |
 | [rime_shatter](../tests/rime_shatter.gd) | Paired deaths, lifted height, duplicate damage, ordinary first lethal ice hit, recovery and cleanup. |
-| [impacts](../tests/impacts.gd) | Visible tip alignment and surface contacts. Repeat in Forward+ for the [surface sheets](../effects/README.md#verification). |
+| [impacts](../tests/impacts.gd) | Visible tip alignment and surface contacts. Repeat in Forward+ for the [surface sheets](effects.md#verification). |
 
 [Record](../tools/rime_reel.gd) one take at a time. Omit `--native` for Retro. Replace `--pair` with `--shatter` for a mixed kill, `--cantor` for the left hand alone or `--menu` to inspect the right-hand choice and single cast. For sound, replace `--audio-driver Dummy` with `--write-movie proof/rime/pair-native.avi` after creating the output directory. Give each take a separate movie path.
 
@@ -247,13 +253,13 @@ godot --headless --path . --fixed-fps 60 --script res://tests/verify.gd -- --tes
 
 [The suite](../tests/verify.gd) audits scenes, inherited models, collisions and external maps. It checks paths across 16 generated seeds, then exercises the HUD, jumping with focus on the texture toggle, texture switches, movement, casts, damage, defeat, replay, victory and regeneration. Expect exit code zero and `Gameplay tests complete. Errors 0`.
 
-After replacing architecture, prop or enemy textures, regenerate the derived `small/` and `point/` folders with `godot --headless --path . --script res://presentation/bake_variants.gd`. Repeat import and verification. Reduced enemy frames are 256 × 256 each within a 1024 × 512 atlas.
+After replacing architecture, prop or enemy textures, regenerate the derived `small/` and `point/` folders with `godot --headless --path . --script res://game/ui/display/bake_variants.gd`. Repeat import and verification. Reduced enemy frames are 256 × 256 each within a 1024 × 512 atlas.
 
 Use the same headless flags with the following scripts.
 
 - [Locomotion](../tests/locomotion.gd) checks floor seams, footfalls, jumping, a wall, a low ceiling and casting in flight. Allow at least 1,400 ticks.
 - The [impact test](../tests/impacts.gd) checks flight, wall, floor and corner contact, impact orientation and cleanup. [Undertow burst](../tests/undertow_burst.gd) checks burst placement and simultaneous kills.
-- [Tuning persistence](../tests/tuning_persistence.gd) checks autosave, independent profiles, concurrent edits, copy, reset and recovery. To check a process restart with this script or `tests/hand_settings.gd`, append `--save-pass=ID` after the capture guard and rerun with `--load-pass=ID`. Use a fresh numeric ID for each pair. The two passes use a disposable profile. Verify that [game/tuning.json](../game/tuning.json) stays unchanged.
+- [Tuning persistence](../tests/tuning_persistence.gd) checks autosave, independent profiles, concurrent edits, copy, reset and recovery. To check a process restart with this script or `tests/hand_settings.gd`, append `--save-pass=ID` after the capture guard and rerun with `--load-pass=ID`. Use a fresh numeric ID for each pair. The two passes use a disposable profile. Verify that [data/tuning/TUN_Game.json](../data/tuning/TUN_Game.json) stays unchanged.
 - [Crosshair size](../tests/sight_size.gd) checks K, the six scale steps, preview, timed trial and reload. For a disk round trip append `--save-pass=12345` after the no-capture flag, then `--load-pass=12345` in a fresh process. Choose an unused numeric ID. Inspect `proof/play-sight-size-*.png` in native and Retro.
 - The [crosshair test](../tests/sustained_sights.gd) exercises K, all 16 designs, C2 fallback, the timed trial, V, mixed hits, victory and reload. The [reward test](../tests/sight_rewards.gd) checks the 15 unlocks and duplicate hit prevention. The [storage test](../tests/sight_storage.gd) checks interleaved writes to a disposable profile.
 
@@ -268,6 +274,6 @@ godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps
 godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps 60 --audio-driver Dummy --script res://tests/impacts.gd -- --test-no-mouse-capture
 ```
 
-Compare `startup.png`, `arrival.png` and `retro.png`. Inspect `settings.png` and `map.png` and confirm that the charged hit defeats the Warden. Check `impacts.png` and `impacts-surfaces.png` against the [impact sequences](images/impacts.png) and [surface references](images/impacts-surfaces.png). To review a prop such as the [barrel and jug](../world/props/barrel_and_jug.tscn) in context, use **F5** and inspect its placement in the dungeon.
+Compare `startup.png`, `arrival.png` and `retro.png`. Inspect `settings.png` and `map.png` and confirm that the charged hit defeats the Warden. Check `impacts.png` and `impacts-surfaces.png` against the [impact sequences](images/impacts.png) and [surface references](images/impacts-surfaces.png). To review a prop such as the [barrel and jug](../game/environments/catacombs/props/SCN_Prop_BarrelAndJug.tscn) in context, use **F5** and inspect its placement in the dungeon.
 
 For tuning and sights, compare `tuning-camera-1280.png`, `play-sight-grid-retro-1280.png` and the native and Retro trial captures. Check the center, outline and accents against the Warden and green flame with 2, 4 and 8 px Retro blocks. Confirm the equipped design returns when a locked preview ends.

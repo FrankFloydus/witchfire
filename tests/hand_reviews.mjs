@@ -726,7 +726,7 @@ test('the atlas retains pair order from a review and from a previous bake, inclu
   // Empty slots isolate the manifest from the browser's rasterizer.
   const bake=input=>copy(vm.runInNewContext(script,{
     ids,model:wardrobing(store()),artRevision:outfitRevision.id,artKey:{},version:'same',
-    gear:{outfit:()=>({}),restore(){}},vigil:{frames:[]},ossuary:{frames:[]},publicCatalog:()=>({}),robeNames:[],designIndex:new Map(),
+    gear:{outfit:()=>({palettes:[]}),restore(){}},vigil:{frames:[]},ossuary:{frames:[]},publicCatalog:()=>({}),robeNames:[],designIndex:new Map(),
     surface:()=>({getContext:()=>({canvas:{}}),toDataURL:()=>'data:image/png;base64,AA=='}),
     drawingSizes:Object.fromEntries(ids.map(id=>[id,[1,1]])),
     fittings:Object.fromEntries(ids.map(id=>[id,{order:[]}]))

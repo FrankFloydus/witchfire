@@ -28,7 +28,7 @@ func _capture(label: String) -> void:
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://proof"))
-	game = preload("res://world/rooms/practice_hall.tscn").instantiate()
+	game = preload("res://game/environments/training_ground/LVL_PracticeHall.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _ticks(8)

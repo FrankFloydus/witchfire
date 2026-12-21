@@ -1,6 +1,6 @@
 # Painted idle hands
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
 Open [compare.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/idle/compare.tscn) in Godot 4.8 and press **F6**. Both hands start in Expressive with fixed wrists. The left index leads a six-second cycle. The right middle finger leads a separate 7.37-second cycle with three uneven bends. Watch the left index at 1.63 s and the right at 3.17 s. The timeline moves to a new 15-second window without restarting either gesture.
 

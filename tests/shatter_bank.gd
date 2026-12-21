@@ -2,8 +2,8 @@ extends SceneTree
 ## Lab-only object reuse must retain the current victim's paint and restore
 ## the exact emitters when moving from a dense wave back to a single death.
 const Bank := preload("res://lab/performance/shatter_bank.gd")
-const WARDEN := preload("res://enemies/warden/warden.tscn")
-const CANTOR := preload("res://enemies/cantor/cantor.tscn")
+const WARDEN := preload("res://game/characters/enemies/warden/SCN_Warden.tscn")
+const CANTOR := preload("res://game/characters/enemies/cantor/SCN_Cantor.tscn")
 var bank := Bank.new()
 var errors := 0
 

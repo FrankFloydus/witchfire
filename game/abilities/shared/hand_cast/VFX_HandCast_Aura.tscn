@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/abilities/shared/hand_cast/hand_aura.gd" id="1"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Hellfire.png" id="2"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/hand_cast/TEX_HandCast_Halo.tres" id="3"]
+
+[sub_resource type="CanvasItemMaterial" id="fire"]
+blend_mode = 1
+light_mode = 1
+
+[node name="Aura" type="Node2D"]
+material = SubResource("fire")
+script = ExtResource("1")
+fire = ExtResource("2")
+halo = ExtResource("3")

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Capture the real Play scene. See docs/creative/gallery.md for frame numbers.
-const SCENE := preload("res://game/main.tscn")
-const PROFILE := preload("res://game/tuning.json")
+const SCENE := preload("res://game/environments/catacombs/LVL_Main.tscn")
+const PROFILE := preload("res://data/tuning/TUN_Game.json")
 const STILLS := [15, 41, 49, 83, 91, 158, 194, 215, 228, 286, 303, 357, 376, 389, 407, 435, 458, 489, 513, 514, 515, 518, 539, 595, 655, 715, 775]
 var game
 var failed := false

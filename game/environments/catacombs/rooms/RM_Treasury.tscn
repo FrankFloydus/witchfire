@@ -1,0 +1,396 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/environments/catacombs/rooms/chamber.gd" id="script"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Paving.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Vault.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Ashlar.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Reliquary.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_Effigy.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_ContactShadow.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_CandleBody.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_Banner.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Sconce.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_Flame.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Arch.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Cage.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_GrateGlow.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_Chains.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_Skulls.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Pier.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_Runner.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://game/characters/enemies/warden/SCN_Warden.tscn" id="18"]
+
+[node name="Treasury" type="Node3D"]
+script = ExtResource("script")
+half_width = 2
+half_depth = 1
+metadata/room_type = 1
+
+[node name="Paving743" parent="." instance=ExtResource("1")]
+position = Vector3(-8.00000000, 0.00000000, -4.00000000)
+rotation = Vector3(0, 4.7123889804, 0)
+
+[node name="Vault744" parent="." instance=ExtResource("2")]
+position = Vector3(-8.00000000, 0.00000000, -4.00000000)
+
+[node name="Ashlar745" parent="." instance=ExtResource("3")]
+position = Vector3(-8.00000000, 0.00000000, -6.00000000)
+
+[node name="Reliquary746" parent="." instance=ExtResource("4")]
+position = Vector3(-8.00000000, 0.00000000, -6.00000000)
+
+[node name="Effigy747" parent="." instance=ExtResource("5")]
+position = Vector3(-8.00000000, 0.86978000, -5.59000015)
+
+[node name="ContactShadow748" parent="." instance=ExtResource("6")]
+position = Vector3(-8.00000000, 0.90399998, -5.58499908)
+scale = Vector3(0.99000001, 1.00000000, 0.95999998)
+
+[node name="CandleBody749" parent="." instance=ExtResource("7")]
+position = Vector3(-8.60899925, 0.68500000, -5.58499908)
+scale = Vector3(0.77425742, 0.77425742, 0.77425742)
+metadata/fire_seed = 7.915600031614
+
+[node name="CandleBody750" parent="." instance=ExtResource("7")]
+position = Vector3(-7.39100075, 0.68500000, -5.58499908)
+scale = Vector3(0.57425743, 0.57425743, 0.57425743)
+metadata/fire_seed = 1.557239053771
+
+[node name="Lamp022" type="Marker3D" parent="."]
+position = Vector3(-8.00000000, 1.14199996, -5.00500107)
+metadata/lamp_index = 22
+
+[node name="Ashlar752" parent="." instance=ExtResource("3")]
+position = Vector3(-10.00000000, 0.00000000, -4.00000000)
+rotation = Vector3(0, -4.7123889804, 0)
+
+[node name="Banner753" parent="." instance=ExtResource("8")]
+position = Vector3(-10.00000000, 0.00000000, -4.00000000)
+rotation = Vector3(0, -4.7123889804, 0)
+
+[node name="Paving754" parent="." instance=ExtResource("1")]
+position = Vector3(-8.00000000, 0.00000000, 0.00000000)
+
+[node name="Vault755" parent="." instance=ExtResource("2")]
+position = Vector3(-8.00000000, 0.00000000, 0.00000000)
+
+[node name="Ashlar756" parent="." instance=ExtResource("3")]
+position = Vector3(-10.00000000, 0.00000000, 0.00000000)
+rotation = Vector3(0, -4.7123889804, 0)
+
+[node name="Sconce757" parent="." instance=ExtResource("9")]
+position = Vector3(-10.00000000, 0.00000000, 0.00000000)
+rotation = Vector3(0, -4.7123889804, 0)
+
+[node name="Flame758" parent="." instance=ExtResource("10")]
+position = Vector3(-9.52000046, 1.73000002, 0.00000000)
+scale = Vector3(0.69000000, 0.69000000, 0.69000000)
+metadata/fire_seed = 4.283334728330
+
+[node name="Lamp023" type="Marker3D" parent="."]
+position = Vector3(-9.52000046, 1.86000001, 0.00000000)
+metadata/lamp_index = 23
+
+[node name="Paving760" parent="." instance=ExtResource("1")]
+position = Vector3(-8.00000000, 0.00000000, 4.00000000)
+
+[node name="Vault761" parent="." instance=ExtResource("2")]
+position = Vector3(-8.00000000, 0.00000000, 4.00000000)
+
+[node name="Arch762" parent="." instance=ExtResource("11")]
+position = Vector3(-10.00000000, 0.00000000, 4.00000000)
+rotation = Vector3(0, -4.7123889804, 0)
+
+[node name="Ashlar763" parent="." instance=ExtResource("3")]
+position = Vector3(-8.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Banner764" parent="." instance=ExtResource("8")]
+position = Vector3(-8.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Paving765" parent="." instance=ExtResource("1")]
+position = Vector3(-4.00000000, 0.00000000, -4.00000000)
+
+[node name="Vault766" parent="." instance=ExtResource("2")]
+position = Vector3(-4.00000000, 0.00000000, -4.00000000)
+
+[node name="Arch767" parent="." instance=ExtResource("11")]
+position = Vector3(-4.00000000, 0.00000000, -6.00000000)
+
+[node name="Paving768" parent="." instance=ExtResource("1")]
+position = Vector3(-4.00000000, 0.00000000, 0.00000000)
+rotation = Vector3(0, 4.7123889804, 0)
+
+[node name="Vault769" parent="." instance=ExtResource("2")]
+position = Vector3(-4.00000000, 0.00000000, 0.00000000)
+
+[node name="Paving770" parent="." instance=ExtResource("1")]
+position = Vector3(-4.00000000, 0.00000000, 4.00000000)
+rotation = Vector3(0, 4.7123889804, 0)
+
+[node name="Vault771" parent="." instance=ExtResource("2")]
+position = Vector3(-4.00000000, 0.00000000, 4.00000000)
+
+[node name="Ashlar772" parent="." instance=ExtResource("3")]
+position = Vector3(-4.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Cage773" parent="." instance=ExtResource("12")]
+position = Vector3(-4.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="GrateGlow774" parent="." instance=ExtResource("13")]
+position = Vector3(-4.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Lamp024" type="Marker3D" parent="."]
+position = Vector3(-4.00000000, 1.53999996, 5.15999985)
+metadata/lamp_index = 24
+
+[node name="Paving776" parent="." instance=ExtResource("1")]
+position = Vector3(0.00000000, 0.00000000, -4.00000000)
+
+[node name="Vault777" parent="." instance=ExtResource("2")]
+position = Vector3(0.00000000, 0.00000000, -4.00000000)
+
+[node name="Ashlar778" parent="." instance=ExtResource("3")]
+position = Vector3(0.00000000, 0.00000000, -6.00000000)
+
+[node name="Sconce779" parent="." instance=ExtResource("9")]
+position = Vector3(0.00000000, 0.00000000, -6.00000000)
+
+[node name="Flame780" parent="." instance=ExtResource("10")]
+position = Vector3(0.00000000, 1.73000002, -5.52000046)
+scale = Vector3(0.69000000, 0.69000000, 0.69000000)
+metadata/fire_seed = 4.881128067151
+
+[node name="Lamp025" type="Marker3D" parent="."]
+position = Vector3(0.00000000, 1.86000001, -5.52000046)
+metadata/lamp_index = 25
+
+[node name="Paving782" parent="." instance=ExtResource("1")]
+position = Vector3(0.00000000, 0.00000000, 0.00000000)
+
+[node name="Vault783" parent="." instance=ExtResource("2")]
+position = Vector3(0.00000000, 0.00000000, 0.00000000)
+
+[node name="Paving784" parent="." instance=ExtResource("1")]
+position = Vector3(0.00000000, 0.00000000, 4.00000000)
+
+[node name="Vault785" parent="." instance=ExtResource("2")]
+position = Vector3(0.00000000, 0.00000000, 4.00000000)
+
+[node name="Ashlar786" parent="." instance=ExtResource("3")]
+position = Vector3(0.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Sconce787" parent="." instance=ExtResource("9")]
+position = Vector3(0.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Flame788" parent="." instance=ExtResource("10")]
+position = Vector3(0.00000000, 1.73000002, 5.52000046)
+scale = Vector3(0.69000000, 0.69000000, 0.69000000)
+metadata/fire_seed = 5.850847167894
+
+[node name="Lamp026" type="Marker3D" parent="."]
+position = Vector3(0.00000000, 1.86000001, 5.52000046)
+metadata/lamp_index = 26
+
+[node name="Paving790" parent="." instance=ExtResource("1")]
+position = Vector3(4.00000000, 0.00000000, -4.00000000)
+
+[node name="Vault791" parent="." instance=ExtResource("2")]
+position = Vector3(4.00000000, 0.00000000, -4.00000000)
+
+[node name="Ashlar792" parent="." instance=ExtResource("3")]
+position = Vector3(4.00000000, 0.00000000, -6.00000000)
+
+[node name="Banner793" parent="." instance=ExtResource("8")]
+position = Vector3(4.00000000, 0.00000000, -6.00000000)
+
+[node name="Paving794" parent="." instance=ExtResource("1")]
+position = Vector3(4.00000000, 0.00000000, 0.00000000)
+rotation = Vector3(0, 1.5707963268, 0)
+
+[node name="Vault795" parent="." instance=ExtResource("2")]
+position = Vector3(4.00000000, 0.00000000, 0.00000000)
+
+[node name="Paving796" parent="." instance=ExtResource("1")]
+position = Vector3(4.00000000, 0.00000000, 4.00000000)
+rotation = Vector3(0, 1.5707963268, 0)
+
+[node name="Vault797" parent="." instance=ExtResource("2")]
+position = Vector3(4.00000000, 0.00000000, 4.00000000)
+
+[node name="Ashlar798" parent="." instance=ExtResource("3")]
+position = Vector3(4.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Paving799" parent="." instance=ExtResource("1")]
+position = Vector3(8.00000000, 0.00000000, -4.00000000)
+rotation = Vector3(0, 1.5707963268, 0)
+
+[node name="Vault800" parent="." instance=ExtResource("2")]
+position = Vector3(8.00000000, 0.00000000, -4.00000000)
+
+[node name="Ashlar801" parent="." instance=ExtResource("3")]
+position = Vector3(8.00000000, 0.00000000, -6.00000000)
+
+[node name="Reliquary802" parent="." instance=ExtResource("4")]
+position = Vector3(8.00000000, 0.00000000, -6.00000000)
+
+[node name="Effigy803" parent="." instance=ExtResource("5")]
+position = Vector3(8.00000000, 0.86978000, -5.59000015)
+
+[node name="ContactShadow804" parent="." instance=ExtResource("6")]
+position = Vector3(8.00000000, 0.90399998, -5.58499908)
+scale = Vector3(0.99000001, 1.00000000, 0.95999998)
+
+[node name="CandleBody805" parent="." instance=ExtResource("7")]
+position = Vector3(7.39099884, 0.68500000, -5.58499908)
+scale = Vector3(0.77425742, 0.77425742, 0.77425742)
+metadata/fire_seed = 7.323773613200
+
+[node name="CandleBody806" parent="." instance=ExtResource("7")]
+position = Vector3(8.60900116, 0.68500000, -5.58499908)
+scale = Vector3(0.57425743, 0.57425743, 0.57425743)
+metadata/fire_seed = 7.275513293222
+
+[node name="Lamp027" type="Marker3D" parent="."]
+position = Vector3(8.00000000, 1.14199996, -5.00500107)
+metadata/lamp_index = 27
+
+[node name="Ashlar808" parent="." instance=ExtResource("3")]
+position = Vector3(10.00000000, 0.00000000, -4.00000000)
+rotation = Vector3(0, -1.5707963268, 0)
+
+[node name="Sconce809" parent="." instance=ExtResource("9")]
+position = Vector3(10.00000000, 0.00000000, -4.00000000)
+rotation = Vector3(0, -1.5707963268, 0)
+
+[node name="Flame810" parent="." instance=ExtResource("10")]
+position = Vector3(9.52000046, 1.73000002, -4.00000000)
+scale = Vector3(0.69000000, 0.69000000, 0.69000000)
+metadata/fire_seed = 2.656384451315
+
+[node name="Lamp028" type="Marker3D" parent="."]
+position = Vector3(9.52000046, 1.86000001, -4.00000000)
+metadata/lamp_index = 28
+
+[node name="Paving812" parent="." instance=ExtResource("1")]
+position = Vector3(8.00000000, 0.00000000, 0.00000000)
+rotation = Vector3(0, 1.5707963268, 0)
+
+[node name="Vault813" parent="." instance=ExtResource("2")]
+position = Vector3(8.00000000, 0.00000000, 0.00000000)
+
+[node name="Ashlar814" parent="." instance=ExtResource("3")]
+position = Vector3(10.00000000, 0.00000000, 0.00000000)
+rotation = Vector3(0, -1.5707963268, 0)
+
+[node name="Sconce815" parent="." instance=ExtResource("9")]
+position = Vector3(10.00000000, 0.00000000, 0.00000000)
+rotation = Vector3(0, -1.5707963268, 0)
+
+[node name="Flame816" parent="." instance=ExtResource("10")]
+position = Vector3(9.52000046, 1.73000002, 0.00000000)
+scale = Vector3(0.69000000, 0.69000000, 0.69000000)
+metadata/fire_seed = 3.756100976840
+
+[node name="Lamp029" type="Marker3D" parent="."]
+position = Vector3(9.52000046, 1.86000001, 0.00000000)
+metadata/lamp_index = 29
+
+[node name="Paving818" parent="." instance=ExtResource("1")]
+position = Vector3(8.00000000, 0.00000000, 4.00000000)
+
+[node name="Vault819" parent="." instance=ExtResource("2")]
+position = Vector3(8.00000000, 0.00000000, 4.00000000)
+
+[node name="Ashlar820" parent="." instance=ExtResource("3")]
+position = Vector3(10.00000000, 0.00000000, 4.00000000)
+rotation = Vector3(0, -1.5707963268, 0)
+
+[node name="Chains821" parent="." instance=ExtResource("14")]
+position = Vector3(10.00000000, 0.00000000, 4.00000000)
+rotation = Vector3(0, -1.5707963268, 0)
+
+[node name="Skulls822" parent="." instance=ExtResource("15")]
+position = Vector3(9.38000107, 0.01000000, 4.00000000)
+rotation = Vector3(0, -1.5707963268, 0)
+
+[node name="Ashlar823" parent="." instance=ExtResource("3")]
+position = Vector3(8.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Chains824" parent="." instance=ExtResource("14")]
+position = Vector3(8.00000000, 0.00000000, 6.00000000)
+rotation = Vector3(0, -3.1415926536, 0)
+
+[node name="Pier825" parent="." instance=ExtResource("16")]
+position = Vector3(-6.00000000, 0.00000000, -2.00000000)
+
+[node name="ContactShadow826" parent="." instance=ExtResource("6")]
+position = Vector3(-6.00000000, 0.00600000, -2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Pier827" parent="." instance=ExtResource("16")]
+position = Vector3(-6.00000000, 0.00000000, 2.00000000)
+
+[node name="ContactShadow828" parent="." instance=ExtResource("6")]
+position = Vector3(-6.00000000, 0.00600000, 2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Pier829" parent="." instance=ExtResource("16")]
+position = Vector3(-2.00000000, 0.00000000, -2.00000000)
+
+[node name="ContactShadow830" parent="." instance=ExtResource("6")]
+position = Vector3(-2.00000000, 0.00600000, -2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Pier831" parent="." instance=ExtResource("16")]
+position = Vector3(-2.00000000, 0.00000000, 2.00000000)
+
+[node name="ContactShadow832" parent="." instance=ExtResource("6")]
+position = Vector3(-2.00000000, 0.00600000, 2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Pier833" parent="." instance=ExtResource("16")]
+position = Vector3(2.00000000, 0.00000000, -2.00000000)
+
+[node name="ContactShadow834" parent="." instance=ExtResource("6")]
+position = Vector3(2.00000000, 0.00600000, -2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Pier835" parent="." instance=ExtResource("16")]
+position = Vector3(2.00000000, 0.00000000, 2.00000000)
+
+[node name="ContactShadow836" parent="." instance=ExtResource("6")]
+position = Vector3(2.00000000, 0.00600000, 2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Pier837" parent="." instance=ExtResource("16")]
+position = Vector3(6.00000000, 0.00000000, -2.00000000)
+
+[node name="ContactShadow838" parent="." instance=ExtResource("6")]
+position = Vector3(6.00000000, 0.00600000, -2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Pier839" parent="." instance=ExtResource("16")]
+position = Vector3(6.00000000, 0.00000000, 2.00000000)
+
+[node name="ContactShadow840" parent="." instance=ExtResource("6")]
+position = Vector3(6.00000000, 0.00600000, 2.00000000)
+scale = Vector3(2.11999989, 1.00000000, 2.11999989)
+
+[node name="Lamp103" type="Marker3D" parent="."]
+position = Vector3(0.00000000, 3.42000008, 0.00000000)
+metadata/lamp_index = 103
+
+[node name="Runner842" parent="." instance=ExtResource("17")]
+position = Vector3(0.00000000, 0.00000000, 0.00000000)
+
+[node name="Warden" parent="." instance=ExtResource("18")]
+position = Vector3(0.00000000, 0.00000000, 0.00000000)

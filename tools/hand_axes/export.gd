@@ -2,7 +2,7 @@ extends SceneTree
 ## Export annotation plates directly from the 2D cels. No pose deformations or gear.
 const OUT := "res://proof/hand_axes/"
 const BG := Color("#211e28")
-const BASE := "res://player/hands/art/bare/"
+const BASE := "res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_"
 const FINGERS := "res://lab/fingers/"
 const CARD := Vector2i(264, 208)
 const MAG := 3
@@ -49,13 +49,13 @@ func _sheet(file: String, edge: Vector2) -> void:
 	sheet.convert(Image.FORMAT_RGBA8)
 
 func _paired() -> void:
-	_sheet(BASE+"hands.png", Vector2(.04,.87))
+	_sheet(BASE+"Hands.png", Vector2(.04,.87))
 	for row in 3:
 		for col in 2:
 			var cell := Rect2i(512*col, 500*row, 512, [490,490,530][row])
 			var crop := Rect2i(32 if not col else 0, 0, 480, [346,355,403][row])
 			_plate(["Rest","Clasp","Push"][row], cell, crop, col == 0, false)
-	_sheet(BASE+"channel.png", Vector2(.04,.87))
+	_sheet(BASE+"Channel.png", Vector2(.04,.87))
 	for col in 2:
 		_plate("Channel", Rect2i(836*col,0,836,941), Rect2i(35 if not col else 101,70,700,660), col == 0, false)
 

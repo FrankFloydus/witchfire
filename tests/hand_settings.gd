@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real settings and renderer. A pair of save/load passes uses a disposable file.
-const PLAY := preload("res://game/main.tscn")
+const PLAY := preload("res://game/environments/catacombs/LVL_Main.tscn")
 const OUT := "res://proof/hand_axes/game/"
 const HEIGHT := 76.0
 const ANGLE := 7.0

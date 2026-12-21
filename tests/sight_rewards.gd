@@ -1,8 +1,8 @@
 extends SceneTree
 ## Exercise real enemy types and a ConfigFile round trip entirely in memory.
-const Rewards := preload("res://ui/sights/rewards.gd")
-const WARDEN := preload("res://enemies/warden/warden.tscn")
-const CANTOR := preload("res://enemies/cantor/cantor.tscn")
+const Rewards := preload("res://game/ui/sights/sight_rewards.gd")
+const WARDEN := preload("res://game/characters/enemies/warden/SCN_Warden.tscn")
+const CANTOR := preload("res://game/characters/enemies/cantor/SCN_Cantor.tscn")
 const IDS := ["A1", "A2", "A3", "A4", "B2", "C4", "D2", "E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4"]
 var rewards := Rewards.new()
 var earned: Array[String] = []

@@ -3,7 +3,7 @@ extends SceneTree
 ## receives the new bare forearm. Keep the two hand registrations independent.
 const ROOT := "res://lab/hand_library/"
 const TEMP := "res://proof/hand_library/"
-const SOURCE := "res://player/hands/art/bare/hands.png"
+const SOURCE := "res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Hands.png"
 const SIZE := Vector2i(512,490)
 const SIDES := ["left","right"]
 

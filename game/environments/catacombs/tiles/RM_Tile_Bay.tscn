@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Paving.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Vault.tscn" id="2"]
+
+[node name="Bay" type="Node3D"]
+
+
+[node name="Floor" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="Vault" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0, 0)

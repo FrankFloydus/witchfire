@@ -20,7 +20,7 @@ Start a new thread when the deliverable changes. Use as few active threads as ne
 | Enemies and animation | [Reactions](enemy-direction.md) | Pose, interrupt, recovery and contact frame |
 | Gear and Atelier | [Equipment](equipment-direction.md) | Stable IDs, changed fits, saved export, visibility |
 | Dungeon | [Environment](art-direction.md) | Seed, route, collision and lighting |
-| Lore and narrative | [Handoff](../handoff.md) and [portrait](../../branding/witchfire.png) | Confirmed facts separate from draft fiction |
+| Lore and narrative | [Handoff](../handoff.md) and [portrait](../../game/ui/branding/TEX_Witchfire.png) | Confirmed facts separate from draft fiction |
 | UI and UX | [Controls](ui-direction.md) | Input ownership, focus, display mode and storage |
 
 The same checkout exposes edits immediately. Agree on file ownership when working in parallel. Keep a single writer for a shared scene, atlas or generated file. Use separate worktrees for incompatible experiments. Local browser state, saved unlocks, ignored captures and edits held only in an open editor do not travel through Git. Preserve the active browser origin and export the fitting review before changing a bake.

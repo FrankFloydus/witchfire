@@ -1,6 +1,6 @@
 # Animated enemies and combat effects
 
-Witchfire draws one complete pose per enemy on a camera-facing quad. Open `enemies/warden/warden.tscn` and `enemies/cantor/cantor.tscn` in Godot 4.8. Compare `docs/images/arrival.png` and `docs/images/pursuit.png` at 1280 × 720. Look for the Warden's low mace and red buckler, and the Cantor's split mitre, hanging cloth and turquoise light.
+Witchfire draws one complete pose per enemy on a camera-facing quad. Open `game/characters/enemies/warden/SCN_Warden.tscn` and `game/characters/enemies/cantor/SCN_Cantor.tscn` in Godot 4.8. Compare `docs/images/arrival.png` and `docs/images/pursuit.png` at 1280 × 720. Look for the Warden's low mace and red buckler, and the Cantor's split mitre, hanging cloth and turquoise light.
 
 ## Establish one identity
 
@@ -16,23 +16,23 @@ Inspect on black and ivory. Reject repeated leading legs, cut weapons, changing 
 
 The Three.js sources live separately under `atelier/catacombs/`. Read `sources/prompts.md`, `march.mjs`, `warden.js` and `combat.js`. In a working copy, run `node march.mjs` before `node relief.mjs`. Remeasure source bounds and pivots for replacement art. The packer combines `walking.png` and `buckler.png`, registers boots at (128, 244) and averages nine alpha-weighted samples per pixel. It mirrors only the masked legs below the belt for the opposite stride.
 
-- **Warden** uses `sentinel.png`, 1024 × 512 at 112 pixels per metre. Cells 0–3 cover 1.38 m. Guard, anticipation, bash and hurt occupy 4–7.
-- **Cantor** keeps its native 1774 × 887 sheet. Preserve the fractional column spacing and row crops in `enemies/painting.gdshader`. Hover cycles through 0, 1, 0, 2, 3, 2. Charge, release and recoil use 4, 5 and 6.
+- **Warden** uses `TEX_Warden_BC.png`, 1024 × 512 at 112 pixels per metre. Cells 0–3 cover 1.38 m. Guard, anticipation, bash and hurt occupy 4–7.
+- **Cantor** keeps its native 1774 × 887 sheet. Preserve the fractional column spacing and row crops in `game/characters/enemies/shared/SHD_Enemy_Painting.gdshader`. Hover cycles through 0, 1, 0, 2, 3, 2. Charge, release and recoil use 4, 5 and 6.
 
-Copy colour and matching `-relief.png` into the enemy folder. Keep alpha in colour and inspect edges at the shader's 0.36 cutoff. Relief stores tangent XY in red and green and cavity in blue. Disable normal-map conversion. Assign `atlas` and `detail` in `painting.tres`. Set the same colour sheet on the 4 × 2 `Sprite3D` in `choir_lit` and `enemy_sprites`.
+Copy colour and matching `-relief.png` into the enemy folder. Keep alpha in colour and inspect edges at the shader's 0.36 cutoff. Relief stores tangent XY in red and green and cavity in blue. Disable normal-map conversion. Assign `atlas` and `detail` in `MAT_<Enemy>_Painting.tres`. Set the same colour sheet on the 4 × 2 `Sprite3D` in `choir_lit` and `enemy_sprites`.
 
 ## Connect contact and effects
 
-Keep the `CharacterBody3D` in `enemies` on layer 2, mask 7. The first step or spell sets `active`. Preserve discrete frame tracks in external animations. Move `Contact` (0.66 s) or `Release` (0.94 s) in `attack.tres` to change gameplay timing independently. Removing the marker or disabling **Follow Attack Marker** selects the method key.
+Keep the `CharacterBody3D` in `enemies` on layer 2, mask 7. The first step or spell sets `active`. Preserve discrete frame tracks in external animations. Move `Contact` (0.66 s) or `Release` (0.94 s) in `AN_<Enemy>_Attack.tres` to change gameplay timing independently. Removing the marker or disabling **Follow Attack Marker** selects the method key.
 
-Keep `Gaze`, `Aura` and `CastLight` separate. The Cantor emits `shoot(origin, direction)` from the moving cast point. Preview `effects/preview.tscn` with F6. For replacement flames, preserve the 4 × 2 layout of `hellfire.png` and its green intensity channel. The 4 × 3 `eruption.png` impact skips cells 5–7. Check bolt travel along local −Z and impact +Z against the surface normal. Lethal hits hide the sprite immediately and emit `died(at)` once. Let `effects/death/death.tscn` supply debris.
+Keep `Gaze`, `Aura` and `CastLight` separate. The Cantor emits `shoot(origin, direction)` from the moving cast point. Preview impacts in Play. For replacement flames, preserve the 4 × 2 layout of `TEX_Spell_Hellfire.png` and its green intensity channel. The 4 × 3 `TEX_Spell_Eruption.png` impact skips cells 5–7. Check bolt travel along local −Z and impact +Z against the surface normal. Lethal hits hide the sprite immediately and emit `died(at)` once. Let `game/characters/enemies/shared/death/VFX_Death_Death.tscn` supply debris.
 
 ## Verify in the port
 
 From the project root, rebuild variants after source changes and run the gameplay checks.
 
 ```sh
-godot --headless --path . --script res://presentation/bake_variants.gd
+godot --headless --path . --script res://game/ui/display/bake_variants.gd
 godot --headless --path . --import
 godot --headless --path . --fixed-fps 60 --script res://tests/verify.gd -- --test-no-mouse-capture
 ```

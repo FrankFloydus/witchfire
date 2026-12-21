@@ -106,12 +106,12 @@ func _shots() -> void:
 
 func _run() -> void:
 	# Exercise the saved framing and Retro settings, but simulate F5 with its meter off.
-	var saved: Dictionary = (load("res://game/tuning.json") as JSON).data.duplicate(true)
+	var saved: Dictionary = (load("res://data/tuning/TUN_Game.json") as JSON).data.duplicate(true)
 	saved["casting"] = {"mode": "independent", "left_speed": 1., "right_speed": 1., "overlay": false}
 	saved.video.retro = true
 	set_meta(&"witchfire_tuning_cache", saved)
-	var hall := load("res://world/rooms/practice_hall.tscn") as PackedScene
-	var legacy := load("res://game/training_ground.tscn") as PackedScene
+	var hall := load("res://game/environments/training_ground/LVL_PracticeHall.tscn") as PackedScene
+	var legacy := load("res://game/environments/training_ground/LVL_TrainingGround.tscn") as PackedScene
 	_editor_layout(hall)
 	_editor_layout(legacy)
 	var scene := legacy if "--legacy-path" in OS.get_cmdline_user_args() else hall

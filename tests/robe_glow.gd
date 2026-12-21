@@ -1,6 +1,6 @@
 extends SceneTree
 ## Exercise per-robe settings and physical flask response in an isolated profile.
-const FITS := preload("res://player/atelier/paint/wardrobe.json")
+const FITS := preload("res://game/characters/witch/atelier/paint/BAKE_Wardrobe.json")
 var game
 var trial
 var errors := 0
@@ -38,7 +38,7 @@ func _run() -> void:
 			var a: Array = track.motion[index]
 			var b: Array = track.glow[index]
 			_check(a.slice(1) == b.slice(1) and b[0] == a[0] + a[2] + 4, item.id + " unmatched cel")
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	trial = game.atelier
@@ -67,7 +67,7 @@ func _run() -> void:
 	_key(KEY_J)
 	_amount(.23)
 	game._flush_tuning()
-	var saved := preload("res://game/tuning_store.gd").new()
+	var saved := preload("res://framework/core/tuning_store.gd").new()
 	saved.load_settings(self)
 	_check(saved.section("robe_glow") == {"vest142": .23, "vest127": .4}, "Lost settings")
 	_wear("vest144")

@@ -7,7 +7,7 @@ var shots := []
 var errors := 0
 var capture := false
 const OUT := "res://proof/hand_axes/game/"
-const FITS := preload("res://player/atelier/paint/wardrobe.json")
+const FITS := preload("res://game/characters/witch/atelier/paint/BAKE_Wardrobe.json")
 
 func _initialize() -> void:
 	if not "--test-no-mouse-capture" in OS.get_cmdline_user_args():
@@ -417,7 +417,7 @@ func _ossuary() -> void:
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
@@ -577,7 +577,7 @@ func _run() -> void:
 		_check(false,"Missing grip target")
 	game.queue_free()
 	await process_frame
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game

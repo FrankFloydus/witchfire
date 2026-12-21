@@ -1,7 +1,7 @@
 extends SceneTree
 ## Capture the two real Sprite2D transforms, including artwork offsets, for
 ## an independent comparison against the Atelier's Canvas2D playback.
-const PAINT := preload("res://player/atelier/paint/paint.tscn")
+const PAINT := preload("res://game/characters/witch/atelier/paint/SCN_Witch_Paint.tscn")
 const SAMPLES := "res://proof/hand_axes/game-preview.json"
 const OUTPUT := "res://proof/hand_axes/game-wrists.json"
 

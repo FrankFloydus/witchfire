@@ -67,12 +67,12 @@ func _quick(side: String) -> void:
 	_check(view.motion.rotation.is_zero_approx() and game.player.eye.current, "Stale impulse")
 
 func _run() -> void:
-	var settings: Dictionary = preload("res://game/tuning.json").data.duplicate(true)
+	var settings: Dictionary = preload("res://data/tuning/TUN_Game.json").data.duplicate(true)
 	settings.camera_motion = {}
 	settings.casting = {"mode": "independent"}
 	settings.video.retro = not "--native" in OS.get_cmdline_user_args()
 	set_meta(&"witchfire_tuning_cache", settings)
-	game = preload("res://world/rooms/practice_hall.tscn").instantiate()
+	game = preload("res://game/environments/training_ground/LVL_PracticeHall.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	view = game.camera

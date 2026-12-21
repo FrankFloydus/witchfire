@@ -20,12 +20,12 @@ func _ticks(count: int) -> void:
 		await physics_frame
 
 func _run() -> void:
-	var book = preload("res://spells/spellbook.tscn").instantiate()
+	var book = preload("res://game/abilities/shared/SCN_Spellbook.tscn").instantiate()
 	root.add_child(book)
 	book.camera_contact.connect(func(point, feedback): contacts.append([point, feedback]))
 	var targets := []
 	for depth in [4, 7]:
-		var dummy = preload("res://world/props/practice.tscn").instantiate()
+		var dummy = preload("res://game/environments/training_ground/props/SCN_Prop_Practice.tscn").instantiate()
 		dummy.position = Vector3(0, 0, -depth)
 		root.add_child(dummy)
 		targets.append(dummy)

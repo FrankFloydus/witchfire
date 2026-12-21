@@ -186,7 +186,7 @@ def stage(rig):
     scene["Reference"] = "Camera properties > Background Images. Toggle on frame 1. Never rendered."
     # Optional camera tracing reference in Blender. It never renders or exports.
     plate = camera.background_images.new()
-    plate.image = bpy.data.images.load(str(PROJECT/"player/hands/art/hands.png"), check_existing=True)
+    plate.image = bpy.data.images.load(str(PROJECT/"game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png"), check_existing=True)
     plate.display_depth = 'FRONT'
     plate.frame_method = 'FIT'
     plate.scale = 3.

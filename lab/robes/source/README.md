@@ -1,6 +1,6 @@
 # Left Rest sources
 
-Both PNGs are transparent ImageGen variations on the same reference. The reference is the top left 512 × 490 region of [the unadorned hand atlas](../../../player/hands/art/bare/hands.png). Keep that crop and its native framing. The original painted reference is the same region of [the game atlas](../../../player/hands/art/hands.png). See [registration](../README.md) for what enters the game.
+Both PNGs are transparent ImageGen variations on the same reference. The reference is the top left 512 × 490 region of [the unadorned hand atlas](../../../game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Hands.png). Keep that crop and its native framing. The original painted reference is the same region of [the game atlas](../../../game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png). See [registration](../README.md) for what enters the game.
 
 ## forearm.png
 

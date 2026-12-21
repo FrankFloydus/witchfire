@@ -9,21 +9,21 @@ SAMPLES = "plugins/witchfire-art-director/skills/wf-art-director/assets/"
 
 # guide, specialist, example prompt, editable target, one or two visual anchors
 ROUTES = {
-    "icons": ("cards", "art", "cards", "ui", SAMPLES+"devices.png", SAMPLES+"draw-preview.png"),
+    "icons": ("cards", "art", "cards", "game/ui/icons", SAMPLES+"devices.png", SAMPLES+"draw-preview.png"),
     "cards": ("cards", "art", "cards", SAMPLES+"cards.png", SAMPLES+"card-preview.png", SAMPLES+"blades.png"),
-    "grimoire": ("cards", "ui", "cards", "ui/frame.tscn", SAMPLES+"draw-preview.png", "docs/images/settings.png"),
-    "ui": ("cards", "ui", None, "ui/choir.tres", "docs/images/settings.png"),
-    "world": ("world", "world", "masonry", "world/architecture/ashlar.tscn", "world/architecture/textures/masonry.png", "docs/images/arrival.png"),
-    "props": ("world", "world", "ornaments", "world/props/barrel_and_jug.tscn", "world/props/maps/ornaments.png", "docs/images/props-side.png"),
-    "sprites": ("sprites", "sprites", "walking", "enemies/warden/warden.tscn", "enemies/warden/sentinel.png", "enemies/cantor/cantor.png"),
-    "spells": ("spells", "gameplay", None, "player/atelier/atelier.gd", "docs/images/creative/194.png", "docs/images/creative/286.png"),
-    "reactions": ("reactions", "sprites", None, "player/atelier/focus.gd", "docs/images/creative/376.png", "docs/images/creative/489-native.png"),
-    "vfx": ("vfx", "vfx", "surge", "effects/witchfire/impact.tscn", "effects/textures/surge.png", "docs/images/impacts.png"),
-    "hands": ("hands", "hands", "channel", "player/atelier/atelier.tscn", "lab/hand_library/masters/rest_left.png", "docs/images/creative/015.png"),
-    "gloves": ("wearables", "hands", None, "player/atelier/gloves/cuts.gd", "player/atelier/art/rest-left.png", "docs/images/glove-overlay.png"),
-    "rings": ("wearables", "jewelry", "vesper", "player/atelier/paint/wardrobe.tscn", "docs/images/ring-bench.png", "docs/images/vesper-compare.png"),
-    "cuffs": ("wearables", "jewelry", None, "player/atelier/wardrobe_hand.tscn", "docs/images/kit-rest.png", "docs/images/kit-channel.png"),
-    "marks": ("wearables", "jewelry", None, "player/atelier/paint/paint.tscn", "docs/images/marks.png", "docs/images/a6.png")
+    "grimoire": ("cards", "ui", "cards", "game/ui/hud/UI_Frame.tscn", SAMPLES+"draw-preview.png", "docs/images/settings.png"),
+    "ui": ("cards", "ui", None, "game/ui/hud/UI_Choir.tres", "docs/images/settings.png"),
+    "world": ("world", "world", "masonry", "game/environments/catacombs/architecture/SCN_Architecture_Ashlar.tscn", "game/environments/catacombs/architecture/textures/TEX_Architecture_Masonry_BC.png", "docs/images/arrival.png"),
+    "props": ("world", "world", "ornaments", "game/environments/catacombs/props/SCN_Prop_BarrelAndJug.tscn", "game/environments/catacombs/props/maps/TEX_Prop_Ornaments_BC.png", "docs/images/props-side.png"),
+    "sprites": ("sprites", "sprites", "walking", "game/characters/enemies/warden/SCN_Warden.tscn", "game/characters/enemies/warden/TEX_Warden_BC.png", "game/characters/enemies/cantor/TEX_Cantor_BC.png"),
+    "spells": ("spells", "gameplay", None, "game/characters/witch/atelier/atelier.gd", "docs/images/creative/194.png", "docs/images/creative/286.png"),
+    "reactions": ("reactions", "sprites", None, "game/characters/witch/atelier/cast_focus.gd", "docs/images/creative/376.png", "docs/images/creative/489-native.png"),
+    "vfx": ("vfx", "vfx", "surge", "game/abilities/witchfire/VFX_Witchfire_Impact.tscn", "game/abilities/shared/textures/TEX_Spell_Surge.png", "docs/images/impacts.png"),
+    "hands": ("hands", "hands", "channel", "game/characters/witch/atelier/SCN_Witch_Atelier.tscn", "lab/hand_library/masters/rest_left.png", "docs/images/creative/015.png"),
+    "gloves": ("wearables", "hands", None, "game/characters/witch/atelier/gloves/glove_cuts.gd", "game/characters/witch/atelier/art/TEX_Witch_Rest_L.png", "docs/images/glove-overlay.png"),
+    "rings": ("wearables", "jewelry", "vesper", "game/characters/witch/atelier/paint/SCN_Witch_Wardrobe.tscn", "docs/images/ring-bench.png", "docs/images/vesper-compare.png"),
+    "cuffs": ("wearables", "jewelry", None, "game/characters/witch/atelier/SCN_Witch_WardrobeHand.tscn", "docs/images/kit-rest.png", "docs/images/kit-channel.png"),
+    "marks": ("wearables", "jewelry", None, "game/characters/witch/atelier/paint/SCN_Witch_Paint.tscn", "docs/images/marks.png", "docs/images/a6.png")
 }
 
 def prompts():

@@ -1,8 +1,8 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://player/hands/materials/hand.gdshader" id="shader"]
-[ext_resource type="Texture2D" path="res://player/hands/art/hands.png" id="hand"]
-[ext_resource type="Texture2D" path="res://player/hands/art/hands-relief.png" id="grain"]
+[ext_resource type="Shader" path="res://game/characters/witch/hands/materials/SHD_LegacyHand_Materials_Hand.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png" id="hand"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/TEX_LegacyHand_Art_HandsRelief.png" id="grain"]
 
 [resource]
 resource_local_to_scene = true

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Fixed-rate F5 comparison. The input guard stays on, including when recording audio.
-const SCENE := preload("res://game/main.tscn")
-const PROFILE := preload("res://game/tuning.json")
+const SCENE := preload("res://game/environments/catacombs/LVL_Main.tscn")
+const PROFILE := preload("res://data/tuning/TUN_Game.json")
 const STILLS := [0, 12, 14, 15, 16, 17, 18, 19, 20, 22, 24, 27, 30, 32, 34, 37, 39,
 	41, 43, 45, 47, 51, 54, 57, 61, 65, 72, 76, 78, 80, 84, 86, 97, 100, 104, 109, 113,
 	117, 120, 124, 129, 134, 137, 142, 148, 151, 156, 162, 165, 174, 180, 186, 192, 198, 204, 210, 218, 228,

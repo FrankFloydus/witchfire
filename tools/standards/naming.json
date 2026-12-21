@@ -11,7 +11,7 @@
     "world"
   ],
   "game": {
-    "TEX": ["png,webp,jpg,jpeg,svg,tga,exr,hdr,dds,bmp,ktx", "Texture or icon"],
+    "TEX": ["png,webp,jpg,jpeg,svg,tga,exr,hdr,dds,bmp,ktx,tres", "Texture, gradient or icon"],
     "MAT": ["tres,res", "Material"],
     "SHD": ["gdshader,gdshaderinc", "Shader or include"],
     "MSH": ["tres,res", "Mesh"],

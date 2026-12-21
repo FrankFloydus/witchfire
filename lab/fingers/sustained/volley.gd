@@ -1,4 +1,4 @@
-extends "res://spells/spellbook.gd"
+extends "res://game/abilities/shared/spellbook.gd"
 ## Only impacts that take health from an enemy count toward sight rewards.
 signal void_hit(target: Node)
 

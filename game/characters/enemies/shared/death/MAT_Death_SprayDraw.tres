@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/abilities/shared/shaders/SHD_Spell_Remains.gdshader" id="program"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/textures/TEX_Spell_Remains.png" id="remains"]
+
+[resource]
+shader = ExtResource("program")
+render_priority = 4
+shader_parameter/remains = ExtResource("remains")
+shader_parameter/layer = 1
+shader_parameter/fade = 1.0
+shader_parameter/gain = 1.68

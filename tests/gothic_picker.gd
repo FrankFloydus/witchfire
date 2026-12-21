@@ -1,7 +1,7 @@
 extends SceneTree
 ## Exercise the same picker scene without starting the dungeon or taking input.
-const PICKER := preload("res://player/atelier/picker.tscn")
-const FITS := preload("res://player/atelier/paint/wardrobe.json")
+const PICKER := preload("res://game/characters/witch/atelier/SCN_Witch_Picker.tscn")
+const FITS := preload("res://game/characters/witch/atelier/paint/BAKE_Wardrobe.json")
 var picked := {}
 var changes: Array[float] = []
 var failures := 0

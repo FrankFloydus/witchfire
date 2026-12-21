@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3]
 
 [ext_resource type="Shader" path="res://lab/hand_rig/casts/flames.gdshader" id="1"]
-[ext_resource type="Texture2D" path="res://player/hands/art/hellfire.png" id="2"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Hellfire.png" id="2"]
 
 [resource]
 resource_local_to_scene = true

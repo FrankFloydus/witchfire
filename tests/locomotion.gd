@@ -145,12 +145,12 @@ func run() -> void:
 	check(space.is_action("jump"), "Space binding")
 	var hall := Node3D.new()
 	root.add_child(hall)
-	var tile := load("res://world/tiles/corridor_plain.tscn") as PackedScene
+	var tile := load("res://game/environments/catacombs/tiles/RM_Tile_CorridorPlain.tscn") as PackedScene
 	for i in 15:
 		var bay := tile.instantiate() as Node3D
 		bay.position.z = -4.0 * i
 		hall.add_child(bay)
-	witch = load("res://player/witch.tscn").instantiate()
+	witch = load("res://game/characters/witch/SCN_Witch.tscn").instantiate()
 	hall.add_child(witch)
 	witch.footstep.connect(on_step)
 	witch.motion.animation_started.connect(func(clip): clips.append(clip))

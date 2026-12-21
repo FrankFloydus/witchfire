@@ -40,13 +40,13 @@ func setup() -> void:
 static func bind_original(paint: ShaderMaterial, as_layer := false) -> void:
 	assert(paint.resource_local_to_scene)
 	paint.set_shader_parameter(&"bare_sheet" if as_layer else &"illustration",
-			preload("res://player/hands/art/hands.png"))
+			preload("res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png"))
 	paint.set_shader_parameter(&"bare_cupped" if as_layer else &"cupped",
-			preload("res://player/hands/art/channel.png"))
+			preload("res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Channel.png"))
 	paint.set_shader_parameter(&"bare_detail" if as_layer else &"relief",
-			preload("res://player/hands/art/hands-relief.png"))
+			preload("res://game/characters/witch/hands/art/TEX_LegacyHand_Art_HandsRelief.png"))
 	paint.set_shader_parameter(&"bare_cupped_detail" if as_layer else &"cupped_relief",
-			preload("res://player/hands/art/channel-relief.png"))
+			preload("res://game/characters/witch/hands/art/TEX_LegacyHand_Art_ChannelRelief.png"))
 
 func bind_sheets(paint: ShaderMaterial) -> void:
 	bind_original(paint)

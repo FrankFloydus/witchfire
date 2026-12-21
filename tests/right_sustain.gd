@@ -111,7 +111,7 @@ func _skin() -> void:
 	print("Right Push travel ", peak, ", minimum signed area ratio ", minimum)
 
 func _run() -> void:
-	hands = preload("res://player/hands/hands.tscn").instantiate()
+	hands = preload("res://game/characters/witch/hands/SCN_LegacyHand_Hands.tscn").instantiate()
 	root.add_child(hands)
 	hands.fired.connect(func(_kind): launches += 1)
 	var left = preload("res://lab/fingers/sustained/hand/grip.tscn").instantiate()

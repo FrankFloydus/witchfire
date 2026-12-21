@@ -1,6 +1,6 @@
 extends SceneTree
 ## Verify the requested pointer mode without touching the desktop cursor.
-class Session extends "res://game/game.gd":
+class Session extends "res://game/environments/catacombs/play.gd":
 	var wanted := false
 	func _set_capture(capture: bool) -> void:
 		wanted = capture

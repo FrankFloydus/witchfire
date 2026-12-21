@@ -4,7 +4,7 @@ extends Node3D
 
 const PROBE := 12.0
 const POOL_CLEARANCE := 0.009
-const Palette := preload("res://lab/fingers/undertow/palette.gd")
+const Palette := preload("res://game/abilities/undertow/undertow_palette.gd")
 
 @onready var _pool: MeshInstance3D = $BloodPool
 @onready var _pieces: GPUParticles3D = $FlyingRemains

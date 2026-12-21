@@ -1,8 +1,8 @@
 extends Node2D
 ## One source clock for both panes. The two imported arms and the orb are
 ## deliberately driven by their own AnimationPlayers, even during scrubbing.
-const GREEN := preload("res://effects/witchfire/bolt_draw.tres")
-const DUAL := preload("res://effects/combined/bolt_draw.tres")
+const GREEN := preload("res://game/abilities/witchfire/MAT_Witchfire_BoltDraw.tres")
+const DUAL := preload("res://game/abilities/combined/MAT_Combined_BoltDraw.tres")
 const FITTING := preload("res://lab/ring/fitting.gd")
 
 @onready var hands := $Hands

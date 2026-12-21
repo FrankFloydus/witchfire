@@ -4,8 +4,8 @@ extends SceneTree
 
 const BURST := preload("res://lab/fingers/undertow/burst/burst.tscn")
 const VOLLEY := preload("res://lab/fingers/grasp/volley.gd")
-const PAVING := preload("res://world/architecture/paving.tscn")
-const SHARED := preload("res://effects/death/fragments_process.tres")
+const PAVING := preload("res://game/environments/catacombs/architecture/SCN_Architecture_Paving.tscn")
+const SHARED := preload("res://game/characters/enemies/shared/death/MAT_Death_FragmentsProcess.tres")
 var errors := 0
 
 func _initialize() -> void:

@@ -308,7 +308,7 @@ function makePainting() {
       const x=-pivotX*shot.scale-shot.pad,y=-(right?ry:ly)*shot.scale-shot.pad;
       // Invocation and Undertow can reach the lower edge of the source
       // even at neutral framing. Continue the forearm below the cuff, as
-      // in paint.gd and paint.gdshader. Work in native units at both sizes.
+      // in hand_paint.gd and SHD_Paint.gdshader. Work in native units at both sizes.
       const [w,H]=drawingSizes[sourceId(h)],m=ctx.getTransform();
       const bx=m.b*direction*shot.scale,by=m.d*shot.scale;
       const safe=m.f-bx*(right?rx:lx)+by*(H*.94-(right?ry:ly))+Math.min(0,bx*w*.4);

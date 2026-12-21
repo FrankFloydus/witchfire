@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
+
+[node name="WardrobeHand" type="VBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="Index" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Toggle" parent="Index" instance=ExtResource("button")]
+custom_minimum_size = Vector2(102, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Index"
+key_text = "1"
+
+[node name="Style" parent="Index" instance=ExtResource("button")]
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+focus_mode = 0
+theme_type_variation = &"Preset"
+text = "Domani"
+alignment = 1
+key_text = ""
+
+[node name="Middle" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Toggle" parent="Middle" instance=ExtResource("button")]
+custom_minimum_size = Vector2(102, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Middle"
+key_text = "2"
+
+[node name="Style" parent="Middle" instance=ExtResource("button")]
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+focus_mode = 0
+theme_type_variation = &"Preset"
+text = "Domani"
+alignment = 1
+key_text = ""
+
+[node name="Thumb" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Toggle" parent="Thumb" instance=ExtResource("button")]
+custom_minimum_size = Vector2(102, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Thumb"
+key_text = "3"
+
+[node name="Style" parent="Thumb" instance=ExtResource("button")]
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+focus_mode = 0
+theme_type_variation = &"Preset"
+text = "Domani"
+alignment = 1
+key_text = ""
+
+[node name="Cuff" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Toggle" parent="Cuff" instance=ExtResource("button")]
+custom_minimum_size = Vector2(102, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Cuff"
+key_text = "4"
+
+[node name="Style" parent="Cuff" instance=ExtResource("button")]
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+focus_mode = 0
+theme_type_variation = &"Preset"
+text = "Reliquary Cuff"
+alignment = 1
+key_text = ""

@@ -171,10 +171,10 @@ func _run() -> void:
 	pictures = DisplayServer.get_name() != "headless"
 	if pictures:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://proof"))
-	var saved: Dictionary = (load("res://game/tuning.json") as JSON).data.duplicate(true)
+	var saved: Dictionary = (load("res://data/tuning/TUN_Game.json") as JSON).data.duplicate(true)
 	saved.video.retro = true
 	set_meta(&"witchfire_tuning_cache", saved)
-	game = load("res://world/rooms/practice_hall.tscn").instantiate()
+	game = load("res://game/environments/training_ground/LVL_PracticeHall.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _ticks(14)

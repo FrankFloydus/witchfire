@@ -17,7 +17,7 @@ func prepare(kit: Node) -> void:
 	for i in 4:
 		var src: String = ["hands", "hands-relief", "channel", "channel-relief"][i]
 		paint.set_shader_parameter(["illustration", "relief", "cupped", "cupped_relief"][i],
-			load("res://player/hands/art/" + src + ".png"))
+			load("res://game/characters/witch/hands/art/TEX_LegacyHand_Art_" + src.replace("-", "_").to_pascal_case() + ".png"))
 		paint.set_shader_parameter(["bare_sheet", "bare_detail", "bare_cupped", "bare_cupped_detail"][i], bare[i])
 	kit.bind_skin(paint)
 	var points := PackedVector4Array()

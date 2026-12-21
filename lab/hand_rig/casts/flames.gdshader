@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded, blend_premul_alpha;
 
-#include "res://player/hands/materials/fire.gdshaderinc"
+#include "res://game/characters/witch/hands/materials/SHD_LegacyHand_Materials_Fire.gdshaderinc"
 
 // The original fire atlas follows the five animated nails in wrist space.
 uniform vec2 nails[5];

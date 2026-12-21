@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/characters/witch/atelier/cast_focus.gd" id="code"]
+[ext_resource type="PackedScene" path="res://game/abilities/sustained/VFX_Sustained_Flame.tscn" id="beam"]
+[ext_resource type="PackedScene" path="res://game/abilities/grasp/binding/VFX_Grasp_Captive.tscn" id="victim"]
+[ext_resource type="PackedScene" path="res://game/abilities/grasp/veil/VFX_Grasp_Veil.tscn" id="veil"]
+[ext_resource type="AudioStream" path="res://game/abilities/grasp/sound/SFX_Grasp_Seize.wav" id="seize"]
+[ext_resource type="AudioStream" path="res://game/abilities/grasp/sound/SFX_Grasp_Crack.wav" id="crack"]
+
+[node name="Focus" type="Node3D"]
+script = ExtResource("code")
+
+[node name="Beam" parent="." instance=ExtResource("beam")]
+
+[node name="Captive" parent="." instance=ExtResource("victim")]
+
+[node name="Veil" parent="." instance=ExtResource("veil")]
+
+[node name="Seize" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("seize")
+volume_db = -11.0
+
+[node name="Crack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("crack")
+volume_db = -9.0

@@ -4,7 +4,7 @@ import numpy as np
 from scipy.io.wavfile import write
 from scipy.signal import butter, sosfilt, chirp
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parents[4] / "game/abilities/grasp/sound"
 RATE = 44100
 rng = np.random.default_rng(8731)
 
@@ -21,7 +21,7 @@ def export(name, x):
         n = lag*RATE//1000
         stereo[n:, lag%3%2] += x[:-n] * gain
     stereo[-2600:] *= np.linspace(1.,0.,2600)[:,None]
-    write(BASE / (name + ".wav"), RATE, np.round(27500*np.tanh(stereo)).astype("<i2"))
+    write(BASE / f"SFX_Grasp_{name.title()}.wav", RATE, np.round(27500*np.tanh(stereo)).astype("<i2"))
 
 
 def draw():

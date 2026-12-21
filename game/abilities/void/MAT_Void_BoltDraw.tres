@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/abilities/shared/shaders/SHD_Spell_Orb.gdshader" id="program"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/textures/TEX_Spell_Hellfire.png" id="flame_sheet"]
+
+[resource]
+shader = ExtResource("program")
+render_priority = 3
+shader_parameter/flame_sheet = ExtResource("flame_sheet")
+shader_parameter/cold = Vector3(0.44, 0.033, 0.98)
+shader_parameter/hot = Vector3(0.81, 0.106, 1)
+shader_parameter/radius = 0.093
+shader_parameter/turn_rate = 2.35
+shader_parameter/plume_length = 3.8

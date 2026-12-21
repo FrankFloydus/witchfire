@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/sights/play_sights.gd" id="code"]
+[ext_resource type="Script" path="res://game/ui/sights/sight_collection.gd" id="collection"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://game/ui/sights/UI_Sight_Sights.tscn" id="sights"]
+
+[node name="PlaySights" type="CanvasLayer"]
+layer = 13
+process_mode = 3
+script = ExtResource("code")
+
+[node name="Collection" type="Node" parent="."]
+script = ExtResource("collection")
+
+[node name="Open" parent="." instance=ExtResource("button")]
+offset_left = 207.0
+offset_top = 17.0
+offset_right = 350.0
+offset_bottom = 53.0
+text = "Crosshair"
+key_text = "K"
+key_on_right = false
+
+[node name="Sights" parent="." instance=ExtResource("sights")]

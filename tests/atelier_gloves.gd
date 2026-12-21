@@ -32,7 +32,7 @@ func _expect(id: String) -> void:
 		if id.is_empty():
 			_check(art == null, "Lingering glove on " + wrist)
 		else:
-			_check(art != null and art.resource_path.get_file().begins_with(id + "-"), "Wrong painting on " + wrist)
+			_check(art != null and art.resource_path.get_file().begins_with("TEX_Glove_" + id.to_pascal_case() + "_"), "Wrong painting on " + wrist)
 	var grid: GridContainer = trial.picker.gloves
 	_check(grid.get_node("Toggle").button_pressed == (id != ""), "Glove switch out of sync")
 	for model in IDS:
@@ -75,7 +75,8 @@ func _menu(game: Node) -> void:
 	_check(not paused, "Cannot leave glove picker")
 
 func _run() -> void:
-	var game := preload("res://game/main.tscn").instantiate()
+	var game := preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
+	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
 	trial = game.atelier
@@ -102,9 +103,9 @@ func _run() -> void:
 		await physics_frame
 	_expect("chapel")
 	var ward: Texture2D = trial.paint.get_node("Left").material.get_shader_parameter(&"glove_art")
-	_check(ward != null and ward.resource_path.ends_with("chapel-idle.png"), "Ward changed material")
+	_check(ward != null and ward.resource_path.ends_with("TEX_Glove_Chapel_Idle.png"), "Ward changed material")
 	var cut = trial.paint.get_node("Left").material.get_shader_parameter(&"glove_cut")
-	_check(cut == preload("res://player/atelier/gloves/cuts.gd").mask_for("ward_seal"), "Ward retained idle cut")
+	_check(cut == preload("res://game/characters/witch/atelier/gloves/glove_cuts.gd").mask_for("ward_seal"), "Ward retained idle cut")
 	_key(KEY_H)
 	_expect("")
 	_key(KEY_H)
@@ -119,7 +120,7 @@ func _run() -> void:
 	_expect("kid")
 	game.queue_free()
 	await process_frame
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	trial = game.atelier

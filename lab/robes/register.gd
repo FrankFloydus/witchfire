@@ -2,7 +2,7 @@ extends SceneTree
 ## Offline registration of the two ImageGen variations on the original Rest UVs.
 ## Run with --headless --path . --script res://lab/robes/register.gd
 const HERE := "res://lab/robes/"
-const SOURCE := "res://player/hands/art/"
+const SOURCE := "res://game/characters/witch/hands/art/"
 const Fit := preload("res://lab/robes/fit.gd")
 const REST := Fit.REST
 const ARM := Fit.ARM
@@ -133,10 +133,10 @@ func _sleeve(ink: Image, weights: Image, cloth: Image, crimson: bool, stock: Ima
 func _initialize() -> void:
 	var naked := _variation("forearm")
 	var cloth := _variation("vespers")
-	var master := _read(SOURCE+"hands").get_region(REST)
-	var relief := _read(SOURCE+"hands-relief").get_region(Rect2i(REST.position,REST.size/2))
-	var clean := _read(SOURCE+"bare/hands")
-	var clean_detail := _read(SOURCE+"bare/hands-relief")
+	var master := _read(SOURCE+"TEX_LegacyHand_Art_Hands").get_region(REST)
+	var relief := _read(SOURCE+"TEX_LegacyHand_Art_HandsRelief").get_region(Rect2i(REST.position,REST.size/2))
+	var clean := _read(SOURCE+"bare/TEX_LegacyHand_Bare_Hands")
+	var clean_detail := _read(SOURCE+"bare/TEX_LegacyHand_Bare_HandsRelief")
 	var trace := PackedVector2Array(METAL)
 	var silver := master.get_region(WRIST)
 	var metal_detail := relief.get_region(Fit.scaled(WRIST,2))

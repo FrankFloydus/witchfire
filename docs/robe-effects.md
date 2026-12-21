@@ -6,7 +6,7 @@ In the [Hand Atelier](../tools/hand_axes/README.md), open Gear, select a robe an
 
 **Tab → Wardrobe → Robe → Gothic** in the game and **5 → Collection → Gothic** on the web isolate the same ten paintings, vest136 through vest145. New also includes the previous ten.
 
-Blood Reliquary uses a [shared shader](../player/atelier/paint/blood.gdshaderinc) over a [registered glass mask](../tools/hand_axes/blood.js). Red and green store vessel coordinates before sleeve roll. Blue marks fixed reflections. Apply alpha coverage once after drawing the coordinates. The game computes local gravity from the wrist basis. A damped response to yaw and lateral velocity affects the meniscus only. Bubbles, waves and currents have a separate pause-aware clock. The web preview shows the resting fluid and follows the wrist angle. Browsers without WebGL2 retain the original glass and animated drips. Check a reversal during Ward and wait for the vessel to settle.
+Blood Reliquary uses a [shared shader](../game/characters/witch/atelier/paint/SHD_Blood.gdshaderinc) over a [registered glass mask](../tools/hand_axes/blood.js). Red and green store vessel coordinates before sleeve roll. Blue marks fixed reflections. Apply alpha coverage once after drawing the coordinates. The game computes local gravity from the wrist basis. A damped response to yaw and lateral velocity affects the meniscus only. Bubbles, waves and currents have a separate pause-aware clock. The web preview shows the resting fluid and follows the wrist angle. Browsers without WebGL2 retain the original glass and animated drips. Check a reversal during Ward and wait for the vessel to settle.
 
 | Saved ID | Robe | What to watch |
 | --- | --- | --- |

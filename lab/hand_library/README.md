@@ -1,12 +1,12 @@
 # Bare painted hands
 
-[Current paintings and Blender guides](painted_rig/README.md) · [Manifest](painted_rig/poses.json) · [Hand Atelier](../../tools/hand_axes/README.md) · [Playable Atelier](../../player/atelier/README.md)
+[Current paintings and Blender guides](painted_rig/README.md) · [Manifest](painted_rig/poses.json) · [Hand Atelier](../../tools/hand_axes/README.md) · [Playable Atelier](../../docs/hand-atelier.md)
 
-The Atelier uses `painted-rig-v1`. Fifteen painted left hands supply 30 drawings. The [right hand](../../tools/hand_axes/pose-source.js) reflects the left once and turns its mint edge violet. The two sides retain separate motion and gear fits. Check them together in Drawings and in the paired Game preview. Classic gameplay keeps its [asymmetric hands and fixed violet sleeves](../../player/hands/art/bare/hands.png).
+The Atelier uses `painted-rig-v1`. Fifteen painted left hands supply 30 drawings. The [right hand](../../tools/hand_axes/pose-source.js) reflects the left once and turns its mint edge violet. The two sides retain separate motion and gear fits. Check them together in Drawings and in the paired Game preview. Classic gameplay keeps its [asymmetric hands and fixed violet sleeves](../../game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Hands.png).
 
 ## Build and check
 
-Follow the [Atelier build](../../tools/hand_axes/README.md#build). The [motion exporter](../../tools/hand_axes/animation_export.gd) checks that the 24 timelines cover all 30 drawings. The [Game sampler](../../tools/hand_axes/game_preview.gd) records both wrists for 22 clips, omitting the two isolated Idle views. The [packager](../../tools/hand_axes/atelier.mjs) checks the paintings and [120 jewelry anchors](../../tools/hand_axes/pose-fits.json). After a track edit, refresh the [playable snapshot](../../player/atelier/README.md#editing) and resample Game from the updated motion.
+Follow the [Atelier build](../../tools/hand_axes/README.md#build). The [motion exporter](../../tools/hand_axes/animation_export.gd) checks that the 24 timelines cover all 30 drawings. The [Game sampler](../../tools/hand_axes/game_preview.gd) records both wrists for 22 clips, omitting the two isolated Idle views. The [packager](../../tools/hand_axes/atelier.mjs) checks the paintings and [120 jewelry anchors](../../tools/hand_axes/pose-fits.json). After a track edit, refresh the [playable snapshot](../../docs/hand-atelier.md#editing) and resample Game from the updated motion.
 
 Keep skin free of gear, fabric and tattoos. Use the gray guide for anatomy and the [original Idle](masters/rest_left.png) for paint and lighting. Preserve nail tips, finger gaps and overlaid shadows. The [contour pass](../../tools/hand_axes/shadow-ink.js) protects the colored rims. The old internal ink paths follow different silhouettes. Check each affected clip in Bare, with gear (**G**) and in Retro (**V**). The new paintings, movement and fits await review.
 
@@ -23,7 +23,7 @@ python -B lab/hand_library/twin_push/mixes.py
 python -B lab/hand_library/twin_push/drive.py
 ```
 
-The first two bake the rising stroke and Seal's original short exit under [twin_push](../../spells/casting/twin_push). The third reads `player/atelier/motion.json` and the release entries to finish Grasp and Seal on their exact brace poses. The last bakes the independent `drive_*` tracks shared by 5 and 6. Keep `level_release` and `level_recovery` on 4. Recheck source keys after any changes to Grasp, Invocation or Ward. These tracks are independent of the web clip count. Curl uses distal joints from `paint.gd` only on keys with finger rotations. Original rigid Grasp keys retain their painting. Check [the F6 comparison](../../docs/verification.md#f6-paired-gestures) before changing any shared phase.
+The first two bake the rising stroke and Seal's original short exit under [twin_push](../../game/abilities/shared/twin_push/). The third reads `game/characters/witch/atelier/BAKE_WitchMotion.json` and the release entries to finish Grasp and Seal on their exact brace poses. The last bakes the independent `BAKE_TwinPush_Drive*.json` tracks shared by 5, 6 and 7. Keep `BAKE_TwinPush_LevelRelease.json` and `BAKE_TwinPush_LevelRecovery.json` on 4. Recheck source keys after any changes to Grasp, Invocation or Ward. These tracks are independent of the web clip count. Curl uses distal joints from `hand_paint.gd` only on keys with finger rotations. Original rigid Grasp keys retain their painting. Check [the F6 comparison](../../docs/verification.md#f6-paired-gestures) before changing any shared phase.
 
 ## Ward
 

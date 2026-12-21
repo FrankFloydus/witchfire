@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://game/environments/catacombs/props/meshes/MSH_Prop_Effigy.res" id="body"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/MAT_Prop_Effigy.tres" id="surface"]
+
+
+[node name="Effigy" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03222, 0)
+mesh = ExtResource("body")
+material_override = ExtResource("surface")
+cast_shadow = 1

@@ -1,8 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="Environment" path="res://world/lighting/catacombs.tres" id="1"]
-[ext_resource type="Script" path="res://world/lighting/light_field.gd" id="2"]
-
-[node name="Ambience" type="WorldEnvironment"]
-environment = ExtResource("1")
-script = ExtResource("2")

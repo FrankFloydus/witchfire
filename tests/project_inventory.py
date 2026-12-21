@@ -51,16 +51,33 @@ class ProjectInventory(unittest.TestCase):
                   'load(path)\nconst SLOT = "user://progress.json"\npreload("uid://lost")')
         self.put("art/ice.png")
         self.put("world/mesh.res")
-        self.put("player/atelier/motion.json", "[]")
-        self.put("spells/casting/twin_push/level_hold.json", "[]")
+        self.put("game/characters/witch/atelier/BAKE_WitchMotion.json", "[]")
         self.put("docs/generated/naming.md")
         report = inventory(self.root)
-        self.assertEqual(report["counts"]["by_origin"]["generated"], 3)
+        self.assertEqual(report["counts"]["by_origin"]["generated"], 2)
         self.assertEqual(report["designer_candidates"], [])
         self.assertEqual(report["counts"]["manual"], {
             "case": 1, "dynamic": 2, "user": 1, "opaque": 1, "uid": 1})
         issue = next(e for e in report["manual"] if e["reason"] == "case")
         self.assertEqual((issue["line"], issue["candidates"]), (1, ["art/ice.png"]))
+
+    def test_twin_push_bakes(self):
+        source = "lab/hand_library/twin_push/"
+        output = "game/abilities/shared/twin_push/"
+        scripts = [source + name for name in ("bake.py", "level.py", "mixes.py", "drive.py")]
+        for path in [*scripts, "game/characters/witch/atelier/BAKE_WitchMotion.json"]:
+            self.put(path, (ROOT / path).read_text(encoding="utf-8"))
+        for script in scripts:
+            subprocess.run([sys.executable, "-B", script], cwd=self.root, check=True)
+        self.put(output + "manifest.json", "{}")
+        phases = {prefix + phase for prefix in ("", "Level", "Drive")
+                  for phase in ("Contract", "Hold", "Release", "Recovery")}
+        expected = {output + f"BAKE_TwinPush_{phase}.json" for phase in phases | {"Grasp", "Seal"}}
+        files = inventory(self.root)["files"]
+        self.assertEqual({p for p, item in files.items() if item.get("recipe") == source}, expected)
+        self.assertEqual(files[output + "manifest.json"]["origin"], "source")
+        for path in expected:
+            self.assertNotIn(b"\r", (self.root / path).read_bytes())
 
     def test_support_files_and_hidden_sources(self):
         self.put("game/run.gd")
@@ -83,6 +100,22 @@ class ProjectInventory(unittest.TestCase):
         self.assertIn("proof/hand_axes/Atelier.html", [m.get("target") for m in report["manual"]])
         self.assertEqual([m["reason"] for m in report["manual"] if m["source"] == "tests/read.py"],
                          ["output", "output"])
+
+    def test_production_entry_points(self):
+        # Check the real tree too. A warm editor can silently resolve a stale path by UID.
+        report = inventory(ROOT)
+        self.assertFalse(report["case_collisions"])
+        for scene in ("game/environments/catacombs/LVL_Main.tscn",
+                      "game/environments/training_ground/LVL_PracticeHall.tscn"):
+            deps = set(report["entry_points"][scene])
+            self.assertIn("game/characters/witch/atelier/SCN_Witch_Atelier.tscn", deps)
+            self.assertIn("data/catalogs/CAT_Play.tres", deps)
+            self.assertFalse([p for p in deps if p.startswith(("lab/", "tests/"))])
+        self.assertFalse([r for r in report["manual"]
+                          if r["source"].startswith(("game/", "data/", "framework/"))
+                          and r["reason"] in ("case", "uid", "unresolved")])
+        self.assertTrue({"data/tuning/TUN_Game.json", "data/tuning/TUN_HandStance.json"}
+                        <= set(report["designer_candidates"]))
 
     def test_portable_read_only_cli(self):
         self.put("game/run.gd")

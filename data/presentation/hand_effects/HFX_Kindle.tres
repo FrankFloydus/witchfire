@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/presentation/hand_effect_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+flames = 0.65
+bloom = 0.78
+reflected_light = 0.85
+motes = 9
+burst = 1
+sustain = 0.53

@@ -3,7 +3,7 @@ extends SceneTree
 const BASE := "res://proof/hand_axes/retro/"
 const SIZE := Vector2i(1280, 720)
 const BACKDROP := Color("292630")
-const MATERIAL := preload("res://presentation/retro.tres")
+const MATERIAL := preload("res://game/ui/display/MAT_Retro.tres")
 
 
 func _initialize() -> void:
@@ -23,13 +23,13 @@ func _render() -> void:
 		return
 
 	# Read the actual button bindings without running the settings UI.
-	var settings := preload("res://ui/settings.tscn").get_state()
+	var settings := preload("res://game/ui/hud/UI_Settings.tscn").get_state()
 	var presets := {"Native": [], "Defaults": [], "Game": [3.0, 14.0, 0.49]}
 	for i in settings.get_connection_count():
 		if settings.get_connection_method(i) == &"_preset":
 			presets[str(settings.get_connection_source(i))] = settings.get_connection_binds(i)
 	if not presets.has_all(["Fine", "Classic", "Coarse"]):
-		push_error("Missing Retro presets in ui/settings.tscn")
+		push_error("Missing Retro presets in game/ui/hud/UI_Settings.tscn")
 		quit(1)
 		return
 

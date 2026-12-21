@@ -19,7 +19,7 @@ func run() -> void:
 		quit(1)
 		return
 	print(RenderingServer.get_current_rendering_method())
-	game = load("res://game/main.tscn").instantiate()
+	game = load("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await wait_frames(14)
@@ -76,7 +76,7 @@ func run() -> void:
 		seen[path] = true
 		player.global_position = chamber.global_position + Vector3(0, 0, minf(6.6, chamber.half_depth * 4.0 + 1.15))
 		await wait_frames(6)
-		await snap(path.get_file().get_basename())
+		await snap(path.get_file().get_basename().trim_prefix("RM_").to_snake_case())
 	player.get_node("Audio/Drone").stop()
 	game.queue_free()
 	await wait_frames(15)

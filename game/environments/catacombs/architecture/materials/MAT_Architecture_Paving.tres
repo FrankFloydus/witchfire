@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b2p42jopyhod8"]
+
+[ext_resource type="Texture2D" uid="uid://ncideapmtr6p" path="res://game/environments/catacombs/architecture/textures/TEX_Architecture_Paving_BC.png" id="1_12lwy"]
+[ext_resource type="Texture2D" uid="uid://eam5sqxlij1q" path="res://game/environments/catacombs/architecture/textures/TEX_Architecture_Paving_ORM.png" id="2_w78h3"]
+[ext_resource type="Texture2D" uid="uid://skdu7j8pval0" path="res://game/environments/catacombs/architecture/textures/TEX_Architecture_Paving_N.png" id="3_2i4r7"]
+
+[resource]
+resource_name = "paving"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_12lwy")
+metallic = 1.0
+metallic_texture = ExtResource("2_w78h3")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_w78h3")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.76
+normal_texture = ExtResource("3_2i4r7")
+ao_enabled = true
+ao_texture = ExtResource("2_w78h3")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0

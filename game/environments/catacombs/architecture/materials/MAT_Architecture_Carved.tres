@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b630xe5mi41pg"]
+
+[ext_resource type="Texture2D" uid="uid://b1che336031il" path="res://game/environments/catacombs/architecture/textures/TEX_Architecture_Carved_BC.png" id="1_1ejf0"]
+[ext_resource type="Texture2D" uid="uid://cruudpe07erem" path="res://game/environments/catacombs/architecture/textures/TEX_Architecture_Carved_ORM.png" id="2_vbap1"]
+[ext_resource type="Texture2D" uid="uid://dcxp8rjxmnjqw" path="res://game/environments/catacombs/architecture/textures/TEX_Architecture_Carved_N.png" id="3_v8yws"]
+
+[resource]
+resource_name = "carved"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_1ejf0")
+metallic = 1.0
+metallic_texture = ExtResource("2_vbap1")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_vbap1")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.76
+normal_texture = ExtResource("3_v8yws")
+ao_enabled = true
+ao_texture = ExtResource("2_vbap1")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0

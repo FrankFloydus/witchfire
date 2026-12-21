@@ -188,7 +188,7 @@ if(gameClips.length!==22||gameClips.some(c=>!c?.frames.length||c.side!==clips.fi
   throw Error('Run tools/hand_axes/game_preview.gd to refresh paired samples.');
 const handRanges={};
 for(const name of ['Height','Angle','Spacing']){
-  const section=read(path.join(root,'ui','hand_settings.tscn')).split('[node name="'+name+'"')[1].split('[node')[0];
+  const section=read(path.join(root,'game/ui/hud/UI_HandSettings.tscn')).split('[node name="'+name+'"')[1].split('[node')[0];
   handRanges[name.toLowerCase()]=['min_value','max_value'].map(k=>Number(section.split(k+' = ')[1].split('\n')[0]));
 }
 const previewData={profile:gameProfile(root),handRanges,clips:gameClips};
@@ -228,9 +228,9 @@ const bundle = ['"use strict";', 'const clips = '+JSON.stringify(clips)+';', 'co
   'const vigilSource = '+JSON.stringify(vigilSource)+';',code('vigil.js'),code('ossuary.js'),
   'const previewData = '+JSON.stringify(previewData).replaceAll('<','\\u003c')+';',
   code('sleeves.js'),code('cloth-motion.js'),
-  'const bloodShader='+JSON.stringify(read(path.join(root,'player/atelier/paint/blood.gdshaderinc')))+';',code('blood.js'),code('jewel-motion.js'),code('relics.js'),code('gear.js'),code('propagate.js'),code('mirror.js'),code('gear-editor.js'),code('tracing.js'),code('drawings.js'),code('game-preview.js'),code('atelier.js')].join('\n');
-const font = fs.readFileSync(path.join(root,'ui/fonts/Cinzel-SemiBold.ttf')).toString('base64');
-const license = read(path.join(root,'ui/fonts/Cinzel-OFL.txt'));
+  'const bloodShader='+JSON.stringify(read(path.join(root,'game/characters/witch/atelier/paint/SHD_Blood.gdshaderinc')))+';',code('blood.js'),code('jewel-motion.js'),code('relics.js'),code('gear.js'),code('propagate.js'),code('mirror.js'),code('gear-editor.js'),code('tracing.js'),code('drawings.js'),code('game-preview.js'),code('atelier.js')].join('\n');
+const font = fs.readFileSync(path.join(root,'game/ui/fonts/FNT_CinzelSemiBold.ttf')).toString('base64');
+const license = read(path.join(root,'game/ui/fonts/Cinzel-OFL.txt'));
 const html = code('atelier.html')
   .replace('/*STYLE*/',()=>code('atelier.css').replace('CINZEL_FONT',font)+'\n'+code('gear-tools.css'))
   .replace('<!--PAYLOAD-->',()=>'<script>\n'+bundle+'\n</script>')

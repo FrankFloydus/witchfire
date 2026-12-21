@@ -1,0 +1,465 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://game/ui/hud/UI_Choir.tres" id="theme"]
+[ext_resource type="Script" path="res://game/characters/witch/atelier/equipment_picker.gd" id="script"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Slider.tscn" id="slider"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://game/characters/witch/atelier/SCN_Witch_WardrobeHand.tscn" id="hand"]
+
+[node name="Picker" type="CanvasLayer"]
+layer = 12
+process_mode = 3
+script = ExtResource("script")
+
+[node name="Bar" type="HBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -296.0
+offset_right = 296.0
+offset_top = 58.0
+offset_bottom = 84.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="Left" type="Label" parent="Bar"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.55, 1, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Q    Quick Cast   ·   RMB"
+horizontal_alignment = 1
+
+[node name="Book" type="Label" parent="Bar"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.94, 0.83, 0.63, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Tab   Spells & Gear"
+horizontal_alignment = 1
+
+[node name="Right" type="Label" parent="Bar"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.86, 0.68, 1, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "LMB   ·   Quick Cast    E"
+horizontal_alignment = 1
+
+[node name="EquippedRobe" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -476.0
+offset_top = -45.0
+offset_right = -24.0
+offset_bottom = -17.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Shade" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.016, 0.009, 0.026, 0.70)
+theme = ExtResource("theme")
+
+[node name="Panel" parent="Shade" instance=ExtResource("frame")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -608.0
+offset_right = -24.0
+offset_top = -294.0
+offset_bottom = 294.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="VBoxContainer" parent="Shade/Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+offset_top = 18.0
+offset_bottom = -18.0
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Shade/Panel/Body"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.94, 0.83, 0.63, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Spellbook"
+horizontal_alignment = 1
+
+[node name="Hands" type="HBoxContainer" parent="Shade/Panel/Body"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 22
+
+[node name="Left" type="VBoxContainer" parent="Shade/Panel/Body/Hands"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Wrist" type="Label" parent="Shade/Panel/Body/Hands/Left"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.55, 1, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Left hand    ·    RMB"
+horizontal_alignment = 1
+
+[node name="QuickCast" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Quick Cast"
+key_text = ""
+alignment = 1
+
+[node name="Rimebind" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Rimebind"
+key_text = ""
+alignment = 1
+
+[node name="QuickFist" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Quick Fist"
+key_text = ""
+alignment = 1
+
+[node name="Hint" type="Label" parent="Shade/Panel/Body/Hands/Left"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.55, 1, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Hold to repeat"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LeftScroll" type="VScrollBar" parent="Shade/Panel/Body/Hands"]
+visible = false
+layout_mode = 2
+step = 1.0
+page = 9.0
+
+[node name="Right" type="VBoxContainer" parent="Shade/Panel/Body/Hands"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Wrist" type="Label" parent="Shade/Panel/Body/Hands/Right"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.86, 0.68, 1, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Right hand    ·    LMB"
+horizontal_alignment = 1
+
+[node name="QuickCast" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Quick Cast"
+key_text = ""
+alignment = 1
+
+[node name="Rimebind" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Rimebind"
+key_text = ""
+alignment = 1
+
+[node name="QuickFist" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Quick Fist"
+key_text = ""
+alignment = 1
+
+[node name="Hint" type="Label" parent="Shade/Panel/Body/Hands/Right"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.86, 0.68, 1, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Hold to repeat"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="RightScroll" type="VScrollBar" parent="Shade/Panel/Body/Hands"]
+visible = false
+layout_mode = 2
+step = 1.0
+page = 9.0
+
+[node name="Guide" type="Label" parent="Shade/Panel/Body"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.94, 0.83, 0.63, 1)
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+text = "Q / E   Cycle spells     ·     X   Swap hands     ·     Hold C to combine"
+horizontal_alignment = 1
+
+[node name="Resume" parent="Shade/Panel/Body" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(220, 38)
+text = "Return to the crypt"
+key_text = ""
+alignment = 1
+
+[node name="Wardrobe" parent="Shade" instance=ExtResource("frame")]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_right = 608.0
+offset_top = -294.0
+offset_bottom = 294.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="VBoxContainer" parent="Shade/Wardrobe"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+offset_top = 18.0
+offset_bottom = -18.0
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Heading" type="HBoxContainer" parent="Shade/Wardrobe/Body"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Shade/Wardrobe/Body/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.94, 0.83, 0.63, 1)
+text = "Wardrobe"
+horizontal_alignment = 1
+
+[node name="RobeGlow" type="MarginContainer" parent="Shade/Wardrobe/Body/Heading"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 23
+
+[node name="Slider" parent="Shade/Wardrobe/Body/Heading/RobeGlow" instance=ExtResource("slider")]
+custom_minimum_size = Vector2(220, 20)
+layout_mode = 2
+focus_mode = 0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.45
+caption = "Robe glow"
+suffix = "%"
+
+[node name="Preview" type="Label" parent="Shade/Wardrobe/Body"]
+layout_mode = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 13
+text = "J    ·    Legendary effects    ·    Per item"
+horizontal_alignment = 1
+
+[node name="Robe" parent="Shade/Wardrobe/Body" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Robe   ·   None"
+tooltip_text = "Browse robes"
+alignment = 1
+key_text = "Shift + L"
+
+[node name="Gloves" type="GridContainer" parent="Shade/Wardrobe/Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="Toggle" parent="Shade/Wardrobe/Body/Gloves" instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Gloves   ·   Off"
+tooltip_text = "Hide or restore both gloves"
+alignment = 1
+key_text = "H"
+
+[node name="Jewelry" parent="Shade/Wardrobe/Body" instance=ExtResource("button")]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Jewelry   ·   Off"
+tooltip_text = "Hide or restore your selection of rings and cuffs"
+alignment = 1
+key_text = "G"
+
+[node name="Titles" type="HBoxContainer" parent="Shade/Wardrobe/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Left" type="Label" parent="Shade/Wardrobe/Body/Titles"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.55, 1, 0.78, 1)
+text = "Left hand"
+horizontal_alignment = 1
+
+[node name="Right" type="Label" parent="Shade/Wardrobe/Body/Titles"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.86, 0.68, 1, 1)
+text = "Right hand"
+horizontal_alignment = 1
+
+[node name="Hands" type="HBoxContainer" parent="Shade/Wardrobe/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Left" parent="Shade/Wardrobe/Body/Hands" instance=ExtResource("hand")]
+layout_mode = 2
+
+[node name="Right" parent="Shade/Wardrobe/Body/Hands" instance=ExtResource("hand")]
+layout_mode = 2
+
+[node name="Guide" type="Label" parent="Shade/Wardrobe/Body"]
+layout_mode = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.94, 0.83, 0.63, 1)
+theme_override_constants/line_spacing = 6
+text = "Y   Next gloves     ·     1–8   Toggle a piece\nShift + number   Change ring or cuff style"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Shade/Wardrobe/Body"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Shift + wheel   Cycle robes in play     ·     L   Next legendary"
+horizontal_alignment = 1
+
+[node name="Catalog" type="VBoxContainer" parent="Shade/Wardrobe"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+offset_top = 20.0
+offset_bottom = -18.0
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Shade/Wardrobe/Catalog"]
+layout_mode = 2
+
+[node name="Back" parent="Shade/Wardrobe/Catalog/Header" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(108, 36)
+focus_mode = 0
+text = "Back"
+key_text = "Esc"
+
+[node name="Title" type="Label" parent="Shade/Wardrobe/Catalog/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.94, 0.83, 0.63, 1)
+text = "Robes"
+horizontal_alignment = 1
+
+[node name="Remove" parent="Shade/Wardrobe/Catalog/Header" instance=ExtResource("button")]
+layout_mode = 2
+custom_minimum_size = Vector2(108, 36)
+focus_mode = 0
+text = "Remove"
+alignment = 1
+key_text = ""
+
+[node name="Range" type="Label" parent="Shade/Wardrobe/Catalog"]
+layout_mode = 2
+text = "Base items by level   ·   Legendary variants"
+horizontal_alignment = 1
+
+[node name="Tabs" type="HBoxContainer" parent="Shade/Wardrobe/Catalog"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="List" type="ScrollContainer" parent="Shade/Wardrobe/Catalog"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Items" type="GridContainer" parent="Shade/Wardrobe/Catalog/List"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Hint" type="Label" parent="Shade/Wardrobe/Catalog"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Choose a style to wear it. Levels are for preview only."
+horizontal_alignment = 1

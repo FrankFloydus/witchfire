@@ -1,7 +1,7 @@
 extends SceneTree
 ## Fire the equipped wrists at a slanted surface with a known point under
 ## the sight. Measure the physical hit separately from the biased art plane.
-const SCENE := preload("res://game/main.tscn")
+const SCENE := preload("res://game/environments/catacombs/LVL_Main.tscn")
 var game
 var wall := StaticBody3D.new()
 var errors := 0

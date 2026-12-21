@@ -1,12 +1,10 @@
 """Pair existing painted wrist keys and register their exit to the shared thrust."""
 import json
 from math import atan2, cos, hypot, sin
-from pathlib import Path
+from bake import ROOT, save, track
 
-ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "spells/casting/twin_push"
 TRACKS = {c["id"]: c["frames"] for c in json.loads(
-    (ROOT / "player/atelier/motion.json").read_text(encoding="utf-8"))}
+    (ROOT / "game/characters/witch/atelier/BAKE_WitchMotion.json").read_text(encoding="utf-8"))}
 
 
 def wrist(clip, key):
@@ -100,13 +98,12 @@ def bake(name, rows):
     for i, (t, marker, pair) in enumerate(rows):
         stop = rows[i + 1][0] if i + 1 < len(rows) else t + 10
         frames.append(dict(time=t / 1000, duration=(stop - t) / 1000, marker=marker, hands=pair))
-    lines = [json.dumps(f, separators=(",", ":")) for f in frames]
-    (OUT / (name + ".json")).write_text("[\n" + ",\n".join(lines) + "\n]\n", encoding="utf-8")
+    save(name, frames)
 
 
 if __name__ == "__main__":
-    start = json.loads((OUT / "release.json").read_text(encoding="utf-8"))[0]["hands"]
+    start = json.loads(track("release").read_text(encoding="utf-8"))[0]["hands"]
     assert all(hand["pose"] == "grasp_curl" for hand in start)
     bake("grasp", list(grasp(start)))
-    level = json.loads((OUT / "level_release.json").read_text(encoding="utf-8"))[0]["hands"]
+    level = json.loads(track("level_release").read_text(encoding="utf-8"))[0]["hands"]
     bake("seal", list(seal(level)))

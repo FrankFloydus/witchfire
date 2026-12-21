@@ -6,8 +6,8 @@ Look through the [current entrance](../images/creative/015.png). The nearest pla
 
 - **Stone and cloth.** Let the brush describe planes, mass and wear. Give a fold a long shadow, a short broken edge and a few small chips of light. Keep metal catches tight and cloth edges softer. Reserve brightest whites for a brief spell peak or a tiny catch on a nail.
 - **Color.** Compare warm candle pools against the cooler arch. Keep the witch's green on screen left and violet on screen right, with a darker core in the palms. Leave the Cantor's turquoise readable through green magic. Test a new hue beside both forces.
-- **Edges.** Draw a narrow ink accent where an overlapping finger falls into shadow. Break the line at a lit plane. A full black border cuts out the sprite, while a blanket glow erases the ink. Compare the [hand master](../../lab/hand_library/masters/rest_left.png), [live Rest](../../player/atelier/art/rest-left.png) and the [simultaneous cast](../images/creative/194.png).
-- **Character identity.** For the heroine's face and costume use the [portrait](../../branding/witchfire.png). Preserve the silver hair, shadowed eyes, pendant and torn violet fabric when making a related illustration. The bare hand art has no tattoo or baked equipment. Keep the soft forearm and plum-painted claws through motion.
+- **Edges.** Draw a narrow ink accent where an overlapping finger falls into shadow. Break the line at a lit plane. A full black border cuts out the sprite, while a blanket glow erases the ink. Compare the [hand master](../../lab/hand_library/masters/rest_left.png), [live Rest](../../game/characters/witch/atelier/art/TEX_Witch_Rest_L.png) and the [simultaneous cast](../images/creative/194.png).
+- **Character identity.** For the heroine's face and costume use the [portrait](../../game/ui/branding/TEX_Witchfire.png). Preserve the silver hair, shadowed eyes, pendant and torn violet fabric when making a related illustration. The bare hand art has no tattoo or baked equipment. Keep the soft forearm and plum-painted claws through motion.
 
 ## Choose the reference for the job
 

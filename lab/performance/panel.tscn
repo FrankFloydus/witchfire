@@ -1,13 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://lab/performance/panel.gd" id="code"]
-[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
-[ext_resource type="PackedScene" path="res://ui/frame.tscn" id="frame"]
-[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
-[ext_resource type="PackedScene" path="res://ui/slider.tscn" id="slider"]
-[ext_resource type="Texture2D" path="res://ui/icons/diamond.svg" id="diamond"]
-[ext_resource type="Texture2D" path="res://ui/icons/lit.svg" id="lit"]
-[ext_resource type="Texture2D" path="res://ui/icons/ornament.svg" id="ornament"]
+[ext_resource type="Theme" path="res://game/ui/hud/UI_Choir.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Slider.tscn" id="slider"]
+[ext_resource type="Texture2D" path="res://game/ui/icons/TEX_Icon_Diamond.svg" id="diamond"]
+[ext_resource type="Texture2D" path="res://game/ui/icons/TEX_Icon_Lit.svg" id="lit"]
+[ext_resource type="Texture2D" path="res://game/ui/icons/TEX_Icon_Ornament.svg" id="ornament"]
 
 [node name="PerformancePanel" type="Control"]
 anchors_preset = 15

@@ -1,6 +1,6 @@
 extends Node2D
 ## Cold powder gathers as the hand opens, then peels away from Push.
-const HALO := preload("res://effects/hand_cast/halo.tres")
+const HALO := preload("res://game/abilities/shared/hand_cast/TEX_HandCast_Halo.tres")
 @export var right := false
 var _gather := 0.0
 var _after := 0.0

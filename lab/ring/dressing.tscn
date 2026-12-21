@@ -6,7 +6,7 @@
 [ext_resource type="Resource" path="res://lab/ring/slots/right.tres" id="right"]
 [ext_resource type="Texture2D" path="res://lab/ring/art/skin.png" id="skin"]
 [ext_resource type="Texture2D" path="res://lab/ring/art/skin-channel.png" id="skin_channel"]
-[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
 
 [ext_resource type="Texture2D" path="res://lab/ring/art/fabric.png" id="cloth"]
 [ext_resource type="Texture2D" path="res://lab/ring/art/fabric-channel.png" id="cloth_charge"]

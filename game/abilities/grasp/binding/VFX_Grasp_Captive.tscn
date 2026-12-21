@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/abilities/grasp/binding/grasp_captive.gd" id="binding"]
+
+[node name="Captive" type="Node3D"]
+process_mode = 1
+script = ExtResource("binding")

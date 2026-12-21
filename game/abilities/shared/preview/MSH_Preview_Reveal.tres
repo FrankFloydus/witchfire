@@ -1,0 +1,7 @@
+[gd_resource type="BoxMesh" format=3]
+
+[ext_resource type="Material" path="res://game/abilities/shared/preview/MAT_Preview_Lintel.tres" id="finish"]
+
+[resource]
+material = ExtResource("finish")
+size = Vector3(0.028, 3.8, 0.028)

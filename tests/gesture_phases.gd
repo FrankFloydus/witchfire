@@ -1,8 +1,8 @@
 extends SceneTree
 ## Exercise shared phases without adding a spell to the Play catalog.
-const Motion := preload("res://player/atelier/motion.gd")
-const Definition := preload("res://spells/casting/definition.gd")
-const Phase := preload("res://spells/casting/phase.gd")
+const Motion := preload("res://game/characters/witch/atelier/wrist_motion.gd")
+const Definition := preload("res://framework/abilities/casting/ability_definition.gd")
+const Phase := preload("res://framework/abilities/gestures/gesture_phase.gd")
 var motion := Motion.new()
 var errors := 0
 var marks := []

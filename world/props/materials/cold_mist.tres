@@ -1,8 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3]
-
-[ext_resource type="Shader" path="res://world/props/materials/cold_mist.gdshader" id="shader"]
-
-[resource]
-resource_name = "Cold_Mist"
-shader = ExtResource("shader")
-shader_parameter/tint = Vector3(0.23,0.43,0.51)

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Check the runtime wardrobe, then compare unscaled crops from Play with Retro off and on.
-const FITS := preload("res://player/atelier/paint/wardrobe.json")
+const FITS := preload("res://game/characters/witch/atelier/paint/BAKE_Wardrobe.json")
 const OUT := "res://proof/robe_bases/"
 const SAMPLES := ["vest2", "vest14", "vest42", "vest50", "vest65", "vest67", "vest71", "vest84", "vest94", "vest113"]
 const RITUAL := ["vest82", "vest83", "vest84", "vest85", "vest86", "vest87", "vest88", "vest89", "vest90"]
@@ -177,7 +177,7 @@ func _sheet(pose: String, crop: Vector2i, mode_name := "") -> void:
 	paused = false
 
 func _run() -> void:
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	game.player.awakened.disconnect(game._start)
@@ -188,7 +188,7 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 		game.atelier.picker.equipped_robe.hide()
 		# The test guard isolates storage. Apply the project's framing and video in memory.
-		var profile: Dictionary = preload("res://game/tuning.json").data
+		var profile: Dictionary = preload("res://data/tuning/TUN_Game.json").data
 		var hands: Dictionary = profile.get("hands", {})
 		game.atelier.paint.set_hand_framing(hands.get("height", 0), hands.get("angle", 0), hands.get("spacing", 0))
 		var video: Dictionary = profile.get("video", {})

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Inspect the actual Paint pass at half native drawing resolution.
 const OUT := "res://proof/glove_overlay/"
-const ART := preload("res://player/atelier/paint/pose_data.gd").ART
+const ART := preload("res://game/characters/witch/atelier/paint/pose_data.gd").ART
 const TILE := 627
 const GLOVES := ["kid", "lace", "scale", "chapel"]
 const COMPARE := ["rest", "push", "turn_palm"]
@@ -146,7 +146,7 @@ func _labels(canvas: Node2D, image: Texture2D) -> void:
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	view = SubViewport.new()
-	paint = preload("res://player/atelier/paint/paint.tscn").instantiate()
+	paint = preload("res://game/characters/witch/atelier/paint/SCN_Witch_Paint.tscn").instantiate()
 	view.size = Vector2i(TILE * 2, TILE)
 	view.transparent_bg = true
 	root.add_child(view)

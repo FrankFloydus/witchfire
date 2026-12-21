@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://game/abilities/rimebind/projectile/rimebind_projectile.gd" id="bolt"]
 [ext_resource type="Shader" path="res://game/abilities/rimebind/projectile/SHD_Rimebind_Wake.gdshader" id="wake"]
-[ext_resource type="ParticleProcessMaterial" path="res://effects/witchfire/trail_process.tres" id="motion"]
-[ext_resource type="Shader" path="res://effects/shaders/splinter.gdshader" id="chip"]
-[ext_resource type="Texture2D" path="res://effects/textures/splinters.png" id="chips"]
-[ext_resource type="Texture2D" path="res://effects/textures/surge.png" id="surge"]
+[ext_resource type="ParticleProcessMaterial" path="res://game/abilities/witchfire/MAT_Witchfire_TrailProcess.tres" id="motion"]
+[ext_resource type="Shader" path="res://game/abilities/shared/shaders/SHD_Spell_Splinter.gdshader" id="chip"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/textures/TEX_Spell_Splinters.png" id="chips"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/textures/TEX_Spell_Surge.png" id="surge"]
 [ext_resource type="Shader" path="res://game/abilities/rimebind/projectile/SHD_Rimebind_Icicle.gdshader" id="ice"]
 
 [sub_resource type="ShaderMaterial" id="Ice"]

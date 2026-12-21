@@ -1,6 +1,6 @@
 extends SceneTree
 ## Exercise Tab independently of the dungeon with a changing spell catalog.
-const PICKER := preload("res://player/atelier/picker.tscn")
+const PICKER := preload("res://game/characters/witch/atelier/SCN_Witch_Picker.tscn")
 const TITLES := ["Quick Cast", "Charged Cast", "Invocation", "Quick Fist", "Ward", "Sustained", "Grasp", "Undertow", "Rimebind"]
 var failures := 0
 var picks := []

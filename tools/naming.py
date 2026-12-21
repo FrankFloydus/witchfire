@@ -231,7 +231,7 @@ def check(root, policy, paths, legacy):
                     if field in abilities:
                         errors.append(f"{path} - duplicate ability {field} in {abilities[field]}")
                     abilities[field] = path
-            if path.startswith("data/") and re.search(r'^\[gd_resource type="(?:\w*Material\w*|Animation|ArrayMesh)"', source):
+            if path.startswith("data/") and re.search(r'^\[gd_resource type="(?:\w*Material\w*|\w*Texture\w*|Animation|ArrayMesh)"', source):
                 errors.append(f"{path} - put art resources with their owner under game/")
     for group in names.values():
         if len(group) > 1 and any(p not in legacy for p in group):

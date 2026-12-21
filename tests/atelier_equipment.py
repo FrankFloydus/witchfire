@@ -84,7 +84,7 @@ def run():
     data = review()
     with tempfile.TemporaryDirectory() as work:
         export_game.DEST = Path(work)
-        path = Path(work)/"paint/wardrobe.json"
+        path = Path(work)/"paint/BAKE_Wardrobe.json"
         export_game.export()
         base = json.loads(path.read_bytes())
         assert len(base["poses"]) == 30 and len(base["cloth"]) == 308
@@ -96,8 +96,8 @@ def run():
             assert all(d["baseId"] in bases for d in designs)
             assert len({d["name"] for d in designs}) == len(designs)
             assert all(1 <= d["level"] <= 100 for d in designs)
-        pages = list(path.parent.glob("wardrobe*.png"))
-        assert len(pages)>1 and all(p.name in path.with_name("pages.tres").read_text() for p in pages)
+        pages = list(path.parent.glob("TEX_Wardrobe_*.png"))
+        assert len(pages)>1 and all(p.name in path.with_name("BAKE_WardrobePages.tres").read_text() for p in pages)
         def verify_rect(rect):
             x,y,w,h,index = rect
             assert 0 <= index < len(pages)

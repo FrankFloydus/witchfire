@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://game/environments/catacombs/props/meshes/MSH_Prop_Banner.res" id="body"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Banner.tres" id="surface"]
+
+
+[node name="Banner" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("body")
+material_override = ExtResource("surface")
+cast_shadow = 1

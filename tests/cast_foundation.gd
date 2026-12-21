@@ -1,9 +1,9 @@
 extends SceneTree
 ## Inject unlisted resources into real Play in memory. Never change the F5 loadout.
-const SCENE := preload("res://game/main.tscn")
-const FIST := preload("res://spells/casting/examples/quick_fist.tres")
+const SCENE := preload("res://game/environments/catacombs/LVL_Main.tscn")
+const FIST := preload("res://data/abilities/AB_QuickFist.tres")
 const PLAY := preload("res://tests/full_casts.tres")
-const Catalog := preload("res://spells/casting/catalog.gd")
+const Catalog := preload("res://framework/abilities/casting/ability_catalog.gd")
 var errors := 0
 var events := []
 var shots := []

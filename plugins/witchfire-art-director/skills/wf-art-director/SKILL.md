@@ -21,7 +21,7 @@ Use the current Witchfire checkout. The shipped skill and its references live at
 | spells | [Ability and marker design](references/spells.md) |
 | vfx | [Cast and impact effects](references/vfx.md) |
 | reactions | [Enemy response and recovery](references/reactions.md) |
-| gloves | [Fingerless overlay workflow and checks](../../../../player/atelier/gloves/README.md) |
+| gloves | [Fingerless overlay workflow and checks](../../../../docs/gloves.md) |
 | rings, cuffs, marks | [Finger and wrist equipment](references/wearables.md) |
 
 Use `python tools/wf.py prompt NAME` for one historical prompt from [the prompt library](references/prompts.json), or consult [the original blade and device briefs](references/card-source.md). Old prompts describe raw generations. Where those disagree with the final scene, follow the final scene and the recorded failure. Never import another game's assets.

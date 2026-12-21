@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/characters/enemies/shared/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://game/characters/enemies/warden/TEX_Warden_BC.png" id="2_sheet"]
+[ext_resource type="Material" path="res://game/characters/enemies/warden/MAT_Warden_Painting.tres" id="3_surface"]
+[ext_resource type="Texture2D" path="res://game/characters/enemies/shared/TEX_Enemy_Shadow.tres" id="4_shadow"]
+[ext_resource type="Animation" path="res://game/characters/enemies/warden/AN_Warden_Reset.tres" id="5_reset"]
+[ext_resource type="Animation" path="res://game/characters/enemies/warden/AN_Warden_Idle.tres" id="6_idle"]
+[ext_resource type="Animation" path="res://game/characters/enemies/warden/AN_Warden_Walk.tres" id="7_walk"]
+[ext_resource type="Animation" path="res://game/characters/enemies/warden/AN_Warden_Attack.tres" id="8_attack"]
+[ext_resource type="Animation" path="res://game/characters/enemies/warden/AN_Warden_Hurt.tres" id="9_hurt"]
+[ext_resource type="Animation" path="res://game/characters/enemies/shared/AN_Enemy_Flash.tres" id="10_flash"]
+[ext_resource type="AudioStream" path="res://game/characters/enemies/warden/SFX_Warden_Alert.wav" id="11_notice"]
+[ext_resource type="AudioStream" path="res://game/characters/enemies/warden/SFX_Warden_Brace.wav" id="12_tell"]
+[ext_resource type="AudioStream" path="res://game/characters/enemies/warden/SFX_Warden_Strike.wav" id="13_release"]
+[ext_resource type="AudioStream" path="res://game/characters/enemies/warden/SFX_Warden_Boot.wav" id="14_boot"]
+
+[sub_resource type="CylinderShape3D" id="Shape_body"]
+height = 2.15
+radius = 0.585
+
+[sub_resource type="AnimationLibrary" id="Library_actions"]
+_data = {
+&"RESET": ExtResource("5_reset"),
+&"attack": ExtResource("8_attack"),
+&"hurt": ExtResource("9_hurt"),
+&"idle": ExtResource("6_idle"),
+&"walk": ExtResource("7_walk")
+}
+
+[sub_resource type="AnimationLibrary" id="Library_feedback"]
+_data = {
+&"flash": ExtResource("10_flash")
+}
+
+[node name="Warden" type="CharacterBody3D" groups=["enemies"]]
+collision_layer = 2
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_enemy")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.095, 0)
+shape = SubResource("Shape_body")
+
+[node name="Sprite3D" type="Sprite3D" parent="." groups=["choir_lit", "enemy_sprites"]]
+position = Vector3(0, 1.0317, 0)
+material_override = ExtResource("3_surface")
+cast_shadow = 0
+pixel_size = 0.00892857
+billboard = 2
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.36
+texture_filter = 2
+texture = ExtResource("2_sheet")
+hframes = 4
+vframes = 2
+frame = 4
+
+[node name="ContactShadow" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -0.68367347, 0, 0, 0.011, 0)
+pixel_size = 0.020416667
+cast_shadow = 0
+texture = ExtResource("4_shadow")
+
+[node name="Chest" type="Marker3D" parent="."]
+position = Vector3(0, 1.13, 0)
+
+[node name="AttackOrigin" type="Marker3D" parent="."]
+position = Vector3(0, 1.24, 0)
+
+[node name="Impact" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.22, 0)
+light_color = Color(1, 0.59, 0.42, 1)
+light_energy = 0.0
+omni_range = 2.1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+callback_mode_process = 0
+callback_mode_method = 1
+libraries = {
+&"": SubResource("Library_actions")
+}
+autoplay = "idle"
+
+[node name="Feedback" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Library_feedback")
+}
+
+[node name="Notice" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.6, 0)
+stream = ExtResource("11_notice")
+volume_db = -6.0
+unit_size = 5.0
+max_distance = 15.0
+
+[node name="Tell" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.5, 0)
+stream = ExtResource("12_tell")
+volume_db = -7.0
+unit_size = 4.5
+max_distance = 15.0
+
+[node name="Release" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.45, 0)
+stream = ExtResource("13_release")
+volume_db = -7.0
+unit_size = 4.5
+max_distance = 15.0
+
+[node name="Boot" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.15, 0)
+stream = ExtResource("14_boot")
+volume_db = -7.0
+unit_size = 3.4
+max_distance = 9.0

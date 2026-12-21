@@ -8,7 +8,15 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "proof/hand_axes"
-DEST = ROOT / "player/atelier"
+DEST = ROOT / "game/characters/witch/atelier"
+# Tests can redirect writes to a temporary DEST. Embedded Godot paths stay fixed.
+RESOURCE = "res://" + DEST.relative_to(ROOT).as_posix()
+
+
+def drawing_name(pose, side):
+    painting = "".join(word.capitalize() for word in pose.split("_"))
+    suffix = {"left": "L", "right": "R"}[side]
+    return f"TEX_Witch_{painting}_{suffix}.png"
 
 
 def pose_data(rig):
@@ -20,7 +28,7 @@ def pose_data(rig):
         raise ValueError("Check pose registration against the 15 paintings.")
     for pose, (unit, lx, ly, rx, ry, _) in rows.items():
         text.append(f'\t"{pose}": [{unit}, Vector2({lx}, {ly}), Vector2({rx}, {ry}),')
-        images = [f'preload("res://player/atelier/art/{pose}-{side}.png")' for side in ("left","right")]
+        images = [f'preload("{RESOURCE}/art/{drawing_name(pose, side)}")' for side in ("left", "right")]
         text.append('\t\t' + ', '.join(images) + '],')
     text.extend(["}", "", "const JOINTS := {"])
     for pose, joints in rig["fingertips"].items():
@@ -47,12 +55,12 @@ def pose_data(rig):
               declaration("vec2", "OUTLINE", list(map(vec2,points))),
               f'const int HOOK_INDEX = {list(joints).index("Middle")};',
               f'const vec2 HOOK_EDGE = {vec2(middle[7:9])};', ""]
-    return {"pose_data.gd": "\n".join(text), "pose_data.gdshaderinc": "\n".join(shader)}
+    return {"pose_data.gd": "\n".join(text), "SHD_PoseData.gdshaderinc": "\n".join(shader)}
 
 
 def export(review=None, gear_only=False):
     tracks = (BUILD / "clips.json").read_bytes()
-    wardrobe = DEST / "paint/wardrobe.json"
+    wardrobe = DEST / "paint/BAKE_Wardrobe.json"
     previous = json.loads(wardrobe.read_bytes()) if wardrobe.exists() else None
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, executable_path=os.getenv("CHROMIUM"),
@@ -89,27 +97,27 @@ def export(review=None, gear_only=False):
     wardrobe.parent.mkdir(exist_ok=True, parents=True)
     (DEST / "art").mkdir(exist_ok=True, parents=True)
     for name, png in data.items():
-        path = DEST / "art" / (name + ".png")
+        path = DEST / "art" / drawing_name(*name.rsplit("-", 1))
         if not path.exists() or path.read_bytes() != png:
             path.write_bytes(png)
     if not gear_only:
         for name, content in generated.items():
             (wardrobe.parent / name).write_text(content, encoding="utf-8")
-        (DEST / "motion.json").write_bytes(tracks)
+        (DEST / "BAKE_WitchMotion.json").write_bytes(tracks)
         print(f"{len(drawings)} inked drawings and {len(json.loads(tracks))} clips exported.")
     wardrobe.write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
     resources = ['[gd_resource type="Resource" format=3]', '',
-                 '[ext_resource type="Script" path="res://player/atelier/paint/atlas_pages.gd" id="script"]']
+                 f'[ext_resource type="Script" path="{RESOURCE}/paint/atlas_pages.gd" id="script"]']
     entries = []
     for i, png in enumerate(textures):
-        texture = wardrobe.with_name(f"wardrobe{i or ''}.png")
+        texture = wardrobe.with_name(f"TEX_Wardrobe_{i:02d}.png")
         if not texture.exists() or texture.read_bytes() != png:
             texture.write_bytes(png)
-        resources.append(f'[ext_resource type="Texture2D" path="res://player/atelier/paint/{texture.name}" id="p{i}"]')
+        resources.append(f'[ext_resource type="Texture2D" path="{RESOURCE}/paint/{texture.name}" id="p{i}"]')
         entries.append(f'ExtResource("p{i}")')
     resources.extend(['', '[resource]', 'script = ExtResource("script")',
                       'textures = Array[Texture2D]([' + ', '.join(entries) + '])', ''])
-    wardrobe.with_name("pages.tres").write_text("\n".join(resources), encoding="utf-8")
+    wardrobe.with_name("BAKE_WardrobePages.tres").write_text("\n".join(resources), encoding="utf-8")
     print(f"{count} equipment layers on {len(manifest['poses'])} drawings in {len(entries)} pages.")
 
 

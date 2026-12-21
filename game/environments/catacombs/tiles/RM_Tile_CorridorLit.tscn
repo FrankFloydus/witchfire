@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/tiles/RM_Tile_Bay.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/tiles/RM_Tile_WallFire.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/tiles/RM_Tile_WallBanner.tscn" id="3"]
+
+[node name="Corridor" type="Node3D"]
+
+
+[node name="FloorAndVault" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="Left" parent="." instance=ExtResource("2")]
+position = Vector3(-2, 0, 0)
+rotation = Vector3(0, -4.7123890, 0)
+
+[node name="Right" parent="." instance=ExtResource("3")]
+position = Vector3(2, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)

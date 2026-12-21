@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/environments/catacombs/lighting/SHD_Lighting_Paint.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://game/environments/catacombs/props/maps/TEX_Prop_Ornaments_BC.png" id="2"]
+
+[resource]
+resource_name = "Painted banner"
+shader = ExtResource("1")
+shader_parameter/atlas = ExtResource("2")
+shader_parameter/span = Vector2(1.6765, 2.38)
+shader_parameter/emission = 0

@@ -2,7 +2,7 @@
 
 ## First file
 
-Run from the Godot root. Search before creation. Edit an existing asset in place until its migration. `where` prints a destination without creating a file. If it finds a legacy ability, use the existing path. `refs` lists direct users and dependencies before a move.
+Run from the Godot root. Search before creation. Edit an existing asset in place until its migration. `where` prints a destination without creating a file. Use the path of any existing match. `refs` lists direct users and dependencies before a move.
 
 ```sh
 python -B tools/wf.py lookup Rimebind
@@ -28,6 +28,8 @@ python -B tools/wf.py naming
 | Room, UI, common asset | `game/environments/catacombs/`, `game/ui/hud/` or the nearest shared folder. Reserve `game/shared/` for cross-domain reuse. |
 | Other work | Editor addons in `addons/`, isolated trials in `lab/`, fixtures in `tests/`, pipeline in `tools/`, English guides in `docs/` and local output in ignored `proof/`. Check [existing lab dependencies](inventory.md) before retiring any trial. |
 
+Keep the shared spell library in [CAT_Play](../../data/catalogs/CAT_Play.tres). Use `HFX` for hand effect profiles. A gradient texture belongs with the visual that uses it. [Gesture resources](../../data/gestures/phases/) reference [baked tracks](../../game/abilities/shared/twin_push/) generated from the [motion sources](../../lab/hand_library/README.md#training-gesture-trials).
+
 ## Syntax
 
 - English. Use lowercase `snake_case` for folders, GDScript filenames, methods, signals, variables and persistent IDs. Use `PascalCase` for nodes and classes, `SCREAMING_SNAKE_CASE` for constants. Preserve stable IDs and UIDs on rename. Rimebind retains ID `rime`.
@@ -49,8 +51,22 @@ For a new category update the policy, tests and this guide in the same change. R
 | --- | --- | --- |
 | R0 | Complete | [Inventory](inventory.md) lists references, outputs and manual review areas against the pre-migration checkpoint. |
 | R1 | Complete | Agents query paths before creation. Checks run locally and in CI. |
-| R2 | Complete | [Rimebind and Frozen](../../spells/casting/README.md#rimebind) moved with their scenes, scripts, shaders and audio. Run the [migration test](../verification.md#rimebind) after path changes. |
-| R3 | Next | Move remaining domains separately, preserving hand, web export and tuning workflows. Classify live lab assets before isolation. |
+| R2 | Complete | [Rimebind and Frozen](../cast-authoring.md#rimebind) moved with their scenes, scripts, shaders and audio. Run the [migration test](../verification.md#rimebind) after path changes. |
+| R3 | Complete | [Spells](../cast-authoring.md) and remaining production domains moved. Play and Training have no static dependencies under lab. See [migration checks](../verification.md#project-structure). |
 | R4 | Planned | Extract confirmed designer controls without changing balance. |
 | R5 | Planned | Verify references, generated data, catalogs, exports and gameplay against the checkpoint. |
 | R6 | Planned | Retire obsolete routes, migration exceptions and old documentation after consumer checks. |
+
+## R3 ownership map
+
+| Domain | Edit here |
+| --- | --- |
+| 3.1 · Abilities | [Data](../../data/abilities/), [reusable rules](../../framework/abilities/) and [spell art](../../game/abilities/) |
+| 3.2 · Effects | [Shared spell visuals](../../game/abilities/shared/) and [death effects](../../game/characters/enemies/shared/death/). Grasp and Sustained own the effects used by their studies. |
+| 3.3 · Audio | [Shared sounds](../../game/shared/audio/) or the owning ability's folder. Keep [rebuild scripts](../creative/audio-direction.md) with their output recipes. |
+| 3.4 · Enemies | [Warden, Cantor and shared behavior](../../game/characters/enemies/) |
+| 3.5 · Witch | [Player](../../game/characters/witch/) and [cast camera](../../game/characters/witch/camera/) |
+| 3.6 · Hands and equipment | [Atelier](../hand-atelier.md), [gloves](../gloves.md) and [earlier rig](../legacy-hands.md). Regenerate atlas pages with the exporter. |
+| 3.7 · Interface | [HUD](../interface.md), [crosshairs](../../game/ui/sights/) and [display](../../game/ui/display/) |
+| 3.8 · World | [Catacombs](../../game/environments/catacombs/), [practice assets](../../game/environments/training_ground/) and [layout rules](../../framework/world/) |
+| 3.9 · Entry points and settings | [Play and Training](../architecture.md), [settings](../../data/tuning/) and [storage](../../framework/core/tuning_store.gd) |

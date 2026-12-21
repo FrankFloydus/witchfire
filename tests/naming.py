@@ -35,6 +35,7 @@ class Naming(unittest.TestCase):
                     path = naming.placement(self.rules, prefix, subject, owner, ext)
                     self.assertEqual(naming.problem(path, self.rules), "", path)
         for args, result in [
+            (["TEX", "HandCast_Halo", "abilities/shared/hand_cast", "tres"], "game/abilities/shared/hand_cast/TEX_HandCast_Halo.tres"),
             (["GD", "cast_resolver", "framework/combat"], "framework/combat/cast_resolver.gd"),
             (["TEX", "FrostNova_L_01_BC", "abilities/frost_nova"], "game/abilities/frost_nova/TEX_FrostNova_L_01_BC.png"),
             (["LEG", "Robe_TheFinalHour"], "data/items/legendaries/robes/LEG_Robe_TheFinalHour.tres"),
@@ -83,7 +84,10 @@ class Naming(unittest.TestCase):
         self.write("data/abilities/AB_Rimebind.tres", source)
         self.write("data/abilities/AB_Mist.tres", '[resource]\nid = "Ice"\ntitle = "Fog"')
         self.write("data/characters/enemies/ENM_Mist.tres", '[gd_resource type="ShaderMaterial"]')
+        texture = "data/presentation/hand_effects/HFX_Halo.tres"
+        self.write(texture, '[gd_resource type="GradientTexture2D"]')
         problems = naming.check(self.root, self.rules, naming.files(self.root), {old})
+        self.assertTrue(any(texture in issue and "art resources" in issue for issue in problems))
         for word in ("duplicate ability id", "ability title", "snake_case IDs", "art resources"):
             self.assertTrue(any(word in issue for issue in problems), problems)
 
@@ -129,6 +133,11 @@ class Naming(unittest.TestCase):
         self.assertIn("enemies", guide_review.groups(["game/characters/enemies/cantor/SCN_Cantor.tscn"]))
         self.assertIn("gear", guide_review.groups(["data/items/legendaries/robes/LEG_Robe_Veil.tres"]))
         self.assertIn("hands", guide_review.groups(["data/gestures/GST_Cast.tres"]))
+        self.assertIn("gloves", guide_review.groups(["game/characters/witch/atelier/gloves/glove_cuts.gd"]))
+        self.assertIn("gear", guide_review.groups(["game/characters/witch/atelier/paint/SHD_Wardrobe.gdshader"]))
+        self.assertIn("play", guide_review.groups(["game/environments/catacombs/LVL_Main.tscn"]))
+        self.assertIn("hands", guide_review.groups(["game/abilities/shared/twin_push/BAKE_TwinPush_Hold.json"]))
+        self.assertIn("spells", guide_review.groups(["data/catalogs/CAT_Play.tres"]))
         self.assertEqual(set(guide_review.groups(["game/ui/meter/SFX_Meter_Tick.wav"])), {"ui", "audio"})
         for profile in (ROOT / ".codex/agents").glob("*.toml"):
             content = profile.read_text(encoding="utf-8")

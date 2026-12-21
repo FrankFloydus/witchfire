@@ -82,10 +82,10 @@ def version(manifest, files):
 def player_reference():
     """Extract editable gameplay defaults and named clip events in reading order."""
     lines = ["", "## Player tuning", "",
-             "Script defaults from [Witch](../../player/witch.gd). Scene overrides take precedence.",
+             "Script defaults from [Witch](../../game/characters/witch/witch.gd). Scene overrides take precedence.",
              "", "| Group | Setting | Default |", "| --- | --- | --- |"]
     group = "Player"
-    for line in Path("player/witch.gd").read_text(encoding="utf-8").splitlines():
+    for line in Path("game/characters/witch/witch.gd").read_text(encoding="utf-8").splitlines():
         if match := re.match(r'^@export_group\("([^"]+)"', line):
             group = match[1]
         elif match := re.match(r"^@export.*?\bvar (\w+) := ([\d.]+)\s*$", line):
@@ -94,7 +94,7 @@ def player_reference():
     lines.extend(["", "## Player animation markers", "",
                   "Source times in seconds before playback speed adjustment.", "",
                   "| Library | Clip | Length | Markers |", "| --- | --- | --- |"])
-    for path in sorted(Path("player").rglob("*.tres"), key=path_order):
+    for path in sorted(Path("game/characters/witch").rglob("*.tres"), key=path_order):
         text = path.read_text(encoding="utf-8")
         if '[gd_resource type="AnimationLibrary"' not in text:
             continue
@@ -144,14 +144,14 @@ def catalog(ver):
             lines.append(f"- [{directory.name}](../../{directory.name})  {len(scenes)} scenes")
     lines.extend(player_reference())
     lines.extend(["","## Source illustrations","","Source PNG dimensions exclude derived runtime variants and packed maps.",""])
-    for d in ("branding","effects","enemies","lab","player","world",SKILL.as_posix()+"/assets"):
+    for d in ("game","lab",SKILL.as_posix()+"/assets"):
         for p in sorted(Path(d).rglob("*.png"), key=path_order):
-            if {"small","point"} & set(p.parts) or p.stem.endswith(("-normal","-relief","-orm")):
+            if {"small","point"} & set(p.parts) or p.stem.endswith(("-normal","-relief","-orm","_N","_ORM","Relief")):
                 continue
             lines.append(f"- [{p.as_posix()}](../../{p.as_posix()})  {dimensions(p)}")
     lines += ["", "## Guide review by area", "", "Starting points for documentation maintenance. See [the workflow](../automation.md#guide-review).", ""]
     for area, guides in guide_review.AREAS.items():
-        lines.append("- **" + area + "** · " + " · ".join(f"[{g}](../../{g})" for g in guides))
+        lines.append("- **" + area + "** Â· " + " Â· ".join(f"[{g}](../../{g})" for g in guides))
     notes = sorted(Path("docs/lessons").glob("*.md"), key=path_order)
     if notes:
         lines.extend(["","## Scoped notes",""]+[f"- [{p.stem}](../lessons/{p.name})" for p in notes])

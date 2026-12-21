@@ -1,7 +1,7 @@
 extends SceneTree
 ## Capture the real paired gestures in Training Ground's Hands only mode.
 ## Save only current footage. Keep the pre-change baseline untouched.
-const Motion := preload("res://player/atelier/motion.gd")
+const Motion := preload("res://game/characters/witch/atelier/wrist_motion.gd")
 const OFFSETS_MS := [0, 40, 70, 100, 130, 170, 240, 340, 450, 600]
 const OUTPUT := "res://proof/drive/after/"
 
@@ -18,8 +18,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUTPUT))
-	set_meta(&"witchfire_tuning_cache", preload("res://game/tuning.json").data.duplicate(true))
-	var game = preload("res://world/rooms/practice_hall.tscn").instantiate()
+	set_meta(&"witchfire_tuning_cache", preload("res://data/tuning/TUN_Game.json").data.duplicate(true))
+	var game = preload("res://game/environments/training_ground/LVL_PracticeHall.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	game.get_node("Stage/Witch/Audio/Drone").stop()

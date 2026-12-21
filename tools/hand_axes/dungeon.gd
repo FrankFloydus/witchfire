@@ -21,7 +21,7 @@ func _capture() -> void:
 	view.canvas_cull_mask = 0
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(view)
-	var game = preload("res://game/main.tscn").instantiate()
+	var game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	view.add_child(game)
 	game.hud.hide()
 	game.display.hide()

@@ -1,8 +1,8 @@
 extends SceneTree
 ## Drive real wrist input and launches with an isolated, deliberately short library.
-const SCENE := preload("res://game/main.tscn")
-const Loadout := preload("res://spells/casting/loadout.gd")
-const QUICK := preload("res://spells/casting/cast.tres")
+const SCENE := preload("res://game/environments/catacombs/LVL_Main.tscn")
+const Loadout := preload("res://framework/abilities/casting/ability_loadout.gd")
+const QUICK := preload("res://data/abilities/AB_QuickCast.tres")
 var game
 var hands
 var motion
@@ -154,7 +154,7 @@ func _run() -> void:
 	var book := Loadout.new()
 	book.starting_spell = "undertow" # A preview fallback cannot equip a missing spell.
 	book.spells.assign([QUICK, preload("res://data/abilities/AB_Rimebind.tres"),
-		preload("res://spells/casting/single.tres"), preload("res://spells/casting/sustained.tres")])
+		preload("res://data/abilities/AB_ChargedCast.tres"), preload("res://data/abilities/AB_Sustained.tres")])
 	hands.spell_library = book
 	root.add_child(game)
 	current_scene = game

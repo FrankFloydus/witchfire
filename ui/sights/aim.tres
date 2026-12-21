@@ -1,7 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3]
-
-[ext_resource type="Shader" path="res://ui/sights/aim.gdshader" id="1"]
-
-[resource]
-resource_local_to_scene = true
-shader = ExtResource("1")

@@ -101,7 +101,7 @@ func _pursuit() -> void:
 		"Missed initial overlap or failed to consume the dart")
 
 func _run() -> void:
-	game = load("res://game/main.tscn").instantiate()
+	game = load("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
@@ -177,7 +177,7 @@ func _run() -> void:
 	_check(Input.mouse_mode != Input.MOUSE_MODE_CAPTURED, "Pointer captured")
 	game.queue_free()
 	await process_frame
-	game = load("res://game/main.tscn").instantiate()
+	game = load("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game

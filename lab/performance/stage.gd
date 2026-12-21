@@ -1,8 +1,8 @@
 extends Node3D
 ## A fixed view of a staggered formation. Keep the same slots, lighting
 ## and camera for each comparison, with the controls to the left and below.
-const WARDEN := preload("res://enemies/warden/warden.tscn")
-const CANTOR := preload("res://enemies/cantor/cantor.tscn")
+const WARDEN := preload("res://game/characters/enemies/warden/SCN_Warden.tscn")
+const CANTOR := preload("res://game/characters/enemies/cantor/SCN_Cantor.tscn")
 const DISTANCE := [1., .64, 1.48]
 
 var actors: Array = []

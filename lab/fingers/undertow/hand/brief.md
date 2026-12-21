@@ -18,7 +18,7 @@ Both source paintings are transparent 1402 × 1122 PNGs from ImageGen. Each has 
 
 Turn cell 3 is a drawing reference. Both timelines use Palm cell 0 at the end of the roll and return through Turn cells 2, 1, 0. Keep the cuff buckle underneath and let the big stone turn away. Separate the index and middle bands until the thumb covers the index. The jewelry belongs to the paintings in this trial.
 
-Start from the [idle artwork](../../../../player/hands/art/hands.png). The forearm enters from the lower outside corner, the fingertips lead toward the reticle, and the sleeve continues off screen. The left [sprite](left_cels.tscn) mirrors X and uses its own material. The [shader](ink.gdshader) adjusts gem color, hand light and local index and thumb motion. If the sheets change, recalibrate the joint and stone coordinates in the same cell space. Check each arm with the other hand in view. An isolated frontal palm hid the incorrect direction of the earlier reach.
+Start from the [idle artwork](../../../../game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png). The forearm enters from the lower outside corner, the fingertips lead toward the reticle, and the sleeve continues off screen. The left [sprite](left_cels.tscn) mirrors X and uses its own material. The [shader](ink.gdshader) adjusts gem color, hand light and local index and thumb motion. If the sheets change, recalibrate the joint and stone coordinates in the same cell space. Check each arm with the other hand in view. An isolated frontal palm hid the incorrect direction of the earlier reach.
 
 ## ImageGen prompts
 

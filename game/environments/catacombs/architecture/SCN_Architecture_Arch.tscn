@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/models/MDL_Architecture_Arch.gltf" id="1_source"]
+[ext_resource type="Shape3D" path="res://game/environments/catacombs/architecture/collisions/MSH_Architecture_Arch.res" id="2_shape"]
+
+[ext_resource type="ShaderMaterial" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Masonry.tres" id="m_masonry"]
+[ext_resource type="ShaderMaterial" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Paving.tres" id="m_paving"]
+[ext_resource type="ShaderMaterial" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Carved.tres" id="m_carved"]
+[ext_resource type="ShaderMaterial" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Iron.tres" id="m_iron"]
+
+[node name="Arch" instance=ExtResource("1_source")]
+
+[node name="Arch" parent="." index="0"]
+surface_material_override/0 = ExtResource("m_masonry")
+surface_material_override/1 = ExtResource("m_paving")
+surface_material_override/2 = ExtResource("m_carved")
+surface_material_override/3 = ExtResource("m_iron")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Solid"]
+shape = ExtResource("2_shape")

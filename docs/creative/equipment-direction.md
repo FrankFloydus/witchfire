@@ -8,7 +8,7 @@
 - **Legendary.** Give it its own painting, silhouette and fixed palette even when it names a parent base. Read the shape in **Original** first. **Animated** adds a recognizable action. **+Glow** adds light to that action. Preserve the source painting and each design’s effect choice independently of its fit.
 - **Dye.** Change the finish without changing the cut. In the web Atelier, **Painted** keeps the highlights and deep folds that **Multiply** can lose. **Base paint** recalls the original colors while remembering the swatch. **Reset dye** clears just that model’s choice. Base jewelry offers metal and, where available, stone tints.
 
-**In Play today**, each run starts with Ragged Violet and bare hands. [Tab → Wardrobe](../../player/atelier/README.md) lets the player try gear for that run. Catalog levels suggest visual progression. Item stats, drops and collectible dyes remain proposals.
+**In Play today**, each run starts with Ragged Violet and bare hands. [Tab → Wardrobe](../hand-atelier.md) lets the player try gear for that run. Catalog levels suggest visual progression. Item stats, drops and collectible dyes remain proposals.
 
 **Future trial.** A distinctive [enemy bracelet](../experiments/enemy-atelier.md) could reappear on the player’s wrist after a drop. Share an item ID and paint each view at its own scale. Try a stone that flashes once when Ward blocks a hit. Compare a successful block with an empty hold. The stone should reveal which event triggered it even with its decorative loop running.
 
@@ -18,7 +18,7 @@ Start in [Drawings → Gear](../../tools/hand_axes/README.md#fit-both-hands). Co
 
 Keep the owner’s **All poses** correction per model and **This pose** correction per model, hand, drawing and slot. Protect manual edits when propagating or mirroring. Fit each sleeve to its own bare wrist with jewelry hidden. The arm hides the rear lip of the opening. Moving a bracelet must leave the cloth still. A specific cuff and robe pair takes precedence over the robe’s usual layer order.
 
-For [fingerless gloves](../../player/atelier/gloves/README.md), paint Kidskin, Mourning Lace, Serpent and Chapel inside the moving hand’s existing alpha. Trace openings behind folded tips. Preserve finger gaps, plum claws, the mint left rim and the violet right rim. Require identical silhouettes and sampled static nails against bare. Inspect flexed nails in motion. Linen Wraps keep their own paintings and action sheet.
+For [fingerless gloves](../gloves.md), paint Kidskin, Mourning Lace, Serpent and Chapel inside the moving hand’s existing alpha. Trace openings behind folded tips. Preserve finger gaps, plum claws, the mint left rim and the violet right rim. Require identical silhouettes and sampled static nails against bare. Inspect flexed nails in motion. Linen Wraps keep their own paintings and action sheet.
 
 ## Motion at the seam
 
@@ -32,7 +32,7 @@ Project details through the full sleeve roll so a pupil stays inside its socket 
 
 ## From web review to F5
 
-1. The browser’s Godot indicator reflects preview settings. F5 reads the last [wardrobe bake](../../player/atelier/README.md#editing). Use **Export JSON** in the editing browser before changing address or baking. Back up the complete file because baking a new review replaces prior overrides. Use the full export when drawings, registration or motion change.
+1. The browser’s Godot indicator reflects preview settings. F5 reads the last [wardrobe bake](../hand-atelier.md#editing). Use **Export JSON** in the editing browser before changing address or baking. Back up the complete file because baking a new review replaces prior overrides. Use the full export when drawings, registration or motion change.
 2. Compare both wrists at play size in Native and Retro (**V**). In Gear and Game check Rest, Turn Edge, Turn Palm, Ward and a closed fist. Watch for sliding settings, gray fringes and lower hems entering frame.
 3. In [F5](../verification.md#playable-hand-atelier) repeat with dungeon lighting. Toggle jewelry (**G**), robe (**Shift + L**) and gloves (**H**, cycle with **Y**) separately during a **C** hold. Check the contact shadow and the returning wrist. **J** temporarily overrides legendary effects. Record the piece, side, pose and display mode for any mismatch. Fits and effects await owner review.
 

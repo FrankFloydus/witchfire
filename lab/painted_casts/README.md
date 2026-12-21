@@ -1,8 +1,8 @@
 # Painted casts
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
-This historical trial studies the left-hand emerald. [The main game](../../game/main.tscn) now uses unmarked hands with fixed violet sleeves. Use [Wardrobe](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/wardrobe_trial.tscn) for the eight independent gear slots. The two panes of [compare.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/compare.tscn) load the original painted atlases locally to keep the stone visible as a reference.
+This historical trial studies the left-hand emerald. [The main game](../../game/environments/catacombs/LVL_Main.tscn) now uses unmarked hands with fixed violet sleeves. Use [Wardrobe](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/wardrobe_trial.tscn) for the eight independent gear slots. The two panes of [compare.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/compare.tscn) load the original painted atlases locally to keep the stone visible as a reference.
 
 Open [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/play.tscn) in Godot 4.8 and press **F6**. It shares the gameplay wrist tracks, light field and Release markers.
 
@@ -27,7 +27,7 @@ Rest defines which ring belongs on each finger. Fit the small emerald to each th
 
 ## Gesture library study
 
-The current [hand clips](../../player/hands/README.md) reuse four drawings per side. The two sides have different silhouettes. Fit the index, middle, thumb and cuff once per drawing. This gives 32 placements across eight paintings. Each fit needs its own band, setting angle and visible overlap. A bracelet uses the wrist and the sleeve edge. The current K trial covers the left rings only.
+The current [hand clips](../../docs/legacy-hands.md) reuse four drawings per side. The two sides have different silhouettes. Fit the index, middle, thumb and cuff once per drawing. This gives 32 placements across eight paintings. Each fit needs its own band, setting angle and visible overlap. A bracelet uses the wrist and the sleeve edge. The current K trial covers the left rings only.
 
 | Gesture | Drawings | Timing and ownership |
 | --- | --- | --- |
@@ -44,4 +44,4 @@ Reuse drawings until a gesture changes finger overlap. Grasp adds four right-han
 
 The [scene binding](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/play.gd) preserves the left material instance used by the animation tracks. The [fitting shader](../ring/hand.gdshader) replaces just the other jewelry and matching relief in the source UVs. In Rest, Clasp and Push preserve the original middle finger including the stone, band and contour. During Channel the index passes in front. The [occlusion mask](../ring/middle.gdshaderinc) removes the original misplaced index stone and reveals the small visible part of the middle ring behind it. The right material and both cuffs stay intact.
 
-Edit movement on the [existing hands](../../player/hands/README.md). Every new drawing needs a fit in its own coordinates. Multiple clips can reuse a pose. Check the original and the equipped render with [the pixel comparison](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/tests/painted_comparison.gd) and the [gameplay test](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/tests/painted_casts.gd). See [verification](../../docs/verification.md) for run flags. The older [mesh experiment](../hand_rig/casts/README.md) is archived.
+Edit movement on the [existing hands](../../docs/legacy-hands.md). Every new drawing needs a fit in its own coordinates. Multiple clips can reuse a pose. Check the original and the equipped render with [the pixel comparison](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/tests/painted_comparison.gd) and the [gameplay test](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/tests/painted_casts.gd). See [verification](../../docs/verification.md) for run flags. The older [mesh experiment](../hand_rig/casts/README.md) is archived.

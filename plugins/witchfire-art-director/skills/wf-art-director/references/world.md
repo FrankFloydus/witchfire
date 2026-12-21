@@ -4,13 +4,13 @@ Use project-relative paths below. Keep the Three.js source checkout separate fro
 
 ## Build the room
 
-Work in metres on a 4 m grid with +Y up and local +Z facing into the room. Assemble paving, ashlar, threshold, arch, pier, vault, cage, ossuary, reliquary and sconce from `world/architecture/`. Pair adjacent bays before detailing a new module. Check the doorway width, shared spring line and floor contact from both sides.
+Work in metres on a 4 m grid with +Y up and local +Z facing into the room. Assemble paving, ashlar, threshold, arch, pier, vault, cage, ossuary, reliquary and sconce from `game/environments/catacombs/architecture/`. Pair adjacent bays before detailing a new module. Check the doorway width, shared spring line and floor contact from both sides.
 
-In the Three.js checkout, edit `atelier/catacombs/kit.js` for geometry shared by runtime and export. Run `node atelier/catacombs/bake.mjs` from that checkout's root. Inspect the regenerated kit before transferring changed files. Keep each static glTF beside its binary buffer under `world/architecture/models/`. Resolve image URIs to `../textures/`. Follow `ashlar.tscn` for collision and per-surface overrides from `materials/paint/`. Preserve surface order and vertex colours. The stone shader reads red as pigment.
+In the Three.js checkout, edit `atelier/catacombs/kit.js` for geometry shared by runtime and export. Run `node atelier/catacombs/bake.mjs` from that checkout's root. Inspect the regenerated kit before transferring changed files. Keep each static glTF beside its binary buffer under `game/environments/catacombs/architecture/models/`. Resolve image URIs to `../textures/`. Follow `SCN_Architecture_Ashlar.tscn` for collision and per-surface overrides from `materials/paint/`. Preserve surface order and vertex colours. The stone shader reads red as pigment.
 
 ## Paint and unwrap
 
-Inspect `world/architecture/textures/masonry.png`, `carved.png` and `paving.png` at native size. Generate original square albedo art. Example prompt for a new masonry source follows.
+Inspect `game/environments/catacombs/architecture/textures/TEX_Architecture_Masonry_BC.png`, `TEX_Architecture_Carved_BC.png` and `TEX_Architecture_Paving_BC.png` at native size. Generate original square albedo art. Example prompt for a new masonry source follows.
 
 > Orthographic square of damp crypt masonry, seamless on all four edges. Show two metres of staggered ash-grey blocks with cold violet pits, deep irregular mortar, sparse ochre mineral streaks and chipped chalk edges. Group the chips into bold hand-painted shapes. Flat diffuse illumination, no cast shadows, perspective, symbols, props or border.
 
@@ -20,9 +20,9 @@ Target 256 texels per metre along both principal directions. Masonry uses 512 pi
 
 ## Place props and lights
 
-For a new cutout, request a complete painted silhouette on transparent PNG with a level baseline, clear contact edge and no ground shadow. Compare `world/props/maps/ornaments.png` and `votives.png`. Match the atlas region and physical span in the external material. Follow `barrel_and_jug.tscn` for a floor pivot and fixed collider. Rotate only the drawing using `facing.gd`. Keep banners and chains wall-aligned, runners flat and the effigy fixed on its perch.
+For a new cutout, request a complete painted silhouette on transparent PNG with a level baseline, clear contact edge and no ground shadow. Compare `game/environments/catacombs/props/maps/TEX_Prop_Ornaments_BC.png` and `TEX_Prop_Votives_BC.png`. Match the atlas region and physical span in the external material. Follow `SCN_Prop_BarrelAndJug.tscn` for a floor pivot and fixed collider. Rotate only the drawing using `facing.gd`. Keep banners and chains wall-aligned, runners flat and the effigy fixed on its perch.
 
-Match `world/layout/plan.gd` lamp ranges and RGB intensities. Torches use 6.7 m (5.6, 2.22, 0.63), candle groups share 3.6 m (2.13, 0.77, 0.24), and the gate uses 6.2 m (0.16, 6.6, 5.2). Register lamps through the layout so stone and cutouts share lighting. Preserve flame phase with `fire_seed`.
+Match `framework/world/dungeon_plan.gd` lamp ranges and RGB intensities. Torches use 6.7 m (5.6, 2.22, 0.63), candle groups share 3.6 m (2.13, 0.77, 0.24), and the gate uses 6.2 m (0.16, 6.6, 5.2). Register lamps through the layout so stone and cutouts share lighting. Preserve flame phase with `fire_seed`.
 
 ## Verify
 

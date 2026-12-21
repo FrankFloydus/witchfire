@@ -1,7 +1,7 @@
 extends SceneTree
 ## Phase 2A. Trace real F6 casts through delivery and probe enemy reactions in isolation.
-const HitContext := preload("res://spells/combat/hit_context.gd")
-const Resolver := preload("res://spells/combat/resolver.gd")
+const HitContext := preload("res://framework/combat/hits/hit_context.gd")
+const Resolver := preload("res://framework/combat/hits/hit_resolver.gd")
 var game
 var errors := 0
 var contacts := 0
@@ -104,7 +104,7 @@ func _hit(enemy: Node, damage: int, ice := false):
 	return probe.resolve(ctx)
 
 func _enemy() -> void:
-	var enemy = preload("res://enemies/warden/warden.tscn").instantiate()
+	var enemy = preload("res://game/characters/enemies/warden/SCN_Warden.tscn").instantiate()
 	enemy.max_hp = 5
 	root.add_child(enemy)
 	enemy._windup = true
@@ -131,10 +131,10 @@ func _enemy() -> void:
 	_check(rows.size() == Resolver.HISTORY_LIMIT and rows.front().sequence == 6, "Unbounded or out-of-order history")
 
 func _run() -> void:
-	var saved: Dictionary = (load("res://game/tuning.json") as JSON).data.duplicate(true)
+	var saved: Dictionary = (load("res://data/tuning/TUN_Game.json") as JSON).data.duplicate(true)
 	saved.casting = {"mode": "independent", "left_speed": 1., "right_speed": 1., "overlay": true}
 	set_meta(&"witchfire_tuning_cache", saved)
-	game = load("res://world/rooms/practice_hall.tscn").instantiate()
+	game = load("res://game/environments/training_ground/LVL_PracticeHall.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _ticks(14)

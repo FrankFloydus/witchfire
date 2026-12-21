@@ -37,20 +37,22 @@ KINDS = {
 EXTENSIONS = {ext: group for group, values in KINDS.items() for ext in values.split()}
 GODOT = {".tscn", ".tres", ".gd", ".gdshader", ".gdshaderinc", ".godot"}
 TOOL_CODE = {".mjs", ".js", ".py"}
-F6_SCENES = ("world/rooms/practice_hall.tscn", "lab/performance/performance_lab.tscn")
+F6_SCENES = ("game/environments/training_ground/LVL_PracticeHall.tscn", "lab/performance/performance_lab.tscn")
 PROOF_PAGES = {"Atelier.html", "Atelier-preview.html", "HandAxes.html"}
 
 # Explicit recipes only. An unrecognized file is kept as source pending owner review.
 RECIPES = {
     "tools/hand_axes/export_game.py": (
-        "player/atelier/art/*.png", "player/atelier/motion.json",
-        "player/atelier/paint/pose_data.gd*", "player/atelier/paint/pages.tres",
-        "player/atelier/paint/wardrobe*.png", "player/atelier/paint/wardrobe.json"),
-    "lab/hand_library/twin_push/": ("spells/casting/twin_push/*.json",),
-    "presentation/bake_variants.gd": ("world/*/small/*.png", "world/*/point/*.png",
-                                      "enemies/*/small/*.png", "enemies/*/point/*.png"),
-    "world/props/bake_training_dummy.gd": ("world/props/meshes/training_dummy.res",),
-    "world/props/bake_cutouts.gd": ("world/props/meshes/*_sprite.res",),
+        "game/characters/witch/atelier/art/TEX_Witch_*.png", "game/characters/witch/atelier/BAKE_WitchMotion.json",
+        "game/characters/witch/atelier/paint/pose_data.gd", "game/characters/witch/atelier/paint/SHD_PoseData.gdshaderinc", "game/characters/witch/atelier/paint/BAKE_WardrobePages.tres",
+        "game/characters/witch/atelier/paint/TEX_Wardrobe_*.png", "game/characters/witch/atelier/paint/BAKE_Wardrobe.json"),
+    "lab/hand_library/twin_push/": ("game/abilities/shared/twin_push/BAKE_TwinPush_*.json",),
+    "game/ui/display/bake_variants.gd": ("game/environments/catacombs/*/small/TEX_Small_*.png", "game/environments/catacombs/*/point/TEX_Point_*.png",
+                                      "game/characters/enemies/*/small/TEX_Small_*.png", "game/characters/enemies/*/point/TEX_Point_*.png"),
+    "game/environments/training_ground/props/bake_training_dummy.gd": ("game/environments/training_ground/props/meshes/MSH_Prop_TrainingDummy.res",),
+    "game/environments/catacombs/props/bake_cutouts.gd": ("game/environments/catacombs/props/meshes/MSH_Prop_*Sprite.res",),
+    "lab/fingers/grasp/sound/bake.py": ("game/abilities/grasp/sound/SFX_Grasp_*.wav",),
+    "lab/fingers/sustained/sound/bake.py": ("game/abilities/sustained/sound/SFX_Sustained_*.wav",),
     "tools/rime_audio.py": (
         "game/abilities/rimebind/audio/SFX_Rimebind_Draw.wav",
         "game/abilities/rimebind/audio/SFX_Rimebind_Cast.wav",
@@ -276,7 +278,7 @@ def inventory(root: Path) -> dict:
 
     candidates = [p for p, info in files.items() if info["origin"] == "source" and (
         (info.get("typed_resource") and not p.startswith(("lab/", "tests/"))) or
-        p in {"game/tuning.json", "player/atelier/paint/stance.json"})]
+        p in {"data/tuning/TUN_Game.json", "data/tuning/TUN_HandStance.json"})]
     return {
         "version": 1,
         "counts": {

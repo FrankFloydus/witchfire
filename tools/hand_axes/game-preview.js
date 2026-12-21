@@ -42,7 +42,7 @@ function makeGamePreview(){
     if(!local){
       if(force){
         try{apply(previewData.profile,'Snapshot')}catch{}
-        flash('Open the local Atelier for live sync or load tuning.json');
+        flash('Open the local Atelier for live sync or load TUN_Game.json');
       }
       return;
     }
@@ -58,7 +58,7 @@ function makeGamePreview(){
     }catch{
       if(!manual&&origin!=='Offline')status('Offline');
       nextSync=performance.now()+5000;
-      if(force&&!manual)flash('Start Start-Atelier.cmd on the Desktop or load game/tuning.json');
+      if(force&&!manual)flash('Start Start-Atelier.cmd on the Desktop or load data/tuning/TUN_Game.json');
     }finally{clearTimeout(timeout);request=null}
   }
   async function loadFile(){
@@ -70,7 +70,7 @@ function makeGamePreview(){
       apply(JSON.parse(await file.text()),'File');
       manual=true;
       flash('Using the file until you sync with Godot');
-    }catch{flash('Choose tuning.json with hand and video settings')}
+    }catch{flash('Choose TUN_Game.json with hand and video settings')}
   }
   function play(yes){
     running=yes;

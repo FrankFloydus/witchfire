@@ -1,9 +1,9 @@
 extends SceneTree
 ## Freeze just before a real attack, then exercise refreshed ice, independent
 ## damage, recovery and both orders of the shared Grasp / Undertow lift.
-const WARDEN := preload("res://enemies/warden/warden.tscn")
-const CANTOR := preload("res://enemies/cantor/cantor.tscn")
-const CAPTIVE := preload("res://lab/fingers/grasp/binding/captive.gd")
+const WARDEN := preload("res://game/characters/enemies/warden/SCN_Warden.tscn")
+const CANTOR := preload("res://game/characters/enemies/cantor/SCN_Cantor.tscn")
+const CAPTIVE := preload("res://game/abilities/grasp/binding/grasp_captive.gd")
 var errors := 0
 var kills := 0
 var hero := Target.new()

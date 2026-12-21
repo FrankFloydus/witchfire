@@ -6,25 +6,43 @@ import subprocess
 
 # First matching prefix wins. Cross-domain files can ask for more than one guide.
 AREAS = {
-    "gear": ("docs/creative/equipment-direction.md", "player/atelier/README.md", "tools/hand_axes/README.md"),
-    "gloves": ("player/atelier/gloves/README.md", "docs/creative/equipment-direction.md"),
+    "gear": ("docs/creative/equipment-direction.md", "docs/hand-atelier.md", "tools/hand_axes/README.md"),
+    "gloves": ("docs/gloves.md", "docs/creative/equipment-direction.md"),
     "hands": ("docs/creative/animation-direction.md", "lab/hand_library/README.md"),
     "spells": ("docs/creative/spell-design.md", "docs/creative/combat-feeling.md"),
-    "vfx": ("docs/creative/vfx-direction.md", "effects/README.md", "docs/creative/gallery.md"),
+    "vfx": ("docs/creative/vfx-direction.md", "docs/effects.md", "docs/creative/gallery.md"),
     "enemies": ("docs/creative/enemy-direction.md", "docs/creative/animation-direction.md"),
     "world": ("docs/creative/art-direction.md", "docs/architecture.md"),
     "audio": ("docs/creative/audio-direction.md", "docs/creative/combat-feeling.md"),
-    "ui": ("docs/creative/ui-direction.md", "ui/README.md"),
+    "ui": ("docs/creative/ui-direction.md", "docs/interface.md"),
     "play": ("docs/architecture.md", "docs/creative/combat-feeling.md", "README.md"),
-    "atelier": ("tools/hand_axes/README.md", "player/atelier/README.md"),
+    "atelier": ("tools/hand_axes/README.md", "docs/hand-atelier.md"),
     "tests": ("docs/verification.md",),
     "tools": ("docs/automation.md", "AGENTS.md"),
     "guides": ("docs/index.md", "docs/handoff.md", "docs/creative/README.md"),
     "project": ("docs/index.md", "docs/architecture.md"),
 }
 
+WITCH = "game/characters/witch/"
+ATELIER = WITCH + "atelier/"
+PAINT = ATELIER + "paint/"
 RULES = (
-    (("data/gestures/", "framework/abilities/gestures/"), "hands spells vfx"),
+    ((ATELIER + "gloves/", PAINT + "SHD_Gloves."), "gloves"),
+    ((PAINT + "wardrobe.", PAINT + "SHD_Wardrobe.", PAINT + "SHD_Blood.",
+      PAINT + "TEX_Wardrobe_", PAINT + "BAKE_Wardrobe", ATELIER + "SCN_Witch_WardrobeHand."), "gear"),
+    ((PAINT + "hand_paint.", PAINT + "SHD_Paint.", PAINT + "SCN_Witch_Paint."), "hands gloves gear"),
+    ((ATELIER + "cast_focus.", ATELIER + "SCN_Witch_Focus.", "game/abilities/grasp/binding/"), "spells enemies vfx"),
+    ((ATELIER + "atelier.", ATELIER + "SCN_Witch_Atelier."), "spells hands gear"),
+    ((ATELIER + "equipment_picker.", ATELIER + "SCN_Witch_Picker."), "ui gear"),
+    ((ATELIER + "wrist_motion.", ATELIER + "BAKE_WitchMotion."), "hands spells"),
+    ((ATELIER, WITCH + "hands/", "data/tuning/TUN_HandStance."), "hands"),
+    ((WITCH + "camera/", "framework/combat/cast_telemetry."), "play spells"),
+    ((WITCH,), "play audio"),
+    (("game/characters/enemies/shared/death/",), "enemies vfx"),
+    (("game/environments/catacombs/play.", "game/environments/catacombs/LVL_Main.",
+      "game/environments/training_ground/"), "world play"),
+    (("data/gestures/", "framework/abilities/gestures/", "game/abilities/shared/twin_push/"), "hands spells vfx"),
+    (("data/catalogs/CAT_Play.tres",), "spells play"),
     (("data/abilities/", "data/combat/", "data/delivery/", "data/progression/",
       "framework/abilities/", "framework/combat/", "framework/delivery/", "game/abilities/"), "spells vfx"),
     (("data/items/", "framework/items/", "game/equipment/"), "gear"),

@@ -1,5 +1,5 @@
 @tool
-extends "res://spells/combat/status_definition.gd"
+extends "res://framework/combat/statuses/status_definition.gd"
 ## Enemies can combine damage and freeze to skip the ordinary hurt flash.
 func supports(target: Node) -> bool:
 	return is_instance_valid(target) and not target.is_queued_for_deletion() and target.has_method(&"apply_freeze")

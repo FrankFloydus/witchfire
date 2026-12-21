@@ -3,7 +3,7 @@ extends SceneTree
 ## Run headless with -- --test-no-mouse-capture. Add --check-only after that
 ## flag to inspect the live views before the reference PNGs have been exported.
 const FOLDER := "res://proof/hand_axes/"
-const BASE := "res://player/hands/art/bare/"
+const BASE := "res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_"
 const FINGERS := "res://lab/fingers/"
 const POSE := ^"Wrist/Paint:material:shader_parameter/pose"
 const FIELDS := ["id", "title", "side", "mirror", "source", "rect", "crop", "scale", "file"]
@@ -23,7 +23,7 @@ func _check(ok: bool, message: String) -> bool:
 	return ok
 
 func _base(side: String) -> Array:
-	var hand := (load("res://player/hands/%s_hand.tscn" % side) as PackedScene).instantiate()
+	var hand := (load("res://game/characters/witch/hands/SCN_LegacyHand_%sHand.tscn" % side.to_pascal_case()) as PackedScene).instantiate()
 	var player: AnimationPlayer = hand.get_node("AnimationPlayer")
 	var ink: ShaderMaterial = hand.get_node("Wrist/Paint").material
 	var right := side == "right"
@@ -42,7 +42,7 @@ func _base(side: String) -> Array:
 	for pose in 4:
 		var channel := pose == 3
 		var src: Texture2D = ink.get_shader_parameter("cupped" if channel else "illustration")
-		var file := BASE + ("channel.png" if channel else "hands.png")
+		var file := BASE + ("Channel.png" if channel else "Hands.png")
 		_check(src.resource_path == file, "Unexpected hand art " + src.resource_path)
 		var size := Vector2i(src.get_size())
 		_check(size == (Vector2i(1672, 941) if channel else Vector2i(1024, 1536)), "Wrong sheet size " + file)

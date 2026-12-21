@@ -67,7 +67,7 @@ func _previews() -> void:
 	_step(20)
 	_check(not paused and not hero.awake and shots.is_empty() and hero.eye.current, "Preview affected gameplay")
 	# --test-no-mouse-capture keeps these settings in the SceneTree only.
-	var saved := preload("res://game/tuning_store.gd").new()
+	var saved := preload("res://framework/core/tuning_store.gd").new()
 	saved.load_settings(self)
 	for key in CHANNEL:
 		_check(saved.section("channel").get(key) == CHANNEL[key], "Lost charge " + key)
@@ -185,7 +185,7 @@ func _grip() -> void:
 	game._release()
 
 func _run() -> void:
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game

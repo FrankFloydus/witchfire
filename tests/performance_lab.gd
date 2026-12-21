@@ -103,7 +103,7 @@ func _controls() -> void:
 	_check(lab.get_node("Full").get_child_count() == 0, "Orphaned instances")
 
 func _run() -> void:
-	var tuning := FileAccess.get_sha256("res://game/tuning.json")
+	var tuning := FileAccess.get_sha256("res://data/tuning/TUN_Game.json")
 	var limit := Engine.max_fps
 	var sync := DisplayServer.window_get_vsync_mode() if render else -1
 	lab = LAB.instantiate()
@@ -150,7 +150,7 @@ func _run() -> void:
 	for row in lab.records:
 		var values := file.get_csv_line()
 		_check(values.size() == Samples.CSV.size() and values[0] == row.label, "CSV row")
-	_check(FileAccess.get_sha256("res://game/tuning.json") == tuning, "Settings changed")
+	_check(FileAccess.get_sha256("res://data/tuning/TUN_Game.json") == tuning, "Settings changed")
 	_check(Input.mouse_mode != Input.MOUSE_MODE_CAPTURED, "Pointer captured")
 	await _save("results" if not measure else "timed")
 	var click := InputEventMouseButton.new()

@@ -104,17 +104,17 @@ func _setup(side: String) -> void:
 	foreground.name = "Foreground"
 	foreground.size = Vector2(1280, 720)
 	stage.add_child(foreground)
-	hands = preload("res://player/hands/hands.tscn").instantiate()
+	hands = preload("res://game/characters/witch/hands/SCN_LegacyHand_Hands.tscn").instantiate()
 	foreground.add_child(hands)
 	# Only read the movement defaults from the player. It never enters
 	# the tree. Locomotion keeps its original Head and Foreground paths.
-	hero = preload("res://player/witch.gd").new()
+	hero = preload("res://game/characters/witch/witch.gd").new()
 	hero.hands = hands
 	var head := Node3D.new()
 	head.name = "Head"
 	stage.add_child(head)
 	hero.motion = AnimationPlayer.new()
-	hero.motion.add_animation_library(&"", preload("res://player/locomotion.tres"))
+	hero.motion.add_animation_library(&"", preload("res://game/characters/witch/ANL_Witch_Locomotion.tres"))
 	stage.add_child(hero.motion)
 	view.add_child(stage)
 	hands.plasma.hide()

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Runner.tres" id="runner"]
+
+[sub_resource type="PlaneMesh" id="textile"]
+size = Vector2(3.29, 8.85)
+[node name="Runner" type="Node3D"]
+
+[node name="Textile" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0)
+mesh = SubResource("textile")
+material_override = ExtResource("runner")
+cast_shadow = 0

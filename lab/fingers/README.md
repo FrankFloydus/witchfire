@@ -1,6 +1,6 @@
 # Finger motion study
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
 Open [Hand motion](motion/README.md) to test the orb, walking, sprinting, jumping and landing. Use [Idle](idle/README.md) for the fixed-wrist comparison. The older experiment below applies fingertip motion across the casting poses.
 

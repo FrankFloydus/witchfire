@@ -1,6 +1,6 @@
 # Grasp painting brief
 
-Use the right column of [the original sheet](../../../../player/hands/art/hands.png) as the visual reference. The transparent [result](gauntlet.png) measures 1254 × 1254 px. Four equal cells use a 627 px stride. The cuff anchors are (426,408) on the first row and (426,382) on the second. Preserve the crop when replacing the artwork. Check wrist alignment and the sleeve edge in [the gesture](preview.tscn) and on a lit dungeon floor. This is a trial with fixed rings.
+Use the right column of [the original sheet](../../../../game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png) as the visual reference. The transparent [result](gauntlet.png) measures 1254 × 1254 px. Four equal cells use a 627 px stride. The cuff anchors are (426,408) on the first row and (426,382) on the second. Preserve the crop when replacing the artwork. Check wrist alignment and the sleeve edge in [the gesture](preview.tscn) and on a lit dungeon floor. This is a trial with fixed rings.
 
 ## ImageGen prompt
 

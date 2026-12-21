@@ -65,8 +65,8 @@ func _exercise(scene: PackedScene) -> void:
 	await _ticks(2)
 
 func _run() -> void:
-	await _exercise(preload("res://enemies/warden/warden.tscn"))
-	await _exercise(preload("res://enemies/cantor/cantor.tscn"))
+	await _exercise(preload("res://game/characters/enemies/warden/SCN_Warden.tscn"))
+	await _exercise(preload("res://game/characters/enemies/cantor/SCN_Cantor.tscn"))
 	_check(deaths == [false, false], "Expected one ordinary death per victim")
 	# Allow the dummy audio mixer to release the thaw playbacks.
 	for i in 12:

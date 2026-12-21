@@ -1,0 +1,50 @@
+[gd_resource type="Resource" format=3 uid="uid://cvtmdl1c8g33o"]
+
+[ext_resource type="Script" uid="uid://yevwykg5i4q7" path="res://framework/abilities/casting/cast_rules.gd" id="cast_rules"]
+[ext_resource type="Script" uid="uid://dfe4vmmq10u2s" path="res://framework/abilities/casting/ability_definition.gd" id="definition"]
+[ext_resource type="Script" uid="uid://b2knlbvrfs2tf" path="res://framework/abilities/casting/cast_emission.gd" id="emission"]
+[ext_resource type="Script" uid="uid://btnc8nwgwi51v" path="res://framework/abilities/gestures/gesture_definition.gd" id="gesture"]
+[ext_resource type="Resource" path="res://data/presentation/hand_effects/HFX_Kindle.tres" id="light"]
+[ext_resource type="Script" uid="uid://be0nacxvrkymi" path="res://framework/abilities/casting/cast_origin.gd" id="origin"]
+[ext_resource type="Script" uid="uid://cblqkeui0th5r" path="res://framework/abilities/casting/cast_presentation.gd" id="presentation"]
+
+[ext_resource type="Script" path="res://framework/combat/effects/effect_definition.gd" id="effect"]
+[ext_resource type="Resource" path="res://data/combat/effects/EFF_Damage.tres" id="damage"]
+
+[sub_resource type="Resource" id="Origin0"]
+script = ExtResource("origin")
+socket = "Snap"
+
+[sub_resource type="Resource" id="Event0"]
+script = ExtResource("emission")
+marker = "Snap"
+origin = SubResource("Origin0")
+payload = &"witchfire"
+right_payload = &"void"
+sound_cue = "Witchfire"
+sound_right = "Void"
+
+[sub_resource type="Resource" id="Gesture"]
+script = ExtResource("gesture")
+clip = "snap"
+key_markers = null
+key_times = null
+
+[sub_resource type="Resource" id="Look"]
+script = ExtResource("presentation")
+blend = ExtResource("light")
+
+[sub_resource type="Resource" id="Rules"]
+script = ExtResource("cast_rules")
+
+[resource]
+script = ExtResource("definition")
+id = "snap"
+title = "Snap"
+hint = "Tap to snap"
+tags = PackedStringArray("projectile")
+rules = SubResource("Rules")
+gesture = SubResource("Gesture")
+presentation = SubResource("Look")
+emissions = Array[ExtResource("emission")]([SubResource("Event0")])
+on_hit = Array[ExtResource("effect")]([ExtResource("damage")])

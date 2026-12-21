@@ -1,6 +1,6 @@
 extends SceneTree
 ## Marker timing and independent wrist playback. No scene, input events or rendering required.
-const Motion := preload("res://player/atelier/motion.gd")
+const Motion := preload("res://game/characters/witch/atelier/wrist_motion.gd")
 var motion := Motion.new()
 var events: Array[String] = []
 var failures := 0
@@ -112,7 +112,7 @@ func _loops() -> void:
 func _undertow_reach() -> void:
 	# Compare the painted silhouette, not the sprite angle. The old sleeved
 	# drawing had a different pivot and finger spread. Measure at 1280 x 720.
-	const PALM = preload("res://player/atelier/paint/paint.gd").ART["turn_palm"]
+	const PALM = preload("res://game/characters/witch/atelier/paint/hand_paint.gd").ART["turn_palm"]
 	_reset()
 	for side in ["left", "right"]:
 		motion.press(side, "undertow")

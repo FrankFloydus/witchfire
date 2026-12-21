@@ -2,11 +2,11 @@
 
 ## Independent mouse buttons
 
-The two-button charge shortcut prevented measuring simultaneous Quick Casts. Reserve paired charge for C. The [timing trial](../../spells/casting/README.md#dual-casting-trial) coordinates the first two releases only so a faster wrist keeps its own sustained rate.
+The two-button charge shortcut prevented measuring simultaneous Quick Casts. Reserve paired charge for C. The [timing trial](../cast-authoring.md#dual-casting-trial) coordinates the first two releases only so a faster wrist keeps its own sustained rate.
 
 ## Gesture reuse in Play
 
-Quick Cast and Rimebind share a release pose but differ in repetition, audio and payload. The [cast library](../../spells/casting/README.md) keeps these choices on the spell. Playback can also sample a short sequence of existing markers without triggering the original grip. Keep independent actions on each wrist and give a paired action its own entry. The current projectile and enemy systems still resolve contact.
+Quick Cast and Rimebind share a release pose but differ in repetition, audio and payload. The [cast library](../cast-authoring.md) keeps these choices on the spell. Playback can also sample a short sequence of existing markers without triggering the original grip. Keep independent actions on each wrist and give a paired action its own entry. The current projectile and enemy systems still resolve contact.
 
 ## Creative continuity
 
@@ -14,7 +14,7 @@ Long studies of the hands mixed three generations of pose sources. A fresh chat 
 
 ## Fitted glove material
 
-Swapping in entire glove paintings shifted the wrist and changed the exposed fingers. The [fitted glove method](../../player/atelier/gloves/README.md) keeps the same source sample and alpha through finger articulation. [Glove cuts](../../player/atelier/gloves/cuts.gd) define the fabric coverage and the back panel in each pose. Linen Wraps remain the original comparison by request.
+Swapping in entire glove paintings shifted the wrist and changed the exposed fingers. The [fitted glove method](../gloves.md) keeps the same source sample and alpha through finger articulation. [Glove cuts](../../game/characters/witch/atelier/gloves/glove_cuts.gd) define the fabric coverage and the back panel in each pose. Linen Wraps remain the original comparison by request.
 
 ## Original sleeve paint and optional dye
 
@@ -24,7 +24,7 @@ The shared violet ramp and repeated collars hid most of the differences between 
 
 ## One Play scene
 
-The experimental hands, crosshairs and camera previously lived in different playable scenes. F5 could read a profile without applying its lens. Keep the equipped wrists, sight collection and render-only lens together in `game/main.tscn`. The unshaken Eye owns aiming. Rehearsals in R advance the wrists and camera while combat stays paused. A visible pointer cannot cast. Preserve the browser fitting workflow and the editable assets used to export motion. Historical trial instructions below refer to revision `0d917c1` or earlier.
+The experimental hands, crosshairs and camera previously lived in different playable scenes. F5 could read a profile without applying its lens. Keep the equipped wrists, sight collection and render-only lens together in `game/environments/catacombs/LVL_Main.tscn`. The unshaken Eye owns aiming. Rehearsals in R advance the wrists and camera while combat stays paused. A visible pointer cannot cast. Preserve the browser fitting workflow and the editable assets used to export motion. Historical trial instructions below refer to revision `0d917c1` or earlier.
 
 ## Legendary sleeve light and liquid
 
@@ -56,7 +56,7 @@ Further card concepts still needed too much explanation. The recurring interests
 
 ## Why Godot
 
-The Three.js Catacombs remain the visual reference. The port gives the designer direct control over each room, prop, effect and reusable UI component. Keep inherited model scenes, external materials and textures, and editable [hand animation markers](../../player/hands/README.md). Procedural assembly can reuse those pieces. Compare matching views before changing brightness, texture sampling or silhouettes.
+The Three.js Catacombs remain the visual reference. The port gives the designer direct control over each room, prop, effect and reusable UI component. Keep inherited model scenes, external materials and textures, and editable [hand animation markers](../legacy-hands.md). Procedural assembly can reuse those pieces. Compare matching views before changing brightness, texture sampling or silhouettes.
 
 The [ring fitting trial](../../lab/ring/README.md) is separate from the main hands. See [retired experiments](../experiments/retired.md) for what to keep if equipment or cards return.
 
@@ -90,7 +90,7 @@ The owner rejected all six placements in the mixed ring preview. The [Hand Ateli
 
 The [Ward trial](../../lab/hand_library/README.md#ward) shared an open silhouette with Sustained. The owner chose a straight index and hooked middle finger. A separate return drawing changed the index shape mid-snap. One painting per side now carries the whole gesture until Rest. Wrist rotation and finger timing remain editable in the two tracks.
 
-The [playable Atelier](../../player/atelier/README.md) samples the same Bare paintings and tracks as the browser. Each wrist follows the exported event times. Player input controls hold duration, so either hand can sustain while the other recovers. B isolates the trial within the current dungeon for direct comparison with classic controls. Gear review stays in the browser.
+The [playable Atelier](../hand-atelier.md) samples the same Bare paintings and tracks as the browser. Each wrist follows the exported event times. Player input controls hold duration, so either hand can sustain while the other recovers. B isolates the trial within the current dungeon for direct comparison with classic controls. Gear review stays in the browser.
 
 The owner found that Undertow exposed too much forearm in combat. Lowering the wrist alone left the wrong roll. The [revised reach](../../lab/hand_library/README.md#undertow-revision) uses the thumb, palm heel and finger line from the original sleeved trial to set the placement, angle and uniform scale of the Bare drawings. The animated wrist and timing remain shared by both viewers.
 
@@ -132,7 +132,7 @@ A dedicated raised pose made The Adder’s Vigil move differently from other rob
 
 Ossuary keeps the static sleeve and its owner adjustments. The large skull has painted teeth, while the smaller skulls terminate at the metal ribs. Animate only the wrist jaw and send the light through all six skulls. Append the motion frames after the existing atlas shelves to keep prior tile coordinates and pixels intact. The browser and Godot share the same tracks and fitted transforms. Wide skulls exposed excessive compression near the center at strong roll. Limit that compression to 18% and let the artist adjust width and length independently around the same wrist anchor. Preserve existing numeric fits and use unit scale for older reviews.
 
-An editor playtest is part of authoring. Changes made with F5 or F6 belong in [game/tuning.json](../../game/tuning.json) so the project can move between machines. Exported games take this as a starting point and save each player's preferences separately. Browser gear adjustments still require Export JSON and a wardrobe bake.
+An editor playtest is part of authoring. Changes made with F5 or F6 belong in [data/tuning/TUN_Game.json](../../data/tuning/TUN_Game.json) so the project can move between machines. Exported games take this as a starting point and save each player's preferences separately. Browser gear adjustments still require Export JSON and a wardrobe bake.
 
 ## Per-item motion and paired fittings
 

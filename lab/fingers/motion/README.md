@@ -1,6 +1,6 @@
 # Hand motion in the dungeon
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
 Open [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/play.tscn) in Godot 4.8 and press **F6**. This standalone trial defaults to Expressive, remembers the selected motion mode and inherits the [painted casts](../../painted_casts/README.md) dungeon. The main game and [idle desk](../idle/README.md) are separate.
 
@@ -26,7 +26,7 @@ Switch to **Retro** during preview for the original filter, pixel size, color le
 
 Both pages show **Autosave**. Changes are saved after a brief pause in editing and on a normal exit. **Saved** confirms the write. **Save failed** means the current values are still available to copy. **Copy tuning** on either tab copies the entire visible setup as JSON, including the current 1–3 motion mode and video options. Paste that text into the project chat to propose a new default. The project defaults stay editable in their original scenes.
 
-Editor playtests store the profile in [game/tuning.json](../../../game/tuning.json). Exported builds use `user://tuning.json`. Retro, texture resolution and filtering also apply to [the main dungeon](../../../game/main.tscn). Finger motion and the channel camera remain specific to this trial. Preview, cursor capture, equipment and the current encounter are transient.
+Editor playtests store the profile in [data/tuning/TUN_Game.json](../../../data/tuning/TUN_Game.json). Exported builds use `user://tuning.json`. Retro, texture resolution and filtering also apply to [the main dungeon](../../../game/environments/catacombs/LVL_Main.tscn). Finger motion and the channel camera remain specific to this trial. Preview, cursor capture, equipment and the current encounter are transient.
 
 Edit the [Camera3D controller](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/channel_camera.tscn) for the lens defaults and recovery, and the [panel](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/controls.tscn) for the controls. The [trial session](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/session.gd) connects the existing HUD and both hands. The player's Eye remains the source of aim and projectile rays.
 

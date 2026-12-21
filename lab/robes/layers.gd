@@ -3,8 +3,8 @@ extends RefCounted
 ## lighting and the retro pass run exactly once, on the same pixels as in the game.
 const Fit := preload("res://lab/robes/fit.gd")
 const Sleeve := preload("res://lab/robes/sleeve.gd")
-const ORIGINAL := preload("res://player/hands/art/hands.png")
-const DETAIL := preload("res://player/hands/art/hands-relief.png")
+const ORIGINAL := preload("res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png")
+const DETAIL := preload("res://game/characters/witch/hands/art/TEX_LegacyHand_Art_HandsRelief.png")
 const SKIN := preload("res://lab/robes/art/skin.png")
 const SKIN_DETAIL := preload("res://lab/robes/art/skin_relief.png")
 const SILVER := preload("res://lab/robes/art/silver.png")

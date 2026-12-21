@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/MAT_Prop_Gate.tres" id="shader"]
+
+
+[sub_resource type="QuadMesh" id="veil"]
+size = Vector2(2.06, 3.64)
+
+[node name="EmeraldGate" type="Node3D"]
+
+[node name="Veil" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.82, 0.23)
+mesh = SubResource("veil")
+material_override = ExtResource("shader")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.65, 0.85)
+light_color = Color(0.14, 1, 0.69, 1)
+light_energy = 2.47
+omni_range = 5.34
+omni_attenuation = 1.26
+light_specular = 0.66

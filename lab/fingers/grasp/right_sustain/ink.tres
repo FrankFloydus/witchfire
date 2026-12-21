@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" format=4]
 
-[ext_resource type="Shader" path="res://player/hands/materials/hand.gdshader" id="1_3aqpv"]
-[ext_resource type="Texture2D" path="res://player/hands/art/bare/channel.png" id="2_v8s5r"]
-[ext_resource type="Texture2D" path="res://player/hands/art/bare/channel-relief.png" id="3_kboi7"]
-[ext_resource type="Texture2D" path="res://player/hands/art/hellfire.png" id="4_xgyks"]
-[ext_resource type="Texture2D" path="res://player/hands/art/bare/hands.png" id="5_wubmg"]
-[ext_resource type="Texture2D" path="res://player/hands/art/bare/hands-relief.png" id="6_hl1c6"]
+[ext_resource type="Shader" path="res://game/characters/witch/hands/materials/SHD_LegacyHand_Materials_Hand.gdshader" id="1_3aqpv"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Channel.png" id="2_v8s5r"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_ChannelRelief.png" id="3_kboi7"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Hellfire.png" id="4_xgyks"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Hands.png" id="5_wubmg"]
+[ext_resource type="Texture2D" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_HandsRelief.png" id="6_hl1c6"]
 
 [resource]
 resource_local_to_scene = true

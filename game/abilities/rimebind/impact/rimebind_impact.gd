@@ -1,4 +1,4 @@
-extends "res://effects/impact.gd"
+extends "res://game/abilities/shared/spell_impact.gd"
 ## Small painted chips ride the inherited cloud. The large broken facets
 ## tumble independently, bounce on architecture and melt in one draw call.
 const Shard := preload("res://game/abilities/shared/frozen/ice_shard.gd")

@@ -8,7 +8,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const project=path.resolve(here,path.basename(here)==='HollowChoir_HandAxes'?'../HollowChoir_Godot':'../..');
 
 export function gameProfile(folder=project) {
-  const file=path.join(folder,'game','tuning.json');
+  const file=path.join(folder,'data/tuning/TUN_Game.json');
   // An interrupted save can leave just the backup between Godot's two renames.
   for(const source of [file,file+'.bak']){
     try {

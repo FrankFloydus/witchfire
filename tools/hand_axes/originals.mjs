@@ -5,14 +5,14 @@ import { createHash } from 'node:crypto';
 
 const local = name => new URL(name,import.meta.url);
 const read = file => fs.readFileSync(local(file),'utf8');
-const atlas = name => fs.readFileSync(local('../../player/hands/art/'+name+'.png'));
+const atlas = file => fs.readFileSync(local('../../'+file));
 
 export function withOriginals(html) {
   const start = '<!--Originals-->', end = '<!--/Originals-->';
   const first = html.indexOf(start), last = html.indexOf(end);
   if(first>=0 && last>first) html=html.slice(0,first)+html.slice(last+end.length);
   if (!html.includes('id="gridMode"') || !html.includes('</body>')) throw Error('Expected Hand Atelier');
-  const original=atlas('hands');
+  const original=atlas('game/characters/witch/hands/art/TEX_LegacyHand_Art_Hands.png');
   if(createHash('sha256').update(original).digest('hex')!=='d0151179ade8b2d669f5d68138ee9308fe278c7e8ac5dc0db4e0e022b3071423')
     throw Error('Idle reference changed. Verify the original Three.js painting and its registration.');
   const png = (data,w,h) => {
@@ -36,8 +36,8 @@ export function withOriginals(html) {
   const panel = read('originals.html')
     .replace('/*WINDUP_PLAYER*/',()=>read('windup.js'))
     .replace('__WINDUP__',()=>motion)
-    .replace('__HANDS__',png(atlas('bare/hands'),1024,1536))
-    .replace('__CHANNEL__',png(atlas('bare/channel'),1672,941))
+    .replace('__HANDS__',png(atlas('game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Hands.png'),1024,1536))
+    .replace('__CHANNEL__',png(atlas('game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Channel.png'),1672,941))
     .replace('__ORIGINAL__',png(original,1024,1536));
   // The legacy iframe can itself contain an escaped closing body tag.
   const i=html.lastIndexOf('</body>');

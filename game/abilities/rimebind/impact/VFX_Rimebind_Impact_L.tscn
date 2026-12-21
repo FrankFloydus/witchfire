@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://effects/witchfire/impact.tscn" id="impact"]
+[ext_resource type="PackedScene" path="res://game/abilities/witchfire/VFX_Witchfire_Impact.tscn" id="impact"]
 [ext_resource type="Script" path="res://game/abilities/rimebind/impact/rimebind_impact.gd" id="rime"]
 [ext_resource type="AudioStream" path="res://game/abilities/rimebind/audio/SFX_Rimebind_Impact.wav" id="sound"]
 

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" format=3]
 
-[ext_resource type="Script" path="res://effects/hand_cast/blend.gd" id="1"]
+[ext_resource type="Script" path="res://framework/presentation/hand_effect_profile.gd" id="1"]
 
 [resource]
 script = ExtResource("1")

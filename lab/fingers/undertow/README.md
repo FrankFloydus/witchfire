@@ -1,6 +1,6 @@
 # Grasp · Hold and release
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
 Play [the dungeon](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/undertow/play.tscn) with **F6** in Godot 4.8. This is a separate timing study. [Original Grasp](../grasp/README.md) still closes automatically, with an early release to drop.
 
@@ -17,7 +17,7 @@ Play [the dungeon](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d4
 | 1 / 2 / 3 | Original, Subtle or Expressive. Original disables the added tremor. |
 | V | Switch Retro on or off. |
 
-Each wrist keeps its color through a swap. In [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/undertow/play.tscn), edit Left Magic (green) and Right Magic (violet) on the root. The [palette](palette.gd) follows each hand through the light, bindings on the captive, jet, contact and final magical flash. Blood stays red. A jet that kills the captive first earns one kill and its own flash.
+Each wrist keeps its color through a swap. In [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/undertow/play.tscn), edit Left Magic (green) and Right Magic (violet) on the root. The [palette](../../../game/abilities/undertow/undertow_palette.gd) follows each hand through the light, bindings on the captive, jet, contact and final magical flash. Blood stays red. A jet that kills the captive first earns one kill and its own flash.
 
 The grip breaks behind cover, outside reach or when turning away. It never acquires a second creature mid-cast. Only a fresh press can catch a new victim. A successful crush consumes the target's remaining HP for this experiment. Keep that prototype rule separate from damage balance in the main game.
 
@@ -27,7 +27,7 @@ Once the hand catches a creature, press **R**. You can release the mouse to move
 
 The [camera](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/channel_camera.gd) tightens during the lift and keeps a continuous rhythm across Hold loops. The other wrist can fire without doubling the effect. On release the shake fades over 75 ms and the field of view returns over 200 ms. The player's aiming ray stays fixed. Set either effect to zero to disable it.
 
-The three camera settings save separately from Charged under `grasp_camera` in [game/tuning.json](../../../game/tuning.json) during editor playtests and in `user://tuning.json` in exported games. Both wrists use that profile. Finger controls and motion level remain shared.
+The three camera settings save separately from Charged under `grasp_camera` in [data/tuning/TUN_Game.json](../../../data/tuning/TUN_Game.json) during editor playtests and in `user://tuning.json` in exported games. Both wrists use that profile. Finger controls and motion level remain shared.
 
 ## Edit the gesture
 
@@ -46,6 +46,6 @@ The [painted hand](hand/tremor.gd) follows the [same grip rhythm as Charged](../
 
 The held interval lasts 1.20 seconds per loop. Release skips its unused portion. At normal speed the fingers take 160 ms to close after a sustained lift. A quick tap reaches Crush in 620 ms. When several physics ticks precede one draw, the fist and first burst stay visible together for that draw. To retime the impact, move the **Crush** marker and the first frame 3 key on the palm sheet together. Use floating-point values for the first heat and power keys so light can interpolate.
 
-[Hold](hold.gd) controls the clock. [Captive](../grasp/binding/captive.tscn) and [Veil](../grasp/veil/veil.tscn) supply contact and the bindings on the victim. Adjust the quiet loop under Grasp → Strain in [the spell scene](hold.tscn). Its [source](sound/bake.py) synthesizes four seconds of periodic audio. The [burst](burst/burst.tscn) belongs to this trial and starts at the chest in midair.
+[Hold](hold.gd) controls the clock. [Captive](../../../game/abilities/grasp/binding/VFX_Grasp_Captive.tscn) and [Veil](../../../game/abilities/grasp/veil/VFX_Grasp_Veil.tscn) supply contact and the bindings on the victim. Adjust the quiet loop under Grasp → Strain in [the spell scene](hold.tscn). Its [source](sound/bake.py) synthesizes four seconds of periodic audio. The [burst](burst/burst.tscn) belongs to this trial and starts at the chest in midair.
 
 See [verification](../../../docs/verification.md) for timeline, input and rendering checks.

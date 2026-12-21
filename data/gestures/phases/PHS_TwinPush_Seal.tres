@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/abilities/gestures/gesture_phase.gd" id="phase"]
+[ext_resource type="JSON" path="res://game/abilities/shared/twin_push/BAKE_TwinPush_Seal.json" id="frames"]
+
+[resource]
+script = ExtResource("phase")
+source = ExtResource("frames")

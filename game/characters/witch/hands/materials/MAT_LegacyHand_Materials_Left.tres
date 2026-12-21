@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=4 uid="uid://ynm6j47afaro"]
+
+[ext_resource type="Shader" uid="uid://cvb5siscb08hl" path="res://game/characters/witch/hands/materials/SHD_LegacyHand_Materials_Hand.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://b1qer65qy5cq1" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Hands.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b28f5mljckh3i" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_HandsRelief.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cmrc3lx8b4wk8" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_Channel.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://i700o45544x4" path="res://game/characters/witch/hands/art/bare/TEX_LegacyHand_Bare_ChannelRelief.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://qu0gj8vxspta" path="res://game/characters/witch/hands/art/TEX_LegacyHand_Art_Hellfire.png" id="6"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/fire = ExtResource("6")
+shader_parameter/illustration = ExtResource("2")
+shader_parameter/relief = ExtResource("3")
+shader_parameter/cupped = ExtResource("4")
+shader_parameter/cupped_relief = ExtResource("5")
+shader_parameter/points = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/radiance = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/clock = 0.0
+shader_parameter/radius = 94.0
+shader_parameter/pixel_scale = 1.0
+shader_parameter/sleeve_extra = 0.0
+shader_parameter/classic = false
+shader_parameter/right_hand = false
+shader_parameter/pose = 0
+shader_parameter/heat = 0.0
+shader_parameter/tint = Vector3(0.042, 1, 0.48)

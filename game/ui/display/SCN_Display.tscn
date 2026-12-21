@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/display/display.gd" id="1"]
+[ext_resource type="Material" path="res://game/ui/display/MAT_Retro.tres" id="2"]
+[ext_resource type="Material" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Masonry.tres" id="mat0"]
+[ext_resource type="Material" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Iron.tres" id="mat1"]
+[ext_resource type="Material" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Paving.tres" id="mat2"]
+[ext_resource type="Material" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Carved.tres" id="mat3"]
+[ext_resource type="Material" path="res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Ossuary.tres" id="mat4"]
+[ext_resource type="Material" path="res://game/characters/enemies/cantor/MAT_Cantor_Painting.tres" id="mat5"]
+[ext_resource type="Material" path="res://game/characters/enemies/warden/MAT_Warden_Painting.tres" id="mat6"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Banner.tres" id="mat7"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Bone.tres" id="mat8"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Chains.tres" id="mat9"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Clay.tres" id="mat10"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Storage.tres" id="mat11"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Runner.tres" id="mat12"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/MAT_Prop_Effigy.tres" id="mat13"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Oak.tres" id="mat14"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/paint/MAT_Paint_Prop_Wax.tres" id="mat15"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/MAT_Prop_Gate.tres" id="mat16"]
+[ext_resource type="Material" path="res://game/environments/catacombs/props/materials/MAT_Prop_Fire.tres" id="mat17"]
+
+[node name="Display" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1")
+targets = Array[Material]([ExtResource("mat0"), ExtResource("mat1"), ExtResource("mat2"), ExtResource("mat3"), ExtResource("mat4"), ExtResource("mat5"), ExtResource("mat6"), ExtResource("mat7"), ExtResource("mat8"), ExtResource("mat9"), ExtResource("mat10"), ExtResource("mat11"), ExtResource("mat12"), ExtResource("mat13"), ExtResource("mat14"), ExtResource("mat15"), ExtResource("mat16"), ExtResource("mat17")])
+
+[node name="Finish" type="ColorRect" parent="."]
+material = ExtResource("2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

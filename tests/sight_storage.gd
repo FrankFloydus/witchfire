@@ -1,6 +1,6 @@
 extends SceneTree
 ## Two instances share a disposable disk file. Neither touches the live profile.
-const Collection = preload("res://ui/sights/collection.gd")
+const Collection = preload("res://game/ui/sights/sight_collection.gd")
 var failures := 0
 
 func _initialize() -> void:
@@ -29,7 +29,7 @@ func _run() -> void:
 	var first := _instance("E2")
 	first.save_carried()
 	var second := _instance("B2")
-	var enemy := preload("res://enemies/warden/warden.tscn").instantiate()
+	var enemy := preload("res://game/characters/enemies/warden/SCN_Warden.tscn").instantiate()
 	root.add_child(enemy)
 	first.rewards.kill(enemy)
 	first.rewards.hit(enemy, &"void")

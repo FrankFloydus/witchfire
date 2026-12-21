@@ -5,7 +5,7 @@
 export_credentials.cfg
 *.tmp
 *.tmp.*
-/game/tuning.json.bak
+/data/tuning/TUN_Game.json.bak
 *.log
 *.pck
 *.translation

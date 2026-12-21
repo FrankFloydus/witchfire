@@ -1,6 +1,6 @@
 # Hand fitting lab
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
 ## Review the Bare paintings
 
@@ -8,7 +8,7 @@ Open [Hand Atelier](../../tools/hand_axes/README.md) and compare the two hands i
 
 Start with Domani to judge roll. Press **G** to toggle jewelry, **R** to compare robes and **5** for sleeve placement. Check the fit in motion on both wrists in Game and step through the relevant Flipbook clips. Each [Undertow track](../hand_library/README.md#undertow-revision) reuses the same Turn Palm fits during Hold and on return. Inspect the middle finger, band contact, moving hem and cuff alignment. The current paintings and fits await review.
 
-Export the JSON before changing browser origins or baking the [playable Atelier](../../player/atelier/README.md#editing). The [migration](../../tools/hand_axes/reviews.js) keeps compatible notes and equipment edits and clears earlier votes on replaced paintings and motion. [Finger traces](../../tools/hand_axes/pose-source.js) move from the previous axes to the new ones. Fit offsets `dx` and `dy` retain their native pixel values. Recheck adjusted designs on the new hand before baking. The Godot lab sockets below remain separate.
+Export the JSON before changing browser origins or baking the [playable Atelier](../../docs/hand-atelier.md#editing). The [migration](../../tools/hand_axes/reviews.js) keeps compatible notes and equipment edits and clears earlier votes on replaced paintings and motion. [Finger traces](../../tools/hand_axes/pose-source.js) move from the previous axes to the new ones. Fit offsets `dx` and `dy` retain their native pixel values. Recheck adjusted designs on the new hand before baking. The Godot lab sockets below remain separate.
 
 ## Godot trials with fixed violet sleeves
 
@@ -55,9 +55,9 @@ For active encounters use [Painted casts](../painted_casts/README.md). K switche
 
 Open `ring_trial.tscn` with F6. Use **Equip emerald** or **I** to put on or remove the left middle finger ring. Cast with the right mouse button and hold both buttons to see it during the shared charge. Enemies stay idle by default for inspection. Disable **Practice** on the root of `fitting.tscn` to restore encounters.
 
-The trial inherits `res://game/main.tscn`. Its local hand materials use `hand.gdshader` and `middle.gdshaderinc` to switch just the jewellery regions before normal lighting and retro grading. Rest, clasp and push reveal the artist's original emerald and band at the exact painted UVs. In the cupped pose the original drawing places a gem on the nearer index finger. The trial keeps that finger clear and shows a partial band behind it, on the middle finger. Both cuffs stay on. The illustration has no inventory or pickup dependency.
+The trial inherits `res://game/environments/catacombs/LVL_Main.tscn`. Its local hand materials use `hand.gdshader` and `middle.gdshaderinc` to switch just the jewellery regions before normal lighting and retro grading. Rest, clasp and push reveal the artist's original emerald and band at the exact painted UVs. In the cupped pose the original drawing places a gem on the nearer index finger. The trial keeps that finger clear and shows a partial band behind it, on the middle finger. Both cuffs stay on. The illustration has no inventory or pickup dependency.
 
-The separate shader in this folder follows the base hand shader. Keep the two in sync if the main project changes its pose numbers or light calculations. The source hands remain in `res://player/hands/art/`. To add a ring of a different shape, assign its drawing to a calibrated finger slot and test occlusion in each pose. Breathing, walking and the in-between wrist transforms already move the ornament with the hand.
+The separate shader in this folder follows the base hand shader. Keep the two in sync if the main project changes its pose numbers or light calculations. The source hands remain in `res://game/characters/witch/hands/art/`. To add a ring of a different shape, assign its drawing to a calibrated finger slot and test occlusion in each pose. Breathing, walking and the in-between wrist transforms already move the ornament with the hand.
 
 ## Captures
 

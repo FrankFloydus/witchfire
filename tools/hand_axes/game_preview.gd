@@ -1,7 +1,7 @@
 extends SceneTree
 ## Sample the playable Atelier at 60 Hz. The browser applies the player's
 ## shared hand settings to these unprojected 1280 × 720 wrist matrices.
-const Motion := preload("res://player/atelier/motion.gd")
+const Motion := preload("res://game/characters/witch/atelier/wrist_motion.gd")
 const OUT := "res://proof/hand_axes/game-preview.json"
 const SIDES := ["left", "right"]
 const FPS := 60.0
@@ -71,6 +71,16 @@ func _times(clip: Motion.Clip, speed: float) -> Array[float]:
 	times.append(clip.duration / speed)
 	return times
 
+# Play exposes only a shortlist. Resolve the other studies by their stable IDs.
+func _study(kind: String) -> Resource:
+	const FOLDER := "res://data/abilities"
+	for file in DirAccess.get_files_at(FOLDER):
+		if file.begins_with("AB_") and file.ends_with(".tres"):
+			var ability := load(FOLDER.path_join(file))
+			if ability and ability.id == kind:
+				return ability
+	return null
+
 func _sample(source: Dictionary) -> Dictionary:
 	var playback := Motion.new()
 	playback.marked.connect(_marked)
@@ -84,10 +94,10 @@ func _sample(source: Dictionary) -> Dictionary:
 	if not passive:
 		# A gesture study can outlive its entry in Play's equipment menu.
 		if not playback.catalog.get_spell(kind):
-			var path := "res://spells/casting/" + kind + ".tres"
-			if not ResourceLoader.exists(path):
+			var study := _study(kind)
+			if not study:
 				return {}
-			playback.catalog.entries[kind] = load(path)
+			playback.catalog.entries[kind] = study
 		for side in sides:
 			playback.press(side, kind)
 			var take := playback.current(side)

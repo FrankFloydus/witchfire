@@ -1,10 +1,10 @@
-"""Build the three original flame layers. Reimport roar.wav with loop mode Forward."""
+"""Build the three original flame layers. Reimport SFX_Sustained_Roar.wav with loop mode Forward."""
 from pathlib import Path
 import numpy as np
 from scipy.io.wavfile import write
 from scipy.signal import butter, sosfilt
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[4] / "game/abilities/sustained/sound"
 RATE = 32000
 rng = np.random.default_rng(42)
 
@@ -16,7 +16,7 @@ def band(samples, lo, hi):
 
 def save(name, y):
     y = np.tanh(y) * .87
-    write(ROOT / (name + ".wav"), RATE, np.round(32767 * y).astype("<i2"))
+    write(ROOT / f"SFX_Sustained_{name.title()}.wav", RATE, np.round(32767 * y).astype("<i2"))
 
 
 def burn(t):

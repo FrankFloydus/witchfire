@@ -4,7 +4,7 @@
 
 ## Play today
 
-[The Hollow Choir](../../README.md) is a real-time first-person dark fantasy game in Godot 4.8. Witchfire remains a working title and the name of the green force. The player explores stone catacombs, encounters a Warden and a Cantor and can reach the Emerald Gate without clearing the floor. Try the authored entrance first. Variation comes from [layout generation](../../world/layout/plan.gd). A shuffled room still needs sightlines, room to dodge and a recognizable way through.
+[The Hollow Choir](../../README.md) is a real-time first-person dark fantasy game in Godot 4.8. Witchfire remains a working title and the name of the green force. The player explores stone catacombs, encounters a Warden and a Cantor and can reach the Emerald Gate without clearing the floor. Try the authored entrance first. Variation comes from [layout generation](../../framework/world/dungeon_plan.gd). A shuffled room still needs sightlines, room to dodge and a recognizable way through.
 
 - **Two hands give the player choices.** Keeping a stream on one target while tapping the opposite wrist should be legible. Two matching gestures are valid. A joint cast is a visible commitment by both hands.
 - **The room participates.** A passing bolt lights masonry. A hit leaves debris and a cooling surface. A lifted enemy loses its footing while the shadow stays below. Choose the smallest consequence that makes the action believable.

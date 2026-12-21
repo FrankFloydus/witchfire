@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://player/hands/right_hand.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://game/characters/witch/hands/SCN_LegacyHand_RightHand.tscn" id="base"]
 [ext_resource type="AnimationLibrary" path="res://lab/fingers/undertow/hand/wrist.tres" id="gesture"]
-[ext_resource type="AnimationLibrary" path="res://player/hands/animation/right.tres" id="normal"]
+[ext_resource type="AnimationLibrary" path="res://game/characters/witch/hands/animation/ANL_LegacyHand_Animation_Right.tres" id="normal"]
 [ext_resource type="PackedScene" path="res://lab/fingers/undertow/hand/cels.tscn" id="art"]
 
 [node name="Undertow" instance=ExtResource("base")]

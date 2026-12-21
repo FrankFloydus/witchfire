@@ -31,13 +31,18 @@ func check(ok: bool, label: String) -> void:
 func validate_assets() -> void:
 	for name in [&"surge", &"splinters"]:
 		var sheet := Image.new()
-		var path := "res://effects/textures/%s.png" % name
+		var path := "res://game/abilities/shared/textures/TEX_Spell_Surge.png" if name == &"surge" else "res://game/abilities/shared/textures/TEX_Spell_Splinters.png"
 		check(sheet.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) == OK, "Reading " + path)
 		var rows := 3 if name == &"surge" else 2
 		check(sheet.get_width() * rows == 4 * sheet.get_height(), "%s atlas layout" % name)
 		check(sheet.detect_alpha() == Image.ALPHA_BLEND, "%s coverage" % name)
 	for kind in KINDS:
-		var spec = load("res://spells/%s.tres" % kind)
+		var profiles: Array = game.get_node("Stage/Spells").spells
+		var matches := profiles.filter(func(p): return p and p.id == kind)
+		check(matches.size() == 1, "%s unique profile in Play" % kind)
+		if matches.size() != 1:
+			continue
+		var spec = matches[0]
 		var bolt = spec.projectile.instantiate()
 		var first = spec.impact.instantiate()
 		var second = spec.impact.instantiate()
@@ -187,9 +192,9 @@ func run() -> void:
 		quit(1)
 		return
 	rendered = DisplayServer.get_name() != "headless"
-	validate_assets()
 	physics_frame.connect(_keep_playing)
-	game = load("res://game/main.tscn").instantiate()
+	game = load("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
+	validate_assets()
 	root.add_child(game)
 	current_scene = game
 	if not game.atelier.enabled:

@@ -97,7 +97,7 @@ func _run() -> void:
 			return
 		set_meta(&"witchfire_tuning_test_file", path)
 	if path.is_empty():
-		set_meta(preload("res://game/tuning_store.gd").CACHE, {"version": 1, "sights": {"size": 999}})
+		set_meta(preload("res://framework/core/tuning_store.gd").CACHE, {"version": 1, "sights": {"size": 999}})
 	if path.is_empty() or saving:
 		await _exercise()
 	if not saving:

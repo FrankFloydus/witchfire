@@ -19,7 +19,7 @@ func _ticks(count: int) -> void:
 		await physics_frame
 
 func _run() -> void:
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _ticks(10)

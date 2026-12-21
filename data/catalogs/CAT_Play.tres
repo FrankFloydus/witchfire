@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://yg1vroasioct"]
+
+[ext_resource type="Resource" uid="uid://dy2aynmoptq0i" path="res://data/abilities/AB_QuickFist.tres" id="5_3er6a"]
+[ext_resource type="Resource" uid="uid://dab48cja50lp3" path="res://data/abilities/AB_QuickCast.tres" id="cast"]
+[ext_resource type="Script" uid="uid://dfe4vmmq10u2s" path="res://framework/abilities/casting/ability_definition.gd" id="definition"]
+[ext_resource type="Script" uid="uid://dj40qmfkxjdbe" path="res://framework/abilities/casting/ability_loadout.gd" id="loadout"]
+[ext_resource type="Resource" uid="uid://btim0mjum747e" path="res://data/abilities/AB_Rimebind.tres" id="rime"]
+
+[resource]
+script = ExtResource("loadout")
+spells = Array[ExtResource("definition")]([ExtResource("cast"), ExtResource("rime"), ExtResource("5_3er6a")])

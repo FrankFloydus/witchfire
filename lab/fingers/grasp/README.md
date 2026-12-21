@@ -1,6 +1,6 @@
 # Grasp
 
-> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/environments/catacombs/LVL_Main.tscn) with F5. The instructions below document the old study.
 
 Run [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/grasp/play.tscn) with **F6** in Godot 4.8. The mouse buttons stay attached to the wrists. Press **X** or click **Swap spells** to exchange Grasp and [Sustained Witchfire](../sustained/README.md). The main game retains the combined spell.
 
@@ -37,6 +37,6 @@ Sustained uses a separate Push painting and finger mesh per side. Place the jet 
 | 0.855 s | Crush | The fist shuts. Damage, recoil, sound and the implosion share the hit. |
 | 1.010 s | Recover | Fingers begin to reopen. Return to rest at 1.28 s. |
 
-Catch and Crush drive gameplay. When retiming them, also move their matching drawing and power keys. The other markers are editing landmarks. [Grasp](grasp.tscn) exposes playback speed, return speed, tension and both audio nodes. [Captive](binding/captive.tscn) owns the provisional 10 m reach, 0.60 m lift and 4 damage. The grip breaks on cover, excessive range or turning away. The contact shadow stays on the floor. An early release drops the target without damage. [Veil](veil/veil.tscn) owns the ribbons and the 185 ms collapse.
+Catch and Crush drive gameplay. When retiming them, also move their matching drawing and power keys. The other markers are editing landmarks. [Grasp](grasp.tscn) exposes playback speed, return speed, tension and both audio nodes. [Captive](../../../game/abilities/grasp/binding/VFX_Grasp_Captive.tscn) owns the provisional 10 m reach, 0.60 m lift and 4 damage. The grip breaks on cover, excessive range or turning away. The contact shadow stays on the floor. An early release drops the target without damage. [Veil](../../../game/abilities/grasp/veil/VFX_Grasp_Veil.tscn) owns the ribbons and the 185 ms collapse.
 
 See the [art brief](hand/brief.md), [sound source](sound/bake.py) and [verification guide](../../../docs/verification.md). The WAVs are ready to use. Rebuilding the sounds offline requires NumPy and SciPy.

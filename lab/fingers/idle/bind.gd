@@ -1,8 +1,8 @@
 extends SceneTree
 ## Authoring utility. Rebuilds the editable Polygon2D only on explicit run.
 ## The two UV axes map native Rest paint to the 800 x 840 wrist rectangle.
-const RIGHT := preload("res://player/hands/materials/right.tres")
-const LEFT := preload("res://player/hands/materials/left.tres")
+const RIGHT := preload("res://game/characters/witch/hands/materials/MAT_LegacyHand_Materials_Right.tres")
+const LEFT := preload("res://game/characters/witch/hands/materials/MAT_LegacyHand_Materials_Left.tres")
 const JOINTS := ["Palm", "Palm/Middle", "Palm/Middle/Tip", "Palm/Index", "Palm/Index/Tip", "Palm/Thumb"]
 const COLUMNS := [0,310,320,327,334,341,348,356,365,373,379,385,391,398,405,411,417,424,435,451,474,490,512]
 

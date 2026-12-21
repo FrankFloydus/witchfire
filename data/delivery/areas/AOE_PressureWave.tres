@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/delivery/areas/pressure_wave.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/abilities/pressure_wave/VFX_PressureWave_Front.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://game/abilities/combined/VFX_Combined_Impact.tscn" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"pressure_wave"
+projectile = ExtResource("2")
+impact = ExtResource("3")
+speed = 29.0
+reach = 18.0
+damage = 2
+full_damage = 5

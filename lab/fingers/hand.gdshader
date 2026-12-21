@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded, blend_premul_alpha;
 
-#include "res://player/hands/materials/fire.gdshaderinc"
+#include "res://game/characters/witch/hands/materials/SHD_LegacyHand_Materials_Fire.gdshaderinc"
 
 uniform sampler2D illustration : filter_linear_mipmap, repeat_disable;
 uniform sampler2D relief : filter_linear_mipmap, repeat_disable;

@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://game/abilities/shared/frozen/shatter/frozen_shatter.gd" id="1"]
 [ext_resource type="Shader" path="res://game/abilities/shared/frozen/shatter/SHD_Frozen_Plates.gdshader" id="2"]
 [ext_resource type="AudioStream" path="res://game/abilities/shared/frozen/audio/SFX_Frozen_Death.wav" id="3"]
-[ext_resource type="Shader" path="res://effects/shaders/splinter.gdshader" id="4"]
-[ext_resource type="Texture2D" path="res://effects/textures/splinters.png" id="5"]
+[ext_resource type="Shader" path="res://game/abilities/shared/shaders/SHD_Spell_Splinter.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/textures/TEX_Spell_Splinters.png" id="5"]
 
 [sub_resource type="ShaderMaterial" id="Ice"]
 resource_local_to_scene = true

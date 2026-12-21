@@ -64,7 +64,7 @@ func _initialize() -> void:
 		preload("res://game/abilities/rimebind/projectile/VFX_Rimebind_Projectile_R.tscn"),
 		preload("res://game/abilities/rimebind/impact/VFX_Rimebind_Impact_R.tscn"))
 	_library(preload("res://tests/full_casts.tres"))
-	_level(preload("res://game/main.tscn"), false)
-	_level(preload("res://world/rooms/practice_hall.tscn"), true)
+	_level(preload("res://game/environments/catacombs/LVL_Main.tscn"), false)
+	_level(preload("res://game/environments/training_ground/LVL_PracticeHall.tscn"), true)
 	print("Rimebind migration errors ", errors)
 	quit(1 if errors else 0)

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Inspect the saved sockets on the live 2D rig. All equipment stays in memory.
-const HANDS := preload("res://player/hands/hands.tscn")
+const HANDS := preload("res://game/characters/witch/hands/SCN_LegacyHand_Hands.tscn")
 const WEAR := preload("res://lab/ring/hand.gdshader")
 const DIAL := preload("res://lab/ring/bench/plate.gd")
 const GUIDES := [
@@ -16,7 +16,7 @@ const FOCUS := [Vector2(295,153), Vector2(296,166), Vector2(298,193), Vector2(23
 var hands
 var kits := [preload("res://lab/ring/slots/left.tres").duplicate(),
 		preload("res://lab/ring/slots/right.tres").duplicate()]
-var post: ShaderMaterial = preload("res://presentation/retro.tres").duplicate()
+var post: ShaderMaterial = preload("res://game/ui/display/MAT_Retro.tres").duplicate()
 var caption := Label.new()
 var errors := 0
 var candidate := false

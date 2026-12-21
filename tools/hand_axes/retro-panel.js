@@ -100,7 +100,7 @@ function setupRetroPanel(retro, changed) {
       if(data?.version!==1||!Object.keys(retroConfig.ranges).some(key=>Number.isFinite(data.video?.[key])))throw Error();
       retroConfig.game=retroValues(data.video);
       apply(retroConfig.game);
-    }catch{flash('Choose a game tuning.json with video settings')}
+    }catch{flash('Choose TUN_Game.json with video settings')}
   };
   game.onclick=async ()=>{
     if(game.disabled)return;

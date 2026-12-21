@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b3fpvakvs2c0x"]
+
+[ext_resource type="Shader" uid="uid://cayaib3qus5re" path="res://game/abilities/shared/shaders/SHD_Spell_Impact.gdshader" id="program"]
+[ext_resource type="Texture2D" uid="uid://deu2514tpgqbx" path="res://game/abilities/shared/textures/TEX_Spell_Surge.png" id="surge"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 4
+shader = ExtResource("program")
+shader_parameter/surge = ExtResource("surge")
+shader_parameter/primary = Vector3(0.035, 1, 0.555)
+shader_parameter/secondary = Vector3(0.52, 0.105, 1)
+shader_parameter/cell = 0.0
+shader_parameter/fade = 1.0
+shader_parameter/curl = 0.075
+shader_parameter/rim_plane = Vector4(0, 0, 0, 0)
+shader_parameter/brush = Vector2(0, 1)

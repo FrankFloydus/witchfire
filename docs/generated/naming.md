@@ -21,7 +21,7 @@ Generated from [the rules](../../tools/standards/naming.json) by `python -B tool
 | `SFX_` | Sound effect | wav, ogg, mp3 | `game/<owner>` |
 | `SHD_` | Shader or include | gdshader, gdshaderinc | `game/<owner>` |
 | `SPR_` | Sprite frames | tres, res | `game/<owner>` |
-| `TEX_` | Texture or icon | png, webp, jpg, jpeg, svg, tga, exr, hdr, dds, bmp, ktx | `game/<owner>` |
+| `TEX_` | Texture, gradient or icon | png, webp, jpg, jpeg, svg, tga, exr, hdr, dds, bmp, ktx, tres | `game/<owner>` |
 | `UI_` | Interface scene or theme | tscn, scn, tres | `game/ui/<owner>` |
 | `VFX_` | Visual effect scene | tscn, scn | `game/<owner>` |
 | `VO_` | Voice | wav, ogg, mp3 | `game/<owner>` |

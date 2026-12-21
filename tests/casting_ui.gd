@@ -43,7 +43,7 @@ func _capture(label: String) -> void:
 	_check(root.get_texture().get_image().save_png(output) == OK, "Could not render " + output)
 
 func _run() -> void:
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	panel = game.controls.get_node("Casting")

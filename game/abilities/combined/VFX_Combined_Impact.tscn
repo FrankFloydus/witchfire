@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/abilities/shared/spell_impact.gd" id="stance"]
+[ext_resource type="ParticleProcessMaterial" path="res://game/abilities/shared/MAT_Spell_SprayProcess.tres" id="spray"]
+[ext_resource type="Mesh" path="res://game/abilities/combined/MSH_Combined_ImpactMesh.tres" id="bloom"]
+[ext_resource type="ShaderMaterial" path="res://game/abilities/combined/MAT_Combined_ImpactDraw.tres" id="ink"]
+[ext_resource type="ParticleProcessMaterial" path="res://game/abilities/combined/MAT_Combined_SparkProcess.tres" id="motion"]
+[ext_resource type="Shader" path="res://game/abilities/shared/shaders/SHD_Spell_Afterfire.gdshader" id="decal"]
+[ext_resource type="Shader" path="res://game/abilities/shared/shaders/SHD_Spell_Splinter.gdshader" id="shard"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/textures/TEX_Spell_Surge.png" id="surge"]
+[ext_resource type="Texture2D" path="res://game/abilities/shared/textures/TEX_Spell_Splinters.png" id="chips"]
+
+[sub_resource type="ShaderMaterial" id="Surface"]
+resource_local_to_scene = true
+shader = ExtResource("decal")
+render_priority = 2
+shader_parameter/surge = ExtResource("surge")
+shader_parameter/primary = Vector3(0.035, 1, 0.555)
+shader_parameter/secondary = Vector3(0.52, 0.105, 1)
+shader_parameter/age = 0.0
+
+[sub_resource type="ShaderMaterial" id="Fragments"]
+shader = ExtResource("shard")
+render_priority = 5
+shader_parameter/chips = ExtResource("chips")
+shader_parameter/primary = Vector3(0.035, 1, 0.555)
+shader_parameter/secondary = Vector3(0.52, 0.105, 1)
+
+[sub_resource type="QuadMesh" id="Shard"]
+material = SubResource("Fragments")
+size = Vector2(0.173, 0.1938)
+
+[sub_resource type="Animation" id="Animation_impact"]
+resource_name = "impact"
+length = 0.65
+step = 0.005
+tracks/0/type = "value"
+tracks/0/path = NodePath("Bloom:material_override:shader_parameter/cell")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.016, 0.034, 0.057, 0.086, 0.119, 0.162, 0.213, 0.269, 0.329, 0.396, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.000, 1.000, 2.000, 3.000, 4.000, 5.000, 6.000, 7.000, 8.000, 9.000, 10.000, 11.000]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Bloom:material_override:shader_parameter/fade")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.055, 0.132, 0.218, 0.348, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.000, 1.000, 0.910, 0.610, 0.270, 0.000]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Radiance:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.016, 0.056, 0.104, 0.166, 0.313, 0.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.358, 4.023, 3.382, 1.460, 0.685, 0.129, 0.000]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Radiance:omni_range")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.035, 0.126, 0.31, 0.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.791, 4.689, 3.706, 1.718, 0.768]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Afterfire:material_override:shader_parameter/age")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.565),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.000, 1.000]
+}
+
+tracks/5/type = "method"
+tracks/5/path = NodePath("Spray")
+tracks/5/interp = 0
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.002),
+"transitions": PackedFloat32Array(1),
+"values": [{"method": &"restart", "args": [false]}]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {&"impact": SubResource("Animation_impact")}
+
+[node name="CombinedImpact" type="Node3D"]
+script = ExtResource("stance")
+
+[node name="Afterfire" type="MeshInstance3D" parent="."]
+mesh = ExtResource("bloom")
+material_override = SubResource("Surface")
+extra_cull_margin = 0.8
+scale = Vector3(1.72, 1.72, 1.72)
+cast_shadow = 0
+
+[node name="Bloom" type="MeshInstance3D" parent="."]
+mesh = ExtResource("bloom")
+material_override = ExtResource("ink")
+scale = Vector3(2.06, 2.06, 2.06)
+cast_shadow = 0
+extra_cull_margin = 1.25
+
+[node name="Sparks" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 36
+lifetime = 0.57
+fixed_fps = 60
+interpolate = true
+visibility_aabb = AABB(-4,-5,-4,8,10,8)
+local_coords = false
+process_material = ExtResource("motion")
+draw_pass_1 = SubResource("Shard")
+one_shot = true
+explosiveness = 0.91
+position = Vector3(0, 0, 0.063)
+
+[node name="Spray" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 41
+lifetime = 0.265
+fixed_fps = 60
+interpolate = true
+visibility_aabb = AABB(-4,-4,-4,8,8,8)
+local_coords = false
+process_material = ExtResource("spray")
+draw_pass_1 = SubResource("Shard")
+one_shot = true
+explosiveness = 0.91
+emitting = false
+position = Vector3(0, 0, 0.055)
+
+[node name="Radiance" type="OmniLight3D" parent="." groups=["choir_dynamic"]]
+position = Vector3(0.0, 0.0, 0.16)
+light_color = Color(0.48, 0.62, 1, 1)
+light_energy = 2.358
+omni_range = 2.65
+omni_attenuation = 1.38
+shadow_enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("Library")
+autoplay = &"impact"

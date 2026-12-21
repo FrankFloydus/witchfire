@@ -31,7 +31,7 @@ func audit(folder: String) -> void:
 			continue
 		var instance := src.instantiate()
 		scenes += 1
-		if folder.ends_with("/architecture"):
+		if folder == "res://game/environments/catacombs/architecture":
 			modules += 1
 			var base := src.get_state().get_node_instance(0)
 			check(base != null and base.resource_path.ends_with(".gltf"), "Missing inherited glTF " + file)
@@ -40,11 +40,11 @@ func audit(folder: String) -> void:
 			for i in mesh.mesh.get_surface_count():
 				var mat := mesh.mesh.surface_get_material(i) as StandardMaterial3D
 				var paint := mesh.get_active_material(i) as ShaderMaterial
-				check(paint != null and paint.resource_path.begins_with("res://world/architecture/materials/paint/"), "Lost paint material " + file)
+				check(paint != null and paint.resource_path.begins_with("res://game/environments/catacombs/architecture/materials/paint/"), "Lost paint material " + file)
 				for key in [&"atlas",&"detail",&"orm_map"]:
 					var tex: Texture2D = paint.get_shader_parameter(key)
 					check(tex.resource_path.ends_with(".png"), "Missing shader map " + key)
-				check(mat.resource_path.begins_with("res://world/architecture/materials/"), "Internal material " + file)
+				check(mat.resource_path.begins_with("res://game/environments/catacombs/architecture/materials/"), "Internal material " + file)
 				for tex in [mat.albedo_texture, mat.normal_texture, mat.roughness_texture, mat.metallic_texture, mat.ao_texture]:
 					check(tex.resource_path.ends_with(".png"), "Internal map " + path)
 		instance.free()
@@ -91,7 +91,7 @@ func walkable(dungeon: Node3D, player: CharacterBody3D) -> bool:
 	return false
 
 func make_game() -> void:
-	game = load("res://game/main.tscn").instantiate()
+	game = load("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await frames(5)
@@ -100,9 +100,9 @@ func run() -> void:
 	audit("res://")
 	print("Scene audit ", scenes, " scenes, ", modules, " glTF inheritances")
 	check(modules == 10, "Modules")
-	var blueprint := load("res://world/dungeon.tscn") as PackedScene
+	var blueprint := load("res://game/environments/catacombs/SCN_Dungeon.tscn") as PackedScene
 	var shapes := {}
-	var capsule := load("res://player/witch.tscn").instantiate() as CharacterBody3D
+	var capsule := load("res://game/characters/witch/SCN_Witch.tscn").instantiate() as CharacterBody3D
 	for i in 16:
 		var level := blueprint.instantiate()
 		level.layout_seed = i
@@ -124,12 +124,12 @@ func run() -> void:
 	var buttons: Array = hud.find_children("*", "Button", true, false)
 	check(buttons.size() >= 12, "HUD buttons")
 	for btn in buttons:
-		check(btn.scene_file_path == "res://ui/button.tscn", "Duplicated button " + btn.name)
+		check(btn.scene_file_path == "res://game/ui/hud/UI_Button.tscn", "Duplicated button " + btn.name)
 	for slider in hud.find_children("*", "HSlider", true, false):
-		check(slider.scene_file_path == "res://ui/slider.tscn", "Duplicated slider")
-	var mat: ShaderMaterial = load("res://enemies/cantor/painting.tres")
-	var stone: ShaderMaterial = load("res://world/architecture/materials/paint/masonry.tres")
-	# Independent of the default preset the artist has saved in main.tscn.
+		check(slider.scene_file_path == "res://game/ui/hud/UI_Slider.tscn", "Duplicated slider")
+	var mat: ShaderMaterial = load("res://game/characters/enemies/cantor/MAT_Cantor_Painting.tres")
+	var stone: ShaderMaterial = load("res://game/environments/catacombs/architecture/materials/paint/MAT_Paint_Architecture_Masonry.tres")
+	# Independent of the default preset the artist has saved in LVL_Main.tscn.
 	if game.display.retro: game.request("retro")
 	if game.display.low: game.request("textures")
 	if game.display.nearest: game.request("nearest")

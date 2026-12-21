@@ -1,8 +1,8 @@
 extends SceneTree
 ## Exercise the same Rimebind resource on two wrists and across several contacts.
-const Damage := preload("res://spells/combat/damage_effect.gd")
-const Apply := preload("res://spells/combat/apply_status_effect.gd")
-const Hit := preload("res://spells/combat/hit_context.gd")
+const Damage := preload("res://framework/combat/effects/damage_effect.gd")
+const Apply := preload("res://framework/combat/effects/apply_status_effect.gd")
+const Hit := preload("res://framework/combat/hits/hit_context.gd")
 const Freeze := preload("res://data/combat/effects/EFF_ApplyFrozen.tres")
 const Frozen := preload("res://data/combat/statuses/STS_Frozen.tres")
 const Rime := preload("res://data/abilities/AB_Rimebind.tres")
@@ -60,7 +60,7 @@ func _capture(cast) -> void:
 
 func _run() -> void:
 	_authoring()
-	var game = preload("res://world/rooms/practice_hall.tscn").instantiate()
+	var game = preload("res://game/environments/training_ground/LVL_PracticeHall.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _ticks(14)

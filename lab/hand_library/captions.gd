@@ -38,7 +38,7 @@ func _initialize() -> void:
 	if "--test-no-mouse-capture" not in OS.get_cmdline_user_args():
 		quit(2)
 		return
-	face.load_dynamic_font("res://ui/fonts/Cinzel-SemiBold.ttf")
+	face.load_dynamic_font("res://game/ui/fonts/FNT_CinzelSemiBold.ttf")
 	face.render_range(0,size,32,126)
 	var sheet := _open("overview")
 	for i in DATA.CELLS.size():

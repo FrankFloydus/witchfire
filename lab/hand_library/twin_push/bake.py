@@ -5,7 +5,8 @@ from math import cos, sin, tau
 from pathlib import Path
 
 
-OUT = Path(__file__).resolve().parents[3] / "spells/casting/twin_push"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "game/abilities/shared/twin_push"
 JOINTS = ("Index", "Index/Tip", "Middle", "Middle/Tip", "Thumb", "Ring", "Little")
 REST = (0, 0, 0, 0, 0)
 GRIP = (.035, .044, .042, .031, -.044)
@@ -39,6 +40,17 @@ def held(right, ms):
             -.524 + .020 * right + .006 * breath, "grasp_curl", bones)
 
 
+def track(name):
+    suffix = "".join(word.capitalize() for word in name.split("_"))
+    return OUT / f"BAKE_TwinPush_{suffix}.json"
+
+
+def save(name, frames):
+    OUT.mkdir(exist_ok=True, parents=True)
+    lines = [json.dumps(f, separators=(",", ":")) for f in frames]
+    track(name).write_text("[\n" + ",\n".join(lines) + "\n]\n", encoding="utf-8", newline="\n")
+
+
 def bake(name, end, rows):
     frames = []
     for i, (ms, marker, left, right) in enumerate(rows):
@@ -46,12 +58,10 @@ def bake(name, end, rows):
         assert ms < stop
         frames.append(dict(time=ms / 1000, duration=(stop - ms) / 1000, marker=marker,
                            hands=[wrist(False, *left), wrist(True, *right)]))
-    lines = [json.dumps(f, separators=(",", ":")) for f in frames]
-    (OUT / (name + ".json")).write_text("[\n" + ",\n".join(lines) + "\n]\n", encoding="utf-8")
+    save(name, frames)
 
 
 def main():
-    OUT.mkdir(exist_ok=True, parents=True)
     idle_l = (153, 660, .862, .011, "rest", REST, 1)
     idle_r = (156, 663, .862, -.011, "rest", REST, 1)
     flex = (.046, .075, .058, .078, -.088)

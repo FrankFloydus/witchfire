@@ -1,8 +1,8 @@
 extends SceneTree
 ## Click real controls on the main Play dungeon. No mouse capture, profile or clipboard.
 const CATALOG := ["A1", "A2", "A3", "A4", "B2", "C2", "C4", "D2", "E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4"]
-const PixelArt = preload("res://ui/sights/pixel_art.gd")
-const Marks = preload("res://ui/sights/marks.gd")
+const PixelArt = preload("res://game/ui/sights/pixel_art.gd")
+const Marks = preload("res://game/ui/sights/sight_marks.gd")
 var failures := 0
 var game
 
@@ -32,7 +32,7 @@ func _click(control: Control) -> void:
 		root.push_input(event, true)
 
 func _open() -> void:
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
@@ -107,7 +107,7 @@ func _run() -> void:
 		return
 	_check_sprites()
 	# Simulate a pre-selection profile that has a retired mark equipped.
-	set_meta(preload("res://game/tuning_store.gd").CACHE, {"version": 1, "sights": {"id": "D4"}})
+	set_meta(preload("res://framework/core/tuning_store.gd").CACHE, {"version": 1, "sights": {"id": "D4"}})
 	await _open()
 	var sights = game.sights.picker
 	_check(game.tuning.section("sights").get("id") == "C2", "Stale profile selection")
@@ -264,8 +264,8 @@ func _run() -> void:
 	for i in 6:
 		await process_frame
 	# A portable profile may have a valid choice before this PC has any progression.
-	remove_meta(preload("res://ui/sights/collection.gd").CACHE)
-	set_meta(preload("res://game/tuning_store.gd").CACHE, {"version": 1, "sights": {"id": "E2"}})
+	remove_meta(preload("res://game/ui/sights/sight_collection.gd").CACHE)
+	set_meta(preload("res://framework/core/tuning_store.gd").CACHE, {"version": 1, "sights": {"id": "E2"}})
 	await _open()
 	_check(game.sights.picker.selected_id == "E2" and game.sights.collection.rewards.is_open("E2"), "Missing saved Thornbind")
 	if DisplayServer.get_name() != "headless":

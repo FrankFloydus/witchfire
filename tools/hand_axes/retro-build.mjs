@@ -6,9 +6,11 @@ import { gameVideo } from './game-video.mjs';
 
 export function retroBundle(root,out){
   const read=file=>fs.readFileSync(path.join(root,file),'utf8').replaceAll('\r\n','\n');
-  const shader=read('presentation/retro.gdshader');
-  const material=read('presentation/retro.tres');
-  const controls=read('ui/settings.tscn');
+  const shaderFile='game/ui/display/SHD_Retro.gdshader';
+  const controlsFile='game/ui/hud/UI_Settings.tscn';
+  const shader=read(shaderFile);
+  const material=read('game/ui/display/MAT_Retro.tres');
+  const controls=read(controlsFile);
   function number(text,key){
     const value=Number(text.match(new RegExp('^'+key+' = ([\\d.]+)$','m'))?.[1]);
     if(!Number.isFinite(value))throw Error('Missing Retro parameter '+key);
@@ -28,14 +30,14 @@ export function retroBundle(root,out){
     if(![pixels,levels,dither].every(Number.isFinite))throw Error('Invalid preset '+name);
     presets[name]={pixels,levels,dither};
   }
-  if(!['Fine','Classic','Coarse'].every(name=>presets[name]))throw Error('Check Retro presets in ui/settings.tscn');
+  if(!['Fine','Classic','Coarse'].every(name=>presets[name]))throw Error('Check Retro presets in '+controlsFile);
   // Keep the production glare function, bottom-up pixel lattice, dither,
   // vignette and quantization in one place. Fail visibly on shader refactors.
   const helpers=shader.indexOf('const float BAYER');
   const start=shader.indexOf('void fragment()');
   const sight=shader.indexOf('if (sight_pitch',start);
   const finish=shader.indexOf('float edge = smoothstep',sight);
-  if(helpers<0||start<=helpers||sight<=start||finish<=sight)throw Error('Check presentation/retro.gdshader structure');
+  if(helpers<0||start<=helpers||sight<=start||finish<=sight)throw Error('Check '+shaderFile+' structure');
   const source='#version 300 es\nprecision highp float;\nprecision highp int;\n'+
     'uniform highp sampler2D scene_color, blurred_scene;\nuniform bool retro;\nuniform float pixels, levels, dither;\n'+
     'const float trauma=0., vignette='+value('vignette').toFixed(6)+', bloom='+value('bloom').toFixed(6)+';\n'+
@@ -44,7 +46,7 @@ export function retroBundle(root,out){
     shader.slice(start,sight).replace('void fragment()', 'void main()')+shader.slice(finish);
   const backdrop=path.join(out,'retro','dungeon.png');
   const dungeon=fs.existsSync(backdrop)?'data:image/png;base64,'+fs.readFileSync(backdrop).toString('base64'):null;
-  const lighting=read('player/atelier/paint/light.gdshaderinc')
+  const lighting=read('game/characters/witch/atelier/paint/SHD_Light.gdshaderinc')
     .replace('uniform bool classic = false;', 'uniform bool classic;')
     .replaceAll('uniform vec3 ', 'const vec3 ');
   const config={defaults,presets,ranges,game:gameVideo(),source,dungeon,lighting,

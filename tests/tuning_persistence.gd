@@ -1,7 +1,7 @@
 extends SceneTree
 ## Use --test-no-mouse-capture. Add --save-pass=ID and --load-pass=ID on
 ## separate invocations to test a real process exit. ID is a fresh number.
-class RecordingSession extends "res://game/game.gd":
+class RecordingSession extends "res://game/environments/catacombs/play.gd":
 	var copied := ""
 	func _copy_text(text: String) -> bool:
 		copied = text
@@ -25,7 +25,7 @@ func _wait(frames: int) -> void:
 	_check(Input.mouse_mode != Input.MOUSE_MODE_CAPTURED, "Mouse captured")
 
 func _open(motion := true) -> void:
-	game = preload("res://game/main.tscn").instantiate()
+	game = preload("res://game/environments/catacombs/LVL_Main.tscn").instantiate()
 	if motion:
 		# Exercise the real button without changing the owner's clipboard.
 		game.set_script(RecordingSession)
@@ -137,7 +137,7 @@ func _load() -> void:
 	print("Reloaded ", game.copied)
 	# A second running instance updates Retro. Tuning fingers here must
 	# preserve that edit on disk, while Copy describes this window's sliders.
-	var other := preload("res://game/tuning_store.gd").new()
+	var other := preload("res://framework/core/tuning_store.gd").new()
 	other.load_settings(self)
 	var video := other.section("video")
 	video["levels"] = 21

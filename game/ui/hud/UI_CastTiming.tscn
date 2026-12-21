@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Slider.tscn" id="slider"]
+[ext_resource type="Texture2D" path="res://game/ui/icons/TEX_Icon_Diamond.svg" id="diamond"]
+[ext_resource type="Texture2D" path="res://game/ui/icons/TEX_Icon_Lit.svg" id="lit"]
+[ext_resource type="Texture2D" path="res://game/ui/icons/TEX_Icon_Ornament.svg" id="ornament"]
+
+[node name="Casting" instance=ExtResource("frame")]
+offset_bottom = 430.0
+mouse_filter = 0
+
+[node name="Title" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 29.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "Dual casting"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="."]
+anchor_right = 1.0
+offset_left = 21.0
+offset_top = 28.0
+offset_right = -21.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("ornament")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pair" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 37.0
+offset_bottom = 57.0
+mouse_filter = 2
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 13
+text = "Quick Cast  ·  LMB + RMB within 60 ms"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Independent" parent="." instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 284.0
+offset_bottom = 100.0
+text = "Independent"
+key_text = ""
+alignment = 1
+icon = ExtResource("diamond")
+active_icon = ExtResource("lit")
+toggle_mode = true
+button_pressed = true
+
+[node name="Alternating" parent="." instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 108.0
+offset_right = 284.0
+offset_bottom = 144.0
+text = "Alternating"
+key_text = ""
+alignment = 1
+icon = ExtResource("diamond")
+active_icon = ExtResource("lit")
+toggle_mode = true
+
+[node name="Synchronized" parent="." instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 152.0
+offset_right = 284.0
+offset_bottom = 188.0
+text = "Synchronized"
+key_text = ""
+alignment = 1
+icon = ExtResource("diamond")
+active_icon = ExtResource("lit")
+toggle_mode = true
+
+[node name="Explanation" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 191.0
+offset_bottom = 217.0
+mouse_filter = 2
+theme_type_variation = &"Output"
+text = "Each hand starts on its own."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Left" parent="." instance=ExtResource("slider")]
+offset_left = 21.0
+offset_top = 246.0
+offset_right = 283.0
+offset_bottom = 270.0
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 1.0
+caption = "Left cast speed  ·  RMB"
+suffix = "%"
+
+[node name="Right" parent="." instance=ExtResource("slider")]
+offset_left = 21.0
+offset_top = 296.0
+offset_right = 283.0
+offset_bottom = 320.0
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 1.0
+caption = "Right cast speed  ·  LMB"
+suffix = "%"
+
+[node name="Overlay" parent="." instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 330.0
+offset_right = 149.0
+offset_bottom = 366.0
+text = "DPS meter"
+tooltip_text = "Show damage and casting pace. Aim right at the entrance dummy before moving to practice."
+key_text = ""
+alignment = 1
+icon = ExtResource("diamond")
+active_icon = ExtResource("lit")
+toggle_mode = true
+
+[node name="Reset" parent="." instance=ExtResource("button")]
+offset_left = 157.0
+offset_top = 330.0
+offset_right = 284.0
+offset_bottom = 366.0
+text = "Reset timing"
+tooltip_text = "Return to independent casts at 100% speed"
+key_text = ""
+alignment = 1
+
+[node name="ResetMeter" parent="." instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 374.0
+offset_right = 284.0
+offset_bottom = 410.0
+text = "Reset DPS meter"
+tooltip_text = "Clear hits, casts, timing traces and elapsed time. Keep cast settings."
+key_text = "Backspace"
+key_on_right = true
+alignment = 0
+disabled = true

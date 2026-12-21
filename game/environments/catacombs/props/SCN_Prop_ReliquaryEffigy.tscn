@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Reliquary.tscn" id="altar"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_Effigy.tscn" id="effigy"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/props/SCN_Prop_CandleBody.tscn" id="candle"]
+
+
+[node name="ReliquaryEffigy" type="Node3D"]
+
+[node name="Altar" parent="." instance=ExtResource("altar")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Effigy" parent="." instance=ExtResource("effigy")]
+position = Vector3(0, 0.871, 0.41)
+scale = Vector3(1, 1, 1)
+
+[node name="Left" parent="." instance=ExtResource("candle")]
+position = Vector3(-0.609, 0.685, 0.415)
+scale = Vector3(0.78, 0.78, 0.78)
+
+[node name="Right" parent="." instance=ExtResource("candle")]
+position = Vector3(0.609, 0.685, 0.415)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.2, 0.98)
+light_color = Color(1, 0.69, 0.398, 1)
+light_energy = 0.75
+omni_range = 1.88
+omni_attenuation = 1.26
+light_specular = 0.66

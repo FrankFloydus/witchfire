@@ -4,8 +4,8 @@
 [ext_resource type="Resource" path="res://lab/robes/ragged.tres" id="ragged"]
 [ext_resource type="Resource" path="res://lab/robes/vespers.tres" id="vespers"]
 [ext_resource type="PackedScene" path="res://lab/fingers/idle/skin.tscn" id="skin"]
-[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
-[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+[ext_resource type="Theme" path="res://game/ui/hud/UI_Choir.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
 [ext_resource type="Shader" path="res://lab/robes/velvet.gdshader" id="velvet"]
 [ext_resource type="Script" path="res://lab/robes/frame.gd" id="frame"]
 

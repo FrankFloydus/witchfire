@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://lab/performance/stage.gd" id="stage"]
 [ext_resource type="PackedScene" path="res://lab/performance/hall.tscn" id="hall"]
-[ext_resource type="PackedScene" path="res://world/lighting/ambience.tscn" id="ambience"]
-[ext_resource type="PackedScene" path="res://player/witch.tscn" id="witch"]
+[ext_resource type="PackedScene" path="res://game/environments/catacombs/lighting/SCN_Lighting_Ambience.tscn" id="ambience"]
+[ext_resource type="PackedScene" path="res://game/characters/witch/SCN_Witch.tscn" id="witch"]
 
 [node name="Stage" type="Node3D"]
 script = ExtResource("stage")

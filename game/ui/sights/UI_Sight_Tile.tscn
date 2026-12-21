@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/ui/hud/UI_Button.tscn" id="button"]
+[ext_resource type="Script" path="res://game/ui/sights/sight_tile.gd" id="code"]
+[ext_resource type="Texture2D" path="res://game/ui/icons/TEX_Icon_Lit.svg" id="lit"]
+
+[ext_resource type="Texture2D" path="res://game/ui/sights/TEX_Sight_Lock.svg" id="lock"]
+
+[node name="C2" instance=ExtResource("button")]
+custom_minimum_size = Vector2(205, 118)
+offset_right = 205.0
+offset_bottom = 118.0
+text = ""
+toggle_mode = true
+script = ExtResource("code")
+key_text = ""
+
+[node name="Index" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 49.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_type_variation = &"Output"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+
+[node name="Glyph" type="TextureRect" parent="."]
+texture_filter = 4
+offset_left = 60.5
+offset_top = 6.0
+offset_right = 144.5
+offset_bottom = 90.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Equipped" type="TextureRect" parent="."]
+visible = false
+offset_left = 176.0
+offset_top = 12.0
+offset_right = 191.0
+offset_bottom = 27.0
+modulate = Color(0.55, 1, 0.81, 1)
+texture = ExtResource("lit")
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 86.0
+offset_right = 201.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_type_variation = &"QuestText"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Locked" type="TextureRect" parent="."]
+offset_left = 176.0
+offset_top = 11.0
+offset_right = 192.0
+offset_bottom = 27.0
+texture = ExtResource("lock")
+expand_mode = 1
+modulate = Color(1,1,1,0.76)
+mouse_filter = 2
