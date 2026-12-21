@@ -1,6 +1,6 @@
 # Ability system roadmap
 
-**Current checkpoint · 2B.2.1 integrated.** The F6 Level Push frost comparison is ready for owner play review. Try 5 and 7 from the same spot in Live. Next is 2B.3, separating impact visuals, audio and surface marks from gameplay effects. Final damage formulas, schools, resistance and critical hit rules can wait for combat and gear experiments.
+**Current checkpoint · 2B.2.1 integrated.** The F6 Level Push frost comparison is ready for owner play review. Try 5 and 7 from the same spot in Live. The [filesystem track](standards/naming.md#rollout) precedes 2B.3. The next ability change separates impact visuals, audio and surface marks from gameplay effects. Final damage formulas, schools, resistance and critical hit rules can wait for combat and gear experiments.
 
 Use this page for phase status across sessions. Read [handoff](handoff.md) for what is currently playable and [cast authoring](../spells/casting/README.md) for implementation details. When an ability task changes behavior, scope or a decision, update this checkpoint, the relevant row, evidence and next open question together. Distinguish technical verification from owner approval. Leave examples and experiments marked as such.
 

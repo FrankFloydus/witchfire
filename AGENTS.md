@@ -2,9 +2,13 @@
 
 The active game is The Hollow Choir, a Godot 4.8 FPS. Work in the checkout containing `project.godot`. Speak Italian with the owner, write game UI and project documents in English. A question calls for an answer. Examples are not constraints. Keep experiments isolated until promoted.
 
-## Open only what matters
+## Start small
 
-Run `python tools/wf.py begin`. Read [handoff](docs/handoff.md) and one page from [the index](docs/index.md) when needed. Use `git diff` and file-scoped history instead of loading transcripts or all assets. Preserve local changes. Never capture the owner's mouse in tests. Follow [verification](docs/verification.md).
+Run `python -B tools/wf.py begin`. Read [handoff](docs/handoff.md) and one relevant section via [index](docs/index.md). Use `wf.py read docs/verification.md#hit-resolution` for a section. Preserve local changes. Never capture the owner's mouse in tests. Follow [verification](docs/verification.md).
+
+## Before adding or moving production files
+
+Every writer checks `wf.py lookup Subject`, then `wf.py where PREFIX Subject [owner]`. Follow [placement](docs/standards/naming.md). Edit existing paths in place. Preserve IDs and UIDs. Never expand the baseline. Run `wf.py naming` before handoff. Give delegates exact paths, one section and a test.
 
 ## Creative continuity
 
@@ -18,8 +22,6 @@ Before delivering substantive changes, ask `wf_review` for an independent read-o
 
 ## Close without a reminder
 
-Own the [guide review](docs/automation.md#guide-review) in every domain, including new ones. Never wait for a reminder. When the owner accepts, rejects or supersedes a direction, reconcile the live guidance on that turn even if there is no code diff. Replace stale procedures and proof, retire invalid references and distinguish trial from accepted scope. Avoid churn on pure questions. Each specialist updates assigned docs or reports the delta and evidence. The coordinator reconciles shared docs and records each pending area with `python tools/wf.py review AREA GUIDE "evidence"` or a reasoned `unchanged` after inspection. Only the coordinator closes the integrated review.
+Run `python -B tools/wf.py impact`. Own [guide review](docs/automation.md#guide-review) across domains. Reconcile accepted, rejected and superseded decisions even without a code diff. Replace stale instructions and proof. Update handoff for changed direction and record non-obvious decisions. For recurring issues update the specialist and recipe with evidence. Avoid churn on pure questions. Specialists report deltas. Only the coordinator records every pending area with `wf.py review AREA GUIDE "evidence"` or a reasoned `unchanged` and runs `python -B tools/wf.py finish` after the last edit.
 
-Always run `python tools/wf.py impact` after edits. Update the nearest affected guide, the single current handoff for changed direction, and the decision or trial note for a non-obvious choice. For a recurring fault, fix the specialist instructions and director recipe together with a test or reference. Use `python tools/wf.py learn TOPIC "lesson"` to retain concise observations. Never label an unreviewed variant approved. Keep prompts, preview and working asset paths portable.
-
-Run `python tools/wf.py finish` as coordinator before delivery and after any review correction. See [automation](docs/automation.md). Do not publish, stage someone else's changes or alter trust settings automatically. Keep private studies, transcripts, credentials and machine paths out of Git.
+Do not publish, stage someone else's changes or alter trust settings automatically. Keep private studies, transcripts, credentials and machine paths out of Git.

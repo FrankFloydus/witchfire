@@ -2,6 +2,10 @@
 
 Run from the repository root with the Godot 4.8 editor executable available as `godot`. Start with [import and gameplay checks](#headless-checks). Keep project arguments after the standalone `--`. Use `--test-no-mouse-capture` for every gameplay test to keep the pointer free and isolate saved settings.
 
+## Project structure
+
+Run `python -B tests/naming.py` and `python -B tests/project_inventory.py` for [placement](standards/naming.md), lookup, graph coverage and [inventory](standards/inventory.md). Run `python -B tests/guide_review.py` and `python -B tests/guide_links.py` for review receipts and links. Use `python -B tools/wf.py check` for the working tree and `python -B tools/wf.py check --staged` for a prepared index. Each public Markdown page under docs should be reachable in at most two links from the [index](index.md). Keep the handoff within 1,600 characters.
+
 ## Creative references
 
 Use the [visual library](creative/gallery.md) for paired casts and reactions in the live dungeon. Its capture script is a study with a fixed input schedule. Run the tests relevant to the specific behavior as well. If the owner accepts a new direction, follow [guide review](automation.md#guide-review) to replace the superseded example and test the updated brief.

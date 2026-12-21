@@ -22,6 +22,10 @@ Review the repository Stop hook in `/hooks` before trusting it. Project and hook
 | --- | --- |
 | `begin` or `begin rings` | Show the current scope and optionally one art brief |
 | `brief cards` or `prompt vesper` | Retrieve just the matching references or original brief |
+| `where PREFIX Subject [owner]` or `naming` | [Plan production paths or check the whole production tree](standards/naming.md) |
+| `lookup NAME` or `refs PATH` | Locate existing subjects, guide owners and test candidates, or follow direct references |
+| `read PATH.md[#heading]` | Show a heading list or extract one section, including its subsections |
+| `inventory` or `inventory json` | [R0 summary and reference graph](standards/inventory.md) |
 | `impact` | Group staged, unstaged and untracked work by area |
 | `review AREA GUIDE "evidence"` | Coordinator records a local review for the current edit after updating the affected guidance |
 | `learn rings "..."` | Add one concise reusable observation for the next brief |
@@ -31,6 +35,8 @@ Review the repository Stop hook in `/hooks` before trusting it. Project and hook
 | `doctor` | Check local Git and Codex availability |
 
 The Stop hook watches relevant working changes. It never saves conversations, stages files or pushes. It updates derived records and can return a failed check once for correction. The pre-commit guard validates a temporary copy of the exact staged tree. CI runs the same read-only check after checkout.
+
+Use [one route](index.md). Keep [handoff](handoff.md) under 1,600 characters and put detailed owner checks in the linked domain pages. Consult large guides by section. The [prefix table](generated/naming.md) regenerates on sync. Naming checks run in `check`, `finish`, the Stop hook on changes, the registered pre-commit guard and CI. The same [rules](../tools/guide_review.py) route impact and guide review.
 
 The catalog inventories controller defaults, animation markers, source dimensions, editable scene counts, specialist roles and per-topic art routes. A changed director package advances its patch version once relative to HEAD unless its author already advanced it. After changing a recipe, use `codex plugin add witchfire-art-director@witchfire-local` to refresh an installed bundle if needed. The director always prefers the repository version. Hooks do not install software.
 
@@ -58,7 +64,7 @@ Multiple areas can share a comma-separated argument when the same evidence appli
 
 **What runs automatically.** `begin` and `impact` route the working diff including deletions and untracked files. `finish` and the trusted local Stop hook surface areas without a review. The hook can request a correction once per turn. The per-area receipts in ignored `.witchfire/guide-reviews/` track the actual changed contents. Changing HEAD resets the baseline for any remaining edits. Adding or removing work paths reopens the guides check so a partial revert cannot leave instructions for a withdrawn change. Recheck the surviving guidance and remove any orphan steps. The receipts are local and regenerated as needed. Generated catalog and synchronized plugin manifests are excluded. `sync` updates derived files only. `check`, the pre-commit guard and CI check the portable files independently of these local receipts.
 
-The checker can detect a changed snapshot or a broken reference. The agent must interpret feedback, judge the result and edit the prose. A fresh clone or a machine without trusted hooks still uses [AGENTS.md](../AGENTS.md) and `finish`. No background session watches an idle editor. The next agent sees outstanding working changes. CI runs both regression suites. Test the checks locally with `python -B tests/guide_review.py` and `python -B tests/guide_links.py`.
+The checker can detect a changed snapshot or a broken reference. The agent must interpret feedback, judge the result and edit the prose. A fresh clone or a machine without trusted hooks still uses [AGENTS.md](../AGENTS.md) and `finish`. No background session watches an idle editor. The next agent sees outstanding working changes. CI runs the [four regression suites](verification.md#project-structure).
 
 ## What requires judgment
 

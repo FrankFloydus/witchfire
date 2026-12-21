@@ -35,3 +35,9 @@ Project details through the full sleeve roll so a pupil stays inside its socket 
 1. The browser’s Godot indicator reflects preview settings. F5 reads the last [wardrobe bake](../../player/atelier/README.md#editing). Use **Export JSON** in the editing browser before changing address or baking. Back up the complete file because baking a new review replaces prior overrides. Use the full export when drawings, registration or motion change.
 2. Compare both wrists at play size in Native and Retro (**V**). In Gear and Game check Rest, Turn Edge, Turn Palm, Ward and a closed fist. Watch for sliding settings, gray fringes and lower hems entering frame.
 3. In [F5](../verification.md#playable-hand-atelier) repeat with dungeon lighting. Toggle jewelry (**G**), robe (**Shift + L**) and gloves (**H**, cycle with **Y**) separately during a **C** hold. Check the contact shadow and the returning wrist. **J** temporarily overrides legendary effects. Record the piece, side, pose and display mode for any mismatch. Fits and effects await owner review.
+
+## Fitting regression details
+
+Trace each proximal phalanx from the owner's Rest and Clasp guides. Measure X inward per wrist. Check index roll toward the camera, seat the thumb on its own axis and examine the band separately from the gemstone. Compare both scales with foreground occlusion and ask before extending an uncertain fit. Keep the archived A6 mark out of current art.
+
+Check sleeves with jewelry hidden. Clip the opening at the front seam using [robe seams](../../tools/hand_axes/robe-seams.js). Keep ritual cloth and small dark iron details, distinct silhouettes and native palettes. Compare the upper wrist and hem in motion. Keep both colored rims, setting masks, the full sleeve roll profile and per-model glow choices. Run [native robes](../../tests/atelier_native_robes.py), [hem](../../tests/atelier_hem.py), [relics](../../tests/atelier_relics.py) and [equipment](../../tests/atelier_equipment.py).

@@ -22,7 +22,7 @@ _LINK = re.compile(
 )
 
 
-def _markdown(text):
+def _markdown(text, sections=None):
     """Collect Markdown headings, explicit anchors and links outside code fences."""
     headings, links = set(), []
     fence = None
@@ -50,6 +50,8 @@ def _markdown(text):
                 i += 1
                 anchor = f"{base}-{i}"
             headings.add(anchor)
+            if sections is not None:
+                sections[anchor] = (number - (1 if title else 2), len(line.lstrip().split(" ", 1)[0]) if title else (1 if "=" in line else 2))
         line = re.sub(r"(`+).*?\1", "", line)
         for match in re.finditer(r"""<[a-z][^>]*?\s(?:id|name)\s*=\s*(["'])([^"']+)\1""", line, re.I):
             headings.add(match[2])

@@ -11,4 +11,6 @@ jobs:
           persist-credentials: false
       - run: python3 -B tests/guide_review.py
       - run: python3 -B tests/guide_links.py
+      - run: python3 -B tests/naming.py
+      - run: python3 -B tests/project_inventory.py
       - run: python3 tools/wf.py check

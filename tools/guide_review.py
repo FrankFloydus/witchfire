@@ -24,6 +24,18 @@ AREAS = {
 }
 
 RULES = (
+    (("data/gestures/", "framework/abilities/gestures/"), "hands spells vfx"),
+    (("data/abilities/", "data/combat/", "data/delivery/", "data/progression/",
+      "framework/abilities/", "framework/combat/", "framework/delivery/", "game/abilities/"), "spells vfx"),
+    (("data/items/", "framework/items/", "game/equipment/"), "gear"),
+    (("data/characters/enemies/", "game/characters/enemies/", "data/characters/ai_profiles/",
+      "data/characters/attacks/", "data/characters/deaths/", "framework/characters/ai/"), "enemies"),
+    (("framework/characters/", "data/characters/", "game/characters/"), "play"),
+    (("data/encounters/", "game/environments/", "framework/world/"), "world"),
+    (("data/presentation/audio/", "game/shared/audio/", "framework/presentation/audio/"), "audio"),
+    (("data/presentation/", "framework/presentation/", "game/shared/vfx/"), "vfx"),
+    (("game/ui/",), "ui"),
+    (("data/", "framework/"), "play"),
     (("player/atelier/gloves/", "player/atelier/paint/gloves."), "gloves"),
     (("player/atelier/paint/wardrobe", "player/atelier/paint/blood.", "lab/robes/", "lab/ring/"), "gear"),
     (("player/atelier/paint/paint.",), "hands gloves gear"),
@@ -46,7 +58,7 @@ RULES = (
     (("tools/", "plugins/", ".agents/", ".codex/", ".github/", ".githooks/", "AGENTS.md"), "tools"),
     (("docs/", "README.md"), "guides"),
 )
-DERIVED = {"docs/generated/catalog.md", "plugins/witchfire-art-director/.codex-plugin/plugin.json",
+DERIVED = {"docs/generated/naming.md", "docs/generated/catalog.md", "plugins/witchfire-art-director/.codex-plugin/plugin.json",
            "plugins/witchfire-art-director/plugin.json"}
 STATE = Path(".witchfire/guide-reviews")
 
@@ -55,7 +67,9 @@ def groups(paths):
     result = {}
     for path in sorted(set(paths) - DERIVED):
         topics = next((names for prefixes, names in RULES if path.startswith(prefixes)), "project")
-        for topic in topics.split():
+        if path.startswith("game/") and path.rsplit("/", 1)[-1].startswith(("SFX_", "MUS_", "AMB_", "VO_")):
+            topics += " audio"
+        for topic in dict.fromkeys(topics.split()):
             result.setdefault(topic, []).append(path)
     return result
 
