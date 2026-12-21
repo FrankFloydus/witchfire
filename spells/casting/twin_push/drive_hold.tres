@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://spells/casting/phase.gd" id="phase"]
+[ext_resource type="JSON" path="res://spells/casting/twin_push/drive_hold.json" id="frames"]
+
+[resource]
+script = ExtResource("phase")
+source = ExtResource("frames")

@@ -59,6 +59,24 @@ func _save() -> void:
 	_check(not FileAccess.file_exists(path), "Defaults created a file")
 	game.request("settings")
 	var fields: Dictionary = game.controls.fields
+	_click(game.controls.get_node("Tabs/CameraMotion"))
+	var page = game.controls.get_node("CameraMotion")
+	_check(page.visible, "Motion tab failed")
+	page.fields.amount.value = .75
+	page.fields.yaw.value = -.62
+	page.select_profile("push")
+	page.select_group("Hit")
+	page.fields.impact.value = .48
+	page.select_profile("charged")
+	page.select_group("Lens")
+	page.fields.pull.value = 6.4
+	page.select_group("Shake")
+	page.fields.shake.value = 1.22
+	_click(game.controls.get_node("Tabs/Camera"))
+	game.controls._select_start("alternating")
+	game.controls.get_node("Casting/Left").value = 1.65
+	game.controls.get_node("Casting/Right").value = .85
+	_click(game.controls.get_node("Casting/Overlay"))
 	fields.fov_pull.value = 8.5
 	fields.shake.value = .42
 	fields.shake_rate.value = 14.
@@ -96,6 +114,10 @@ func _save() -> void:
 func _load() -> void:
 	await _open()
 	var r = game.hud.get_node("Play/Settings")
+	var profiles: Dictionary = game.controls.camera_motion
+	var expected := {"amount": .75, "quick.yaw": -.62, "push.impact": .48, "charged.pull": 6.4, "charged.shake": 1.22}
+	for key in expected:
+		_check(is_equal_approx(profiles[key], expected[key]), "Lost camera setting across restart " + key)
 	_check(not game.panel and not game.previewing and not game.atelier.playback.held("both"), "Restored transient UI")
 	_check(game.controls.channel.motion == "subtle", "Motion mode")
 	_check(game.controls.channel.fov_pull == 8.5 and is_equal_approx(game.controls.channel.shake,.42) and game.controls.channel.shake_rate == 17., "Lens or immediate exit")
@@ -104,6 +126,10 @@ func _load() -> void:
 	_check(r.get_node("Pixels").value == 4. and r.get_node("Levels").value == 13. and is_equal_approx(r.get_node("Dither").value, .37), "Retro UI")
 	_check(game.display.post.get_shader_parameter("levels") == 13 and not game.display.post.get_shader_parameter("retro"), "Inactive filter parameters")
 	_check(game.controls.fields.shake_rate.value == 17. and not game._unsaved, "Startup altered settings")
+	var timing: Dictionary = game.controls.casting
+	_check(timing.mode == "alternating" and is_equal_approx(timing.left_speed, 1.65)
+			and is_equal_approx(timing.right_speed, .85) and timing.overlay
+			and game.cast_meter.visible, "Lost dual casting profile")
 	game.request("settings")
 	_click(game.controls.get_node("Tabs/Retro"))
 	_click(game.controls.get_node("Footer/Copy"))

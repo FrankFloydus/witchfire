@@ -30,7 +30,7 @@ def exercise(page):
     }""")
     before = js("exportReview()")
     click("#propagateOpen")
-    assert js("propagationPlan('rings').length===1199&&propagationPlan('ring').length===14")
+    assert js("propagationPlan('rings').length===1039&&propagationPlan('ring').length===12")
     assert js("propagationPlan('finger').length===79")
     assert not page.is_checked("#mirrorOverwrite")
     assert "2 protected" in page.inner_text("#mirrorSummary")
@@ -56,7 +56,7 @@ def exercise(page):
         const b=fitting(id,'middle',true);
         for(const {id:ring} of lootCatalog.rings){
           const fit=model.getGear(id,'middle@'+ring).fit;
-          if(id.endsWith('-right')||b.hidden){
+          if(!liveIds.includes(id)||id.endsWith('-right')||b.hidden){
             if(fit)throw Error('Out of scope '+id);
             continue;
           }

@@ -12,37 +12,33 @@ const GLOVES := {
 	"scale": "Serpent Gloves",
 	"chapel": "Chapel Gloves",
 }
-const KINDS := ["cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow"]
-const TITLES := ["Quick Cast", "Charged Cast", "Invocation", "Snap", "Ward", "Sustained", "Grasp", "Undertow"]
-const HELP := ["Hold to repeat", "Hold and release", "Tap to invoke", "Tap to snap", "Hold to guard", "Hold to stream", "Tap to crush", "Hold to lift, release to crush"]
-@export_enum("cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow") var left_spell := "cast"
-@export_enum("cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow") var right_spell := "cast"
+const CastDriver := preload("res://spells/casting/driver.gd")
+const Loadout := preload("res://spells/casting/loadout.gd")
+const Definition := preload("res://spells/casting/definition.gd")
+@export var spell_library: Loadout = Motion.Catalog.DEFAULT
+## Optional one-based number row for paired actions. Tab keeps its gear shortcuts.
+@export var paired_slots: Array[Definition] = []
 @export var left_magic: Resource
 @export var right_magic: Resource
-@export_group("Casting effects")
-@export var cast_blends: Dictionary[String, Resource] = {
-	"cast": preload("res://effects/hand_cast/kindle.tres"),
-	"single": preload("res://effects/hand_cast/gather.tres"),
-	"charge": preload("res://effects/hand_cast/gather.tres"),
-	"sustained": preload("res://effects/hand_cast/stream.tres"),
-	"ward": preload("res://effects/hand_cast/veil.tres"),
-	"undertow": preload("res://effects/hand_cast/veil.tres"),
-	"grasp": preload("res://effects/hand_cast/veil.tres"),
-	"snap": preload("res://effects/hand_cast/kindle.tres"),
-	"invocation": preload("res://effects/hand_cast/kindle.tres"),
-}
+# Keep the public ordered IDs used by capture tools and Play tests.
+var KINDS: Array[String] = []
+var _titles: Array[String] = []
+var _hints: Array[String] = []
+var _allowed: Array[String] = []
+var left_spell := ""
+var right_spell := ""
 @onready var auras := {"left": $View/LeftAura, "right": $View/RightAura}
+@onready var rime_preparation := {"left": $View/LeftRime, "right": $View/RightRime}
 @onready var paint = $View/Paint
 @onready var focus := {"left": $Left, "right": $Right}
 @onready var orbs := {"left": $View/Green, "right": $View/Violet, "both": $View/Sphere}
 @onready var picker = $Picker
 var playback := Motion.new()
+var casts := CastDriver.new(self)
 var enabled := false
 var selecting := false
 var game
 var hero
-var _charging := {}
-var _combo_buttons := false
 var _preview := false
 var _robes: Array = FITS.data.catalog.robes.duplicate()
 var _first_legendary: int
@@ -69,7 +65,7 @@ func _ready() -> void:
 	auras.right.bind(paint.get_node("Right"), right_magic.light, true)
 	focus.left.tint(left_magic)
 	focus.right.tint(right_magic)
-	playback.marked.connect(_marked)
+	playback.catalog = Motion.Catalog.new(spell_library)
 	for side in orbs:
 		var orb: ColorRect = orbs[side]
 		orb.material = orb.material.duplicate()
@@ -100,8 +96,7 @@ func bind(owner_game: Node) -> void:
 	game = owner_game
 	_glow_overrides = game.tuning.section("robe_glow")
 	hero = game.player
-	for side in HANDS:
-		focus[side].beam.bind_emitter(hero, focus[side], _anchor(side, "Beam"))
+	_load_spells()
 	hero.cancel()
 	hero.gestures = self
 	hero.hands.hide()
@@ -110,8 +105,57 @@ func bind(owner_game: Node) -> void:
 	_refresh()
 	_draw_hands()
 
+func _load_spells() -> void:
+	var book := playback.catalog
+	for spell in paired_slots:
+		if not spell:
+			continue
+		if not spell.rules or spell.rules.hands != "both" or not spell.id.is_valid_identifier() or book.entries.get(spell.id, spell) != spell:
+			book.issues.append("Invalid paired shortcut " + spell.id)
+			continue
+		book.entries[spell.id] = spell
+	# C and the two camera previews can outlive a reduced Tab loadout.
+	# Validate their defaults like authored entries, without adding menu rows.
+	var charge := preload("res://spells/casting/charge.tres")
+	var grip := preload("res://spells/casting/undertow.tres")
+	if spell_library.combined == charge.id and not book.entries.has(charge.id):
+		book.entries[charge.id] = charge
+	var hidden_grip: bool = spell_library.grip_preview == grip.id and not book.entries.has(grip.id)
+	if hidden_grip:
+		book.entries[grip.id] = grip
+	for id in book.entries.keys():
+		var spell := book.get_spell(id)
+		var usable: bool = spell.rules.hands in ["either", "left", "right", "both"]
+		if not usable:
+			book.issues.append("Unknown hand requirement for " + id)
+		for side in ["left","right","both"]:
+			if spell.rules.allows(side):
+				var reason := casts.problem(side, spell)
+				if reason:
+					book.issues.append("%s (%s): %s" % [id, side, reason])
+					usable = false
+		if not usable:
+			book.entries.erase(id)
+		elif spell.rules.hands != "both" and not (hidden_grip and id == grip.id):
+			KINDS.append(id)
+			_titles.append(spell.title)
+			_hints.append(spell.hint)
+			_allowed.append(spell.rules.hands)
+	for issue in book.issues:
+		push_error("Casting catalog: " + issue)
+	left_spell = _initial("left")
+	right_spell = _initial("right")
+
+func _initial(side: String) -> String:
+	if spell_library.starting_spell in KINDS and playback.valid_cast(side, spell_library.starting_spell):
+		return spell_library.starting_spell
+	for id in KINDS:
+		if playback.valid_cast(side, id):
+			return id
+	return ""
+
 func _refresh() -> void:
-	picker.refresh(KINDS.find(left_spell), KINDS.find(right_spell), TITLES, HELP)
+	picker.refresh(KINDS.find(left_spell), KINDS.find(right_spell), _titles, _hints, _allowed)
 
 func jewelry(side: String) -> Dictionary:
 	var pieces := {}
@@ -226,20 +270,32 @@ func choose_piece(slot: int, cycle: bool) -> void:
 	_restore = ALL_PIECES
 	_dress()
 
+func _interruptible(side: String) -> bool:
+	var take := playback.current(side)
+	return not take or take.definition.rules.interruptible
+
+func _cycle_spell(side: String, step: int) -> void:
+	var index := KINDS.find(left_spell if side == "left" else right_spell)
+	for count in KINDS.size():
+		index = posmod(index + step, KINDS.size())
+		if playback.valid_cast(side, KINDS[index]):
+			equip(side, index)
+			return
+
 func equip(side: String, index: int) -> void:
 	if index < 0 or index >= KINDS.size() or not side in HANDS:
+		return
+	if not playback.valid_cast(side, KINDS[index]) or not _interruptible(side):
 		return
 	if playback.active("both"):
 		cancel()
 	else:
 		playback.cancel_wrist(side)
 		auras[side].clear()
+		casts.clear_preparation(side)
 		focus[side].clear()
-		_charging.erase(side)
+		casts.stop_charge(side)
 		orbs[side].hide()
-		if _charging.is_empty():
-			hero.charge = 0.
-			hero.get_node("Audio/Summon").stop()
 	if side == "left":
 		left_spell = KINDS[index]
 	else:
@@ -253,8 +309,24 @@ func _menu(open: bool) -> void:
 	picker.menu(open)
 	game._sync()
 
+func paired_action(event: InputEventKey) -> String:
+	if selecting or paired_slots.is_empty():
+		return ""
+	var key := event.physical_keycode if event.physical_keycode else event.keycode
+	var index := key - KEY_1
+	if index < 0 or index >= mini(9, paired_slots.size()) or not paired_slots[index]:
+		return ""
+	if event.pressed and (event.ctrl_pressed or event.meta_pressed or event.alt_pressed or event.shift_pressed):
+		return ""
+	return paired_slots[index].id
+
 func shortcut(event: InputEventKey) -> bool:
 	# Routed by game.gd only during Atelier play and its paused spellbook.
+	var paired := paired_action(event)
+	if paired:
+		if not event.echo:
+			_paired_input(paired, event.pressed)
+		return true
 	if event.pressed and _glow_enabled() and not (event.ctrl_pressed or event.meta_pressed or event.alt_pressed):
 		var code := event.keycode
 		if code in [KEY_MINUS, KEY_KP_SUBTRACT, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD]:
@@ -298,22 +370,20 @@ func shortcut(event: InputEventKey) -> bool:
 			_menu(false)
 		return true
 	if event.keycode == KEY_C:
-		if event.pressed:
-			hero._wake()
-			if playback.active("both") != "charge":
-				cancel()
-				playback.press("both", "charge")
-		else:
-			playback.release("both")
+		_paired_input(spell_library.combined, event.pressed)
 		return true
 	if not event.pressed:
 		return false
 	var step := -1 if event.shift_pressed else 1
 	match event.keycode:
 		KEY_TAB: _menu(true)
-		KEY_Q: equip("left", posmod(KINDS.find(left_spell) + step, KINDS.size()))
-		KEY_E: equip("right", posmod(KINDS.find(right_spell) + step, KINDS.size()))
+		KEY_Q: _cycle_spell("left", step)
+		KEY_E: _cycle_spell("right", step)
 		KEY_X:
+			if not _interruptible("left") or not _interruptible("right"):
+				return true
+			if not playback.valid_cast("left", right_spell) or not playback.valid_cast("right", left_spell):
+				return true
 			cancel()
 			var previous := left_spell
 			left_spell = right_spell
@@ -322,42 +392,53 @@ func shortcut(event: InputEventKey) -> bool:
 		_: return false
 	return true
 
+func _paired_input(kind: String, down: bool) -> void:
+	# C and each training key only release the cast they started.
+	if not down:
+		if playback.active("both") == kind:
+			playback.release("both")
+		return
+	if _preview or not enabled or playback.active("both") or not playback.valid_cast("both", kind):
+		return
+	if _interruptible("left") and _interruptible("right"):
+		hero._wake()
+		cancel()
+		playback.press("both", kind)
+		if playback.catalog.get_spell(kind).rules.activation == "tap":
+			playback.release("both")
+
+func configure_casting(config: Dictionary) -> void:
+	playback.configure_casting(config)
+
 func trigger(side: String, down: bool) -> void:
-	if _preview or selecting or not enabled:
+	if _preview or selecting or not enabled or side not in HANDS:
 		return
 	if down:
-		var other := "right" if side == "left" else "left"
-		if left_spell == "cast" and right_spell == "cast" and playback.held(other) and not playback.active("both"):
-			cancel()
-			_combo_buttons = true
-			playback.press("both", "charge")
-		else:
-			playback.press(side, left_spell if side == "left" else right_spell)
-	elif _combo_buttons:
-		_combo_buttons = false
-		playback.release("both")
+		var current := left_spell if side == "left" else right_spell
+		var opposite := right_spell if side == "left" else left_spell
+		playback.press(side, current, opposite)
 	else:
 		playback.release(side)
 
 func preview_charge() -> void:
 	cancel()
 	_preview = true
-	playback.press("both", "charge")
+	playback.press("both", spell_library.combined)
 
 func preview_grasp() -> void:
 	cancel()
 	_preview = true
-	playback.press("right", "undertow")
+	playback.press("right", spell_library.grip_preview)
 
 func cancel(immediate := false) -> void:
 	_preview = false
 	playback.cancel(immediate)
-	for aura in auras.values():
-		aura.clear()
-	_charging.clear()
-	_combo_buttons = false
+	for side in HANDS:
+		auras[side].clear()
+		casts.clear_preparation(side)
+	for side in casts.charging.keys():
+		casts.stop_charge(side)
 	hero.charge = 0.
-	hero.get_node("Audio/Summon").stop()
 	for effect in focus.values():
 		effect.clear()
 	for orb in orbs.values():
@@ -366,66 +447,21 @@ func cancel(immediate := false) -> void:
 		_draw_hands()
 
 func block_hit() -> bool:
-	for effect in focus.values():
+	for side in HANDS:
+		var effect = focus[side]
 		if effect.guarding:
 			effect.flare = 1.
-			hero.get_node("Audio/Hit").play()
+			var take := playback.current(side)
+			if take:
+				casts.play_sound(side, take.definition.presentation.block_sound)
 			return true
 	return false
 
 func glow(side: String) -> float:
 	var effect = focus[side]
-	var charge := playback.power(side) if _charging.has(side) or _charging.has("both") else 0.
+	var charge := playback.power(side) if casts.charging.has(side) or casts.charging.has("both") else 0.
 	var steady := .64 if effect.emitting else (.32 if effect.guarding or effect.captive.target else 0.)
 	return maxf(maxf(steady, charge), effect.flare)
-
-func _marked(side: String, kind: String, marker: String) -> void:
-	# Rehearsals can light the hands but must not fire, seize or crush.
-	if _preview and marker != "Gather":
-		return
-	if marker in ["Release", "Snap", "Invoke", "Crush", "Ward", "Emit", "Catch"]:
-		for wrist in HANDS:
-			if side == "both" or side == wrist:
-				auras[wrist].flash = 1.
-	if marker == "Gather":
-		if _charging.is_empty():
-			hero.get_node("Audio/Summon").play()
-		_charging[side] = true
-	if marker == "Release" and kind in ["cast", "single", "charge"]:
-		_launch(side, playback.power(side) if kind != "cast" else .33)
-		_charging.erase(side)
-		if kind != "cast" and _charging.is_empty():
-			hero.get_node("Audio/Summon").stop()
-	if side == "both":
-		return
-	var effect = focus[side]
-	match marker:
-		"Snap", "Invoke":
-			# Test payloads while the final abilities are still being designed.
-			_launch(side, .33)
-		"Ward": effect.guarding = true
-		"Lower": effect.guarding = false
-		"Emit": effect.emitting = true
-		"Release": effect.emitting = false
-		"Catch": effect.catch_target(hero, focus.right if side == "left" else focus.left)
-		"Crush": effect.crush(kind == "undertow")
-
-func _anchor(side: String, marker: String) -> Marker2D:
-	return paint.get_node(side.capitalize() + "/Anchors/" + marker)
-
-func _launch(side: String, power: float) -> void:
-	var kind := &"combined" if side == "both" else (&"witchfire" if side == "left" else &"void")
-	var point: Vector2 = paint.size * Vector2(.5, .67)
-	if side != "both":
-		paint.show_hand(playback.sample(side))
-		var move := playback.active(side)
-		point = _anchor(side, move.capitalize() if move in ["snap", "invocation"] else "Push").global_position
-		focus[side].flare = 1.
-	var origin: Vector3 = hero.eye.project_position(point, .78)
-	hero.launch.emit(kind, origin, -hero.eye.global_basis.z, maxf(.09, power))
-	hero._kick = (.55 + power * .65 if side == "both" else .145) * hero.kick_scale
-	hero._shock = hero._kick * .38
-	hero.get_node("Audio/" + String(kind).capitalize()).play()
 
 func _gait() -> void:
 	var track: AnimationPlayer = hero.motion
@@ -441,16 +477,19 @@ func _gait() -> void:
 		playback.locomotion("", 0.)
 
 func _draw_hands(delta := 0.0) -> void:
-	var combined := playback.active("both") == "charge"
+	var combined := playback.active("both") != ""
 	for side in HANDS:
 		var hand := playback.sample(side)
 		paint.show_hand(hand, combined)
-		var action := playback.active(side)
-		var blend = cast_blends.get(action)
+		var take := playback.current(side)
+		if take and take.delay > 0.0:
+			take = null
+		casts.draw_preparation(side, take)
+		var blend = take.definition.presentation.blend if take else null
 		var intensity := 0.0
 		if blend:
-			var charging := _charging.has("both") or _charging.has(side)
-			var active := playback.held(side) or action in ["cast", "grasp", "invocation", "snap"]
+			var charging := casts.charging.has("both") or casts.charging.has(side)
+			var active: bool = playback.held(side) or not take.definition.rules.loops()
 			if charging:
 				intensity = lerpf(blend.sustain, 1., playback.power(side))
 			elif active and hand.pose != "rest":
@@ -460,16 +499,16 @@ func _draw_hands(delta := 0.0) -> void:
 	hero.charge = 0.
 	for side in orbs:
 		var orb: ColorRect = orbs[side]
-		orb.visible = _charging.has(side)
+		orb.visible = casts.charging.has(side)
 		if not orb.visible:
 			continue
 		var amount := playback.power(side)
 		hero.charge = maxf(amount, hero.charge)
-		var center: Vector2
-		if side == "both":
-			center = _anchor("left", "Convergence").global_position.lerp(_anchor("right", "Convergence").global_position, .5)
-		else:
-			center = _anchor(side, "Charge").global_position
+		var look: Resource = playback.current(side).definition.presentation
+		if not look.show_orb:
+			orb.hide()
+			continue
+		var center: Vector2 = look.orb_origin.point(paint, side)
 		var radius := lerpf(14., 76. if side == "both" else 52., amount)
 		var diameter := radius * 4.4 * minf(paint.size.x / 1280., paint.size.y / 720.)
 		orb.size = Vector2.ONE * diameter

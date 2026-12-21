@@ -4,6 +4,12 @@ Read the [current handoff](handoff.md) first. Pick a line by task.
 
 | Work | Open |
 | --- | --- |
+| Creative direction and new chats | [Creative Bible](creative/README.md), [workflow](creative/continuity.md) and [director preferences](creative/director-preferences.md) |
+| Live examples and slow playback | [Visual library](creative/gallery.md) and [reference player](creative/reel.html) |
+| Ability phases, decisions and next step | [Ability system roadmap](ability-roadmap.md) |
+| DPS experiments, build comparisons and encounter tuning | [Combat balance lab](balance-lab.md) |
+| F6 frame times, Shatter, effect reuse and particle limits | [Performance Lab](../lab/performance/README.md) |
+| Spell timing, effects and reactions | [Cast authoring](../spells/casting/README.md), [Spell design](creative/spell-design.md), [VFX](creative/vfx-direction.md), [enemy response](creative/enemy-direction.md) |
 | Play with F5 or Play.lnk | [Controls](../README.md#play), [main scene](../game/main.tscn) and [game checks](verification.md#playable-hand-atelier) |
 | Spell selection, gestures and equipment | [Playable Hand Atelier](../player/atelier/README.md), [combat](architecture.md#combat) and [baking changes](../player/atelier/README.md#editing) |
 | R camera and hand tuning, K crosshairs | [Tuning](architecture.md#tuning), [cast controls](../ui/cast_controls.gd) and [crosshair collection](../ui/sights/play_sights.tscn) |

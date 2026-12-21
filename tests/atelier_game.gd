@@ -418,6 +418,7 @@ func _ossuary() -> void:
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	game = preload("res://game/main.tscn").instantiate()
+	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
 	hero = game.player
@@ -520,11 +521,11 @@ func _run() -> void:
 	_pair("cast","cast")
 	hero.trigger(1,true)
 	hero.trigger(2,true)
-	await _ticks(19)
+	await _ticks(8)
 	hero.trigger(2,false)
 	hero.trigger(1,false)
 	await _ticks(22)
-	_check(shots.size() == 5 and shots.back()[0] == &"combined", "Quick cast chord")
+	_check(shots.size() == 6 and shots[4][0] == &"void" and shots[5][0] == &"witchfire", "Dual Quick Cast")
 	_pair("ward", "ward")
 	hero.trigger(1, true)
 	hero.trigger(2, true)
@@ -577,6 +578,7 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	game = preload("res://game/main.tscn").instantiate()
+	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
 	await _ticks(2)
@@ -593,6 +595,7 @@ func _run() -> void:
 	hero._turn(Vector2(hero.rotation.y - atan2(-direction.x, -direction.z), hero._pitch - atan2(direction.y, Vector2(direction.x, direction.z).length())))
 	await _ticks(4)
 	_pair("grasp", "grasp")
+	game.controls._toggle_overlay(true)
 	hero.trigger(1, true)
 	hero.trigger(2, true)
 	await _ticks(22)
@@ -601,6 +604,8 @@ func _run() -> void:
 	hero.trigger(2, false)
 	await _ticks(55)
 	_check(victim.hp == 60 - trial.focus.right.captive.damage and victim.is_physics_processing(), "Grasp hit and release")
+	var grip: Dictionary = game.telemetry.snapshot()
+	_check(grip.right.damage == 60 - victim.hp and grip.left.hits == 0, "Grip attribution")
 	_pair("cast", "ward")
 	shots.clear()
 	hero.launch.connect(func(kind, _origin, _aim, power): shots.append([kind, power]))

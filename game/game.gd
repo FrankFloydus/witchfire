@@ -4,6 +4,8 @@ signal save_status_changed(text: String)
 
 const SHORTCUTS := [&"look", &"free_cursor", &"settings", &"map", &"retro", &"nearest", &"textures", &"new", &"retry"]
 @onready var dungeon = $Stage/Dungeon
+@onready var practice = $Stage/Practice
+var _practicing := false
 @onready var player = $Stage/Witch
 @onready var spells = $Stage/Spells
 @onready var hud = $HUD
@@ -14,6 +16,9 @@ const SHORTCUTS := [&"look", &"free_cursor", &"settings", &"map", &"retro", &"ne
 @onready var camera = $CastCamera
 @onready var sights = $PlaySights
 @onready var atelier = $Stage/Atelier
+var telemetry := preload("res://game/cast_telemetry.gd").new()
+@onready var cast_meter = preload("res://ui/cast_meter.tscn").instantiate()
+var _meter_elapsed := 0.
 var previewing := false
 var _cursor_free := false
 var _focused := true
@@ -34,17 +39,31 @@ func _ready() -> void:
 		$Stage/Witch/Audio/Drone.play()
 	for enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.shoot.connect(spells.shoot)
-		enemy.died.connect(spells.explode)
+		enemy.died.connect(_enemy_died.bind(enemy))
 	_save_timer.timeout.connect(_flush_tuning)
 	_hand_settings.adjusted.connect(_hand_adjusted)
 	save_status_changed.connect(_hand_save_status)
 	$HUD/Play/Header/Retro.text = "Tuning"
-	$HUD/Play/Header/Retro.tooltip_text = "Camera, hands and Retro (R)"
+	$HUD/Play/Header/Retro.tooltip_text = "Casting, camera, hands and Retro (R)"
 	tuning.load_settings(get_tree())
 	atelier.bind(self)
+	$HUD/Play.add_child(cast_meter)
+	atelier.casts.executed.connect(_cast)
+	spells.damage_dealt.connect(telemetry.record_damage)
+	spells.enemy_hit.connect(_leave_practice.unbind(2))
+	for side in atelier.HANDS:
+		var wrist = atelier.focus[side]
+		wrist.beam.combat = spells.combat
+		wrist.beam.damage_dealt.connect(telemetry.record_damage.bind(side))
+		wrist.beam.scorched.connect(_leave_practice.unbind(2))
+		wrist.captive.struck.connect(_leave_practice.unbind(1))
+		wrist.captive.damage_dealt.connect(telemetry.record_damage.bind(side))
+		wrist.practice_damage.connect(telemetry.record_damage.bind(side))
 	camera.bind(player)
+	spells.camera_contact.connect(camera.contact)
 	controls.attach(hud.get_node("Play/Settings"))
 	controls.changed.connect(_camera_changed)
+	controls.meter_reset_requested.connect(_reset_meter)
 	controls.preview_requested.connect(_preview)
 	controls.profile_changed.connect(_preview_profile)
 	controls.copy_requested.connect(_copy_tuning)
@@ -58,7 +77,11 @@ func _ready() -> void:
 
 func _camera_changed() -> void:
 	camera.configure(controls.channel, controls.grasp)
+	camera.motion.configure(controls.camera_motion)
 	atelier.playback.configure(controls.channel)
+	atelier.configure_casting(controls.casting)
+	telemetry.configure(controls.casting)
+	_meter_elapsed = .1
 	_tuning_changed()
 
 func _preview_profile() -> void:
@@ -118,7 +141,12 @@ func _slider_value(slider: Range, value: Variant, fallback: float) -> float:
 		return snappedf(value, slider.step)
 	return fallback
 
+func _casting_preferences() -> Dictionary:
+	return controls.casting
+
 func _collect_tuning() -> void:
+	tuning.set_section("casting", _casting_preferences(), _tuning_ready)
+	tuning.set_section("camera_motion", controls.camera_motion, _tuning_ready)
 	tuning.set_section("channel", controls.channel, _tuning_ready)
 	tuning.set_section("grasp_camera", controls.grasp, _tuning_ready)
 	tuning.set_section("hands", {"height": _framing.x, "angle": _framing.y,
@@ -172,15 +200,60 @@ func _adjusted(pixels: float, levels: float, dither: float) -> void:
 		_tuning_changed()
 
 func _start() -> void:
+	# Only defer the first wake-up. Turning back never pacifies an active fight.
+	_practicing = _facing_practice(.96)
+	if not _practicing:
+		_wake_enemies()
+
+func _facing_practice(threshold: float) -> bool:
+	var offset: Vector3 = practice.global_position - player.global_position
+	offset.y = 0.
+	return player.global_position.z > -2. and -player.global_basis.z.dot(offset.normalized()) > threshold
+
+func _wake_enemies() -> void:
 	for enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.active = true
 
-func _cast(kind: StringName, origin: Vector3, direction: Vector3, power: float) -> void:
-	spells.cast(kind, origin, direction, power, player.eye.global_position)
+func _leave_practice() -> void:
+	if _practicing:
+		_practicing = false
+		_wake_enemies()
+
+func _cast(ctx) -> void:
+	telemetry.record_cast(ctx)
+	if ctx.action == "projectile":
+		# Keep the emitting wrist through flight, even if the player changes spells.
+		spells.cast(ctx.payload, ctx.origin, ctx.direction, ctx.power, player.eye.global_position,
+				ctx.side, telemetry.session, camera.motion.launch(ctx), ctx)
+
+func _physics_process(delta: float) -> void:
+	if get_tree().paused:
+		return
+	if _practicing and not _facing_practice(.94):
+		_leave_practice()
+	if not telemetry.enabled:
+		return
+	telemetry.advance(delta)
+	_meter_elapsed += delta
+	if _meter_elapsed >= .1:
+		cast_meter.update_stats(telemetry.snapshot())
+		_meter_elapsed = 0.
+
+func _reset_meter() -> void:
+	telemetry.reset()
+	cast_meter.update_stats(telemetry.snapshot())
+	_meter_elapsed = 0.
+
+func _enemy_died(at: Vector3, victim: Node3D) -> void:
+	# Any killing blow can break the ice. Copy the last painting before tree exit.
+	if victim.frozen:
+		spells.shatter_frozen(at, victim)
+	else:
+		spells.explode(at)
+		$Stage/Witch/Audio/Shatter.play()
 
 func _slain() -> void:
 	kills += 1
-	$Stage/Witch/Audio/Shatter.play()
 
 func _notification(what: int) -> void:
 	if not is_node_ready():
@@ -204,6 +277,11 @@ func _release() -> void:
 	hud.set_aiming(false)
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_BACKSPACE and event.pressed and not event.echo:
+		if telemetry.enabled and (cast_meter.visible or panel):
+			_reset_meter()
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventMouseButton and event.shift_pressed and not get_tree().paused:
 		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			if event.pressed:
@@ -211,7 +289,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if not (ended or panel or atlas) and event is InputEventKey and not event.echo:
-		if event.keycode == KEY_C and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and (event.keycode == KEY_C or atelier.paired_action(event)):
 			get_viewport().set_input_as_handled()
 			return
 		if sights.shortcut(event):
@@ -281,6 +359,7 @@ func _sync() -> void:
 		_flush_tuning()
 	var paused: bool = ended or panel or atlas or atelier.selecting or sights.choosing or _cursor_free or not _focused
 	get_tree().paused = paused
+	cast_meter.visible = telemetry.enabled and not paused
 	_set_capture(not paused)
 	hud.set_aiming(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
 	hud.set_options(display.low, display.nearest, display.retro, panel, atlas)
@@ -300,6 +379,7 @@ func _finish(won: bool) -> void:
 	if ended:
 		return
 	ended = true
+	cast_meter.hide()
 	sights.finish(won)
 	atelier.picker.hide()
 	_release()

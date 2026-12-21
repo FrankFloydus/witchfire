@@ -1,0 +1,71 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://spells/casting/definition.gd" id="definition"]
+[ext_resource type="Script" path="res://spells/casting/cast_rules.gd" id="cast_rules"]
+[ext_resource type="Script" path="res://spells/casting/emission.gd" id="emission"]
+[ext_resource type="Script" path="res://spells/casting/origin.gd" id="origin"]
+[ext_resource type="Script" path="res://spells/casting/gesture.gd" id="gesture"]
+[ext_resource type="Script" path="res://spells/casting/phase.gd" id="phase"]
+[ext_resource type="Script" path="res://spells/casting/presentation.gd" id="presentation"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/drive_contract.tres" id="contract"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/drive_hold.tres" id="hold"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/drive_release.tres" id="release"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/drive_recovery.tres" id="recovery"]
+[ext_resource type="Resource" path="res://effects/hand_cast/gather.tres" id="light"]
+
+[ext_resource type="Script" path="res://spells/combat/effect.gd" id="effect"]
+[ext_resource type="Resource" path="res://spells/combat/damage.tres" id="damage"]
+
+[sub_resource type="Resource" id="Rules"]
+script = ExtResource("cast_rules")
+hands = "both"
+activation = "charge"
+power_marker = "Charged"
+
+[sub_resource type="Resource" id="Gesture"]
+script = ExtResource("gesture")
+phases = Array[ExtResource("phase")]([ExtResource("contract"), ExtResource("hold"), ExtResource("release"), ExtResource("recovery")])
+loop_start = "Hold"
+loop_end = "Thrust"
+expressive = true
+settle = 0.035
+
+[sub_resource type="Resource" id="Gather"]
+script = ExtResource("emission")
+marker = "Contract"
+action = "gather"
+flash = false
+
+[sub_resource type="Resource" id="Origin"]
+script = ExtResource("origin")
+space = "between"
+socket = "Push"
+depth = 0.82
+
+[sub_resource type="Resource" id="Strike"]
+script = ExtResource("emission")
+marker = "Impact"
+origin = SubResource("Origin")
+payload = &"pressure_wave"
+use_charge = true
+sound_cue = "Combined"
+
+[sub_resource type="Resource" id="Look"]
+script = ExtResource("presentation")
+blend = ExtResource("light")
+motion_profile = "charged"
+thrust_marker = "Thrust"
+show_orb = false
+charge_sound = "Summon"
+
+[resource]
+script = ExtResource("definition")
+id = "level_charge"
+title = "Level Push · Charged"
+hint = "Hold 6 and release"
+tags = PackedStringArray("wave", "area")
+rules = SubResource("Rules")
+gesture = SubResource("Gesture")
+presentation = SubResource("Look")
+emissions = Array[ExtResource("emission")]([SubResource("Gather"), SubResource("Strike")])
+on_hit = Array[ExtResource("effect")]([ExtResource("damage")])

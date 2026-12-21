@@ -5,6 +5,13 @@ extends Control
 const Data := preload("res://player/atelier/paint/pose_data.gd")
 const ART := Data.ART
 const JOINTS := Data.JOINTS
+# Curl is rigid in the exported Grasp. Paired tracks can tension only its
+# distal joints. Coordinates in the original left painting, like Data.JOINTS.
+const CURL_JOINTS := {
+	"Middle": [635, 364, 716, 370, 787, 394, 54],
+	"Index": [736, 467, 814, 472, 885, 493, 58],
+	"Thumb": [804, 724, 0, 0, 875, 607, 65],
+}
 const OPEN := Data.OPEN
 const Cuts := preload("res://player/atelier/gloves/cuts.gd")
 const MATERIALS := {
@@ -106,7 +113,7 @@ func show_hand(hand: Dictionary, centered := false) -> void:
 	var bones: Dictionary = hand.bones
 	var sprite := _sprites[side]
 	var ink := sprite.material as ShaderMaterial
-	var rig: Dictionary = JOINTS.get(pose, {})
+	var rig: Dictionary = CURL_JOINTS if pose == "grasp_curl" else JOINTS.get(pose, {})
 	if _active[side] != pose:
 		_active[side] = pose
 		var art: Array = ART[pose]

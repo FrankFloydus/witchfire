@@ -72,6 +72,9 @@ func cancel(immediate := false) -> void:
 func _input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
+	if not gestures and event is InputEventKey and event.keycode == KEY_C and not event.echo:
+		set_combined(event.pressed)
+		return
 	if event is InputEventMouseMotion:
 		_turn(event.screen_relative * sensitivity)
 	elif event.is_action("cast_void"):
@@ -94,34 +97,33 @@ func trigger(bit: int, down: bool) -> void:
 			return
 		_buttons |= bit
 		_wake()
-		if _buttons == 3 and not _releasing:
-			_charge()
-		else:
-			_repeat()
+		_repeat()
 	elif _buttons & bit:
 		_buttons &= ~bit
-		if _charging:
-			_charging = false
-			_releasing = true
-			$Audio/Summon.stop()
-			hands.release_charge()
 
-func _charge() -> void:
-	_charging = true
-	charge = 0.0
-	hands.begin_charge()
-	$Audio/Summon.play()
+## Standalone wrist studies have no Atelier shortcut handler.
+func set_combined(down: bool) -> void:
+	if gestures:
+		return
+	if down and not _charging and not _releasing:
+		_wake()
+		_charging = true
+		charge = 0.0
+		hands.begin_charge()
+		$Audio/Summon.play()
+	elif not down and _charging:
+		_charging = false
+		_releasing = true
+		$Audio/Summon.stop()
+		hands.release_charge()
 
 func _repeat() -> void:
 	if _releasing or _charging or not _buttons:
 		return
-	if _buttons == 3:
-		_charge()
-		return
-	var i := _buttons - 1
-	if _delays[i] <= 0.0:
-		_delays[i] = cast_period
-		hands.play_cast(&"void" if i == 0 else &"witchfire")
+	for i in 2:
+		if (_buttons & (1 << i)) and _delays[i] <= 0.0:
+			_delays[i] = cast_period
+			hands.play_cast(&"void" if i == 0 else &"witchfire")
 
 func _launch(kind: StringName) -> void:
 	if gestures:
@@ -187,7 +189,8 @@ func _physics_process(delta: float) -> void:
 	_gait(distance, running, delta)
 	var query := PhysicsRayQueryParameters3D.create(eye.global_position, eye.global_position - eye.global_basis.z * 26, 3)
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	targeting = not hit.is_empty() and hit.collider.is_in_group(&"enemies")
+	targeting = not hit.is_empty() and (hit.collider.is_in_group(&"enemies")
+			or hit.collider.is_in_group(&"training_dummy"))
 
 func _flight(grounded: bool, jumping: bool) -> void:
 	if jumping and not is_on_floor():

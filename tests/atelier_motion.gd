@@ -236,6 +236,7 @@ func _initialize() -> void:
 	if "--test-no-mouse-capture" not in OS.get_cmdline_user_args():
 		quit(2)
 		return
+	motion.catalog = Motion.Catalog.new(preload("res://tests/full_casts.tres"))
 	motion.marked.connect(_marked)
 	_cycle()
 	_charge()

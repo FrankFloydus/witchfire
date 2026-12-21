@@ -2,9 +2,12 @@ extends SceneTree
 # At 60 fps this uses real flight, geometry, impact orientation and display.
 # Native sheet rows are Witchfire, Void, combined and enemy. Columns advance
 # from the first flash to the dissipating cloud. Surface rows are wall, floor
-# and corner. Left pair native, right pair Retro.
+# and corner. Left pair native, right pair Retro. Rime repeats the three
+# surfaces for each wrist and compares the opening burst to the falling ice.
 
 const KINDS := [&"witchfire", &"void", &"combined", &"enemy"]
+const RIME := [&"rime_left", &"rime_right"]
+const Shard := preload("res://effects/rime/shard.gd")
 const TILE := Vector2i(362, 298)
 const TIMES := [2, 6, 12, 19]
 const EYE := Vector3(.92, 1.55, .63)
@@ -14,6 +17,7 @@ var failures := 0
 var rendered := false
 var images: Image
 var surfaces: Image
+var ice: Image
 var previous_brush := Vector2.ZERO
 
 func _initialize() -> void:
@@ -59,6 +63,12 @@ func frames(count: int) -> void:
 	for i in count:
 		await process_frame
 
+func _keep_playing() -> void:
+	# This guarded test has no menus. Window focus can change during a
+	# minimized GPU run and would otherwise stop all later flights.
+	if paused:
+		paused = false
+
 func grab(table: Image, col: int, row: int) -> void:
 	await RenderingServer.frame_post_draw
 	var view := root.get_texture().get_image()
@@ -66,19 +76,50 @@ func grab(table: Image, col: int, row: int) -> void:
 	var at := (view.get_size() - TILE) / 2
 	table.blit_rect(view,Rect2i(at,TILE),Vector2i(col,row)*TILE)
 
+func check_apex(bolt: Node3D, dir: Vector3) -> void:
+	# Check the actual tip through growth and roll on each tick, not only
+	# the trajectory of the invisible projectile root.
+	var lance: Node3D = bolt.get_node("Lance")
+	var blade: MeshInstance3D = lance.get_node("Ice")
+	var vertices: PackedVector3Array = blade.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var apex := vertices[0]
+	for vertex in vertices:
+		if vertex.y > apex.y:
+			apex = vertex
+	check(apex.is_equal_approx(Vector3(0., .81, 0.)), "Rime tip off center")
+	check(lance.global_basis.y.normalized().dot(dir) > .99999, "Rime lance off axis")
+	check(blade.global_basis.y.normalized().dot(dir) > .99999, "Rime blade off axis")
+	check(blade.to_global(apex).distance_to(bolt.global_position) < .00001, "Rime tip missed collision point")
+
 func shoot(kind: StringName, face: int, retro: bool) -> void:
 	var eye: Camera3D = game.player.eye
+	var rime := kind in RIME
+	var accent := Shard.VIOLET if kind == &"rime_right" else Shard.MINT
 	if game.display.retro != retro:
 		game.request(&"retro")
 	eye.global_position = EYE
 	eye.look_at(TARGETS[face])
 	await frames(3)
 	var dir := EYE.direction_to(TARGETS[face])
-	game.spells.cast(kind, EYE+dir*.63, dir, 1., EYE)
+	var previous := EYE + dir * .63
+	if rime:
+		# Launch off the eye ray, as in Play. Alignment must follow the
+		# actual travel vector from each wrist to the common aim point.
+		previous += eye.global_basis.x * (.23 if kind == &"rime_right" else -.23) - eye.global_basis.y * .1
+	game.spells.cast(kind, previous, dir, 1., EYE)
 	var hit: Node3D
+	var launched := false
 	for i in 72:
 		await process_frame
 		for child in game.spells.get_children():
+			if rime and child.has_node("Lance"):
+				var path := previous.direction_to(child.global_position)
+				check_apex(child, path)
+				launched = true
+				previous = child.global_position
+				check(-child.global_basis.z.dot(path) > .999, "Rime lance orientation")
+				check(child.get_node("Wake").material_override.get_shader_parameter("vein") == accent, "Rime wake tint")
+				check(child.get_node("Flakes").draw_pass_1.material.get_shader_parameter("primary") == accent, "Rime trail tint")
 			if child.has_node("Bloom"):
 				hit = child
 				break
@@ -87,6 +128,15 @@ func shoot(kind: StringName, face: int, retro: bool) -> void:
 	check(hit != null, "Missing %s impact on surface %d" % [kind, face])
 	if not hit:
 		return
+	if rime:
+		check(launched, "Missing Rime lance")
+		check(hit.get_node("Shatter").autoplay and hit.get_node("Shatter").stream != null, "Rime contact cue")
+		if not rendered:
+			hit.get_node("Shatter").stop()
+		for material in [hit.get_node("Bloom").material_override, hit.get_node("Afterfire").material_override,
+				hit.get_node("Sparks").draw_pass_1.material, hit.get_node("Spray").draw_pass_1.material]:
+			check(material.get_shader_parameter("primary") == accent, "Rime contact tint")
+			check(material.get_shader_parameter("secondary") == Shard.FROST, "Rime contact frost")
 	var plane = hit.get_node("Bloom").material_override.get_shader_parameter("rim_plane")
 	var brush: Vector2 = hit.get_node("Bloom").material_override.get_shader_parameter("brush")
 	check(brush != previous_brush, "Repeated stamp")
@@ -103,7 +153,9 @@ func shoot(kind: StringName, face: int, retro: bool) -> void:
 			hot_spray = true
 		if rendered and age in TIMES:
 			var col := TIMES.find(age)
-			if not retro and face == 0:
+			if rime and age in [6, 19]:
+				await grab(ice, (0 if age == 6 else 1) + (2 if retro else 0), RIME.find(kind)*3+face)
+			if not rime and not retro and face == 0:
 				await grab(images,col,KINDS.find(kind))
 			if kind == &"combined" and col in [0,2]:
 				if not retro and face == 0:
@@ -113,7 +165,20 @@ func shoot(kind: StringName, face: int, retro: bool) -> void:
 		await process_frame
 	if rendered:
 		check(hot_spray, "Missing hot fragments")
-	await frames(24)
+	if rime:
+		var batch: MultiMesh = hit.get_node("Shards").multimesh
+		check(batch.visible_instance_count >= 10, "Missing Rime shards")
+		check(batch.mesh.surface_get_material(0).get_shader_parameter("vein") == accent, "Rime shard tint")
+		var spread := 0.
+		for fragment in hit._fragments:
+			spread = maxf(spread, fragment.position.length())
+			check(hit.to_global(fragment.position).y >= -.01, "Rime shard crossed floor")
+		check(spread > .5, "Shards stayed at contact")
+		await frames(40)
+		check(is_instance_valid(hit) and not hit.get_node("Shards").visible, "Shards melt before scene expiry")
+		await frames(12)
+	else:
+		await frames(24)
 	check(not is_instance_valid(hit), "Impact expired")
 
 func run() -> void:
@@ -123,9 +188,14 @@ func run() -> void:
 		return
 	rendered = DisplayServer.get_name() != "headless"
 	validate_assets()
+	physics_frame.connect(_keep_playing)
 	game = load("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
+	if not game.atelier.enabled:
+		push_error("Play failed to initialize. Cannot verify impacts.")
+		quit(1)
+		return
 	if not rendered:
 		# The dummy mixer cannot drain consecutive WAV playbacks between frames.
 		game.spells.struck.disconnect(game.get_node("Stage/Witch/Audio/Hit").play)
@@ -139,15 +209,21 @@ func run() -> void:
 	if rendered:
 		images = Image.create(TILE.x*4,TILE.y*4,false,Image.FORMAT_RGBA8)
 		surfaces = Image.create(TILE.x*4,TILE.y*3,false,Image.FORMAT_RGBA8)
+		ice = Image.create(TILE.x*4,TILE.y*6,false,Image.FORMAT_RGBA8)
 	for kind in KINDS:
 		await shoot(kind,0,false)
 	for face in 3:
 		if face > 0:
 			await shoot(&"combined",face,false)
 		await shoot(&"combined",face,true)
+	for kind in RIME:
+		for retro in [false, true]:
+			for face in 3:
+				await shoot(kind,face,retro)
 	if rendered:
 		check(images.save_png("res://proof/impacts.png") == OK,"Saving impact timeline")
 		check(surfaces.save_png("res://proof/impacts-surfaces.png") == OK,"Saving surface proof")
+		check(ice.save_png("res://proof/rime-impacts.png") == OK,"Saving Rime surface proof")
 	game.get_node("Stage/Witch/Audio/Drone").stop()
 	game.get_node("Stage/Witch/Audio/Hit").stop()
 	game.queue_free()

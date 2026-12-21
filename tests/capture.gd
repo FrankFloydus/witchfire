@@ -46,14 +46,16 @@ func run() -> void:
 	await wait_frames(3)
 	await snap("map")
 	game.request("map")
-	player.trigger(1, true)
-	player.trigger(2, true)
+	var charge_key := InputEventKey.new()
+	charge_key.keycode = KEY_C
+	charge_key.pressed = true
+	game.atelier.shortcut(charge_key)
 	await wait_frames(55)
 	await snap("charge")
 	var warden = game.get_node("Stage/Dungeon/Entrance/Warden")
 	player.rotation.y = -atan2(warden.global_position.x - player.global_position.x, player.global_position.z - warden.global_position.z)
-	player.trigger(1, false)
-	player.trigger(2, false)
+	charge_key.pressed = false
+	game.atelier.shortcut(charge_key)
 	await wait_frames(9)
 	await snap("release")
 	await wait_frames(15)

@@ -1,5 +1,17 @@
 # How The Hollow Choir became a first-person spellcaster
 
+## Independent mouse buttons
+
+The two-button charge shortcut prevented measuring simultaneous Quick Casts. Reserve paired charge for C. The [timing trial](../../spells/casting/README.md#dual-casting-trial) coordinates the first two releases only so a faster wrist keeps its own sustained rate.
+
+## Gesture reuse in Play
+
+Quick Cast and Rimebind share a release pose but differ in repetition, audio and payload. The [cast library](../../spells/casting/README.md) keeps these choices on the spell. Playback can also sample a short sequence of existing markers without triggering the original grip. Keep independent actions on each wrist and give a paired action its own entry. The current projectile and enemy systems still resolve contact.
+
+## Creative continuity
+
+Long studies of the hands mixed three generations of pose sources. A fresh chat needs to distinguish an old composition study from the current input, clock and painting. Use the [Creative Bible](../creative/README.md) and [live visual library](../creative/gallery.md) with the matching domain guide. These describe a prototype. When a later pass changes the direction, replace the working example, retire conflicting advice and keep a short reason here when it helps prevent a repeated mistake. [Guide review](../automation.md#guide-review) applies across the project.
+
 ## Fitted glove material
 
 Swapping in entire glove paintings shifted the wrist and changed the exposed fingers. The [fitted glove method](../../player/atelier/gloves/README.md) keeps the same source sample and alpha through finger articulation. [Glove cuts](../../player/atelier/gloves/cuts.gd) define the fabric coverage and the back panel in each pose. Linen Wraps remain the original comparison by request.

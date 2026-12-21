@@ -4,9 +4,9 @@
     "low": true,
     "nearest": true,
     "retro": true,
-    "pixels": 4.0,
-    "levels": 17.0,
-    "dither": 0.56
+    "pixels": 3.0,
+    "levels": 32.0,
+    "dither": 0.48
   },
   "channel": {
     "fov_pull": 5.0,
@@ -14,7 +14,7 @@
     "shake_rate": 11.0,
     "finger_speed": 1.65,
     "finger_noise": 0.6,
-    "motion": "expressive"
+    "motion": "subtle"
   },
   "grasp_camera": {
     "fov_pull": 3.0,
@@ -37,5 +37,11 @@
     "vest145": 1.0,
     "vest142": 0.86,
     "vest140": 0.64
+  },
+  "casting": {
+    "mode": "independent",
+    "left_speed": 1.0,
+    "right_speed": 1.0,
+    "overlay": true
   }
 }

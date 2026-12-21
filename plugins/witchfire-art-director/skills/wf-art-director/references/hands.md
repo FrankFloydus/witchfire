@@ -1,8 +1,12 @@
 # Painted hands and spell effects
 
-Use `game/main.tscn` for Play. Its active wrists live in `player/atelier/atelier.tscn`. The earlier hand rig remains an animation export source. Match `docs/images/arrival.png` and `docs/images/charge.png` at 1280 × 720 before changing the artwork. The original Three.js calculations live in `atelier/catacombs/palms.js`, `bolt.js` and `shaders.js`. For rings and bracelets, follow [wearables.md](wearables.md).
+Use `game/main.tscn` for Play. Its active wrists live in `player/atelier/atelier.tscn`. The earlier hand rig remains an animation export source. Compare Rest and Charged in the [live gallery](../../../../../docs/creative/gallery.md) at 1280 × 720. Use [animation direction](../../../../../docs/creative/animation-direction.md) for live timing. Earlier arrival and charge stills document composition only. The original Three.js calculations live in `atelier/catacombs/palms.js`, `bolt.js` and `shaders.js`. For rings and bracelets, follow [wearables.md](wearables.md).
 
 For fingerless gloves run `python tools/wf.py brief gloves` and follow the [Godot overlay procedure](../../../../../player/atelier/gloves/README.md) before changing any art.
+
+## Judge an arm push
+
+Compare the loaded arm, halfway extension and locked elbow at the same camera. Measure the forearm visible below the cuff as well as the hand's screen height. A hand that only opens and shrinks reads as finger motion. The original Level study failed this check. On the revised F6 trial (5 and 6), the cuff should continue advancing after the hand opens and stay in view at full extension. Keep the rising gesture on 1 and 2 separate. Review without effects at normal speed first.
 
 ## Review the Bare paintings
 
@@ -11,13 +15,15 @@ Use the [painted rig](../../../../../lab/hand_library/painted_rig/README.md) for
 One painting supplies both wrists. [Orientation](../../../../../tools/hand_axes/pose-source.js) reflects the right once and changes its mint rim to violet. The [contour pass](../../../../../tools/hand_axes/shadow-ink.js) protects both lights. Keep the archived internal ink paths off these new silhouettes. Inspect both hands together in Drawings, then step through every affected Flipbook clip. Compare the same frame with **G** for gear and **V** for Retro. Use Game for paired motion and the dungeon for dynamic lighting. Earlier approvals apply to the archived paintings only.
 
 - In [Ward](../../../../../lab/hand_library/README.md#ward), preserve the tall index and hooked middle finger at frame 10. Rotate the same sign at the wrist with Index locked on 46–52. Let Middle and Thumb relax independently. Check the nail and wrist silhouette as Rest returns at 53.
-- In [Snap](../../../../../lab/hand_library/README.md#snap), compare Press and Strike at a common wrist transform on 11–13. Check the thumb and nail profile, the gap under the index, the middle finger dropping behind the thumb and its disappearing ring.
+- For archive checks only, in [Snap](../../../../../lab/hand_library/README.md#snap), compare Press and Strike at a common wrist transform on 11–13. Check the thumb and nail profile, the gap under the index, the middle finger dropping behind the thumb and its disappearing ring.
 - In [Invocation](../../../../../lab/hand_library/README.md#invocation), roll through Turn Edge in both directions. Use one Turn Palm for 8–45. Articulate only the four fingers beyond the rings. Compare 24–25 and 33–34 against a rigid stamp. The thumb and palm must retain their volume.
 - In [Undertow](../../../../../lab/hand_library/README.md#undertow-revision), enter through Grasp Reach and Turn Edge. Keep Turn Palm rigid from Catch at 0.150 s until Palm Closing at 1.759 s and reuse it on return. Compare the projected thumb, palm heel and little fingernail with the [original hold](../../../../../docs/images/undertow-pose.png) at 1280 × 720. Run [wrist playback](../../../../../tests/atelier_motion.gd) and check the middle finger, fittings and cuff underside in Retro.
 
-The [24 timelines](../../../../../tools/hand_axes/animation_export.gd) and [22 paired clips](../../../../../tools/hand_axes/game_preview.gd) share the same 30 drawings. Verify both sides with [the browser tests](../../../../../tests/hand_atelier.py). Keep the [classic gameplay hands](../../../../../player/hands/art/bare/hands.png) asymmetric with fixed violet sleeves. The [two-robe trial](../../../../../lab/robes/README.md) remains archived.
+The [24 timelines](../../../../../tools/hand_axes/animation_export.gd) and [22 paired clips](../../../../../tools/hand_axes/game_preview.gd) share the same 30 drawings. Verify both sides with [the browser tests](../../../../../tests/hand_atelier.py).
 
-## Existing gameplay atlas
+## Archived atlas at 0d917c1
+
+The next three sections describe retired experiments. For live gesture timing continue at [source animation](#source-animation-for-the-exporter).
 
 Keep the first-person view over the backs of the hands. Separate all five digits through silhouette and overlap. Preserve the asymmetry of the thumbs, angular mauve skin planes and plum claws. The old crescent marks belong to the legacy atlas only. Leave space around the reticle. At rest the fingers carry no floating lights.
 
@@ -32,11 +38,11 @@ Use `player/hands/art/hands.png` at 1024 × 1536. Each half is 512 pixels wide. 
 
 When repainting, check `wrist()` and the five nail positions in `fingers()` inside `materials/hand.gdshader`. Keep each half-resolution relief map registered. Red and green encode surface slopes, blue modulates shading. Preserve premultiplied output, nearest magnification and trilinear minification. `set_lights()` transforms world lights into camera space. The shader uses slots 3–22 and adds spell light from the palm. Channel reduces fingertip flame intensity to 18% so the silhouette survives the glow.
 
-## Keep visible hands painted in 2D
+### Historical 2D comparison
 
 Use `lab/painted_casts/README.md` for Witchfire and the shared charge. Preserve the green rim, the dark ink between fingers and the exact first-person pose. The rendered hand lost these details in dark rooms. Reuse an existing painted pose across timelines when the shape is unchanged. Register a new drawing once per pose. Apply equipment before lighting, in the same UVs as the original. Run `tests/painted_casts.gd` and the Forward+ pixel comparison in `tests/painted_comparison.gd`. Check the same instant in a dark room and in Retro.
 
-## Archived 3D fitting study
+### Archived 3D fitting study
 
 Only revisit the archived rig on explicit request. See `lab/hand_rig/README.md`. Inspect a real open bind from the palm, side and back before fitting the player camera. An approved silhouette alone gives no depth information. Verify hinges, finger webs and nail beds on the actual mesh. Keep the middle finger's ring on its proximal bone and allow a separate bezel offset. Do not bend the anatomy to fit the painted stone. Run `alignment.py` and the full `motion_check.py`, export the saved Blender file, rebake both sheets and compare `proof/hand-2d.png` with `proof/hand-2d-retro.png`. A successful contact test still needs a visual review.
 

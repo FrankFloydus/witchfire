@@ -77,10 +77,11 @@ func _run() -> void:
 	hero.awakened.disconnect(game._start)
 	hero.trigger(1, true)
 	hero.trigger(2, true)
-	_check(game.atelier.playback.held("both"), "Combined cast")
+	var wrists = game.atelier.playback
+	_check(wrists.held("left") and wrists.held("right") and not wrists.held("both"), "Mouse wrists linked")
 	game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	_state(false, "Lost focus")
-	_check(not game.atelier.playback.held("both") and hero.eye.current, "Stuck hold")
+	_check(not wrists.held("left") and not wrists.held("right") and hero.eye.current, "Stuck hold")
 	game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	_state(true, "Regained focus")
 	game._finish(false)

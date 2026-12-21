@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3 uid="uid://d2fhooi634rq5"]
+
+[ext_resource type="Script" uid="uid://yevwykg5i4q7" path="res://spells/casting/cast_rules.gd" id="cast_rules"]
+[ext_resource type="Script" uid="uid://dfe4vmmq10u2s" path="res://spells/casting/definition.gd" id="definition"]
+[ext_resource type="Script" uid="uid://b2knlbvrfs2tf" path="res://spells/casting/emission.gd" id="emission"]
+[ext_resource type="Script" uid="uid://btnc8nwgwi51v" path="res://spells/casting/gesture.gd" id="gesture"]
+[ext_resource type="Resource" path="res://effects/hand_cast/veil.tres" id="light"]
+[ext_resource type="Script" uid="uid://cblqkeui0th5r" path="res://spells/casting/presentation.gd" id="presentation"]
+
+[sub_resource type="Resource" id="Event0"]
+script = ExtResource("emission")
+marker = "Ward"
+action = "guard"
+
+[sub_resource type="Resource" id="Event1"]
+script = ExtResource("emission")
+marker = "Lower"
+action = "lower"
+flash = false
+
+[sub_resource type="Resource" id="Gesture"]
+script = ExtResource("gesture")
+clip = "ward"
+loop_start = "Hold"
+loop_end = "Lower"
+blend_loop = false
+settle = 0.03
+key_markers = null
+key_times = null
+
+[sub_resource type="Resource" id="Look"]
+script = ExtResource("presentation")
+blend = ExtResource("light")
+block_sound = "Hit"
+
+[sub_resource type="Resource" id="Rules"]
+script = ExtResource("cast_rules")
+activation = "hold"
+
+[resource]
+script = ExtResource("definition")
+id = "ward"
+title = "Ward"
+hint = "Hold to guard"
+tags = PackedStringArray("defense")
+rules = SubResource("Rules")
+gesture = SubResource("Gesture")
+presentation = SubResource("Look")
+emissions = Array[ExtResource("emission")]([SubResource("Event0"), SubResource("Event1")])

@@ -12,6 +12,19 @@ Keep skin free of gear, fabric and tattoos. Use the gray guide for anatomy and t
 
 The numbers below refer to Flipbook frames. Blender frames identify individual source poses.
 
+## Training gesture trials
+
+Run these in order after changing the [paired gestures](../../docs/creative/animation-direction.md#paired-gesture-studies) or re-exporting the source wrist clips.
+
+```sh
+python -B lab/hand_library/twin_push/bake.py
+python -B lab/hand_library/twin_push/level.py
+python -B lab/hand_library/twin_push/mixes.py
+python -B lab/hand_library/twin_push/drive.py
+```
+
+The first two bake the rising stroke and Seal's original short exit under [twin_push](../../spells/casting/twin_push). The third reads `player/atelier/motion.json` and the release entries to finish Grasp and Seal on their exact brace poses. The last bakes the independent `drive_*` tracks shared by 5 and 6. Keep `level_release` and `level_recovery` on 4. Recheck source keys after any changes to Grasp, Invocation or Ward. These tracks are independent of the web clip count. Curl uses distal joints from `paint.gd` only on keys with finger rotations. Original rigid Grasp keys retain their painting. Check [the F6 comparison](../../docs/verification.md#f6-paired-gestures) before changing any shared phase.
+
 ## Ward
 
 The [left](ward/left.tres) and [right](ward/right.tres) tracks each run for 1.86 s over 57 samples. Raise at 0.10 s takes Rest into the sign. Ward at frame 10 (0.30 s) uses the intact painting. Hold at 0.43 s and Lower at 1.43 s share a wrist transform and finger angles. Index, middle and thumb move on separate curves in that loop. A final reach at 45 leads into a fast pull. Frames 46–52 rotate the whole sign and its fittings around the wrist with the Palm track. Keep Index at zero while Middle and Thumb relax. Recover at 53 (1.70 s) returns to Rest.
@@ -20,7 +33,9 @@ Use [Ward Seal](painted_rig/15_Ward_Seal_L.png) throughout the gesture. A separa
 
 ## Snap
 
-Edit the [left](snap/left.tres) and [right](snap/right.tres) tracks independently. In each 0.66 s cycle Rest frames 1–3 lead into Press at 4 and Tension at 9. On frame 12 (0.335 s) the middle finger drops past the thumb. Keep the index extended and key **Snap** to that first strike drawing. Recoil follows at 14 and Rest returns at 18. The two original Idle endpoints match.
+Retired from active selection. These records are for existing saves and regression checks only.
+
+The archived tracks are the [left](snap/left.tres) and [right](snap/right.tres) tracks independently. In each 0.66 s cycle Rest frames 1–3 lead into Press at 4 and Tension at 9. On frame 12 (0.335 s) the middle finger drops past the thumb. Keep the index extended and key **Snap** to that first strike drawing. Recoil follows at 14 and Rest returns at 18. The two original Idle endpoints match.
 
 [Press](painted_rig/13_Snap_Press_L.png) and [Strike](painted_rig/14_Snap_Strike_L.png) are complete paintings. Compare frames 11–13 at the same wrist scale. Check the gap between the index and thumb, the bent middle finger behind them, its hidden ring and the cuff position with `check_snap`.
 

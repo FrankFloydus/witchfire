@@ -829,7 +829,7 @@ def run(browser, url):
     page.add_init_script("""Object.defineProperty(navigator,'clipboard',
         {value:{writeText:async text=>{window.copied=text}}});""")
     page.goto(url)
-    page.wait_for_function("document.querySelectorAll('#sheets button').length===30 && ready")
+    page.wait_for_function("document.querySelectorAll('#sheets button').length===26 && ready")
     click = lambda sel: page.locator(sel).first.click()
     key = page.keyboard.press
     js = page.evaluate
@@ -839,7 +839,10 @@ def run(browser, url):
         (id.endsWith('-left') && ids[i+1]===id.replace('-left','-right')))""")
     single_samples = check_single_charge(page) + check_invocation(page) + check_snap(page) + check_ward(page)
     assert js("clips.reduce((n,c)=>n+c.frames.length,0)") == 1302 + single_samples
-    assert js("Object.keys(sprites).length===30 && cards.length===24")
+    assert js("Object.keys(sprites).length===30 && cards.length===22 && clips.length===24")
+    assert js("""liveIds.length===26 && liveIds.every(id=>!id.startsWith('snap_')) &&
+        liveClips.every(c=>!c.id.startsWith('snap-')) &&
+        Object.keys(exportReview().equipment.placements).length===30""")
     hidden = check_turn(page)
     sleeve_issues = check_wide_sleeves(page)
     check_ink(page)
@@ -860,7 +863,7 @@ def run(browser, url):
     book.goto(url + "#flip/undertow-left")
     book.reload()
     book.wait_for_function("ready && view==='flip' && frame===0 && !playing")
-    for kind, marker in (("single","Release"), ("invocation","Invoke"), ("snap","Snap"), ("ward","Ward")):
+    for kind, marker in (("single","Release"), ("invocation","Invoke"), ("ward","Ward")):
         for side in ("left","right"):
             book.goto(url + "#flip/" + kind + "-" + side)
             book.wait_for_function(f"active().id==='{kind}-{side}' && frame===0 && !playing")
@@ -870,6 +873,9 @@ def run(browser, url):
             book.keyboard.press("ArrowLeft")
             book.keyboard.press("ArrowRight")
             assert book.evaluate("active().frames[frame].marker") == marker
+    for route, mode in (("flip/snap-left","grid"), ("gear/snap_press-left","drawings"), ("game/snap-right","game")):
+        book.goto(url + "#" + route)
+        book.wait_for_function(f"view==='{mode}' && !location.hash.includes('snap')")
     book.close()
     # IntersectionObserver can flag an already rendered frame for repaint.
     assert js("""cards.every(({canvas:c})=>c.getContext("2d").getImageData(0,0,c.width,c.height)
@@ -1105,7 +1111,7 @@ def run(browser, url):
         click("#pauseGrid")
     # Walk through every clip using real controls and wrap both ways.
     click("#bookMode")
-    for i in range(js("clips.length")):
+    for i in range(js("liveClips.length")):
         page.select_option("#animation", str(i))
         key("End")
         assert js("scope==='frame' && !playing && frame===active().frames.length-1"), i
@@ -1117,7 +1123,7 @@ def run(browser, url):
     key("ArrowDown")
     assert js("current===0")
     key("ArrowUp")
-    assert js("current===clips.length-1")
+    assert js("current===liveClips.length-1")
     key("Space")
     page.wait_for_function("playing && frame>=1")
     key("Space")
@@ -1197,7 +1203,7 @@ def run(browser, url):
     click("#back")
     for side in ("left", "right", "both", "all"):
         click(f".filters [data-side={side}]")
-        expected = js("side=>clips.filter(c=>side==='all'||c.side===side).length", side)
+        expected = js("side=>liveClips.filter(c=>side==='all'||c.side===side).length", side)
         assert page.locator(".tile:visible").count() == expected
     click("#copy")
     page.wait_for_function("typeof window.copied==='string'")
@@ -1276,7 +1282,7 @@ def run(browser, url):
     assert not failures, failures
     context.close()
     assert not sleeve_issues, sleeve_issues
-    print("Hand Atelier passed on 24 clips, 30 paintings, 120 gear placements and legacy JSON.")
+    print("Hand Atelier passed on 22 visible clips, 26 visible paintings, 120 archived placements and legacy JSON.")
 
 
 if __name__ == "__main__":

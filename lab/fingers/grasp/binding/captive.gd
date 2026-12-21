@@ -2,6 +2,7 @@ extends Node3D
 ## The wrist calls capture, lift and crush on physics ticks. Only the short
 ## return to the floor outlives the gesture.
 signal struck(victim: Node)
+signal damage_dealt(amount: int)
 
 const Enemy := preload("res://enemies/enemy.gd")
 @export_range(1., 20., .1, "suffix:m") var reach := 10.
@@ -91,6 +92,7 @@ func crush() -> bool:
 	victim.take_hit(damage, victim._chest.global_position)
 	if victim.hp >= before:
 		return false
+	damage_dealt.emit(before - victim.hp)
 	struck.emit(victim)
 	return true
 

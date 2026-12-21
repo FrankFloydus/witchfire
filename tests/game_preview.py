@@ -47,7 +47,7 @@ def compare(page):
 def exercise(page):
     js=page.evaluate
     page.wait_for_function("ready && view==='game' && $('gameFrame').textContent")
-    assert page.locator("#gameList button").count()==22
+    assert page.locator("#gameList button").count()==20
     assert page.locator('[data-clip="cast-left"] small').inner_text()=="Left"
     assert page.locator('[data-clip="ward-right"] small').inner_text()=="Right"
     if TARGET.startswith("http") or os.getenv("ATELIER_LIVE"):
@@ -132,7 +132,7 @@ def exercise(page):
     page.click("#pairAuto")
     assert js("cuffLayer('rest-left','vest1')===1 && !model.exportData().modelCuffPairs")
     assert js("model.exportData().drawings.every(row=>!row.cuffPairs)")
-    for drawing in js("ids"):
+    for drawing in js("liveIds"):
         js("id=>selectDrawing(id)",drawing)
         page.wait_for_function("""()=>{
           const c=previewData.clips.find(t=>t.id===$('drawingPovClip').value);
@@ -141,7 +141,7 @@ def exercise(page):
     page.click("#drawingPovOpen")
     page.click("#bookMode")
     assert js("view==='flip' && !$('book').hidden")
-    print("22 clips, 30 drawing links, both scopes, all types, file sync and persistence passed.",flush=True)
+    print("20 clips, 26 drawing links, both scopes, all types, file sync and persistence passed.",flush=True)
 
 
 if __name__=="__main__":

@@ -1,0 +1,520 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/rooms/practice_hall.gd" id="hall"]
+[ext_resource type="PackedScene" path="res://world/architecture/paving.tscn" id="paving"]
+[ext_resource type="PackedScene" path="res://world/architecture/vault.tscn" id="vault"]
+[ext_resource type="PackedScene" path="res://world/architecture/ashlar.tscn" id="ashlar"]
+[ext_resource type="PackedScene" path="res://world/architecture/ossuary.tscn" id="ossuary"]
+[ext_resource type="PackedScene" path="res://world/architecture/arch.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://world/architecture/sconce.tscn" id="sconce"]
+[ext_resource type="PackedScene" path="res://world/architecture/pier.tscn" id="pier"]
+[ext_resource type="PackedScene" path="res://world/architecture/cage.tscn" id="cage"]
+[ext_resource type="PackedScene" path="res://world/props/banner.tscn" id="banner"]
+[ext_resource type="PackedScene" path="res://world/props/runner.tscn" id="runner"]
+[ext_resource type="PackedScene" path="res://world/props/flame.tscn" id="flame"]
+[ext_resource type="PackedScene" path="res://world/props/grate_glow.tscn" id="grate_glow"]
+
+[node name="Dungeon" type="Node3D"]
+script = ExtResource("hall")
+
+[node name="Floor" type="Node3D" parent="."]
+
+[node name="Vaults" type="Node3D" parent="."]
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Fixtures" type="Node3D" parent="."]
+
+[node name="Paving1" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, -8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault2" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, -8)
+
+[node name="Paving3" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, -8)
+rotation = Vector3(0, 4.7123890, 0)
+
+[node name="Vault4" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, -8)
+
+[node name="Paving5" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, -8)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="Vault6" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, -8)
+
+[node name="Paving7" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, -8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault8" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, -8)
+
+[node name="Paving9" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, -8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault10" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, -8)
+
+[node name="Paving11" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, -4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault12" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, -4)
+
+[node name="Paving13" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, -4)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault14" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, -4)
+
+[node name="Paving15" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, -4)
+rotation = Vector3(0, 4.7123890, 0)
+
+[node name="Vault16" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, -4)
+
+[node name="Paving17" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, -4)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="Vault18" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, -4)
+
+[node name="Paving19" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, -4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault20" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, -4)
+
+[node name="Paving21" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 0)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="Vault22" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 0)
+
+[node name="Paving23" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault24" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 0)
+
+[node name="Paving25" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault26" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 0)
+
+[node name="Paving27" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 0)
+rotation = Vector3(0, 4.7123890, 0)
+
+[node name="Vault28" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 0)
+
+[node name="Paving29" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 0)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="Vault30" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 0)
+
+[node name="Paving31" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 4)
+rotation = Vector3(0, 4.7123890, 0)
+
+[node name="Vault32" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 4)
+
+[node name="Paving33" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 4)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="Vault34" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 4)
+
+[node name="Paving35" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault36" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 4)
+
+[node name="Paving37" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 4)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault38" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 4)
+
+[node name="Paving39" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 4)
+rotation = Vector3(0, 4.7123890, 0)
+
+[node name="Vault40" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 4)
+
+[node name="Paving41" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault42" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 8)
+
+[node name="Paving43" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 8)
+rotation = Vector3(0, 4.7123890, 0)
+
+[node name="Vault44" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 8)
+
+[node name="Paving45" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 8)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="Vault46" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 8)
+
+[node name="Paving47" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault48" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 8)
+
+[node name="Paving49" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault50" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 8)
+
+[node name="Paving51" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault52" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 12)
+
+[node name="Paving53" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 12)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vault54" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 12)
+
+[node name="Paving55" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 12)
+rotation = Vector3(0, 4.7123890, 0)
+
+[node name="Vault56" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 12)
+
+[node name="Paving57" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 12)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="Vault58" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 12)
+
+[node name="Paving59" parent="Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vault60" parent="Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 12)
+
+[node name="Ashlar61" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-8, 0, -10)
+
+[node name="Ashlar62" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-8, 4.52, -10)
+
+[node name="Arch63" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(-8, 0, -10)
+
+[node name="Banner64" parent="Fixtures" instance=ExtResource("banner")]
+position = Vector3(-8, 0, -10)
+
+[node name="Ashlar65" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-4, 0, -10)
+
+[node name="Ashlar66" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-4, 4.52, -10)
+
+[node name="Arch67" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(-4, 0, -10)
+
+[node name="Sconce68" parent="Fixtures" instance=ExtResource("sconce")]
+position = Vector3(-4, 0, -10)
+
+[node name="Flame69" parent="Fixtures" instance=ExtResource("flame")]
+position = Vector3(-4, 1.73, -9.52)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 0.55
+
+[node name="Ashlar70" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(0, 0, -10)
+
+[node name="Ashlar71" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(0, 4.52, -10)
+
+[node name="Arch72" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(0, 0, -10)
+
+[node name="Cage73" parent="Fixtures" instance=ExtResource("cage")]
+position = Vector3(0, 0, -10)
+
+[node name="Grate_glow74" parent="Fixtures" instance=ExtResource("grate_glow")]
+position = Vector3(0, 0, -10)
+
+[node name="Ashlar75" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(4, 0, -10)
+
+[node name="Ashlar76" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(4, 4.52, -10)
+
+[node name="Arch77" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(4, 0, -10)
+
+[node name="Sconce78" parent="Fixtures" instance=ExtResource("sconce")]
+position = Vector3(4, 0, -10)
+
+[node name="Flame79" parent="Fixtures" instance=ExtResource("flame")]
+position = Vector3(4, 1.73, -9.52)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 2.31
+
+[node name="Ashlar80" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(8, 0, -10)
+
+[node name="Ashlar81" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(8, 4.52, -10)
+
+[node name="Arch82" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(8, 0, -10)
+
+[node name="Banner83" parent="Fixtures" instance=ExtResource("banner")]
+position = Vector3(8, 0, -10)
+
+[node name="Ossuary84" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(10, 0, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ashlar85" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(10, 4.52, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Arch86" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(10, 0, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ossuary87" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(10, 0, -4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ashlar88" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(10, 4.52, -4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Arch89" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(10, 0, -4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ossuary90" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(10, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ashlar91" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(10, 4.52, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Arch92" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(10, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ossuary93" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(10, 0, 4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ashlar94" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(10, 4.52, 4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Arch95" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(10, 0, 4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Pier96" parent="Fixtures" instance=ExtResource("pier")]
+position = Vector3(6, 0, -6)
+
+[node name="Sconce97" parent="Fixtures" instance=ExtResource("sconce")]
+position = Vector3(5.72, 0, -6)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Flame98" parent="Fixtures" instance=ExtResource("flame")]
+position = Vector3(5.24, 1.73, -6)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 4.07
+
+[node name="Pier99" parent="Fixtures" instance=ExtResource("pier")]
+position = Vector3(6, 0, 2)
+
+[node name="Sconce100" parent="Fixtures" instance=ExtResource("sconce")]
+position = Vector3(5.72, 0, 2)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Flame101" parent="Fixtures" instance=ExtResource("flame")]
+position = Vector3(5.24, 1.73, 2)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 5.83
+
+[node name="Ossuary102" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(-10, 0, -8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Ashlar103" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-10, 4.52, -8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Arch104" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(-10, 0, -8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Ossuary105" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(-10, 0, -4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Ashlar106" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-10, 4.52, -4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Arch107" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(-10, 0, -4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Ossuary108" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(-10, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Ashlar109" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-10, 4.52, 0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Arch110" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(-10, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Ossuary111" parent="Walls" instance=ExtResource("ossuary")]
+position = Vector3(-10, 0, 4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Ashlar112" parent="Walls" instance=ExtResource("ashlar")]
+position = Vector3(-10, 4.52, 4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Arch113" parent="Walls" instance=ExtResource("arch")]
+position = Vector3(-10, 0, 4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Pier114" parent="Fixtures" instance=ExtResource("pier")]
+position = Vector3(-6, 0, -6)
+
+[node name="Sconce115" parent="Fixtures" instance=ExtResource("sconce")]
+position = Vector3(-5.72, 0, -6)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Flame116" parent="Fixtures" instance=ExtResource("flame")]
+position = Vector3(-5.24, 1.73, -6)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 7.59
+
+[node name="Pier117" parent="Fixtures" instance=ExtResource("pier")]
+position = Vector3(-6, 0, 2)
+
+[node name="Sconce118" parent="Fixtures" instance=ExtResource("sconce")]
+position = Vector3(-5.72, 0, 2)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Flame119" parent="Fixtures" instance=ExtResource("flame")]
+position = Vector3(-5.24, 1.73, 2)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 9.35
+
+[node name="Runner120" parent="Fixtures" instance=ExtResource("runner")]
+position = Vector3(0, 0, -1.7)
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Torch121" type="Marker3D" parent="Lamps"]
+position = Vector3(-4, 1.86, -9.52)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 0.55
+}
+
+[node name="Torch122" type="Marker3D" parent="Lamps"]
+position = Vector3(4, 1.86, -9.52)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 2.31
+}
+
+[node name="Torch123" type="Marker3D" parent="Lamps"]
+position = Vector3(5.24, 1.86, -6)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 4.07
+}
+
+[node name="Torch124" type="Marker3D" parent="Lamps"]
+position = Vector3(5.24, 1.86, 2)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 5.83
+}
+
+[node name="Torch125" type="Marker3D" parent="Lamps"]
+position = Vector3(-5.24, 1.86, -6)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 7.59
+}
+
+[node name="Torch126" type="Marker3D" parent="Lamps"]
+position = Vector3(-5.24, 1.86, 2)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 9.35
+}
+
+[node name="Grate" type="Marker3D" parent="Lamps"]
+position = Vector3(0, 1.54, -9.16)
+metadata/light = {
+"range": 4.7,
+"rgb": Vector3(0.14, 1.24, 2.05)
+}
+
+[node name="LanternFill" type="Marker3D" parent="Lamps"]
+position = Vector3(0, 3.8, 1.2)
+metadata/light = {
+"range": 8.0,
+"rgb": Vector3(2.5, 1.48, 0.85)
+}

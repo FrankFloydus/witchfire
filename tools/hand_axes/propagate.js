@@ -3,7 +3,7 @@
 function propagationPlan(scope){
   if(!fingers.includes(piece)||!['rings','ring','finger'].includes(scope))return [];
   const source=drawingId,slot=piece,ring=currentDesign();
-  const drawings=scope==='finger'?[source]:ids.filter(id=>id.endsWith('-'+handSide()));
+  const drawings=scope==='finger'?[source]:liveIds.filter(id=>id.endsWith('-'+handSide()));
   const models=scope==='ring'?[ring]:lootCatalog.rings.map(r=>r.id);
   const a=fitting(source,slot,false,gearDefaults),placed=fitting(source,slot);
   const adjusted=currentPiece().fit||model.getGear(source,slot).fit||model.getModelFit(ring);

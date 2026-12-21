@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hollow Choir · Play reference</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,3vw,42px);max-width:1390px;background:#100f14;color:#e0d7c8;font:15px/1.5 system-ui,sans-serif}
+header,footer,.transport,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header{margin-bottom:20px}
+h1,h2{font:normal clamp(22px,3.3vw,38px) Georgia,serif;margin:3px 0;color:#ffebc5}
+small,.stamp{letter-spacing:.17em;font-size:11px;text-transform:uppercase;color:#c7ac82}
+main{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:20px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#08080b;border:1px solid #69503c}
+button,select{cursor:pointer;border:1px solid #4d4140;background:#211e25;padding:8px 13px;border-radius:4px;color:inherit;font:inherit}
+button:hover,select:hover{border-color:#b99d71}
+button[aria-pressed=true],button[aria-current=true]{background:#352a25;color:#ffe5ad;border-color:#c49d61}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #90ceb8}
+nav{display:grid;align-content:start;gap:6px}
+nav button{text-align:left;display:flex;align-items:baseline;gap:10px}
+nav span{font:12px monospace;color:#c6a579}
+input{display:block;width:100%;margin:12px 0;accent-color:#e4b773}
+output{color:#e4c695;font:14px monospace;margin-left:auto}
+h2{font-size:23px;margin-top:22px}
+p{margin:6px 0;max-width:80ch}
+footer{margin-top:22px;padding-top:12px;border-top:1px solid #4d4140;color:#beb3a5;font-size:13px}
+a{color:#c8dfd3}
+@media(max-width:850px){main{grid-template-columns:1fr}nav{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}button,select{padding:7px 9px}}
+</style>
+<header><div><small>The Hollow Choir &nbsp; / &nbsp; Creative Bible</small><h1>Spell &amp; gesture studies</h1></div>
+<div class="switch" aria-label="Video mode"><button aria-pressed="true" id="retro">Retro</button><button aria-pressed="false" id="native">Native</button></div></header>
+<main><section>
+<video muted playsinline preload="auto" src="../images/creative/retro.mp4" aria-label="Silent gameplay reference"></video>
+<input type="range" min="0" max="789" value="0" aria-label="Frame">
+<div class="transport">
+<button id="play">Play</button><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+<select aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+<button id="loop" aria-pressed="false">Loop study</button><output>000 / 789</output>
+</div>
+<h2></h2><p id="note"></p>
+</section>
+<nav aria-label="Studies"></nav></main>
+<footer><span>Space to play · ← → to step · V to compare · 60 fps · silent</span><span>Open video &nbsp; <a href="../images/creative/retro.mp4">Retro</a> · <a href="../images/creative/native.mp4">Native</a></span></footer>
+<script>
+const chapters=[
+ [0,'Entrance','Read both wrists against stone. The Warden and Cantor remain distinct beyond the sight.'],
+ [23,'Witchfire','Watch the opening fingers, green launch and the small patch left on the stone.'],
+ [70,'Void','Compare the violet flash with the green shot from the other wrist. Look past the flash for the chips.'],
+ [120,'Charge','The wrists share one clock. Follow the moving fingers at full power, then the kick as the sphere leaves.'],
+ [253,'Sustained','The hand stays open. Trace the jet from fingers to contact while the other wrist remains available.'],
+ [340,'Grasp','The right wrist catches the Warden. Compare his feet to the floor as the violet bonds tighten.'],
+ [430,'Undertow','Follow the green grip. Release at 505 starts the squeeze. Step through 513–518 to inspect the fist, chest and lower debris.'],
+ [550,'Ossuary','Ward raises the left wrist. Look at the skull sockets just below the cuff line.'],
+ [670,'Adder’s Vigil','Keep the same pose. Check the visibility of the amber eyes close to the lower edge.']
+]
+const $=s=>document.querySelector(s), video=$('video'), slider=$('input'), buttons=[]
+let frame=0,active=-1,repeat=false,mode='retro'
+function show(f){
+ frame=Math.min(789,Math.max(0,f))
+ slider.value=frame
+ $('output').value=String(frame).padStart(3,'0')+' / 789'
+ const i=chapters.findLastIndex(c=>c[0]<=frame)
+ if(i===active)return
+ active=i
+ buttons.forEach((b,j)=>b.setAttribute('aria-current',j===i))
+ $('h2').textContent=chapters[i][1]
+ $('#note').textContent=chapters[i][2]
+}
+function seek(f){
+ show(f)
+ video.currentTime=(frame+.25)/60
+}
+function step(n){video.pause();seek(frame+n)}
+chapters.forEach(([start,title])=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>'+String(start).padStart(3,'0')+'</span>'+title
+ b.onclick=()=>seek(start)
+ $('nav').append(b)
+ buttons.push(b)
+})
+function change(next){
+ if(mode===next)return
+ const playing=!video.paused
+ video.pause()
+ mode=next
+ for(const m of ['retro','native'])$('#'+m).setAttribute('aria-pressed',mode===m)
+ video.src='../images/creative/'+mode+'.mp4'
+ video.playbackRate=Number($('select').value)
+ seek(frame)
+ if(playing)video.play()
+}
+$('#retro').onclick=()=>change('retro')
+$('#native').onclick=()=>change('native')
+$('#play').onclick=()=>video.paused?video.play():video.pause()
+$('#prev').onclick=()=>step(-1)
+$('#next').onclick=()=>step(1)
+$('#loop').onclick=()=>$('#loop').setAttribute('aria-pressed',repeat=!repeat)
+slider.oninput=()=>{video.pause();seek(Number(slider.value))}
+$('select').onchange=e=>video.playbackRate=Number(e.target.value)
+video.onplay=()=>$('#play').textContent='Pause'
+video.onpause=()=>$('#play').textContent='Play'
+video.onended=()=>{if(repeat){seek(chapters[active][0]);video.play()}}
+video.onerror=()=>$('#note').textContent='This browser cannot play the H.264 file. Open the videos below in a local media player.'
+function tick(){
+ if(!video.paused&&!video.seeking){
+  const n=Math.floor(video.currentTime*60)
+  if(repeat&&n>=(chapters[active+1]?.[0]??790))seek(chapters[active][0])
+  else show(n)
+ }
+ requestAnimationFrame(tick)
+}
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ if(e.code==='Space'){e.preventDefault();$('#play').click()}
+ if(e.code==='KeyV'&&!e.repeat)change(mode==='retro'?'native':'retro')
+}
+show(0)
+tick()
+</script>
+</html>

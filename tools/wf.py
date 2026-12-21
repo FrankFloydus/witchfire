@@ -22,6 +22,7 @@ ROLES = Path(".codex/agents")
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT/SKILL/"scripts"))
 import director
+import guide_review
 from validate import validate, _profile
 
 
@@ -49,10 +50,12 @@ def impact(paths):
         areas[area] = areas.get(area, 0) + 1
     print("Working changes", ", ".join(f"{n} {a}" for a,n in sorted(areas.items())) or "none")
     guides = {"world":"world or props", "lab":"rings or cuffs", "enemies":"sprites",
-              "effects":"vfx", "player":"hands", "ui":"ui", "spells":"vfx",
+              "effects":"vfx", "player":"hands", "ui":"ui", "spells":"spells or vfx",
               "tooling":"docs/automation.md"}
     if paths:
         targets = {guides.get(a,"docs/index.md") for a in areas if a != "lab"}
+        if any(f.startswith(("enemies/", "lab/fingers/grasp/binding/", "player/atelier/focus.")) for f in paths):
+            targets.add("reactions")
         if any(f.startswith("lab/ring/") for f in paths):
             targets.add("rings, cuffs or marks")
         if any(f.startswith("lab/fingers/") for f in paths):
@@ -63,6 +66,7 @@ def impact(paths):
         if any(f.startswith(("player/witch.", "player/locomotion.", "audio/")) for f in paths):
             targets.add("docs/architecture.md")
         print("Review", ", ".join(sorted(targets)) or "docs/index.md")
+        guide_review.explain(paths)
 
 
 def dimensions(path):
@@ -156,6 +160,9 @@ def catalog(ver):
             if {"small","point"} & set(p.parts) or p.stem.endswith(("-normal","-relief","-orm")):
                 continue
             lines.append(f"- [{p.as_posix()}](../../{p.as_posix()})  {dimensions(p)}")
+    lines += ["", "## Guide review by area", "", "Starting points for documentation maintenance. See [the workflow](../automation.md#guide-review).", ""]
+    for area, guides in guide_review.AREAS.items():
+        lines.append("- **" + area + "** · " + " · ".join(f"[{g}](../../{g})" for g in guides))
     notes = sorted(Path("docs/lessons").glob("*.md"))
     if notes:
         lines.extend(["","## Scoped notes",""]+[f"- [{p.stem}](../lessons/{p.name})" for p in notes])
@@ -197,7 +204,7 @@ def staged():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices="begin impact brief prompt sync check finish doctor learn hook".split())
+    parser.add_argument("command",choices="begin impact review brief prompt sync check finish doctor learn hook".split())
     parser.add_argument("args",nargs="*")
     parser.add_argument("--staged",action="store_true")
     args = parser.parse_args()
@@ -218,9 +225,11 @@ def main():
     if cmd in ("begin","impact"):
         impact(paths)
         if cmd=="begin":
-            print("See docs/handoff.md. Art topics", ", ".join(director.ROUTES))
+            print("See docs/handoff.md and docs/creative/README.md. Art topics", ", ".join(director.ROUTES))
             if args.args: director.brief(args.args[0])
         return
+    if cmd=="review":
+        return guide_review.record(paths, args.args)
     if cmd=="learn":
         if len(args.args)<2 or args.args[0] not in director.ROUTES:
             parser.error("Use an existing art topic and one short lesson")
@@ -237,6 +246,13 @@ def main():
     failures = refresh(cmd in ("sync","finish","hook","learn"), paths)
     if cmd!="sync":
         failures.extend(validate(ROOT))
+    if cmd in ("finish", "hook"):
+        due = guide_review.pending(paths)
+        if due:
+            failures.append("Agent guide review pending for " + ", ".join(due) +
+                            ". Run python tools/wf.py impact. Follow docs/automation.md Guide review, "
+                            "update or retire stale guidance, record evidence with wf.py review, then finish. "
+                            "Do not ask the owner to do this.")
     if failures:
         raise ValueError("\n".join(failures[:12]))
     if cmd!="hook": print("Witchfire",cmd,"OK")

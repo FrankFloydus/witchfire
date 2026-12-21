@@ -3,6 +3,8 @@ extends CharacterBody3D
 signal shoot(origin: Vector3, direction: Vector3)
 signal died(at: Vector3)
 
+const RIME := preload("res://enemies/rime.tscn")
+
 @export var active := false
 @export_range(1, 100, 1) var max_hp := 4
 @export var ranged := false
@@ -37,6 +39,11 @@ var _last_seen := Vector3.ZERO
 var _elapsed := 0.0
 var _phase := 0.0
 var _flash := 0.0
+var _rime
+var winding_up: bool:
+	get: return _windup
+var frozen: bool:
+	get: return _rime != null and _rime.active
 
 
 func _ready() -> void:
@@ -56,7 +63,7 @@ func _process(delta: float) -> void:
 			_flash = 0.0
 			set_process(ranged)
 		_sprite.set_instance_shader_parameter(&"flash", _flash)
-	if ranged:
+	if ranged and not frozen:
 		_elapsed += delta
 		_float_cantor()
 
@@ -66,6 +73,10 @@ func _sync_flow() -> void:
 	_anim.seek(fposmod(_elapsed + 200.0 + absf(_phase) * 0.2, 2.4), true)
 
 
+func _cantor_drift() -> float:
+	return 0.118 + 0.08 * sin(_elapsed * 2.4 + _phase)
+
+
 func _float_cantor() -> void:
 	var cel := _sprite.frame
 	var height := 2.36 * (440.0 if cel < 4 else 443.0) / 443.0
@@ -73,7 +84,7 @@ func _float_cantor() -> void:
 	if cel == 5:
 		lunge = sin(PI * clampf((_anim.current_animation_position - 0.94) / 0.33, 0.0, 1.0))
 	_sprite.scale = Vector3(1.0 + 0.047 * lunge, height / 2.36 * (1.0 + 0.02 * lunge), 1.0)
-	var center := _sprite.scale.y * 1.18 + 0.118 + 0.08 * sin(_elapsed * 2.4 + _phase)
+	var center := _sprite.scale.y * 1.18 + _cantor_drift()
 	_sprite.position.y = center
 	_source.position.y = center + 0.237
 	$CastLight.position.y = center
@@ -88,7 +99,7 @@ func _float_cantor() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not active or hp <= 0:
+	if not active or hp <= 0 or frozen:
 		return
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(&"player") as CharacterBody3D
@@ -149,7 +160,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _play(clip: StringName) -> void:
-	if _anim.current_animation == clip:
+	if frozen or _anim.current_animation == clip:
 		return
 	velocity = Vector3.ZERO
 	_anim.speed_scale = 1.0
@@ -197,30 +208,78 @@ func _after_pose() -> void:
 			_player.call(&"take_hit", melee_damage, feet + Vector3.UP * 1.25)
 
 
-func take_hit(damage: int, point: Vector3) -> void:
+func _damage(damage: int) -> bool:
 	if hp <= 0 or damage <= 0:
-		return
+		return false
 	hp = maxi(0, hp - damage)
 	if hp == 0:
 		hide()
 		set_physics_process(false)
 		died.emit(_chest.global_position)
 		queue_free()
-		return
+		return false
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(&"player") as CharacterBody3D
 	_alert = true
 	if _player:
 		_last_seen = _player.global_position
+	return true
+
+
+func take_hit(damage: int, point: Vector3) -> void:
+	if not _damage(damage):
+		return
 	$Impact.global_position = point
 	_flash = 0.89
 	_sprite.set_instance_shader_parameter(&"flash", _flash)
 	set_process(true)
 	$Feedback.stop()
 	$Feedback.play(&"flash")
-	if _windup and damage < 2:
+	if frozen or (_windup and damage < 2):
 		return
 	_windup = false
 	$Tell.stop()
 	_anim.stop()
 	_play(&"hurt")
+
+
+func take_rime_hit(damage: int, point: Vector3, right: bool, duration := 2.4) -> void:
+	# Apply HP loss without playing the ordinary hit flash before the freeze.
+	if _damage(damage):
+		apply_freeze(point, right, duration)
+
+
+func apply_freeze(point: Vector3, right: bool, duration: float) -> void:
+	if hp <= 0 or is_queued_for_deletion() or duration <= 0. or not is_finite(duration):
+		return
+	# Invalidate the committed attack before the next animation callback.
+	_windup = false
+	_method_reached = false
+	_marker_time = -1.
+	velocity = Vector3.ZERO
+	_anim.stop(true)
+	$Tell.stop()
+	$Feedback.stop()
+	$Impact.light_energy = 0.
+	_flash = 0.
+	_sprite.set_instance_shader_parameter(&"flash", 0.)
+	set_process(ranged)
+	if ranged:
+		$Gaze.hide()
+		$Aura.hide()
+		$CastLight.light_energy = 0.
+	if not _rime:
+		_rime = RIME.instantiate()
+		add_child(_rime)
+		_rime.thawed.connect(_on_thaw)
+	var rest_y := 1.18 * 440. / 443. + _cantor_drift() if ranged else _sprite.position.y
+	_rime.bind_ice(_sprite, ranged, point, right, rest_y, duration)
+
+
+func _on_thaw() -> void:
+	# Captive can still own the body, even through the short fall.
+	_wait = maxf(_wait, .2)
+	_play(&"idle" if is_physics_processing() else &"hurt")
+	_anim.advance(0.)
+	if ranged:
+		_float_cantor()

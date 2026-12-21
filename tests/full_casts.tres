@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://spells/casting/loadout.gd" id="loadout"]
+[ext_resource type="Script" path="res://spells/casting/definition.gd" id="definition"]
+[ext_resource type="Resource" path="res://spells/casting/cast.tres" id="cast"]
+[ext_resource type="Resource" path="res://spells/casting/single.tres" id="single"]
+[ext_resource type="Resource" path="res://spells/casting/invocation.tres" id="invocation"]
+[ext_resource type="Resource" path="res://spells/casting/snap.tres" id="snap"]
+[ext_resource type="Resource" path="res://spells/casting/ward.tres" id="ward"]
+[ext_resource type="Resource" path="res://spells/casting/sustained.tres" id="sustained"]
+[ext_resource type="Resource" path="res://spells/casting/grasp.tres" id="grasp"]
+[ext_resource type="Resource" path="res://spells/casting/undertow.tres" id="undertow"]
+[ext_resource type="Resource" path="res://spells/casting/rime.tres" id="rime"]
+[ext_resource type="Resource" path="res://spells/casting/charge.tres" id="charge"]
+
+[resource]
+script = ExtResource("loadout")
+spells = Array[ExtResource("definition")]([ExtResource("cast"), ExtResource("single"), ExtResource("invocation"), ExtResource("snap"), ExtResource("ward"), ExtResource("sustained"), ExtResource("grasp"), ExtResource("undertow"), ExtResource("rime"), ExtResource("charge")])

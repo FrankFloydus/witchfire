@@ -3,6 +3,7 @@
 import json
 import os
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -21,24 +22,55 @@ _LINK = re.compile(
 )
 
 
-def _links(text):
-    """Yield the line and relative destination of links, images and definitions."""
+def _markdown(text):
+    """Collect Markdown headings, explicit anchors and links outside code fences."""
+    headings, links = set(), []
     fence = None
+    previous = ""
     for number, line in enumerate(text.splitlines(), 1):
         if fence:
             if fence.fullmatch(line):
                 fence = None
             continue
         if match := _FENCE.match(line):
+            previous = ""
             marker = match[1]
             fence = re.compile(rf" {{0,3}}{marker[0]}{{{len(marker)},}}\s*")
             continue
+        title = re.match(r"^ {0,3}#{1,6}\s+(.+)", line)
+        label = title[1] if title else previous if re.fullmatch(r" {0,3}(?:=+|-+)\s*", line) else ""
+        previous = "" if label else line.strip()
+        if label:
+            label = re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", label.strip())
+            label = re.sub(r"\s+#+$", "", label)
+            base = re.sub(r"[^\w -]", "", label.lower()).replace(" ", "-")
+            anchor = base
+            i = 0
+            while anchor in headings:
+                i += 1
+                anchor = f"{base}-{i}"
+            headings.add(anchor)
         line = re.sub(r"(`+).*?\1", "", line)
+        for match in re.finditer(r"""<[a-z][^>]*?\s(?:id|name)\s*=\s*(["'])([^"']+)\1""", line, re.I):
+            headings.add(match[2])
         for match in _LINK.finditer(line):
-            raw = match[1] or match[2]
-            dest = unquote(re.split(r"[?#]", raw, maxsplit=1)[0])
-            if dest and not re.match(r"^(?:[/\\]|[a-zA-Z][\w+.-]*:)", dest):
-                yield number, re.sub(r"\\([() ])", r"\1", dest)
+            links.append((number, match[1] or match[2]))
+    return headings, links
+
+
+def _reel_links(text):
+    links = []
+
+    class Reel(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            for name, value in attrs:
+                if name in ("href", "src") and value:
+                    links.append((self.getpos()[0], value.strip()))
+
+    parser = Reel()
+    parser.feed(text)
+    parser.close()
+    return links
 
 
 def _profile(text):
@@ -117,16 +149,30 @@ def validate(root: Path) -> list[str]:
 
         return read(path, object_from_json)
 
+    headings, links = {}, {}
     for directory, dirs, files in os.walk(root):
         folder = Path(directory)
         dirs[:] = sorted(d for d in dirs if d not in _SKIP and folder / d != root / "docs/private")
         for file in sorted(files):
-            if not file.lower().endswith(".md"):
-                continue
             path = folder / file
-            for line, dest in read(path, _links) or ():
-                if not (folder / dest).exists():
-                    issues.append(f"{path.relative_to(root).as_posix()}:{line}: missing link {dest}")
+            if file.lower().endswith(".md"):
+                headings[path], links[path] = read(path, _markdown) or (set(), [])
+            elif path == root / "docs/creative/reel.html":
+                links[path] = read(path, _reel_links) or []
+
+    # Resolve fragments only against the documents already scanned above.
+    for path, refs in links.items():
+        for line, raw in refs:
+            url, _, fragment = raw.partition("#")
+            dest = re.sub(r"\\([() ])", r"\1", unquote(url.partition("?")[0]))
+            if re.match(r"^(?:[/\\]|[a-zA-Z][\w+.-]*:)", dest):
+                continue
+            target = Path(os.path.normpath(path.parent / dest)) if dest else path
+            source = f"{path.relative_to(root).as_posix()}:{line}"
+            if not target.exists():
+                issues.append(f"{source}: missing link {dest}")
+            elif fragment and target in headings and unquote(fragment) not in headings[target]:
+                issues.append(f"{source}: missing section {raw}")
 
     for path in sorted((root / ".codex/agents").glob("wf_*.toml")):
         profile = read(path, _profile)

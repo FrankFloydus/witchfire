@@ -17,7 +17,10 @@ Use the current Witchfire checkout. The shipped skill and its references live at
 | icons, cards, grimoire, ui | [Illustration and UI](references/cards.md) |
 | world, props | [Stone, props, texture and UV](references/world.md) |
 | sprites | [Enemies and animation](references/sprites.md) |
-| hands, vfx | [Gestures and spell effects](references/hands.md) |
+| hands | [Painted gestures](references/hands.md) |
+| spells | [Ability and marker design](references/spells.md) |
+| vfx | [Cast and impact effects](references/vfx.md) |
+| reactions | [Enemy response and recovery](references/reactions.md) |
 | gloves | [Fingerless overlay workflow and checks](../../../../player/atelier/gloves/README.md) |
 | rings, cuffs, marks | [Finger and wrist equipment](references/wearables.md) |
 

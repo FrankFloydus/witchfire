@@ -1,0 +1,25 @@
+# Audio direction
+
+Sound makes the instant of contact legible even when the screen is busy. Compare a lone step, a single bolt and a combined cast from the same listening position. Keep a gap in the mix for a threat outside the player's view.
+
+## Current cues
+
+| Event | Listen for | Source |
+| --- | --- | --- |
+| Walk, sprint, stop | Each audible footfall lands on the dip. Sprint adds 2 dB and a 1.04 pitch multiplier over the small pitch variation. Pushing a wall should quiet the stride. | [Witch](../../player/witch.gd), [Step](../../audio/step.wav) |
+| Air and ground | Distinct start and landing transients with no walking cadence in flight | [Takeoff](../../audio/takeoff.wav) and [Landing](../../audio/landing.wav) in [Witch](../../player/witch.tscn) |
+| Charge | The first Gather starts Summon. Releasing one wrist preserves another charging wrist. Cancellation clears it. | [Atelier](../../player/atelier/atelier.gd), [Summon](../../audio/summon.wav) |
+| Launch | Green and violet have individual voices. A joint cast has its own sound. Repeated launches can overlap. | [Witchfire](../../audio/witchfire.wav), [Void](../../audio/void.wav), [Combined](../../audio/combined.wav), [soundscape](../../audio/soundscape.tscn) |
+| Rimebind | The short draw meets Push. The right wrist sounds lower. Follow the spatial crack to the target, then listen for a lighter release on thaw or a heavy break on a frozen kill. | [Draw](../../audio/rime_draw.wav), [cast](../../audio/rime_cast.wav), [impact](../../audio/rime_impact.wav), [thaw](../../audio/rime_thaw.wav), [shatter](../../audio/rime_death.wav) |
+| Grab and defense | Listen for Seize, Crack and a blocked hit. A miss and a kill can share a wrist cue. Check the target separately. | [Focus](../../player/atelier/focus.gd) and [enemy](../../enemies/enemy.gd) |
+| Room | The [drone](../../audio/drone.wav) leaves space for cues to rise and fall | [Game startup](../../game/game.gd) |
+
+Rebuild the five 24 kHz ice cues with `python -B tools/rime_audio.py` using NumPy and SciPy, then reimport. Compare both [recorded sequences](../verification.md#rimebind) using Godot movie audio. Listen for a double impact, an orphaned draw after a swap or a thaw after death.
+
+## For new sounds
+
+As a starting point, give a new cast a short preparation, a sustained texture only if the action stays active, then a recognizable release. Add a separate material tail where it says something about the surface. Keep misses lighter than direct hits. Try two simultaneous casts before making a single sound louder. Stop the loop on swap, interruption and defeat. Check the last tail after unpausing.
+
+For a future combat score, try a dark modal phrase against low percussion and distant voices, with space around the enemy windup. Let the rhythm survive a long fight without competing with rapid clicks. Treat that as a direction for an original score. No final battle track is assumed here.
+
+Use [locomotion checks](../../tests/locomotion.gd) for cadence and [wrist playback](../../tests/atelier_motion.gd) for timing. Listen in F5 for clipping, masking, audible loops and mismatched distance. The reference movies are silent and Dummy audio tests cannot judge the mix.

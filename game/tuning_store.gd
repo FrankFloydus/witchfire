@@ -4,7 +4,7 @@ extends RefCounted
 const PROJECT := "res://game/tuning.json"
 const PLAYER := "user://tuning.json"
 const CACHE := &"witchfire_tuning_cache"
-const SECTIONS := ["video", "channel", "grasp_camera", "sights", "hands", "robe_glow"]
+const SECTIONS := ["video", "channel", "grasp_camera", "sights", "hands", "robe_glow", "casting", "camera_motion"]
 const DEFAULTS := {"version": 1, "video": {}, "channel": {}}
 
 var _tree: SceneTree

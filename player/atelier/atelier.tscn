@@ -9,6 +9,7 @@
 [ext_resource type="ShaderMaterial" path="res://effects/witchfire/bolt_draw.tres" id="green"]
 [ext_resource type="ShaderMaterial" path="res://effects/void/bolt_draw.tres" id="violet"]
 [ext_resource type="PackedScene" path="res://effects/hand_cast/aura.tscn" id="aura"]
+[ext_resource type="PackedScene" path="res://effects/hand_cast/rime.tscn" id="rime"]
 
 [sub_resource type="Resource" id="Witchfire"]
 script = ExtResource("palette")
@@ -42,6 +43,11 @@ layer = 3
 [node name="RightAura" parent="View" instance=ExtResource("aura")]
 
 [node name="Paint" parent="View" instance=ExtResource("paint")]
+
+[node name="LeftRime" parent="View" instance=ExtResource("rime")]
+
+[node name="RightRime" parent="View" instance=ExtResource("rime")]
+right = true
 
 [node name="Green" type="ColorRect" parent="View"]
 visible = false

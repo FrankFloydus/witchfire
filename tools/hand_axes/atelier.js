@@ -29,7 +29,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let view='grid', current=0, frame=0, scope='clip', handFilter='all', fromFull='flip';
 let gridPlaying=!reduced, playing=false, speed=1, savedScroll=0, wall=0, elapsed=0, previousTime=0;
 let zoom=1, dx=0,dy=0, drag=null, pov=false, wrists=false, strip=true, ready=false;
-const active=()=>clips[current];
+const active=()=>liveClips[current];
 const cards=[];
 let messageTimer,gamePreview;
 
@@ -77,7 +77,7 @@ function buildGrid() {
       if(card.visible)card.last=-1;
     }
   },{rootMargin:'35px'});
-  clips.forEach((clip,i)=>{
+  liveClips.forEach((clip,i)=>{
     const name=title(clip),label=name+' · '+sideName(clip);
     const el=document.createElement('article');
     el.className='tile'; el.dataset.i=i; el.dataset.id=clip.id;el.dataset.side=clip.side;
@@ -260,7 +260,7 @@ function openClip(index,target='flip',animate=!reduced,initialFrame) {
     if(target==='full')enterFull();
     else display('flip');
   }
-  current=(index+clips.length)%clips.length;
+  current=(index+liveClips.length)%liveClips.length;
   syncBookHash();
   const c=active();
   $('animation').value=current;
@@ -276,8 +276,8 @@ function openClip(index,target='flip',animate=!reduced,initialFrame) {
 }
 function adjacent(direction){
   let index=current;
-  for(let n=0;n<clips.length;n++){
-    index=(index+direction+clips.length)%clips.length;
+  for(let n=0;n<liveClips.length;n++){
+    index=(index+direction+liveClips.length)%liveClips.length;
     if(!cards[index].el.hidden)break;
   }
   openClip(index,view,playing);
@@ -367,7 +367,7 @@ async function importReviews(){
 function refreshAllReviews(){
   invalidateGear();
   axesUndo.length=0;
-  for(const id of ids)showDrawingStatus(id);
+  for(const id of liveIds)showDrawingStatus(id);
   reportSave();
   if(view==='drawings')updateDrawing();
 }
@@ -547,7 +547,7 @@ function openHash(){
     openLibraryHash();
     return;
   }
-  const index=clips.findIndex(clip=>location.hash==='#flip/'+clip.id);
+  const index=liveClips.findIndex(clip=>location.hash==='#flip/'+clip.id);
   if(index<0){
     backToGrid();
     if(location.hash.split('/')[0]==='#flip')syncBookHash();

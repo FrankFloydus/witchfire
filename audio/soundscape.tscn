@@ -11,8 +11,20 @@
 [ext_resource type="AudioStream" path="res://audio/drone.wav" id="Drone"]
 [ext_resource type="AudioStream" path="res://audio/defeat.wav" id="Defeat"]
 [ext_resource type="AudioStream" path="res://audio/escape.wav" id="Escape"]
+[ext_resource type="AudioStream" path="res://audio/rime_cast.wav" id="Rime"]
 
 [node name="Audio" type="Node"]
+
+[node name="RimeLeft" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Rime")
+volume_db = -8.0
+max_polyphony = 2
+
+[node name="RimeRight" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Rime")
+pitch_scale = 0.84
+volume_db = -8.0
+max_polyphony = 2
 
 [node name="Void" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("Void")

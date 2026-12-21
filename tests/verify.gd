@@ -7,6 +7,9 @@ var fired: Array[StringName] = []
 var game: Node
 
 func _initialize() -> void:
+	if "--test-no-mouse-capture" not in OS.get_cmdline_user_args():
+		quit(2)
+		return
 	run.call_deferred()
 
 func check(ok: bool, label: String) -> void:
@@ -171,12 +174,14 @@ func run() -> void:
 	check(game.kills == 1 and not is_instance_valid(warden), "Warden defeat and shatter signal")
 	print("Defeated enemies after green cast ", game.kills)
 	var before := fired.size()
-	player.trigger(1, true)
-	player.trigger(2, true)
+	var charge := InputEventKey.new()
+	charge.keycode = KEY_C
+	charge.pressed = true
+	game.atelier.shortcut(charge)
 	await frames(55)
 	check(fired.size() == before and player.charge >= 0.99, "Charge isolation")
-	player.trigger(1, false)
-	player.trigger(2, false)
+	charge.pressed = false
+	game.atelier.shortcut(charge)
 	await frames(40)
 	check(fired.size() == before + 1 and fired.back() == &"combined", "Combined release")
 	var saved: int = player.hp

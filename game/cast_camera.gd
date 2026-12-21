@@ -22,6 +22,7 @@ class Response:
 			pull = _return_from * (1. - smoothstep(0., duration, _return_time))
 			tremor = _shake_from * (1. - smoothstep(0., .075, _return_time)) if pull > 0. else 0.
 
+var motion := preload("res://game/camera_motion.gd").new()
 var jitter := Vector3.ZERO
 var _eye: Camera3D
 var _hero
@@ -46,7 +47,11 @@ func configure(channel: Dictionary, grasp: Dictionary) -> void:
 	_channel = channel.duplicate()
 	_grasp = grasp.duplicate()
 
+func contact(point: Vector3, feedback: Dictionary) -> void:
+	motion.contact(_eye.global_position.distance_to(point), feedback)
+
 func cancel() -> void:
+	motion.cancel()
 	_charge = Response.new()
 	_lift = Response.new()
 	_restore()
@@ -74,7 +79,8 @@ func _process(delta: float) -> void:
 	var channel_shake: float = _charge.tremor * _channel.get("shake", .26)
 	var grasp_shake: float = _lift.tremor * _grasp.get("shake", .14)
 	var shake := maxf(channel_shake, grasp_shake)
-	if zoom <= 0. and shake <= 0.:
+	motion.sample(_hero.gestures.playback if _hero.gestures else null, delta)
+	if zoom <= 0. and shake <= 0. and motion.rotation.is_zero_approx() and is_zero_approx(motion.depth) and is_zero_approx(motion.fov):
 		if current:
 			_restore()
 		return
@@ -85,7 +91,8 @@ func _process(delta: float) -> void:
 	var y := .47 * sin(.83*t+1.6) + .32 * sin(.39*t) + .14 * sin(1.12*t)
 	var z := .30 * sin(.64*t-.35) + .16 * sin(.93*t)
 	jitter = Vector3(x, y, z) * deg_to_rad(.95) * shake
-	fov = maxf(1., _eye.fov - zoom)
-	global_transform = _eye.global_transform * Transform3D(Basis.from_euler(jitter), Vector3.ZERO)
+	jitter += motion.rotation * (PI / 180.)
+	fov = clampf(_eye.fov - zoom + motion.fov, 1., 179.)
+	global_transform = _eye.global_transform * Transform3D(Basis.from_euler(jitter), Vector3.FORWARD * motion.depth * .01)
 	if not current:
 		make_current()

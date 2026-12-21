@@ -2,6 +2,10 @@
 
 Run from the repository root with the Godot 4.8 editor executable available as `godot`. Start with [import and gameplay checks](#headless-checks). Keep project arguments after the standalone `--`. Use `--test-no-mouse-capture` for every gameplay test to keep the pointer free and isolate saved settings.
 
+## Creative references
+
+Use the [visual library](creative/gallery.md) for paired casts and reactions in the live dungeon. Its capture script is a study with a fixed input schedule. Run the tests relevant to the specific behavior as well. If the owner accepts a new direction, follow [guide review](automation.md#guide-review) to replace the superseded example and test the updated brief.
+
 ## Playable Hand Atelier
 
 **F5** and the local **Play.lnk** shortcut use [game/main.tscn](../game/main.tscn). Run the [input](../tests/play_input.gd), [camera](../tests/play_camera.gd), [wrist](../tests/atelier_motion.gd) and [dungeon](../tests/atelier_game.gd) checks. The final command captures the dungeon in Forward+ under `proof/hand_axes/game/`.
@@ -30,6 +34,117 @@ Run these scripts with the same Godot flags. Use Forward+ for visual checks.
 - The [hand effects test](../tests/hand_cast_fx.gd) checks holds, gestures, cancellation and five glove sets. Compare `single-held`, `both`, `both-bare`, `both-alt` and `release` in `proof/hand_axes/glove-study/game/`.
 - [Scorch](../tests/scorch.gd) checks projectile contact, beam path, release between damage ticks, two wrists, recycling and fade. See [visual checks](scorch.md).
 
+## Cast definitions
+
+Run the [foundation check](../tests/cast_foundation.gd) and [picker check](../tests/cast_picker.gd) with the Play checks above. Expect zero errors. The isolated loadout fires on Grasp closure without a captive, checks delayed emissions and wrist restrictions and rejects unsafe early exits. Keep the editable [catalog](../spells/casting/play.tres) separate from the [regression library](../tests/full_casts.tres) with nine wrist spells and paired charge. Check Rimebind below when changing any shared marker or origin.
+
+```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/cast_foundation.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/cast_picker.gd -- --test-no-mouse-capture
+```
+
+## Hit resolution
+
+Run these at 60 Hz with the guard. Use `--trace-hits` after the guard on a gameplay test to print one JSON line prefixed `HIT` for every resolved contact. Leave the flag out for normal play. The physics frame identifies the tick. Sequence records actual processing order per resolver. Play shares one resolver across player shots, waves and beams. The isolated Warden probe in the hit test starts its own sequence at 1. The IDs are local to the run. HP is −1 on scenery and dummies. A session of −1 means there is no launch-session filter.
+
+```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/hit_resolution.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/beam_resolution.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/twin_push.gd -- --test-no-mouse-capture --trace-hits
+```
+
+[Hit resolution](../tests/hit_resolution.gd) checks F6 identity across shared payloads, a reset during flight, scenery, wave attribution and an isolated Warden probe for interruption, refresh, lethal overkill, duplicate kill suppression and bounded history. [Beam resolution](../tests/beam_resolution.gd) checks separate wrists, per-tick deduplication, reset and lethal HP accounting against a Warden. Compare with [dual casting](#dual-casting-trial), [the calibration run](balance-lab.md) and [the roadmap](ability-roadmap.md) before changing damage rules.
+
+## Dual casting trial
+
+Use [these controls](../spells/casting/README.md#dual-casting-trial) in Play. Face the practice target on the right before moving. Compare DPS with both wrists held through at least ten seconds. At 100% Quick Cast expect about 33–34 hits per hand per ten seconds. Check the first two markers for each start mode. Use Backspace during sustained firing, then Reset DPS meter in R. Both should clear samples without changing the profile. Change speed and confirm a fresh measurement with no delayed damage from the previous profile. Verify that only C charges both hands. Turn back to the corridor for combat. Repeat with V.
+
+Run [cadence](../tests/cadence.gd), [DPS attribution](../tests/cast_meter.gd), [entrance practice](../tests/training_dummy.gd), [tuning layout](../tests/casting_ui.gd) and [persistence](../tests/tuning_persistence.gd) using the command above with the respective script path. For rendered evidence, omit `--headless` and use `--minimized --resolution 1280x720` with the guard. For a sustained comparison, add `--compare-rhythms` after the guard on the practice check and allow at least 10,000 frames. It measures 30 seconds per mode after a one-second warm-up with a two-tick input offset at 60 Hz. The practice check writes entrance, settings, target, native and live frames under `proof/dummy-*.png`.
+
+## Performance Lab
+
+Use [the F6 scene](../lab/performance/performance_lab.tscn) for the [Shatter comparison](../lab/performance/README.md). Check 20 mixed enemies, both display modes and three waves per mode. Expect 12 measured rows in the CSV, 20 reused effects in Pool and Both, 5,000 particles in Budget and Both, and 40 idle effects at the end. Clicking each row selects the last trace for that mode. Try Esc mid-wave and Reset before a cold run.
+
+```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/shatter_bank.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/performance_lab.gd -- --test-no-mouse-capture --repeat
+godot --minimized --rendering-method forward_plus --resolution 1920x1080 --path . --audio-driver Dummy --script res://tests/performance_lab.gd -- --test-no-mouse-capture --measure --repeat
+```
+
+Run the last command again with `--native` after the guard. Use real elapsed time for measurements. Each run writes a CSV and final screenshot in `proof/lab-*-timed.*`. For visual checks replace `--measure --repeat` with no extra arguments and add `--fixed-fps 60` before `--script`. This captures freeze and debris during warm-up. Ignore the timings from fixed-step runs.
+
+## Training Ground
+
+Open [practice_hall.tscn](../world/rooms/practice_hall.tscn) in the Godot 3D editor before F6. Check Practice, Pair, Trio and Quintet under Stage. Expand Stage → Dungeon to inspect Floor, Vaults, walls and Lamps. Check the center sightline to each station with and without Retro. For a fresh measurement use Backspace.
+
+```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/training_ground.gd -- --test-no-mouse-capture
+godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/training_ground.gd -- --test-no-mouse-capture
+```
+
+The [test](../tests/training_ground.gd) inspects saved architecture, player and target meshes before tree entry in both paths. It plays practice_hall.tscn by default. Append `--legacy-path` after the guard to exercise the inherited training_ground.tscn too. It checks clear sightlines and uses a 3.5 m sphere at each station to find 1, 2, 3 and 5 distinct targets. This probe deals no damage. The headless pass shoots every target, checks DPS attribution, reset and tuning isolation. Forward+ captures the stations, ceiling, wall and live meter under `proof/training-*.png`. Run the [F5 entrance regression](../tests/training_dummy.gd) alongside it.
+
+### Cast camera motion
+
+Run [camera_motion.gd](../tests/camera_motion.gd) and [camera_contacts.gd](../tests/camera_contacts.gd) with the headless flags below. Check mirrored yaw, simultaneous cancellation, aim stability, charge, release, loss of focus via play_input, muted profiles, live versus Hands only, one physical contact per flight and a miss. Repeat [tuning persistence](../tests/tuning_persistence.gd) in two processes with `--save-pass=ID` and `--load-pass=ID` after the guard. Use a fresh numeric ID. Verify all three profiles and global strength survive.
+
+```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/camera_motion.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/camera_contacts.gd -- --test-no-mouse-capture
+godot --minimized --rendering-method forward_plus --path . --fixed-fps 60 --audio-driver Dummy --write-movie res://proof/camera-motion.avi --script res://tests/camera_motion.gd -- --test-no-mouse-capture --reel
+```
+
+Use a different output path and add `--native` for a second reel. Watch the reticle during right, left, simultaneous, 5 and fully charged 6. In R check all five Camera Motion groups at 1280 × 720 and 1024 × 768. Reset one profile and verify the others survive. Keep the approved wrist sources unchanged.
+
+### Level Push Frost
+
+```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/status_definition.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/effect_architecture.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/level_frost.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/freeze_effect.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/practice_ice.gd -- --test-no-mouse-capture
+godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/level_frost.gd -- --test-no-mouse-capture
+```
+
+The [status definition test](../tests/status_definition.gd) checks validation and receiver compatibility. [Effect architecture](../tests/effect_architecture.gd) fires Rimebind from both wrists in Practice Hall. Verify that a temporary left-only adjustment survives dispatch, leaves the right wrist and the shared status untouched and clears on the next unmodified left cast. Contact edits must stay local. Raw deliveries must retain their own damage even when the shared damage resource has an override.
+
+[Level Frost](../tests/level_frost.gd) compares live slot 5 to 7 at Quintet from spawn. Both emit once at Impact and hit three identical targets for 6 total. The two outside targets stay warm. Check the release, control, frozen and thawed frames in `proof/level-frost-*.png` for both Retro and native rendering. For a comparison reel insert `--write-movie res://proof/level-frost.avi` before `--script` on the rendered command.
+
+The headless run also checks a fixed override, mutation after launch, freeze without damage on a Warden and dummies, a damage-only ice dart and Hands only suppression. [Enemy timing](../tests/freeze_effect.gd) checks short and long freezes and refresh. [Practice ice](../tests/practice_ice.gd) isolates per-target overlays, pause, recoil, renewal and cleanup. Rerun the hit, beam, Rimebind and paired checks when changing the calculator.
+
+### F6 paired gestures
+
+```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/gesture_phases.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/twin_push.gd -- --test-no-mouse-capture
+godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/twin_push.gd -- --test-no-mouse-capture
+```
+
+[Phase tests](../tests/gesture_phases.gd) exercise slices, ordering and invalid inputs. [The room test](../tests/twin_push.gd) checks the seven paired slots, per-key release, early and full charge, preview isolation, mixed brace joins, Seal wrist drift, Level knuckle height, wrist travel and lock timing, live hits, a miss and cancellation. The rendered run saves `proof/push-*.png`. Compare `level-ready` with `level-front` and inspect `seal-sign` beside `native-seal`. For a silent motion reel add `--write-movie res://proof/push-compare.avi` before `--script` and append `--reel` after the guard. Its order is 5, 6, 4, 3, 1, 2. Add `--drive` after `--reel` to record only 5 and 6, first hands alone and then live. For a fixed-time comparison substitute `res://lab/hand_library/twin_push/drive_proof.gd` for the rendered test above. Inspect `proof/drive/after` at 0, 70, 100, 170 and 340 ms after Thrust with sleeves and bare arms in native and Retro.
+
+## Rimebind
+
+Open [Play](../game/main.tscn) with F5. From two Quick Casts equip Rimebind on the right in Tab, tap LMB on the Warden and hold RMB until the third hit. Look for a single frozen kill. In a separate run equip Rimebind on the left as well, aim the left wrist at the Cantor and let both thaw. V switches Retro. Check the [dart](images/rime-flight.png), [paired freeze](images/rimebind.png) and [shatter](images/rime-shatter.png).
+
+Run the following scripts with the same guard as the [Atelier checks](#playable-hand-atelier).
+
+| Headless test at 60 Hz | Watch for |
+| --- | --- |
+| [rime_cast](../tests/rime_cast.gd) | Picker, Push marker, mixed hold and tap, cancellation, cover, expiry, pursuit and a segment starting inside a target. |
+| [rime_aim](../tests/rime_aim.gd) | Both wrists on a slanted plane at 0.75, 1.3, 3.5, 9 and 24 m. Ten shots isolate fixed aim and recoil. Ten more measure drift at contact with idle breathing active. Repeat in Forward+ at 1280 × 720 for the Play aspect ratio. |
+| [rime_enemy](../tests/rime_enemy.gd) | Attack cancellation, reapplication, grip, pause and fresh windup after thaw. |
+| [rime_shatter](../tests/rime_shatter.gd) | Paired deaths, lifted height, duplicate damage, ordinary first lethal ice hit, recovery and cleanup. |
+| [impacts](../tests/impacts.gd) | Visible tip alignment and surface contacts. Repeat in Forward+ for the [surface sheets](../effects/README.md#verification). |
+
+[Record](../tools/rime_reel.gd) one take at a time. Omit `--native` for Retro. Replace `--pair` with `--shatter` for a mixed kill, `--cantor` for the left hand alone or `--menu` to inspect the right-hand choice and single cast. For sound, replace `--audio-driver Dummy` with `--write-movie proof/rime/pair-native.avi` after creating the output directory. Give each take a separate movie path.
+
+```sh
+godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tools/rime_reel.gd -- --test-no-mouse-capture --pair --native
+```
+
+In `proof/rime/{native,retro}/Pair` compare frames 019 and 080 for direction, 030 for the first contact, 129 for both frozen enemies and 165 for the Warden returning to guard. In `Shatter` compare frames 117, 129 and 165 for separation, spread and fall. The script drives the entrance at fixed times with the pointer free. Repeat an interrupted take after a window focus change.
+
 ## Hand Atelier
 
 Regenerate the paired samples after changing Motion or the runtime library. Run the transform check from the project root.
@@ -41,7 +156,7 @@ godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tes
 python -B tests/game_preview.py
 ```
 
-With the local server running, pass `http://127.0.0.1:8731/` to the Python check. For a live file-tab check set `ATELIER_LIVE=1` and omit the URL. Expect 22 clips, 30 drawings and 5,528 wrist transforms within 0.01 px of Godot at the four artwork corners. Compare the gesture when toggling Game and Drawings, including Rest R during Ward L. Check live updates while paused, offline file loading, repeated paste across all three gear types and both layer scopes. Keep the owner's review and project profile untouched.
+With the local server running, pass `http://127.0.0.1:8731/` to the Python check. For a live file-tab check set `ATELIER_LIVE=1` and omit the URL. Expect 20 visible sequences and 26 active drawings. The archive still stores 22 clips, 30 drawings and 5,528 wrist transforms within 0.01 px of Godot at the four artwork corners. Compare the gesture when toggling Game and Drawings, including Rest R during Ward L. Check live updates while paused, offline file loading, repeated paste across all three gear types and both layer scopes. Keep the owner's review and project profile untouched.
 
 Check two cuffs against one sleeve and one cuff against two sleeves. Compare **Above** and **Below** in the large drawing, its preview and Game. Set one pair below for All poses and above on Rest L. Verify Rest R still uses Below when wearing that same pair. Reload and clear each scope with **Auto**. Confirm that the previous robe choices return. In an isolated browser, compare a pre-update review export before and after the round trip, including notes, fit values and equipment. Verify that copying a position preserves the receiving pair. The equipment bake test covers pair data in a new atlas and a subsequent bake.
 
@@ -72,7 +187,7 @@ Run `python -B tests/atelier_palettes.py` against the built Atelier. Check free 
 
 In Collection, **New** shows 30 rings, 15 bracelets or 20 robes. [The legendary gallery test](../tests/atelier_legends.py) captures all three galleries and compares the same Ward frame with two profiles loaded through Game. Check `proof/hand_axes/legends-native.png` and `legends-retro.png`. Game uses its own profile, independent of the Drawings Retro switch.
 
-Open [Hand Atelier](http://127.0.0.1:8731/) or `proof/hand_axes/Atelier.html`. Expect 24 animations, 1,722 samples and 30 active Bare drawings. The [archive](../lab/hand_library/poses.json) retains all 30 sources. Turn Back, Palm Open and Palm Curl should be absent from playback, Drawings and active fits on both sides.
+Open [Hand Atelier](http://127.0.0.1:8731/) or `proof/hand_axes/Atelier.html`. Expect 22 visible animations, 1,678 samples and 26 active Bare drawings. The [archive](../lab/hand_library/poses.json) retains all 30 sources. Turn Back, Palm Open and Palm Curl should be absent from playback, Drawings and active fits on both sides.
 
 Check the 152 wide cuts against all 30 bare forearms, plus all 154 hemlines through every clip and both rims. Test painted, original and multiply, fixed legendary palettes, per-model finishes, local and shared adjustments, copying, reset and migration. Check the [sleeves on Ward](http://127.0.0.1:8731/?robe=vest118#gear/ward_seal-left) and the opposite Turn Palm with V and G toggled. Inspect both slim and flared shapes for matte rectangles and bottom cuts. Run the equipment round trip with multiple texture pages. Check 13,182 default tiles including 19 eye frames and 41 Ossuary frames and compare Godot captures `orrery-native.png`, `orrery-retro.png`, `robe-levels.png` and `robe-legendaries.png`. Try positive and negative sleeve Roll in both scopes on each side. Compare the same bracelet, the silhouette and the exact reset. Use `--robe-proof` after the no-capture switch on the GPU test for thirty Ward crops in `legendary-game-native.png` and `legendary-game-retro.png`.
 
@@ -82,7 +197,7 @@ For [Ossuary](http://127.0.0.1:8731/?robe=ossuary#gear/ward_seal-left), the [bro
 
 Check both [Ward tracks](../lab/hand_library/README.md#ward) against Sustained in Bare, Gear and Retro. Frame 10 keeps the original sign. Hold and Lower match and all three free fingers move during the loop. Compare each silhouette at 46–52 with the rotated contact painting, allowing the hook and thumb to relax. Check the index nail, forearm, cuff, clear aim and return to Rest at 53. Import the earlier Push trial and verify that only Ward clip and frame votes reset, with notes intact.
 
-Check `#flip/snap-left` and `#flip/snap-right` with G and V. Each [Snap](../lab/hand_library/README.md#snap) has 22 frames. Compare 11–13. The middle finger drops at 12 and its ring disappears. `check_snap` registers both hands to the same wrist, measures the pad and nail against the 12° release, checks for one connected middle knuckle with clear space above it and a single highlight and requires identical local art at 12 and 13. Confirm that prior Snap notes survive and the changed Strike votes return to pending. Keep wrist travel below two pixels at the strike in the 1280 × 720 camera. Check the first and last Rest transforms match, and retain every vote and note from the previous 20-clip release.
+Snap is retired from the active workspace. Check that Grid, Flipbook, Game, Drawings and direct links never select either side of Snap. Preserve archived Press and Strike registration and all prior fits across import and export. The extended Godot fixture can still load Snap for regression tests.
 
 Check `#flip/invocation-left` and `#flip/invocation-right` in Bare, with gear, and with `?preview=game` before the hash. Both have 55 samples. Expect Rest at 1–5 and 48–55, Turn Edge at 6–7 and 46–47, and Turn Palm for frames 8–45, with motion only on the four free fingers at 22–39. Check 24–25 and 33–34 in both directions. The pixel test compares both hands against a rigid stamp at the same wrist transform. Require zero changes outside the fingers, including the thumb and forearm. Check the thumb on return (48–49), cuff alignment and clear aim. Notes from all three earlier Invocation versions should transfer by frame number without their old votes. Retired Palm Spread gear stays in its original review. Earlier 16- and 18-clip reviews retain their annotations.
 

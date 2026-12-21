@@ -1,6 +1,6 @@
 # Hand Atelier
 
-Open [Hand Atelier](http://127.0.0.1:8731/) at your usual browser address. If needed, [build and serve it](#build) from the project root. Use **Grid** to compare 24 clips, **Flipbook** to step through a gesture and **Game** to see both wrists in 22 playable sequences. **G** toggles jewelry, **R** cycles robes and bare arms, and **V** toggles Retro. To check the same gestures in combat, open [the playable Atelier](../../player/atelier/README.md).
+Open [Hand Atelier](http://127.0.0.1:8731/) at your usual browser address. If needed, [build and serve it](#build) from the project root. Use **Grid** to compare 22 clips, **Flipbook** to step through a gesture and **Game** to see both wrists in 20 playable sequences. **G** toggles jewelry, **R** cycles robes and bare arms, and **V** toggles Retro. To check the same gestures in combat, open [the playable Atelier](../../player/atelier/README.md).
 
 ## Fit both hands
 
@@ -46,9 +46,9 @@ The browser saves explicit choices under `equipment.relicModes` in **Export JSON
 
 ## Gesture checks
 
-Open Ward [Left](http://127.0.0.1:8731/#flip/ward-left) or [Right](http://127.0.0.1:8731/#flip/ward-right) after Snap. Select **Ward** for contact at frame 10. Compare **Hold** at 14 and **Lower** at 44 to check the loop. Advance through **46–52** to inspect the index during the wrist snap and **53** for the return to Rest. The hook and thumb continue to move.
+Open Ward [Left](http://127.0.0.1:8731/#flip/ward-left) or [Right](http://127.0.0.1:8731/#flip/ward-right). Select **Ward** for contact at frame 10. Compare **Hold** at 14 and **Lower** at 44 to check the loop. Advance through **46–52** to inspect the index during the wrist snap and **53** for the return to Rest. The hook and thumb continue to move.
 
-Open Snap [Left](http://127.0.0.1:8731/#flip/snap-left) or [Right](http://127.0.0.1:8731/#flip/snap-right). Select **Snap**, then step back and forward to compare frames 11–13. The thumb and nail turn together. One bent middle knuckle remains visible behind them. Press G to inspect the ring on the middle finger as it slips behind the thumb. The [source tracks](../../lab/hand_library/README.md#snap) also supply the optional dungeon trial.
+Snap is retired. Grid, Flipbook, Game, Drawings, Mirror and propagation exclude its two clips and four drawings. The package retains all 24 clips and 30 drawing IDs to preserve prior fittings and JSON imports. The 26 active drawings remain editable.
 
 Open Invocation [Left](http://127.0.0.1:8731/#flip/invocation-left) or [Right](http://127.0.0.1:8731/#flip/invocation-right) after Undertow in the grid. Step through frames 1–8 and 45–50 with the arrow keys to inspect the roll from Rest through Turn Edge into Turn Palm and back. In each 55-frame clip, use **Dip** to check the open hand lowering, **Invoke** for the start of the lift at frame 17, and **Spread** for the high point at frame 27. The [finger tracks](../../lab/hand_library/README.md#invocation) open four fingers during frames 22–39. Check the thumb and cuff at 24–25 and 33–34. They keep the same Turn Palm painting throughout the lift.
 
@@ -58,7 +58,7 @@ Open [Undertow Left](http://127.0.0.1:8731/#flip/undertow-left) or [Right](http:
 
 ## Game preview
 
-Open [Game](http://127.0.0.1:8731/#game/idle-both) for 22 gameplay clips. Both wrists move even when only one casts. Left and Right identify the casting hand. Use Space to play, arrows to step or select another clip, and F for fullscreen. **Drawing** pauses at the visible frame. In **Drawings** the small player lists animations using the selected painting. Expand it with **Game** to keep the same frame and equipment. Collapse the preview to stop its work while editing.
+Open [Game](http://127.0.0.1:8731/#game/idle-both) for 20 gameplay clips. Both wrists move even when only one casts. Left and Right identify the casting hand. Use Space to play, arrows to step or select another clip, and F for fullscreen. **Drawing** pauses at the visible frame. In **Drawings** the small player lists animations using the selected painting. Expand it with **Game** to keep the same frame and equipment. Collapse the preview to stop its work while editing.
 
 Play the dungeon with F5 or the Play shortcut. **R → Hand position** saves height, inward angle and spacing to [game/tuning.json](../../game/tuning.json). With the server running, the small and large Game previews poll `/preview.json` about once a second. **Godot** means live settings. **Sync with Godot** forces a refresh. Check Expressive idle to see the full change. A casting hand eases out of the offset to reach its spell anchor. The large editing canvas keeps its native drawing coordinates.
 
@@ -68,7 +68,7 @@ The paired renderer uses the in-game wrist samples, a 1920 × 1080 entrance capt
 
 ## Propagate ring positions
 
-In **Drawings → Gear**, adjust an index, middle or thumb ring, then click **Propagate** on that hand. **All rings · All poses** fills available placements for all 80 models across the 15 poses on that finger. **This ring · All poses** limits the batch to the selected model. **All rings · This pose** applies the fit to other models in the current drawing.
+In **Drawings → Gear**, adjust an index, middle or thumb ring, then click **Propagate** on that hand. **All rings · All poses** fills available placements for all 80 models across the 13 active poses on that finger. **This ring · All poses** limits the batch to the selected model. **All rings · This pose** applies the fit to other models in the current drawing.
 
 The selector changes the preview only. Compare the source with a destination using **Ring detail**, or clear it for the full hand. Read the total on **Apply** before committing. The source ring, other fingers, opposite hand and equipped designs stay unchanged. An occluded slot is skipped. Existing placements, slots with earlier feedback, shared corrections and traced axes are protected by default. Overwriting them requires a separate confirmation.
 

@@ -76,7 +76,7 @@ function placementEntry({source,id,slot,design,key,shared,adjusted,fit}){
   return row;
 }
 function mirrorPlan(mode){
-  const sourceIds=mode==='all'?ids.filter(id=>id.endsWith('-'+handSide())):[drawingId];
+  const sourceIds=mode==='all'?liveIds.filter(id=>id.endsWith('-'+handSide())):[drawingId];
   const parts=mode==='pose'?[...slotNames,...(gear.robe()==='none'?[]:[gear.robe()])]:[piece];
   return sourceIds.flatMap(id=>parts.map(slot=>mirrorEntry(id,slot)));
 }
@@ -136,7 +136,7 @@ function updateMirrorTools(){
 }
 function gearBatchDone(message){
   invalidateGear();
-  for(const id of ids)showDrawingStatus(id);
+  for(const id of liveIds)showDrawingStatus(id);
   updateGearEditor();
   reportSave();
   $('mirrorResult').textContent=message;

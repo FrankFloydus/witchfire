@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://spells/combat/damage_effect.gd" id="effect"]
+
+[resource]
+resource_name = "Delivery Damage"
+script = ExtResource("effect")
+fixed_damage = 0

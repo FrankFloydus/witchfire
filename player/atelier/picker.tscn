@@ -33,7 +33,7 @@ theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.55, 1, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
 theme_override_constants/outline_size = 4
-text = "Q    Ward   ·   RMB"
+text = "Q    Quick Cast   ·   RMB"
 horizontal_alignment = 1
 
 [node name="Book" type="Label" parent="Bar"]
@@ -55,7 +55,7 @@ theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.86, 0.68, 1, 1)
 theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
 theme_override_constants/outline_size = 4
-text = "LMB   ·   Snap    E"
+text = "LMB   ·   Quick Cast    E"
 horizontal_alignment = 1
 
 [node name="EquippedRobe" type="Label" parent="."]
@@ -127,7 +127,7 @@ theme_override_constants/separation = 22
 [node name="Left" type="VBoxContainer" parent="Shade/Panel/Body/Hands"]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 5
 
 [node name="Wrist" type="Label" parent="Shade/Panel/Body/Hands/Left"]
 layout_mode = 2
@@ -148,59 +148,19 @@ text = "Quick Cast"
 key_text = ""
 alignment = 1
 
-[node name="ChargedCast" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
+[node name="Rimebind" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
-text = "Charged Cast"
+text = "Rimebind"
 key_text = ""
 alignment = 1
 
-[node name="Invocation" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
+[node name="QuickFist" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
-text = "Invocation"
-key_text = ""
-alignment = 1
-
-[node name="Snap" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Snap"
-key_text = ""
-alignment = 1
-
-[node name="Ward" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Ward"
-key_text = ""
-alignment = 1
-
-[node name="Sustained" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Sustained"
-key_text = ""
-alignment = 1
-
-[node name="Grasp" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Grasp"
-key_text = ""
-alignment = 1
-
-[node name="Undertow" parent="Shade/Panel/Body/Hands/Left" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Undertow"
+text = "Quick Fist"
 key_text = ""
 alignment = 1
 
@@ -212,13 +172,20 @@ theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.55, 1, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
 theme_override_constants/outline_size = 4
-text = "Hold to guard"
+text = "Hold to repeat"
 horizontal_alignment = 1
+clip_text = true
+
+[node name="LeftScroll" type="VScrollBar" parent="Shade/Panel/Body/Hands"]
+visible = false
+layout_mode = 2
+step = 1.0
+page = 9.0
 
 [node name="Right" type="VBoxContainer" parent="Shade/Panel/Body/Hands"]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 5
 
 [node name="Wrist" type="Label" parent="Shade/Panel/Body/Hands/Right"]
 layout_mode = 2
@@ -239,59 +206,19 @@ text = "Quick Cast"
 key_text = ""
 alignment = 1
 
-[node name="ChargedCast" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
+[node name="Rimebind" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
-text = "Charged Cast"
+text = "Rimebind"
 key_text = ""
 alignment = 1
 
-[node name="Invocation" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
+[node name="QuickFist" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
-text = "Invocation"
-key_text = ""
-alignment = 1
-
-[node name="Snap" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Snap"
-key_text = ""
-alignment = 1
-
-[node name="Ward" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Ward"
-key_text = ""
-alignment = 1
-
-[node name="Sustained" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Sustained"
-key_text = ""
-alignment = 1
-
-[node name="Grasp" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Grasp"
-key_text = ""
-alignment = 1
-
-[node name="Undertow" parent="Shade/Panel/Body/Hands/Right" instance=ExtResource("button")]
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Undertow"
+text = "Quick Fist"
 key_text = ""
 alignment = 1
 
@@ -303,8 +230,15 @@ theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.86, 0.68, 1, 1)
 theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
 theme_override_constants/outline_size = 4
-text = "Tap to snap"
+text = "Hold to repeat"
 horizontal_alignment = 1
+clip_text = true
+
+[node name="RightScroll" type="VScrollBar" parent="Shade/Panel/Body/Hands"]
+visible = false
+layout_mode = 2
+step = 1.0
+page = 9.0
 
 [node name="Guide" type="Label" parent="Shade/Panel/Body"]
 layout_mode = 2

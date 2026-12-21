@@ -18,7 +18,12 @@ func _initialize() -> void:
 	var clips := []
 	for source: Dictionary in Motion.LIBRARY.data:
 		if source.id not in ["idle-left", "idle-right"]:
-			clips.append(_sample(source))
+			var sample := _sample(source)
+			if sample.is_empty():
+				push_error("Cannot preview " + source.id)
+				quit(1)
+				return
+			clips.append(sample)
 	if clips.size() != 22 or _seen.size() != 30:
 		push_error("Unexpected preview coverage: %d clips, %d drawings" % [clips.size(), _seen.size()])
 		quit(1)
@@ -47,23 +52,23 @@ func _hand(hand: Dictionary) -> Dictionary:
 	return {"pose": hand.pose, "side": hand.side, "matrix": matrix, "bones": bones,
 		"stance": snappedf(hand.get("stance", 1.0), 0.000001)}
 
-func _times(clip: Motion.Clip) -> Array[float]:
+func _times(clip: Motion.Clip, speed: float) -> Array[float]:
 	var times: Array[float] = []
-	for i in ceili(clip.duration * FPS - EPS):
+	for i in ceili(clip.duration / speed * FPS - EPS):
 		times.append(i / FPS)
 	# If no tick lands on a painting, subdivide that tick only. In Quick Cast
 	# the final Rest lasts 7 ms, shorter than a single physics frame.
 	for i in range(1, clip.frames.size()):
 		var frame: Dictionary = clip.frames[i]
 		var end: float = clip.frames[i + 1].time if i + 1 < clip.frames.size() else clip.duration
-		if ceilf(frame.time * FPS - EPS) / FPS < end - EPS:
+		if ceilf(frame.time / speed * FPS - EPS) / FPS < end / speed - EPS:
 			continue
 		for j in frame.hands.size():
 			if frame.hands[j].pose != clip.frames[i - 1].hands[j].pose:
-				times.append(frame.time)
+				times.append(frame.time / speed)
 				break
 	times.sort()
-	times.append(clip.duration)
+	times.append(clip.duration / speed)
 	return times
 
 func _sample(source: Dictionary) -> Dictionary:
@@ -74,16 +79,29 @@ func _sample(source: Dictionary) -> Dictionary:
 	var passive := kind in ["idle", "walk", "run", "jump"]
 	var sides: Array = SIDES if source.id == "sustained-both" else [source.side]
 	var release_at := INF
+	var speed := 1.0
 	_marker = ""
 	if not passive:
+		# A gesture study can outlive its entry in Play's equipment menu.
+		if not playback.catalog.get_spell(kind):
+			var path := "res://spells/casting/" + kind + ".tres"
+			if not ResourceLoader.exists(path):
+				return {}
+			playback.catalog.entries[kind] = load(path)
 		for side in sides:
 			playback.press(side, kind)
-			if not kind in Motion.LOOPS:
+			var take := playback.current(side)
+			if not take:
+				return {}
+			speed = take.definition.gesture.speed
+			if sides.size() == 1:
+				clip = take.clip
+			if take.definition.rules.loops():
+				# Keep both streams held until the longer wrist finishes a cycle.
+				release_at = maxf(0.0 if release_at == INF else release_at, take.loop_end / speed)
+			else:
 				playback.release(side)
-		if kind in Motion.LOOPS:
-			# The paired stream stays held until the longer wrist finishes a cycle.
-			release_at = clip.marks[Motion.LOOPS[kind][1]]
-	var times := _times(clip)
+	var times := _times(clip, speed)
 	var frames := []
 	var previous := 0.0
 	var key := 0

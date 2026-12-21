@@ -29,6 +29,7 @@ func _shot(label: String) -> void:
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	game = preload("res://game/main.tscn").instantiate()
+	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
 	trial = game.atelier
@@ -83,7 +84,7 @@ func _run() -> void:
 		trial.equip("right", (i+1) % trial.KINDS.size())
 		trial.trigger("left", true)
 		trial.trigger("right", true)
-		await _wait(9 if i == 0 else (18 if i == 3 else 32))
+		await _wait(9 if trial.KINDS[i] in ["cast", "rime"] else (18 if i == 3 else 32))
 		_check(left.visible, trial.KINDS[i] + " should light hand")
 		await _shot(trial.KINDS[i])
 		trial.trigger("left", false)

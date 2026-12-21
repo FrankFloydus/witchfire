@@ -1,0 +1,72 @@
+[gd_resource type="Resource" format=3 uid="uid://qhbw6sxqsgw6"]
+
+[ext_resource type="Script" uid="uid://yevwykg5i4q7" path="res://spells/casting/cast_rules.gd" id="cast_rules"]
+[ext_resource type="Script" uid="uid://dfe4vmmq10u2s" path="res://spells/casting/definition.gd" id="definition"]
+[ext_resource type="Script" uid="uid://b2knlbvrfs2tf" path="res://spells/casting/emission.gd" id="emission"]
+[ext_resource type="Script" uid="uid://btnc8nwgwi51v" path="res://spells/casting/gesture.gd" id="gesture"]
+[ext_resource type="Resource" path="res://effects/hand_cast/gather.tres" id="light"]
+[ext_resource type="Script" uid="uid://be0nacxvrkymi" path="res://spells/casting/origin.gd" id="origin"]
+[ext_resource type="Script" uid="uid://cblqkeui0th5r" path="res://spells/casting/presentation.gd" id="presentation"]
+
+[ext_resource type="Script" path="res://spells/combat/effect.gd" id="effect"]
+[ext_resource type="Resource" path="res://spells/combat/damage.tres" id="damage"]
+
+[sub_resource type="Resource" id="Event0"]
+script = ExtResource("emission")
+marker = "Gather"
+action = "gather"
+flash = false
+
+[sub_resource type="Resource" id="Origin1"]
+script = ExtResource("origin")
+space = "screen"
+
+[sub_resource type="Resource" id="Event1"]
+script = ExtResource("emission")
+origin = SubResource("Origin1")
+payload = &"combined"
+use_charge = true
+sound_cue = "Combined"
+
+[sub_resource type="Resource" id="Gesture"]
+script = ExtResource("gesture")
+clip = "charge"
+loop_start = "Charged"
+loop_end = "Windup"
+minimum = "Gather"
+expressive = true
+key_markers = null
+key_times = null
+
+[sub_resource type="Resource" id="Orb"]
+script = ExtResource("origin")
+space = "between"
+socket = "Convergence"
+
+[sub_resource type="Resource" id="Look"]
+script = ExtResource("presentation")
+blend = ExtResource("light")
+orb_origin = SubResource("Orb")
+charge_sound = "Summon"
+lens = "charge"
+lens_full = "Charged"
+kick = 0.55
+power_kick = 0.65
+
+[sub_resource type="Resource" id="Rules"]
+script = ExtResource("cast_rules")
+activation = "charge"
+hands = "both"
+power_marker = "Charged"
+
+[resource]
+script = ExtResource("definition")
+id = "charge"
+title = "Combined"
+hint = "Hold C and release"
+tags = PackedStringArray("projectile", "charge")
+rules = SubResource("Rules")
+gesture = SubResource("Gesture")
+presentation = SubResource("Look")
+emissions = Array[ExtResource("emission")]([SubResource("Event0"), SubResource("Event1")])
+on_hit = Array[ExtResource("effect")]([ExtResource("damage")])

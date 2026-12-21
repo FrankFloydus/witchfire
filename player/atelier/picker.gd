@@ -26,6 +26,8 @@ const GOTHIC_ROBES := [
 @onready var catalog := $Shade/Wardrobe/Catalog
 @onready var tabs := $Shade/Wardrobe/Catalog/Tabs
 @onready var items := $Shade/Wardrobe/Catalog/List/Items
+@onready var _hands := $Shade/Panel/Body/Hands
+var _spell_names := []
 var _toggles: Array[Button] = []
 var _designs: Array[Button] = []
 var _slot := -1
@@ -35,10 +37,15 @@ var _names := {}
 var _empty := {}
 
 func _ready() -> void:
-	for column in [$Shade/Panel/Body/Hands/Left, $Shade/Panel/Body/Hands/Right]:
+	for column in [_hands.get_node("Left"), _hands.get_node("Right")]:
+		var scroll: VScrollBar = _hands.get_node(String(column.name) + "Scroll")
+		scroll.value_changed.connect(_show_rows.bind(column, scroll))
+		column.gui_input.connect(_scroll_spells.bind(scroll))
 		for button in column.get_children():
 			if button is Button:
-				button.pressed.connect(selected.emit.bind(String(column.name).to_lower(), button.get_index() - 1))
+				if column.name == &"Left":
+					_spell_names.append(button.text)
+				button.pressed.connect(_pick_spell.bind(button))
 	$Shade/Panel/Body/Resume.pressed.connect(closed.emit)
 	wardrobe.get_node("Robe").pressed.connect(browse.emit.bind(-1))
 	glow.value_changed.connect(robe_glow_changed.emit)
@@ -62,9 +69,10 @@ func _ready() -> void:
 		tab.custom_minimum_size.x = 112 if i == LEGENDARY else (88 if i == GOTHIC else 64)
 		tab.pressed.connect(_show_group.bind(i))
 
-func _button(container: Container, title: String) -> Button:
+func _button(container: Container, title: String, preset := true) -> Button:
 	var button := BUTTON.instantiate() as Button
-	button.theme_type_variation = &"Preset"
+	if preset:
+		button.theme_type_variation = &"Preset"
 	button.focus_mode = Control.FOCUS_NONE
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -205,16 +213,62 @@ func refresh_equipment(robe: Dictionary, worn: int, styles: Array[Dictionary]) -
 	jewels.text = "Jewelry   ·   " + ("%d / 8" % count if count else "Off")
 	jewels.set_pressed_no_signal(count != 0)
 
-func refresh(left: int, right: int, names: Array, hints: Array) -> void:
-	$Bar/Left.text = "Q    " + names[left] + "   ·   RMB"
-	$Bar/Right.text = "LMB   ·   " + names[right] + "    E"
-	for column in [$Shade/Panel/Body/Hands/Left, $Shade/Panel/Body/Hands/Right]:
-		var selection := left if column.name == &"Left" else right
+func _pick_spell(button: Button) -> void:
+	if not button.disabled:
+		selected.emit(String(button.get_parent().name).to_lower(), button.get_index() - 1)
+
+func _scroll_spells(event: InputEvent, scroll: VScrollBar) -> void:
+	if scroll.visible and event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			scroll.value -= 1
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			scroll.value += 1
+
+# Keep buttons directly under their wrist so existing scene paths also work in long lists.
+func _show_rows(first: float, column: VBoxContainer, scroll: VScrollBar) -> void:
+	for index in _spell_names.size():
+		column.get_child(index + 1).visible = index >= first and index < first + scroll.page
+
+func _build_spells(column: VBoxContainer, scroll: VScrollBar) -> void:
+	for child in column.get_children():
+		if child is Button:
+			column.remove_child(child)
+			child.queue_free()
+	for title: String in _spell_names:
+		var button := _button(column, title, false)
+		button.name = title.replace(" ", "").validate_node_name()
+		button.clip_text = true
+		button.pressed.connect(_pick_spell.bind(button))
+	column.move_child(column.get_node("Hint"), -1)
+	scroll.visible = _spell_names.size() > scroll.page
+	scroll.max_value = maxf(scroll.page, _spell_names.size())
+	column.custom_minimum_size.x = 0 if scroll.visible else 260
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL if scroll.visible else Control.SIZE_FILL
+
+func refresh(left: int, right: int, names: Array, hints: Array, hands: Array = []) -> void:
+	var rebuild := _spell_names != names
+	if rebuild:
+		_spell_names = names.duplicate()
+	for column in [_hands.get_node("Left"), _hands.get_node("Right")]:
+		var side := String(column.name).to_lower()
+		var scroll: VScrollBar = _hands.get_node(String(column.name) + "Scroll")
+		if rebuild:
+			_build_spells(column, scroll)
+		var selection := left if side == "left" else right
+		var title: String = names[selection] if selection >= 0 and selection < names.size() else "—"
+		var shortcut: Label = $Bar.get_node(String(column.name))
+		shortcut.text = "Q    " + title + "   ·   RMB" if side == "left" else "LMB   ·   " + title + "    E"
 		for i in names.size():
 			var button: Button = column.get_child(i + 1)
-			button.set_pressed_no_signal(i == selection)
-			button.tooltip_text = hints[i]
-		column.get_node("Hint").text = hints[selection]
+			var hand: String = hands[i] if i < hands.size() else "either"
+			button.disabled = hand != "either" and hand != side
+			button.set_pressed_no_signal(i == selection and not button.disabled)
+			button.tooltip_text = hints[i] if i < hints.size() else ""
+			if button.disabled:
+				button.tooltip_text += "\n" + hand.capitalize() + " hand only"
+		column.get_node("Hint").text = hints[selection] if selection >= 0 and selection < hints.size() else ""
+		scroll.set_value_no_signal(clampf(scroll.value, selection - scroll.page + 1, selection))
+		_show_rows(scroll.value, column, scroll)
 
 func menu(open: bool) -> void:
 	close_catalog()

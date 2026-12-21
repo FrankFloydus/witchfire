@@ -21,11 +21,15 @@ Press **F5** or use the local **Play.lnk** shortcut. The [main dungeon](../../ga
 | K | Pause to browse 16 crosshairs. Size previews and saves one scale for all designs, from 75% to 200% in 25% steps. Equip an unlocked design or try a locked one for 15 seconds. |
 | V / R | Toggle Retro / open Tuning |
 
-With Quick Cast on both wrists, hold both mouse buttons and release either for a combined shot. **C** works with any pair. Try Ward on the left while tapping Snap on the right, then select Sustained on both hands and release each separately. Each wrist has its own clock, beam and target. A target can have only one owner. Changing one spell keeps the opposite wrist active. Switching hands with X, opening the book or starting a combined cast interrupts both.
+In the [F6 practice hall](../../docs/architecture.md#training-ground), unmodified 1–6 during combat select the [paired trials](../../docs/creative/animation-direction.md#paired-gesture-studies). Use Tab for numbered gear controls.
+
+With Quick Cast on both wrists, hold both mouse buttons to repeat each side. Release one and the other keeps firing. Only **C** gathers the combined orb. The [full regression loadout](../../tests/full_casts.tres) also pairs Ward with Rimebind and tests two streams. Each wrist has its own clock, beam and target. A target can have only one grip owner. Changing one spell keeps the opposite wrist active. Switching hands with X, opening the book or starting a combined cast interrupts both.
+
+**Rimebind trial.** In Tab choose Rimebind on either wrist. The current short list places it one step after Quick Cast with **Q** on the left (RMB) or **E** on the right (LMB). Aim at the Warden's chest and tap. Ice uses the Quick Cast drawing, its [Push anchor](paint/anchors.tscn) and a separate [blend](../../effects/hand_cast/rime.tres). Leave Quick Cast on the other wrist and hold it for three hits to shatter the frozen Warden. To see the thaw, let him live.
 
 ## Tuning
 
-Press **R** to pause the dungeon. **Charged** controls single and combined charges. **Grasp** covers Grasp and Undertow. Each profile has separate **FoV reduction**, **Camera shake** and **Shake frequency** sliders. Select **Preview charge** or **Preview lift** to see changes live while enemies stay paused. Switching profiles changes the rehearsal. Closing Tuning ends the preview without firing a shot or seizing a target.
+Press **R** to pause the dungeon. In [Dual casting](../../spells/casting/README.md#dual-casting-trial) choose the initial rhythm, change each wrist speed and show the DPS meter after resuming. **Charged** controls single and combined charges. **Grasp** covers Grasp and Undertow. Each profile has separate **FoV reduction**, **Camera shake** and **Shake frequency** sliders. Select **Preview charge** or **Preview lift** to see changes live while enemies stay paused. Switching profiles changes the rehearsal. Closing Tuning ends the preview without firing a shot or seizing a target.
 
 Under **Charged**, cycle **Fingers** through Original, Subtle and Expressive. Adjust **Finger speed** and **Finger tremor** during the hold. **Retro** opens the filter controls. Editor changes autosave to the [project profile](../../game/tuning.json).
 
@@ -41,7 +45,7 @@ Read the [glove guide](gloves/README.md) before editing the artwork, [cuts](glov
 
 In Play, the [hand shader](paint/paint.gdshader) samples the fitted sleeve alpha for a short contact shadow at the wrist. The shadow has no silhouette of its own. Set `sleeve_shadow_strength` to zero on the skin material to compare. Browser drawings present the unlit fit.
 
-Edit **Casting Effects → Cast Blends** on the root of [the scene](atelier.tscn) to assign shared resources from [hand_cast](../../effects/hand_cast/). Gather serves both charges. Kindle serves bolts, Snap and Invocation. Veil serves Ward, Grasp and Undertow. Stream serves Sustained. Duplicate a resource before tuning a single slot. Flames, bloom, reflected light, motes, burst and sustain are independent. The same [aura](../../effects/hand_cast/aura.tscn) runs per wrist behind the painting. Each wrist supplies its own palette, markers and power. Edit ROOTS in the aura script if the nails move. Hold C, release, then check [wall marks](../../docs/scorch.md) with Sustained.
+Follow the [cast authoring guide](../../spells/casting/README.md). Edit **Presentation → Blend** on a spell in the [Play catalog](../../spells/casting/play.tres) to assign shared resources from [hand_cast](../../effects/hand_cast/). Gather serves both charges. Kindle serves Quick Cast and Invocation. Rime serves Rimebind. Veil serves Ward, Grasp and Undertow. Stream serves Sustained. Duplicate a resource before tuning a single slot. Flames, bloom, reflected light, motes, burst and sustain are independent. The same [aura](../../effects/hand_cast/aura.tscn) runs per wrist behind the painting. Each wrist supplies its own palette, markers and power. Edit ROOTS in the aura script if the nails move. Hold C, release, then check [wall marks](../../docs/scorch.md) with Sustained.
 
 ## Legendary effects
 
@@ -66,11 +70,12 @@ Another press returns to **Per item**. This override lasts for the current run a
 | --- | --- |
 | Quick Cast | Hold to repeat the standard bolt at Release. |
 | Charged Cast | Hold, then release one wrist. The shot carries charge power. |
-| Invocation / Snap | Tap to launch the existing bolt at Invoke / Snap. Final effects are open. |
+| Invocation | Tap to launch the existing bolt at Invoke. Final effects are open. |
 | Ward | Hold to block incoming damage from Ward until Lower. |
 | Sustained | The stream starts at Emit. Each hand traces cover and applies damage independently. |
 | Grasp | Tap to seize a target and deal damage on Crush. |
 | Undertow | Hold to lift, then release to kill the held target on Crush. |
+| Rimebind | One ice lance per press, including a hold. Push launches at 0.115 s within the 0.300 s clip. A surviving enemy freezes for 2.4 s. |
 
 Effects and balance are provisional. The six settings, cuffs and sleeves are independent visual layers. Adjust their provisional fits in the [browser Atelier](../../tools/hand_axes/README.md). A hidden gemstone on a palm-facing finger can be checked by turning Roll in the browser.
 
@@ -112,4 +117,4 @@ godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://too
 node tools/hand_axes/atelier.mjs
 ```
 
-The exporter checks the packaged clips against the sampled tracks and writes the 30 drawings, [motion snapshot](motion.json), [joint data](paint/pose_data.gd) and [shader outlines](paint/pose_data.gdshaderinc). Edit the landmarks in [painting.js](../../tools/hand_axes/painting.js) to keep both renderers aligned. The last two commands refresh the 22 paired web previews from the updated playable snapshot. Run the [game checks](../../docs/verification.md#playable-hand-atelier) after rebuilding.
+The exporter checks the packaged clips against the sampled tracks and writes the 30 drawings, [motion snapshot](motion.json), [joint data](paint/pose_data.gd) and [shader outlines](paint/pose_data.gdshaderinc). Edit the landmarks in [painting.js](../../tools/hand_axes/painting.js) to keep both renderers aligned. The last two commands refresh the 22 paired web tracks from the updated playable snapshot. Game lists 20, with both Snap tracks kept for compatibility only. Run the [game checks](../../docs/verification.md#playable-hand-atelier) after rebuilding.

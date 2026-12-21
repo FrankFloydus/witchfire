@@ -63,8 +63,7 @@ func leap(combined: bool) -> void:
 	shots.clear()
 	clips.clear()
 	if combined:
-		witch.trigger(1, true)
-		witch.trigger(2, true)
+		witch.set_combined(true)
 		await ticks(55)
 		check(witch.charge > 0.98 and shots.is_empty(), "Channel interrupted")
 	var start: float = witch.position.y
@@ -94,8 +93,7 @@ func leap(combined: bool) -> void:
 			settle = minf(settle, witch.get_node("Head").position.y)
 		if i == 6:
 			if combined:
-				witch.trigger(1, false)
-				witch.trigger(2, false)
+				witch.set_combined(false)
 			else:
 				Input.action_release("walk_up")
 				witch.trigger(1, true)

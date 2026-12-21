@@ -442,7 +442,7 @@ function initPositionTools(){
 function fitSources(){
   const copy=$('copyFitFrom');
   if(fitModel){$('copyFitRow').hidden=true;return}
-  const sourceIds=ids.filter(id=>id!==drawingId&&id.endsWith('-'+handSide())&&
+  const sourceIds=liveIds.filter(id=>id!==drawingId&&id.endsWith('-'+handSide())&&
     model.getGear(id,reviewKey(id,piece)).fit);
   const signature=[currentDesign(),drawingId,piece,...sourceIds].join('|');
   if(copy.dataset.source!==signature){

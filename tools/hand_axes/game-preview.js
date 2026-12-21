@@ -1,7 +1,8 @@
 // Both views use one clock, a single 16:9 render and the live outfit.
 // Each paired sample was recorded from Motion in tools/hand_axes/game_preview.gd.
 function makeGamePreview(){
-  const {clips:library,handRanges}=previewData;
+  const {handRanges}=previewData;
+  const library=previewData.clips.filter(activeClip);
   const panel=$('gameView'), canvas=$('gameCanvas'), small=$('drawingPov');
   const dropdown=$('drawingPovClip'), list=$('gameList');
   const fileTab=location.protocol==='file:';

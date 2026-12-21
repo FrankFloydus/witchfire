@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/camera_motion_page.gd" id="code"]
+[ext_resource type="PackedScene" path="res://ui/frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+[ext_resource type="Texture2D" path="res://ui/icons/ornament.svg" id="ornament"]
+
+[node name="CameraMotion" instance=ExtResource("frame")]
+offset_bottom = 350.0
+mouse_filter = 0
+script = ExtResource("code")
+
+[node name="Profiles" parent="." instance=ExtResource("frame")]
+offset_left = -276.0
+offset_top = 176.0
+offset_right = -12.0
+offset_bottom = 414.0
+mouse_filter = 0
+
+[node name="Title" type="Label" parent="Profiles"]
+anchor_right = 1.0
+offset_top = 9.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 15
+text = "Motion profile"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rule" type="TextureRect" parent="Profiles"]
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 40.0
+texture = ExtResource("ornament")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Reset" parent="." instance=ExtResource("button")]
+offset_left = -256.0
+offset_top = 358.0
+offset_right = -32.0
+offset_bottom = 394.0
+text = "Reset profile"
+key_text = ""
+alignment = 1
+tooltip_text = "Restore the selected profile. Keep the global amount and other profiles."
+
+[node name="Groups" type="HBoxContainer" parent="."]
+offset_left = 12.0
+offset_top = 61.0
+offset_right = 292.0
+offset_bottom = 97.0
+theme_override_constants/separation = 4
+
+[node name="Note" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 316.0
+offset_right = 290.0
+offset_bottom = 339.0
+theme_type_variation = &"Output"
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1

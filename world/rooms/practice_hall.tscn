@@ -1,0 +1,1345 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/training_ground.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/gesture_trial.tscn" id="trial_hud"]
+[ext_resource type="Script" path="res://spells/casting/definition.gd" id="cast_definition"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/twin_push.tres" id="push_tap"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/twin_charge.tres" id="push_hold"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/grasp_push.tres" id="push_grasp"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/seal_push.tres" id="push_seal"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/level_push.tres" id="push_level"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/level_charge.tres" id="hold_level"]
+[ext_resource type="Resource" path="res://spells/casting/twin_push/level_frost.tres" id="frost_level"]
+[ext_resource type="Script" path="res://world/rooms/practice_hall.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://world/architecture/paving.tscn" id="paving"]
+[ext_resource type="PackedScene" path="res://world/architecture/vault.tscn" id="vault"]
+[ext_resource type="PackedScene" path="res://world/architecture/ashlar.tscn" id="ashlar"]
+[ext_resource type="PackedScene" path="res://world/architecture/ossuary.tscn" id="ossuary"]
+[ext_resource type="PackedScene" path="res://world/architecture/arch.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://world/architecture/sconce.tscn" id="sconce"]
+[ext_resource type="PackedScene" path="res://world/architecture/cage.tscn" id="cage"]
+[ext_resource type="PackedScene" path="res://world/props/banner.tscn" id="banner"]
+[ext_resource type="PackedScene" path="res://world/props/chains.tscn" id="chains"]
+[ext_resource type="PackedScene" path="res://world/props/flame.tscn" id="flame"]
+[ext_resource type="PackedScene" path="res://world/props/grate_glow.tscn" id="grate_glow"]
+[ext_resource type="PackedScene" path="res://world/props/candle_body.tscn" id="candle_body"]
+[ext_resource type="PackedScene" path="res://world/props/practice.tscn" id="practice"]
+[ext_resource type="PackedScene" path="res://world/lighting/ambience.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://player/witch.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://spells/spellbook.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://presentation/display.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://game/cast_camera.tscn" id="camera"]
+[ext_resource type="PackedScene" path="res://player/atelier/atelier.tscn" id="gestures"]
+[ext_resource type="PackedScene" path="res://ui/sights/play_sights.tscn" id="sights"]
+
+[node name="TrainingGround" type="Node3D"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="SaveTuning" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+ignore_time_scale = true
+
+[node name="Stage" type="Node3D" parent="."]
+process_mode = 1
+
+[node name="Ambience" parent="Stage" instance=ExtResource("3")]
+world_energy = 0.77
+
+[node name="Dungeon" type="Node3D" parent="Stage"]
+script = ExtResource("1_room")
+
+[node name="Floor" type="Node3D" parent="Stage/Dungeon"]
+
+[node name="Paving1_1" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-12, 0, -12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving1_2" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-12, 0, -8)
+
+[node name="Paving1_3" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-12, 0, -4)
+
+[node name="Paving1_4" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-12, 0, 0)
+
+[node name="Paving1_5" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-12, 0, 4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving1_6" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-12, 0, 8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving1_7" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-12, 0, 12)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving2_1" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, -12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving2_2" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, -8)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving2_3" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, -4)
+
+[node name="Paving2_4" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 0)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving2_5" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 4)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving2_6" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving2_7" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-8, 0, 12)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving3_1" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, -12)
+
+[node name="Paving3_2" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, -8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving3_3" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, -4)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving3_4" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 0)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving3_5" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 4)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving3_6" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 8)
+
+[node name="Paving3_7" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(-4, 0, 12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving4_1" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, -12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving4_2" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, -8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving4_3" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, -4)
+
+[node name="Paving4_4" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving4_5" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving4_6" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving4_7" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(0, 0, 12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving5_1" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, -12)
+
+[node name="Paving5_2" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, -8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving5_3" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, -4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving5_4" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 0)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving5_5" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 4)
+
+[node name="Paving5_6" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 8)
+
+[node name="Paving5_7" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(4, 0, 12)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving6_1" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, -12)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving6_2" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, -8)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving6_3" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, -4)
+
+[node name="Paving6_4" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 0)
+
+[node name="Paving6_5" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 4)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving6_6" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving6_7" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(8, 0, 12)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving7_1" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(12, 0, -12)
+
+[node name="Paving7_2" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(12, 0, -8)
+
+[node name="Paving7_3" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(12, 0, -4)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Paving7_4" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(12, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Paving7_5" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(12, 0, 4)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving7_6" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(12, 0, 8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Paving7_7" parent="Stage/Dungeon/Floor" instance=ExtResource("paving")]
+position = Vector3(12, 0, 12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Vaults" type="Node3D" parent="Stage/Dungeon"]
+
+[node name="Vault1_1" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-12, 4.52, -12)
+
+[node name="Vault1_2" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-12, 4.52, -8)
+
+[node name="Vault1_3" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-12, 4.52, -4)
+
+[node name="Vault1_4" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-12, 4.52, 0)
+
+[node name="Vault1_5" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-12, 4.52, 4)
+
+[node name="Vault1_6" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-12, 4.52, 8)
+
+[node name="Vault1_7" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-12, 4.52, 12)
+
+[node name="Vault2_1" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, -12)
+
+[node name="Vault2_2" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, -8)
+
+[node name="Vault2_3" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, -4)
+
+[node name="Vault2_4" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 0)
+
+[node name="Vault2_5" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 4)
+
+[node name="Vault2_6" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 8)
+
+[node name="Vault2_7" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-8, 4.52, 12)
+
+[node name="Vault3_1" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, -12)
+
+[node name="Vault3_2" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, -8)
+
+[node name="Vault3_3" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, -4)
+
+[node name="Vault3_4" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 0)
+
+[node name="Vault3_5" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 4)
+
+[node name="Vault3_6" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 8)
+
+[node name="Vault3_7" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(-4, 4.52, 12)
+
+[node name="Vault4_1" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, -12)
+
+[node name="Vault4_2" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, -8)
+
+[node name="Vault4_3" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, -4)
+
+[node name="Vault4_4" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 0)
+
+[node name="Vault4_5" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 4)
+
+[node name="Vault4_6" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 8)
+
+[node name="Vault4_7" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(0, 4.52, 12)
+
+[node name="Vault5_1" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, -12)
+
+[node name="Vault5_2" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, -8)
+
+[node name="Vault5_3" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, -4)
+
+[node name="Vault5_4" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 0)
+
+[node name="Vault5_5" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 4)
+
+[node name="Vault5_6" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 8)
+
+[node name="Vault5_7" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(4, 4.52, 12)
+
+[node name="Vault6_1" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, -12)
+
+[node name="Vault6_2" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, -8)
+
+[node name="Vault6_3" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, -4)
+
+[node name="Vault6_4" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 0)
+
+[node name="Vault6_5" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 4)
+
+[node name="Vault6_6" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 8)
+
+[node name="Vault6_7" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(8, 4.52, 12)
+
+[node name="Vault7_1" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(12, 4.52, -12)
+
+[node name="Vault7_2" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(12, 4.52, -8)
+
+[node name="Vault7_3" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(12, 4.52, -4)
+
+[node name="Vault7_4" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(12, 4.52, 0)
+
+[node name="Vault7_5" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(12, 4.52, 4)
+
+[node name="Vault7_6" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(12, 4.52, 8)
+
+[node name="Vault7_7" parent="Stage/Dungeon/Vaults" instance=ExtResource("vault")]
+position = Vector3(12, 4.52, 12)
+
+[node name="North" type="Node3D" parent="Stage/Dungeon"]
+
+[node name="Ossuary1" parent="Stage/Dungeon/North" instance=ExtResource("ossuary")]
+position = Vector3(-12, 0, -14)
+
+[node name="UpperWall1" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(-12, 4.52, -14)
+
+[node name="Candle1_1" parent="Stage/Dungeon/North" instance=ExtResource("candle_body")]
+position = Vector3(-11.432, 0, -13.32)
+scale = Vector3(0.8499189, 0.8499189, 0.8499189)
+metadata/fire_seed = 1.065704
+
+[node name="Candle1_2" parent="Stage/Dungeon/North" instance=ExtResource("candle_body")]
+position = Vector3(-11.0504, 0, -13.32)
+scale = Vector3(1.2948786, 1.2948786, 1.2948786)
+metadata/fire_seed = 4.253084
+
+[node name="Candle1_3" parent="Stage/Dungeon/North" instance=ExtResource("candle_body")]
+position = Vector3(-10.772, 0, -13.32)
+scale = Vector3(0.7709501, 0.7709501, 0.7709501)
+metadata/fire_seed = 1.606984
+
+[node name="Wall2" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(-8, 0, -14)
+
+[node name="UpperWall2" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(-8, 4.52, -14)
+
+[node name="Arch2" parent="Stage/Dungeon/North" instance=ExtResource("arch")]
+position = Vector3(-8, 0, -14)
+
+[node name="UpperArch2" parent="Stage/Dungeon/North" instance=ExtResource("arch")]
+position = Vector3(-8, 4.52, -14)
+
+[node name="Sconce2" parent="Stage/Dungeon/North" instance=ExtResource("sconce")]
+position = Vector3(-8, 0, -14)
+
+[node name="Flame2" parent="Stage/Dungeon/North" instance=ExtResource("flame")]
+position = Vector3(-8, 1.73, -13.52)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 6.360344
+
+[node name="UpperChains2" parent="Stage/Dungeon/North" instance=ExtResource("chains")]
+position = Vector3(-8, 4.52, -14)
+
+[node name="Wall3" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(-4, 0, -14)
+
+[node name="UpperWall3" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(-4, 4.52, -14)
+
+[node name="Banner3" parent="Stage/Dungeon/North" instance=ExtResource("banner")]
+position = Vector3(-4, 0, -14)
+
+[node name="Wall4" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(0, 0, -14)
+
+[node name="UpperWall4" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(0, 4.52, -14)
+
+[node name="Arch4" parent="Stage/Dungeon/North" instance=ExtResource("arch")]
+position = Vector3(0, 0, -14)
+
+[node name="Cage" parent="Stage/Dungeon/North" instance=ExtResource("cage")]
+position = Vector3(0, 0, -14)
+
+[node name="GrateGlow" parent="Stage/Dungeon/North" instance=ExtResource("grate_glow")]
+position = Vector3(0, 0, -14)
+
+[node name="UpperBanner" parent="Stage/Dungeon/North" instance=ExtResource("banner")]
+position = Vector3(0, 4.52, -14)
+
+[node name="Wall5" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(4, 0, -14)
+
+[node name="UpperWall5" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(4, 4.52, -14)
+
+[node name="Banner5" parent="Stage/Dungeon/North" instance=ExtResource("banner")]
+position = Vector3(4, 0, -14)
+
+[node name="Wall6" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(8, 0, -14)
+
+[node name="UpperWall6" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(8, 4.52, -14)
+
+[node name="Arch6" parent="Stage/Dungeon/North" instance=ExtResource("arch")]
+position = Vector3(8, 0, -14)
+
+[node name="UpperArch6" parent="Stage/Dungeon/North" instance=ExtResource("arch")]
+position = Vector3(8, 4.52, -14)
+
+[node name="Sconce6" parent="Stage/Dungeon/North" instance=ExtResource("sconce")]
+position = Vector3(8, 0, -14)
+
+[node name="Flame6" parent="Stage/Dungeon/North" instance=ExtResource("flame")]
+position = Vector3(8, 1.73, -13.52)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 3.061693
+
+[node name="UpperChains6" parent="Stage/Dungeon/North" instance=ExtResource("chains")]
+position = Vector3(8, 4.52, -14)
+
+[node name="Ossuary7" parent="Stage/Dungeon/North" instance=ExtResource("ossuary")]
+position = Vector3(12, 0, -14)
+
+[node name="UpperWall7" parent="Stage/Dungeon/North" instance=ExtResource("ashlar")]
+position = Vector3(12, 4.52, -14)
+
+[node name="Candle7_1" parent="Stage/Dungeon/North" instance=ExtResource("candle_body")]
+position = Vector3(10.688, 0, -13.32)
+scale = Vector3(0.8063824, 0.8063824, 0.8063824)
+metadata/fire_seed = 7.652607
+
+[node name="Candle7_2" parent="Stage/Dungeon/North" instance=ExtResource("candle_body")]
+position = Vector3(11.0696, 0, -13.32)
+scale = Vector3(1.3061693, 1.3061693, 1.3061693)
+metadata/fire_seed = 4.043954
+
+[node name="Candle7_3" parent="Stage/Dungeon/North" instance=ExtResource("candle_body")]
+position = Vector3(11.348, 0, -13.32)
+scale = Vector3(0.6852865, 0.6852865, 0.6852865)
+metadata/fire_seed = 0.254872
+
+[node name="East" type="Node3D" parent="Stage/Dungeon"]
+
+[node name="Ossuary1" parent="Stage/Dungeon/East" instance=ExtResource("ossuary")]
+position = Vector3(14, 0, -12)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperWall1" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 4.52, -12)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Candle1_1" parent="Stage/Dungeon/East" instance=ExtResource("candle_body")]
+position = Vector3(13.32, 0, -11.432)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(0.827201, 0.827201, 0.827201)
+metadata/fire_seed = 1.144481
+
+[node name="Candle1_2" parent="Stage/Dungeon/East" instance=ExtResource("candle_body")]
+position = Vector3(13.32, 0, -11.0504)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(1.393969, 1.393969, 1.393969)
+metadata/fire_seed = 0.990251
+
+[node name="Candle1_3" parent="Stage/Dungeon/East" instance=ExtResource("candle_body")]
+position = Vector3(13.32, 0, -10.772)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(0.6441823, 0.6441823, 0.6441823)
+metadata/fire_seed = 0.265630
+
+[node name="Wall2" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 0, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperWall2" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 4.52, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Arch2" parent="Stage/Dungeon/East" instance=ExtResource("arch")]
+position = Vector3(14, 0, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperArch2" parent="Stage/Dungeon/East" instance=ExtResource("arch")]
+position = Vector3(14, 4.52, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Sconce2" parent="Stage/Dungeon/East" instance=ExtResource("sconce")]
+position = Vector3(14, 0, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Flame2" parent="Stage/Dungeon/East" instance=ExtResource("flame")]
+position = Vector3(13.52, 1.73, -8)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 7.971403
+
+[node name="UpperChains2" parent="Stage/Dungeon/East" instance=ExtResource("chains")]
+position = Vector3(14, 4.52, -8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Wall3" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 0, -4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperWall3" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 4.52, -4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Chains3" parent="Stage/Dungeon/East" instance=ExtResource("chains")]
+position = Vector3(14, 0, -4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Wall4" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperWall4" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 4.52, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Arch4" parent="Stage/Dungeon/East" instance=ExtResource("arch")]
+position = Vector3(14, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Cage" parent="Stage/Dungeon/East" instance=ExtResource("cage")]
+position = Vector3(14, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="GrateGlow" parent="Stage/Dungeon/East" instance=ExtResource("grate_glow")]
+position = Vector3(14, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperBanner" parent="Stage/Dungeon/East" instance=ExtResource("banner")]
+position = Vector3(14, 4.52, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Wall5" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 0, 4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperWall5" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 4.52, 4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Chains5" parent="Stage/Dungeon/East" instance=ExtResource("chains")]
+position = Vector3(14, 0, 4)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Wall6" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 0, 8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperWall6" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 4.52, 8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Arch6" parent="Stage/Dungeon/East" instance=ExtResource("arch")]
+position = Vector3(14, 0, 8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperArch6" parent="Stage/Dungeon/East" instance=ExtResource("arch")]
+position = Vector3(14, 4.52, 8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Sconce6" parent="Stage/Dungeon/East" instance=ExtResource("sconce")]
+position = Vector3(14, 0, 8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Flame6" parent="Stage/Dungeon/East" instance=ExtResource("flame")]
+position = Vector3(13.52, 1.73, 8)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 1.189712
+
+[node name="UpperChains6" parent="Stage/Dungeon/East" instance=ExtResource("chains")]
+position = Vector3(14, 4.52, 8)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Ossuary7" parent="Stage/Dungeon/East" instance=ExtResource("ossuary")]
+position = Vector3(14, 0, 12)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="UpperWall7" parent="Stage/Dungeon/East" instance=ExtResource("ashlar")]
+position = Vector3(14, 4.52, 12)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Candle7_1" parent="Stage/Dungeon/East" instance=ExtResource("candle_body")]
+position = Vector3(13.32, 0, 10.688)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(0.7655043, 0.7655043, 0.7655043)
+metadata/fire_seed = 0.298064
+
+[node name="Candle7_2" parent="Stage/Dungeon/East" instance=ExtResource("candle_body")]
+position = Vector3(13.32, 0, 11.0696)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(1.2427488, 1.2427488, 1.2427488)
+metadata/fire_seed = 2.054031
+
+[node name="Candle7_3" parent="Stage/Dungeon/East" instance=ExtResource("candle_body")]
+position = Vector3(13.32, 0, 11.348)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(0.675699, 0.675699, 0.675699)
+metadata/fire_seed = 3.102506
+
+[node name="South" type="Node3D" parent="Stage/Dungeon"]
+
+[node name="Ossuary1" parent="Stage/Dungeon/South" instance=ExtResource("ossuary")]
+position = Vector3(12, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperWall1" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(12, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Candle1_1" parent="Stage/Dungeon/South" instance=ExtResource("candle_body")]
+position = Vector3(11.432, 0, 13.32)
+rotation = Vector3(0, -3.1415927, 0)
+scale = Vector3(0.7856489, 0.7856489, 0.7856489)
+metadata/fire_seed = 5.769827
+
+[node name="Candle1_2" parent="Stage/Dungeon/South" instance=ExtResource("candle_body")]
+position = Vector3(11.0504, 0, 13.32)
+rotation = Vector3(0, -3.1415927, 0)
+scale = Vector3(1.4038864, 1.4038864, 1.4038864)
+metadata/fire_seed = 6.945898
+
+[node name="Candle1_3" parent="Stage/Dungeon/South" instance=ExtResource("candle_body")]
+position = Vector3(10.772, 0, 13.32)
+rotation = Vector3(0, -3.1415927, 0)
+scale = Vector3(0.6833281, 0.6833281, 0.6833281)
+metadata/fire_seed = 0.517564
+
+[node name="Wall2" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(8, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperWall2" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(8, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Arch2" parent="Stage/Dungeon/South" instance=ExtResource("arch")]
+position = Vector3(8, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperArch2" parent="Stage/Dungeon/South" instance=ExtResource("arch")]
+position = Vector3(8, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Sconce2" parent="Stage/Dungeon/South" instance=ExtResource("sconce")]
+position = Vector3(8, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Flame2" parent="Stage/Dungeon/South" instance=ExtResource("flame")]
+position = Vector3(8, 1.73, 13.52)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 7.423642
+
+[node name="UpperChains2" parent="Stage/Dungeon/South" instance=ExtResource("chains")]
+position = Vector3(8, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Wall3" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(4, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperWall3" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(4, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Banner3" parent="Stage/Dungeon/South" instance=ExtResource("banner")]
+position = Vector3(4, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Wall4" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(0, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperWall4" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(0, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Arch4" parent="Stage/Dungeon/South" instance=ExtResource("arch")]
+position = Vector3(0, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Cage" parent="Stage/Dungeon/South" instance=ExtResource("cage")]
+position = Vector3(0, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="GrateGlow" parent="Stage/Dungeon/South" instance=ExtResource("grate_glow")]
+position = Vector3(0, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperBanner" parent="Stage/Dungeon/South" instance=ExtResource("banner")]
+position = Vector3(0, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Wall5" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(-4, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperWall5" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(-4, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Banner5" parent="Stage/Dungeon/South" instance=ExtResource("banner")]
+position = Vector3(-4, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Wall6" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(-8, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperWall6" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(-8, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Arch6" parent="Stage/Dungeon/South" instance=ExtResource("arch")]
+position = Vector3(-8, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperArch6" parent="Stage/Dungeon/South" instance=ExtResource("arch")]
+position = Vector3(-8, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Sconce6" parent="Stage/Dungeon/South" instance=ExtResource("sconce")]
+position = Vector3(-8, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Flame6" parent="Stage/Dungeon/South" instance=ExtResource("flame")]
+position = Vector3(-8, 1.73, 13.52)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 4.998137
+
+[node name="UpperChains6" parent="Stage/Dungeon/South" instance=ExtResource("chains")]
+position = Vector3(-8, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Ossuary7" parent="Stage/Dungeon/South" instance=ExtResource("ossuary")]
+position = Vector3(-12, 0, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="UpperWall7" parent="Stage/Dungeon/South" instance=ExtResource("ashlar")]
+position = Vector3(-12, 4.52, 14)
+rotation = Vector3(0, -3.1415927, 0)
+
+[node name="Candle7_1" parent="Stage/Dungeon/South" instance=ExtResource("candle_body")]
+position = Vector3(-10.688, 0, 13.32)
+rotation = Vector3(0, -3.1415927, 0)
+scale = Vector3(0.7834931, 0.7834931, 0.7834931)
+metadata/fire_seed = 6.638710
+
+[node name="Candle7_2" parent="Stage/Dungeon/South" instance=ExtResource("candle_body")]
+position = Vector3(-11.0696, 0, 13.32)
+rotation = Vector3(0, -3.1415927, 0)
+scale = Vector3(1.4172386, 1.4172386, 1.4172386)
+metadata/fire_seed = 4.389975
+
+[node name="Candle7_3" parent="Stage/Dungeon/South" instance=ExtResource("candle_body")]
+position = Vector3(-11.348, 0, 13.32)
+rotation = Vector3(0, -3.1415927, 0)
+scale = Vector3(0.7964904, 0.7964904, 0.7964904)
+metadata/fire_seed = 6.828362
+
+[node name="West" type="Node3D" parent="Stage/Dungeon"]
+
+[node name="Ossuary1" parent="Stage/Dungeon/West" instance=ExtResource("ossuary")]
+position = Vector3(-14, 0, 12)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperWall1" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 4.52, 12)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Candle1_1" parent="Stage/Dungeon/West" instance=ExtResource("candle_body")]
+position = Vector3(-13.32, 0, 11.432)
+rotation = Vector3(0, -4.712389, 0)
+scale = Vector3(0.9368493, 0.9368493, 0.9368493)
+metadata/fire_seed = 3.084732
+
+[node name="Candle1_2" parent="Stage/Dungeon/West" instance=ExtResource("candle_body")]
+position = Vector3(-13.32, 0, 11.0504)
+rotation = Vector3(0, -4.712389, 0)
+scale = Vector3(1.4335299, 1.4335299, 1.4335299)
+metadata/fire_seed = 2.836904
+
+[node name="Candle1_3" parent="Stage/Dungeon/West" instance=ExtResource("candle_body")]
+position = Vector3(-13.32, 0, 10.772)
+rotation = Vector3(0, -4.712389, 0)
+scale = Vector3(0.7997988, 0.7997988, 0.7997988)
+metadata/fire_seed = 3.807375
+
+[node name="Wall2" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 0, 8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperWall2" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 4.52, 8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Arch2" parent="Stage/Dungeon/West" instance=ExtResource("arch")]
+position = Vector3(-14, 0, 8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperArch2" parent="Stage/Dungeon/West" instance=ExtResource("arch")]
+position = Vector3(-14, 4.52, 8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Sconce2" parent="Stage/Dungeon/West" instance=ExtResource("sconce")]
+position = Vector3(-14, 0, 8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Flame2" parent="Stage/Dungeon/West" instance=ExtResource("flame")]
+position = Vector3(-13.52, 1.73, 8)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 0.300886
+
+[node name="UpperChains2" parent="Stage/Dungeon/West" instance=ExtResource("chains")]
+position = Vector3(-14, 4.52, 8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Wall3" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 0, 4)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperWall3" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 4.52, 4)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Chains3" parent="Stage/Dungeon/West" instance=ExtResource("chains")]
+position = Vector3(-14, 0, 4)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Wall4" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 0, 0)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperWall4" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 4.52, 0)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Arch4" parent="Stage/Dungeon/West" instance=ExtResource("arch")]
+position = Vector3(-14, 0, 0)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Cage" parent="Stage/Dungeon/West" instance=ExtResource("cage")]
+position = Vector3(-14, 0, 0)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="GrateGlow" parent="Stage/Dungeon/West" instance=ExtResource("grate_glow")]
+position = Vector3(-14, 0, 0)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperBanner" parent="Stage/Dungeon/West" instance=ExtResource("banner")]
+position = Vector3(-14, 4.52, 0)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Wall5" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 0, -4)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperWall5" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 4.52, -4)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Chains5" parent="Stage/Dungeon/West" instance=ExtResource("chains")]
+position = Vector3(-14, 0, -4)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Wall6" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 0, -8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperWall6" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 4.52, -8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Arch6" parent="Stage/Dungeon/West" instance=ExtResource("arch")]
+position = Vector3(-14, 0, -8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperArch6" parent="Stage/Dungeon/West" instance=ExtResource("arch")]
+position = Vector3(-14, 4.52, -8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Sconce6" parent="Stage/Dungeon/West" instance=ExtResource("sconce")]
+position = Vector3(-14, 0, -8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Flame6" parent="Stage/Dungeon/West" instance=ExtResource("flame")]
+position = Vector3(-13.52, 1.73, -8)
+scale = Vector3(0.69, 0.69, 0.69)
+metadata/fire_seed = 3.835417
+
+[node name="UpperChains6" parent="Stage/Dungeon/West" instance=ExtResource("chains")]
+position = Vector3(-14, 4.52, -8)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Ossuary7" parent="Stage/Dungeon/West" instance=ExtResource("ossuary")]
+position = Vector3(-14, 0, -12)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="UpperWall7" parent="Stage/Dungeon/West" instance=ExtResource("ashlar")]
+position = Vector3(-14, 4.52, -12)
+rotation = Vector3(0, -4.712389, 0)
+
+[node name="Candle7_1" parent="Stage/Dungeon/West" instance=ExtResource("candle_body")]
+position = Vector3(-13.32, 0, -10.688)
+rotation = Vector3(0, -4.712389, 0)
+scale = Vector3(0.7892389, 0.7892389, 0.7892389)
+metadata/fire_seed = 0.607499
+
+[node name="Candle7_2" parent="Stage/Dungeon/West" instance=ExtResource("candle_body")]
+position = Vector3(-13.32, 0, -11.0696)
+rotation = Vector3(0, -4.712389, 0)
+scale = Vector3(1.3461156, 1.3461156, 1.3461156)
+metadata/fire_seed = 0.505405
+
+[node name="Candle7_3" parent="Stage/Dungeon/West" instance=ExtResource("candle_body")]
+position = Vector3(-13.32, 0, -11.348)
+rotation = Vector3(0, -4.712389, 0)
+scale = Vector3(0.8110845, 0.8110845, 0.8110845)
+metadata/fire_seed = 5.811571
+
+[node name="Lamps" type="Node3D" parent="Stage/Dungeon"]
+
+[node name="NorthVotives1" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-11.06, 0.43, -13.32)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 2.531386
+}
+
+[node name="NorthTorch2" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-8, 1.86, -13.52)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 6.360344
+}
+
+[node name="NorthGrate" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(0, 1.54, -13.16)
+metadata/light = {
+"range": 4.7,
+"rgb": Vector3(0.14, 1.24, 2.05)
+}
+
+[node name="NorthTorch6" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(8, 1.86, -13.52)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 3.061693
+}
+
+[node name="NorthVotives7" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(11.06, 0.43, -13.32)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 6.960038
+}
+
+[node name="EastVotives1" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(13.32, 0.43, -11.06)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 5.321481
+}
+
+[node name="EastTorch2" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(13.52, 1.86, -8)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 7.971403
+}
+
+[node name="EastGrate" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(13.16, 1.54, 0)
+metadata/light = {
+"range": 4.7,
+"rgb": Vector3(0.14, 1.24, 2.05)
+}
+
+[node name="EastTorch6" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(13.52, 1.86, 8)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 1.189712
+}
+
+[node name="EastVotives7" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(13.32, 0.43, 11.06)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 2.651696
+}
+
+[node name="SouthVotives1" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(11.06, 0.43, 13.32)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 0.024971
+}
+
+[node name="SouthTorch2" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(8, 1.86, 13.52)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 7.423642
+}
+
+[node name="SouthGrate" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(0, 1.54, 13.16)
+metadata/light = {
+"range": 4.7,
+"rgb": Vector3(0.14, 1.24, 2.05)
+}
+
+[node name="SouthTorch6" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-8, 1.86, 13.52)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 4.998137
+}
+
+[node name="SouthVotives7" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-11.06, 0.43, 13.32)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 5.240444
+}
+
+[node name="WestVotives1" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-13.32, 0.43, 11.06)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 4.923012
+}
+
+[node name="WestTorch2" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-13.52, 1.86, 8)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 0.300886
+}
+
+[node name="WestGrate" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-13.16, 1.54, 0)
+metadata/light = {
+"range": 4.7,
+"rgb": Vector3(0.14, 1.24, 2.05)
+}
+
+[node name="WestTorch6" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-13.52, 1.86, -8)
+metadata/light = {
+"range": 6.7,
+"rgb": Vector3(5.6, 2.22, 0.63),
+"seed": 3.835417
+}
+
+[node name="WestVotives7" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-13.32, 0.43, -11.06)
+metadata/light = {
+"range": 3.6,
+"rgb": Vector3(2.13, 0.77, 0.24),
+"seed": 0.892977
+}
+
+[node name="Moon" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(0, 5.3, 0)
+metadata/light = {
+"range": 12.0,
+"rgb": Vector3(5, 14, 23),
+"priority": 2.0
+}
+
+[node name="NorthWest" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-7.6, 2.9, -7.6)
+metadata/light = {
+"range": 7.2,
+"rgb": Vector3(69, 47, 30),
+"priority": 3.0
+}
+
+[node name="SouthWestLeft" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-8.8, 2.9, 6.4)
+metadata/light = {
+"range": 7.2,
+"rgb": Vector3(54, 38, 22),
+"priority": 3.0
+}
+
+[node name="NorthEast" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(7.6, 2.9, -7.6)
+metadata/light = {
+"range": 7.2,
+"rgb": Vector3(69, 47, 30),
+"priority": 3.0
+}
+
+[node name="SouthEast" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(7.6, 2.9, 7.6)
+metadata/light = {
+"range": 7.2,
+"rgb": Vector3(69, 47, 30),
+"priority": 3.0
+}
+
+[node name="NorthVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(0, 5.6, -8)
+metadata/light = {
+"range": 11.0,
+"rgb": Vector3(14, 33, 54),
+"priority": 1.7
+}
+
+[node name="EastVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(8, 5.6, 0)
+metadata/light = {
+"range": 11.0,
+"rgb": Vector3(14, 33, 54),
+"priority": 1.7
+}
+
+[node name="SouthVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(0, 5.6, 8)
+metadata/light = {
+"range": 11.0,
+"rgb": Vector3(14, 33, 54),
+"priority": 1.7
+}
+
+[node name="WestVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-8, 5.6, 0)
+metadata/light = {
+"range": 11.0,
+"rgb": Vector3(14, 33, 54),
+"priority": 1.7
+}
+
+[node name="SouthWestRight" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-6.4, 2.9, 8.8)
+metadata/light = {
+"range": 7.2,
+"rgb": Vector3(54, 38, 22),
+"priority": 3.0
+}
+
+[node name="NorthWestVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-9.4, 5.1, -9.4)
+metadata/light = {
+"range": 8.4,
+"rgb": Vector3(22, 24, 35),
+"priority": 1.65
+}
+
+[node name="SouthWestVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(-9.4, 5.1, 9.4)
+metadata/light = {
+"range": 8.4,
+"rgb": Vector3(22, 24, 35),
+"priority": 1.65
+}
+
+[node name="NorthEastVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(9.4, 5.1, -9.4)
+metadata/light = {
+"range": 8.4,
+"rgb": Vector3(22, 24, 35),
+"priority": 1.65
+}
+
+[node name="SouthEastVault" type="Marker3D" parent="Stage/Dungeon/Lamps"]
+position = Vector3(9.4, 5.1, 9.4)
+metadata/light = {
+"range": 8.4,
+"rgb": Vector3(22, 24, 35),
+"priority": 1.65
+}
+
+[node name="Practice" parent="Stage" instance=ExtResource("practice")]
+position = Vector3(-9, 0, -9)
+rotation = Vector3(0, 0.785398, 0)
+
+[node name="Pair" type="Node3D" parent="Stage"]
+position = Vector3(9, 0, -9)
+rotation = Vector3(0, -0.785398, 0)
+
+[node name="Target1" parent="Stage/Pair" instance=ExtResource("practice")]
+position = Vector3(-0.63, 0, 0.18)
+rotation = Vector3(0, 0.050165, 0)
+
+[node name="Target2" parent="Stage/Pair" instance=ExtResource("practice")]
+position = Vector3(0.63, 0, -0.18)
+rotation = Vector3(0, -0.048769, 0)
+
+[node name="Trio" type="Node3D" parent="Stage"]
+position = Vector3(9, 0, 9)
+rotation = Vector3(0, -2.356194, 0)
+
+[node name="Target1" parent="Stage/Trio" instance=ExtResource("practice")]
+position = Vector3(-1.26, 0, -0.15)
+rotation = Vector3(0, 0.097531, 0)
+
+[node name="Target2" parent="Stage/Trio" instance=ExtResource("practice")]
+position = Vector3(0, 0, 0.3)
+
+[node name="Target3" parent="Stage/Trio" instance=ExtResource("practice")]
+position = Vector3(1.26, 0, -0.15)
+rotation = Vector3(0, -0.097531, 0)
+
+[node name="Quintet" type="Node3D" parent="Stage"]
+position = Vector3(-9, 0, 9)
+rotation = Vector3(0, 2.356194, 0)
+
+[node name="Target1" parent="Stage/Quintet" instance=ExtResource("practice")]
+position = Vector3(-2.52, 0, 0.16)
+rotation = Vector3(0, 0.197886, 0)
+
+[node name="Target2" parent="Stage/Quintet" instance=ExtResource("practice")]
+position = Vector3(-1.26, 0, -0.31)
+rotation = Vector3(0, 0.096342, 0)
+
+[node name="Target3" parent="Stage/Quintet" instance=ExtResource("practice")]
+position = Vector3(0, 0, 0.3)
+
+[node name="Target4" parent="Stage/Quintet" instance=ExtResource("practice")]
+position = Vector3(1.26, 0, -0.31)
+rotation = Vector3(0, -0.096342, 0)
+
+[node name="Target5" parent="Stage/Quintet" instance=ExtResource("practice")]
+position = Vector3(2.52, 0, 0.16)
+rotation = Vector3(0, -0.197886, 0)
+
+[node name="Witch" parent="Stage" instance=ExtResource("4")]
+rotation = Vector3(0, 0.785398, 0)
+
+[node name="Eye" parent="Stage/Witch/Head" index="0"]
+rotation = Vector3(-0.016, 0, 0)
+
+[node name="Spells" parent="Stage" instance=ExtResource("5")]
+
+[node name="Atelier" parent="Stage" instance=ExtResource("gestures")]
+paired_slots = Array[ExtResource("cast_definition")]([ExtResource("push_tap"), ExtResource("push_hold"), ExtResource("push_grasp"), ExtResource("push_seal"), ExtResource("push_level"), ExtResource("hold_level"), ExtResource("frost_level")])
+
+[node name="CastCamera" parent="." instance=ExtResource("camera")]
+
+[node name="PlaySights" parent="." instance=ExtResource("sights")]
+
+[node name="Display" parent="." instance=ExtResource("6")]
+retro = true
+low = true
+nearest = true
+
+[node name="HUD" parent="." instance=ExtResource("7")]
+
+[node name="GestureTrial" parent="HUD" instance=ExtResource("trial_hud")]
+
+[connection signal="struck" from="Stage/Spells" to="Stage/Witch/Audio/Hit" method="play"]
+[connection signal="adjusted" from="HUD" to="." method="_adjusted"]
+[connection signal="requested" from="HUD" to="." method="request"]
+
+[editable path="Stage/Witch"]

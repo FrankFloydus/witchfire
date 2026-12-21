@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/frame.tscn" id="frame"]
+[ext_resource type="Script" path="res://ui/cast_meter.gd" id="code"]
+
+[node name="CastMeter" instance=ExtResource("frame")]
+visible = false
+offset_left = 23.0
+offset_top = 92.0
+offset_right = 327.0
+offset_bottom = 294.0
+mouse_filter = 2
+script = ExtResource("code")

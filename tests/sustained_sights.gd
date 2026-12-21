@@ -33,6 +33,7 @@ func _click(control: Control) -> void:
 
 func _open() -> void:
 	game = preload("res://game/main.tscn").instantiate()
+	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
 	for i in 12:
@@ -225,6 +226,8 @@ func _run() -> void:
 	var counts: Dictionary = game.sights.collection.rewards.snapshot()
 	_check(counts["witchfire"] == 0 and counts["void"] == 0, "Preview or wall counted as hit")
 	var warden = game.dungeon.get_node("Entrance/Warden")
+	var health: int = warden.hp
+	game.controls._toggle_overlay(true)
 	var direction: Vector3 = warden.get_node("Chest").global_position - game.player.eye.global_position
 	game.player._turn(Vector2(game.player.rotation.y - atan2(-direction.x, -direction.z),
 			game.player._pitch - atan2(direction.y, Vector2(direction.x, direction.z).length())))
@@ -236,6 +239,9 @@ func _run() -> void:
 	game.player.cancel()
 	counts = game.sights.collection.rewards.snapshot()
 	_check(counts["wardens"] == 1 and counts["mixed"] == 1 and counts["kills"] == 1, "Real hit and death signals %s" % counts)
+	var report: Dictionary = game.telemetry.snapshot()
+	_check(report.left.damage > 0 and report.right.damage > 0 and report.total.damage == health,
+			"Beam and projectile damage attribution")
 	_check(game.sights.collection.rewards.is_open("A1") and sights.get_node("Unlock").visible, "Pinprick reward missing")
 	_key(KEY_K)
 	await process_frame

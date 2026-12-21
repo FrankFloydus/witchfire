@@ -3,10 +3,16 @@
 const poseName=id=>id.split('-')[0].replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
 const sourceId=h=>h.pose+'-'+h.side;
 const fingers=['index','middle','thumb'];
+// Preserve the full library for review imports, saved fits and Godot exports.
+// Only active clips and their drawings belong in navigation and bulk edits.
 const ids=Object.keys(sprites);
+const activeClip=c=>!c.id.startsWith('snap-');
+const liveClips=clips.filter(activeClip);
+const livePoses=new Set(liveClips.flatMap(c=>c.frames.flatMap(f=>f.hands.map(sourceId))));
+const liveIds=ids.filter(id=>livePoses.has(id));
 const pictures=new Map();
 const axesUndo=[];
-let tracing, drawingId=ids[0],finger='index',linesVisible=true,returnTo='grid';
+let tracing, drawingId=liveIds[0],finger='index',linesVisible=true,returnTo='grid';
 const library=document.getElementById('library');
 const currentArt=()=>model.getDrawing(drawingId);
 const drawingForSide=side=>drawingId.split('-')[0]+'-'+side;
@@ -81,7 +87,7 @@ function selectDrawing(id){
   $('useCount').textContent=uses.length+' animation'+(uses.length===1?'':'s');
   $('uses').replaceChildren();
   for(const {clipIndex,frameIndex} of uses){
-    const c=clips[clipIndex], button=document.createElement('button');
+    const c=liveClips[clipIndex], button=document.createElement('button');
     button.textContent=title(c)+' · '+sides[c.side];
     const label=document.createElement('b');
     label.textContent='#'+pad(frameIndex+1)+' ↗';
@@ -98,8 +104,8 @@ function selectDrawing(id){
   syncDrawingHash();
 }
 function stepDrawing(delta){
-  const i=ids.indexOf(drawingId);
-  selectDrawing(ids[(i+delta+ids.length)%ids.length]);
+  const i=liveIds.indexOf(drawingId);
+  selectDrawing(liveIds[(i+delta+liveIds.length)%liveIds.length]);
 }
 function enterDrawings(id=drawingId){
   if(!ready)return;
@@ -138,8 +144,8 @@ function drawingKeys(e){
   else if(e.key==='ArrowLeft')stepDrawing(-1);
   else if(e.key==='ArrowDown')stepDrawing(2);
   else if(e.key==='ArrowUp')stepDrawing(-2);
-  else if(e.key==='Home')selectDrawing(ids[0]);
-  else if(e.key==='End')selectDrawing(ids.at(-1));
+  else if(e.key==='Home')selectDrawing(liveIds[0]);
+  else if(e.key==='End')selectDrawing(liveIds.at(-1));
   else if(editingGear && ['1','2','3','4','5'].includes(e.key)){choosePiece(slotNames[+e.key-1]||'robe')}
   else if(['1','2','3'].includes(e.key)){chooseFinger(fingers[+e.key-1]);updateDrawing()}
   else if(e.code==='Space')tracing.setPan(true);
@@ -167,14 +173,14 @@ function drawingLinks(hands){
   }
 }
 function initLibrary(){
-  $('drawingTotal').textContent=ids.length;
+  $('drawingTotal').textContent=liveIds.length;
   for(const b of all('[data-hand-select]'))b.onclick=()=>selectDrawing(drawingForSide(b.dataset.handSelect));
   tracing=makeTracing($('tracePad'),markAxis,(z,min,max)=>{
     $('fitDrawing').textContent=Math.round(100*z)+'%';
     $('zoomIn').disabled=z>=max;
     $('zoomOut').disabled=z<=min;
   });
-  for(const [i,id] of ids.entries()){
+  for(const [i,id] of liveIds.entries()){
     const btn=document.createElement('button');
     const side=id.split('-')[1];
     const title=pad(i+1)+' · '+poseName(id)+' · '+sides[side];
@@ -187,7 +193,7 @@ function initLibrary(){
     drawThumbnail(id,poster);
     btn.onclick=()=>selectDrawing(id);
     const uses=[];
-    clips.forEach((c,clipIndex)=>{
+    liveClips.forEach((c,clipIndex)=>{
       const frameIndex=c.frames.findIndex(f=>f.hands.some(h=>sourceId(h)===id));
       if(frameIndex!==-1)uses.push({clipIndex,frameIndex});
     });

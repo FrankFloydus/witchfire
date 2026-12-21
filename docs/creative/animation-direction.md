@@ -1,0 +1,47 @@
+# Character animation in first person
+
+Read the action from the hands and the victim together. In the [sleeved Undertow study](../images/undertow-pose.png) the shallow palm seems to carry the Warden. The boots clear the floor, the arms drop and the chest arches back. A hand held high and flat toward the camera would read as a stop sign. Compare the [enemy response](enemy-direction.md#how-the-grip-works-in-play) before changing the gesture.
+
+## What moves
+
+- **Weight** comes from travel. In [Witch](../../player/witch.gd), resolved ground distance drives the stride. Camera dip, step sound and free wrists meet at contact. Standing against a wall should quiet the gait. [Takeoff and airborne](../../player/locomotion.tres) scale with flight time. Landing begins on collision. A casting hand continues its own action through a jump.
+- **Anatomy** comes from the [painted rig](../../lab/hand_library/painted_rig/README.md). Blender establishes silhouette and overlap. Match Idle for brushwork, shadow and nail highlights. The right side reflects the left once with a violet rim in place of mint. Preserve each wrist's own motion, anchors and fittings.
+- **Pose changes** describe new overlaps. Use a fresh registered painting when fingers hide one another in a fist. For smaller movement keep the palm stable and articulate only the visible joints. [Motion](../../player/atelier/motion.gd) interpolates wrist matrices between samples and finger angles within a drawing. It holds the drawing until its next key.
+- **Timing** belongs to each wrist. Combined and the Training Ground paired trials each share a clock across the wrists. Loop the held interval, emit each action marker once and blend out from the sampled wrist on release. [Atelier](../../player/atelier/atelier.gd) connects those events to spells. Keep the center clear. The [cast camera](../../game/cast_camera.gd) adds tension while Eye still aims.
+
+## Read the silhouettes
+
+Numbers are one-based Flipbook samples and seconds on the [baked tracks](../../player/atelier/motion.json). Hold length in Play depends on input.
+
+| Gesture | Visible beat and reason |
+| --- | --- |
+| Quick Cast and Charged | Open out of Clasp or Channel and push forward. Quick Cast releases at 0.115. The [single charge](../../lab/hand_library/README.md#single-charged-cast) gathers on its own side, leaving the other wrist free. Combined brings both hands to one launch. |
+| Sustained and [Ward](../../lab/hand_library/README.md#ward) | Push keeps the stream aimed from Emit. Ward needs a distinct straight index and hooked middle finger. Rotate the same sign through frames 46–52, relaxing hook and thumb. The separate return drawing kinked the index. |
+| [Snap](../../lab/hand_library/README.md#snap) | Retired from Play and active Atelier views. Retain the source tracks, frame 12 (0.335) and the ring occlusion for archive compatibility only. |
+| [Rimebind](spell-design.md#rimebind) | Quick Cast on either wrist. Gather a sliver at Push as the fingers open. Fire once at 0.115, then recover within the 0.300 clip. Hold for the same single launch. |
+| [Invocation](../../lab/hand_library/README.md#invocation) | Dip and lift an open palm at Invoke (0.485). Spread four fingers on frames 22–39. A second painting changed thumb volume and a fist suggested Undertow. |
+| Grasp | Reach over the knuckles at 0.115, Catch at 0.180, Curl at 0.430, Squeeze at 0.680. The first closed fist lands on Crush at frame 29 (0.855). Reopen through Squeeze and Curl. A tap plays through. |
+| [Undertow](../../lab/hand_library/README.md#undertow-revision) | Reach → Turn Edge → Turn Palm. Hold the same painting from Catch at frame 7 (0.150) through Release. Only the wrist moves. Palm Closing starts at 57 (1.759), Palm Closed at Crush, 59 (1.820). Reopen through the same palm, edge and reach. |
+
+## Paired gesture studies
+
+F6 in [the practice hall](../../world/rooms/practice_hall.tscn) keeps the rising Twin stroke separate from the owner-approved forward drive on 5 and 6. Preserve the draw, opening and lock timing when tuning the camera. The mixtures on 3 and 4 await review. Press Z between casts for hands alone, then for 40% speed. See [baking and tests](../../lab/hand_library/README.md#training-gesture-trials).
+
+| Keys | Preparation | Release |
+| --- | --- | --- |
+| 1 tap, 2 hold | Twin Push. Retract in Grasp Curl. Fingertips tremble during the optional hold. | Rise through Reach to Push. Impact at +110 ms. |
+| 3 tap | Grasp Push. Reach, squeeze, close and reopen to the exact Twin brace. | Twin release and recovery |
+| 4 tap | Seal Push. Left palm rolls up during the lift while the right index signs Ward. Fold the grip only after the palm turns away. | Original short Level exit (+96 ms), isolated from 5/6 |
+| 5 tap, 6 hold | Level Push. Gather, then pull the curled hands back to the edges over 250 ms. | Open at +83–100 ms, reach Impact at +167 ms and sustain contact for 203 ms. |
+
+Use the owner's first-person example for timing and travel. Keep the Witch's painted proportions. At 30 fps the drive takes five frame intervals. Track the cuff as it enters from the bottom corners and continues forward after the fingers open. The earlier study pinned the hand center and moved the wrists only 23 pixels vertically. The approved drive exposes about 157 more pixels below each wrist on a 720p canvas while the fingertips stay near the same height. Review in motion with sleeves and bare arms.
+
+Keep depth and height independent. Track a point on the back of each hand as the wrist rolls and scale decreases. A fixed wrist pivot alone lets the center climb. For Seal, keep the wrist over the elbow, avoid an inward slide and hold one apparent scale while the palm is visible. The full standalone Invocation remains separate. Turn Edge belongs to the brief roll through profile, never to the push itself.
+
+Each mixture has an authored bridge into a compatible brace. Compare the join, nail direction, apparent volume, sleeves and idle recovery at normal speed and slowed down. [Phase composition](../../spells/casting/README.md#reuse-a-gesture) joins tracks on a clock. It cannot infer missing anatomical poses.
+
+## Revise and review
+
+1. Edit Grasp [left](../../lab/fingers/grasp/hand/left_wrist.tres) or [right](../../lab/fingers/grasp/hand/wrist.tres), Undertow [left](../../lab/hand_library/corrections/undertow_left.tres) or [right](../../lab/hand_library/corrections/undertow_right.tres). Move a contact drawing with its marker. Follow the [full export](../../player/atelier/README.md#full-export) through paired preview regeneration. The [exporter](../../tools/hand_axes/animation_export.gd) still samples some study scenes. Their old input rules are historical.
+2. Scrub before, on and after contact in Bare, Gear and Game. Compare both hands at 1280 × 720, with jewelry and Retro toggled separately. For Undertow, lowering the arm alone left the wrong roll. Measure inward from each outer edge at default framing. Aim for thumb (327, 403), palm heel (335, 593) and a 26.7° inward downward slope to the little nail. Check cuff contact, nail gaps, the passive wrist and the bottom crop throughout the loop.
+3. Follow [verification](../verification.md#playable-hand-atelier) for locomotion, motion, camera, inputs and Play. R rehearses the lens and hands with combat paused. Verify the actual hit in the dungeon. Keep the [owner's notes and fits](../../tools/hand_axes/README.md#keep-feedback) across revisions. Earlier drawing approvals do not establish approval of new movement or equipment.

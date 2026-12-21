@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://effects/rime/impact_left.tscn" id="impact"]
+
+[node name="RimeImpactRight" instance=ExtResource("impact")]
+right = true

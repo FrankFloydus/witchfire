@@ -43,6 +43,7 @@ func _bolt(target: Vector3) -> void:
 
 func _run() -> void:
 	game = preload("res://game/main.tscn").instantiate()
+	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
 	hero = game.player
@@ -131,6 +132,8 @@ func _run() -> void:
 	marks.stamp(Vector3.ZERO, Vector3.UP, .44, paint)
 	_check(marks.get_child_count() == marks.LIMIT and marks._active.size() == 1, "Reuse after expiry")
 	game.queue_free()
-	await _ticks(12)
+	for i in 12:
+		await process_frame
+		OS.delay_msec(10) # Dummy mixer runs in real time.
 	print("Scorch checks complete. Errors ", errors)
 	quit(1 if errors else 0)

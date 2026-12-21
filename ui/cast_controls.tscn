@@ -9,20 +9,28 @@
 [ext_resource type="Texture2D" path="res://ui/icons/lit.svg" id="lit"]
 [ext_resource type="Texture2D" path="res://ui/icons/cross.svg" id="cross"]
 [ext_resource type="Texture2D" path="res://ui/icons/pixels.svg" id="pixels"]
+[ext_resource type="PackedScene" path="res://ui/cast_timing.tscn" id="timing"]
+[ext_resource type="PackedScene" path="res://ui/camera_motion_page.tscn" id="camera_motion"]
 
 [node name="Controls" type="Control"]
-anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -327.0
 offset_top = 66.0
 offset_right = -23.0
-offset_bottom = 498.0
+offset_bottom = 586.0
 mouse_filter = 2
 script = ExtResource("code")
 
+[node name="Casting" parent="." instance=ExtResource("timing")]
+offset_left = 23.0
+offset_right = 327.0
+
 [node name="Channel" parent="." instance=ExtResource("frame")]
-offset_top = 64.0
-offset_bottom = 368.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -304.0
+offset_right = 0.0
+offset_top = 106.0
+offset_bottom = 410.0
 mouse_filter = 0
 
 [node name="Reset" parent="Channel" instance=ExtResource("button")]
@@ -104,8 +112,24 @@ caption = "Finger tremor"
 suffix = "%"
 
 [node name="Tabs" parent="." instance=ExtResource("frame")]
-offset_bottom = 58.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -304.0
+offset_right = 0.0
+offset_bottom = 100.0
 mouse_filter = 0
+
+[node name="CameraMotion" parent="Tabs" instance=ExtResource("button")]
+offset_left = 12.0
+offset_top = 53.0
+offset_right = 284.0
+offset_bottom = 89.0
+text = "Camera Motion"
+tooltip_text = "Tune Quick Cast, Level Push and Charged Push."
+key_text = ""
+alignment = 1
+theme_type_variation = &"Preset"
+toggle_mode = true
 
 [node name="Camera" parent="Tabs" instance=ExtResource("button")]
 offset_left = 12.0
@@ -169,9 +193,9 @@ icon_alignment = 1
 
 [node name="Preview" parent="Tabs" instance=ExtResource("button")]
 offset_left = 20.0
-offset_top = 82.0
+offset_top = 124.0
 offset_right = 170.0
-offset_bottom = 118.0
+offset_bottom = 160.0
 text = "Preview charge"
 icon = ExtResource("diamond")
 active_icon = ExtResource("lit")
@@ -180,9 +204,22 @@ alignment = 1
 toggle_mode = true
 theme_type_variation = &"Preset"
 
+[node name="CameraMotion" parent="." instance=ExtResource("camera_motion")]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -304.0
+offset_right = 0.0
+offset_top = 106.0
+offset_bottom = 456.0
+
 [node name="Footer" parent="." instance=ExtResource("frame")]
-offset_top = 374.0
-offset_bottom = 432.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -304.0
+offset_right = 0.0
+offset_top = 416.0
+offset_bottom = 474.0
 mouse_filter = 0
 
 [node name="Copy" parent="Footer" instance=ExtResource("button")]

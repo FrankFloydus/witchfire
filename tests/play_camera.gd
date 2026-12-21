@@ -123,8 +123,8 @@ func _combined() -> void:
 	hands.shortcut(event)
 	_step(48)
 	_check(hero.eye.current and shots == [&"witchfire", &"combined"], "C release")
-	hero.trigger(1, true)
-	hero.trigger(2, true)
+	event.pressed = true
+	hands.shortcut(event)
 	_step(68)
 	_zoom(8.)
 	game._release()
@@ -186,6 +186,7 @@ func _grip() -> void:
 
 func _run() -> void:
 	game = preload("res://game/main.tscn").instantiate()
+	game.get_node("Stage/Atelier").spell_library = preload("res://tests/full_casts.tres")
 	root.add_child(game)
 	current_scene = game
 	hero = game.player

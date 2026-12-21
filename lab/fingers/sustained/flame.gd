@@ -2,6 +2,10 @@ extends Node3D
 ## Aim from the eye, then trace from the painted hand to stop at cover.
 ## Damage lives in physics. Light, sound and the painted plume follow the grip.
 signal scorched(target: Node, point: Vector3)
+signal damage_dealt(amount: int)
+
+const CastContext := preload("res://spells/casting/cast_context.gd")
+const HitContext := preload("res://spells/combat/hit_context.gd")
 
 @export_range(1., 16., .1, "suffix:m") var reach := 7.5
 @export_range(.12, 1., .01, "suffix:s") var tick_interval := .34
@@ -16,6 +20,9 @@ signal scorched(target: Node, point: Vector3)
 @onready var _impact: OmniLight3D = $Impact
 @onready var _roar: AudioStreamPlayer = $Roar
 @onready var _volume: float = _roar.volume_db
+var combat := preload("res://spells/combat/resolver.gd").new()
+var _cast: CastContext
+var _legacy_side := ""
 var _hero
 var _grip
 var _release: Marker2D
@@ -34,10 +41,13 @@ var origin := Vector3.ZERO
 func bind(hero, grip, right_hand := false) -> void:
 	var hand: Node2D = hero.hands.right if right_hand else hero.hands.left
 	bind_emitter(hero, grip, hand.get_node("Wrist/ReleasePoint"))
+	_legacy_side = "right" if right_hand else "left"
 	_check_button = true
 
 ## Independent wrists already gate emission on their respective buttons.
-func bind_emitter(hero, grip, point: Marker2D) -> void:
+func bind_emitter(hero, grip, point: Marker2D, cast: CastContext = null) -> void:
+	_cast = cast
+	_legacy_side = ""
 	_hero = hero
 	_grip = grip
 	_release = point
@@ -103,7 +113,8 @@ func _physics_process(delta: float) -> void:
 		return
 	# Save the actual path between damage ticks. A straight line between the
 	# endpoints could cross a doorway, pass through cover or cut a corner.
-	if _scorches and hit.get("collider") is StaticBody3D and not normal.is_zero_approx():
+	if _scorches and hit.get("collider") is StaticBody3D and not normal.is_zero_approx() \
+			and not hit.collider.is_in_group(&"training_dummy"):
 		if _next_tick <= 0. or _stroke.is_empty() or tip.distance_to(_stroke.back().position) >= .115:
 			_stroke.append(hit)
 	else:
@@ -113,24 +124,35 @@ func _physics_process(delta: float) -> void:
 	_next_tick = tick_interval
 	_stamp_path()
 	var seen := {}
-	_scorch(hit, seen)
+	_scorch(hit, seen, palm)
 	if spread <= 0.:
 		return
 	# The far edge of the flame can brush a second enemy. Every ray stops at
 	# its first obstacle and overlapping rays may never stack on one enemy.
 	var radius := spread * minf(1., start.distance_to(tip) / reach)
 	for axis in [eye.global_basis.x, -eye.global_basis.x, eye.global_basis.y, -eye.global_basis.y]:
-		_scorch(_ray(palm, tip + axis * radius), seen)
+		_scorch(_ray(palm, tip + axis * radius), seen, palm)
 
-func _scorch(hit: Dictionary, seen: Dictionary) -> void:
+func _scorch(hit: Dictionary, seen: Dictionary, palm: Vector3) -> void:
 	if hit.is_empty():
 		return
 	var target: Node = hit.collider
-	if not target.is_in_group(&"enemies") or seen.has(target) or target.is_queued_for_deletion():
+	if seen.has(target) or target.is_queued_for_deletion():
+		return
+	var dummy := target.is_in_group(&"training_dummy")
+	if not dummy and not target.is_in_group(&"enemies"):
 		return
 	seen[target] = true
-	target.take_hit(damage, hit.position)
-	scorched.emit(target, hit.position)
+	var direction := palm.direction_to(hit.position)
+	var context := HitContext.new(_cast, hit, damage, "stream", direction)
+	if not _cast:
+		context.source_id = _hero.get_instance_id()
+		context.side = _legacy_side
+	var result := combat.resolve(context)
+	if result.dealt > 0:
+		damage_dealt.emit(result.dealt)
+	if not dummy:
+		scorched.emit(target, hit.position)
 
 func _process(delta: float) -> void:
 	if not _grip:

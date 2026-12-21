@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/performance/stage.gd" id="stage"]
+[ext_resource type="PackedScene" path="res://lab/performance/hall.tscn" id="hall"]
+[ext_resource type="PackedScene" path="res://world/lighting/ambience.tscn" id="ambience"]
+[ext_resource type="PackedScene" path="res://player/witch.tscn" id="witch"]
+
+[node name="Stage" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="Dungeon" parent="." instance=ExtResource("hall")]
+
+[node name="Ambience" parent="." instance=ExtResource("ambience")]
+world_energy = 0.77
+frozen_time = 1.0
+
+[node name="Witch" parent="." instance=ExtResource("witch")]
+process_mode = 4
+position = Vector3(0, 0, 6.24)
+
+[node name="Eye" parent="Witch/Head" index="0"]
+position = Vector3(0, 4.93, 0)
+rotation = Vector3(-0.54, 0.23, 0)
+fov = 56.0
+
+[node name="Crowd" type="Node3D" parent="."]
+
+[editable path="Witch"]

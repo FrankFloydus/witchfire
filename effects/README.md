@@ -1,6 +1,6 @@
 # Spell effects in The Hollow Choir
 
-Each spell has an editable `bolt.tscn` and `impact.tscn`. Use [Play](../game/main.tscn) and open Tab to switch spells. Check repeated impacts with [the surface test](../tests/impacts.gd). Scrub a spell’s own `AnimationPlayer` to inspect its light and painted frames.
+The fire spells below have an editable `bolt.tscn` and `impact.tscn`. See [Rimebind](#rimebind) for the ice variants. Use [Play](../game/main.tscn) and open Tab to switch spells. Check repeated impacts with [the surface test](../tests/impacts.gd). Scrub a spell’s own `AnimationPlayer` to inspect its light and painted frames.
 
 | Folder | Caster | Color |
 | --- | --- | --- |
@@ -35,6 +35,16 @@ The [ImageGen prompts](impact-prompts.md) document both original transparent she
 - [splinters.png](textures/splinters.png) is a 1774 × 887 sheet of eight independent fragments in two rows of four. Each particle keeps one shape for its lifetime.
 - `textures/hellfire.png` comes from `atelier/catacombs/actors/hellfire.png`. Its eight frames supply the crown at 17 fps and the tail at 19 fps.
 
+## Rimebind
+
+The [left](../spells/rime_left.tres) and [right](../spells/rime_right.tres) resources select paired scenes in [rime](rime/). The [dart](rime/bolt.gd) points local −Z along velocity. Place the [icicle](rime/icicle.gd) apex at the projectile origin before scaling. The shaft grows backward for 100 ms. Keep twist axial. The [surface shader](rime/icicle.gdshader) and [snow trail](rime/wake.gdshader) separate the tip, frozen bubbles and darker heel. Keep the vein color local to each wrist.
+
+The [ice hit](rime/impact.gd) uses the folding surge, colored chips and a spatial crack. Sixteen slivers fall at 13.8 m/s², bounce on architecture and melt by 0.93 s. Cleanup runs at 1.15 s. Skip hot soot. Compare [freeze and thaw](../docs/creative/enemy-direction.md#rimebind) on the two actors.
+
+On a frozen kill the [burst](frozen_death/burst.gd) takes the last sprite crop before removal and splits it along a shared triangulation. The [plate shader](frozen_death/plates.gdshader) preserves the painted silhouette, frosts the exposed edges and bounces the pieces against a floor height probed below the actual chest. Two particle sprays add slivers and powder. Keep one flash and one spatial crack at the lifted height. The burst clears after 3.2 s.
+
+Use the [Performance Lab](../lab/performance/README.md) for simultaneous frozen deaths. Its local pooling and particle limits preserve the painted plates. Check the [reuse test](../tests/shatter_bank.gd) when changing the scene, emitters, audio or shader state. Play retains its existing allocation and cleanup.
+
 ## Remains
 
 Place `death/death.tscn` upright at unit scale, one meter above the floor. `FlyingRemains` exposes impulse, gravity, bounce and sliding through its process material. Its second draw pass adds contact shadows and blood. The four-by-four sheet `textures/remains.png` comes from `atelier/catacombs/actors/remains.png`. The first two rows contain bone, armor and cloth. The remaining rows contain sprays and stains. Fragments assume a level floor and do not query nearby walls. The pool fades by 5.2 s. Allow at least 5.3 s before cleanup.
@@ -49,3 +59,5 @@ godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps
 ```
 
 [The test](../tests/impacts.gd) fires real projectiles in the starting chamber. Read `proof/impacts.png` from left to right through the hit. Rows follow the spell table above. In `proof/impacts-surfaces.png`, compare wall, floor and corner from top to bottom. The left pair uses native rendering. The right pair uses Retro. Check that the hot patch stays at the reticle, the smoke clears the surface and the fragments separate from each other.
+
+In `proof/rime-impacts.png` read wall, floor and corner for the left wrist, then the right wrist. Each row samples frames 6 and 19 in native and Retro. The test checks the actual tip and axis in flight. See the [Play comparisons](../docs/verification.md#rimebind) for aiming, thaw and shatter.

@@ -7,6 +7,7 @@ signal profile_changed
 signal close_requested
 signal preview_requested(on: bool)
 signal copy_requested
+signal meter_reset_requested
 
 @onready var fields := {
 	&"fov_pull": $Channel/FovPull,
@@ -22,6 +23,13 @@ const BASE := {"fov_pull": 5., "shake": .26, "shake_rate": 11., "finger_speed": 
 const LIFT := {"fov_pull": 3., "shake": .14, "shake_rate": 11.}
 var channel := BASE.duplicate()
 var grasp := LIFT.duplicate()
+var camera_motion: Dictionary = {}
+var casting := {"mode": "independent", "left_speed": 1.0, "right_speed": 1.0, "overlay": false}
+const STARTS := {
+	"independent": "Each hand starts on its own.",
+	"alternating": "Stagger the first two casts.",
+	"synchronized": "Start both casts together.",
+}
 var lifting := false
 var _show_retro := false
 
@@ -30,8 +38,17 @@ func _ready() -> void:
 	hide()
 	for key in fields:
 		fields[key].value_changed.connect(_adjust.bind(key))
+	for mode in STARTS:
+		$Casting.get_node(mode.capitalize()).pressed.connect(_select_start.bind(mode))
+	$Casting/Left.value_changed.connect(_speed.bind("left_speed"))
+	$Casting/Right.value_changed.connect(_speed.bind("right_speed"))
+	$Casting/Overlay.toggled.connect(_toggle_overlay)
+	$Casting/Reset.pressed.connect(_reset_casting)
+	$Casting/ResetMeter.pressed.connect(meter_reset_requested.emit)
 	$Tabs/Camera.pressed.connect(_switch.bind(false, false))
 	$Tabs/Grasp.pressed.connect(_switch.bind(false, true))
+	$Tabs/CameraMotion.pressed.connect(_open_camera_motion)
+	$CameraMotion.changed.connect(changed.emit)
 	$Tabs/Motion.pressed.connect(_cycle_motion)
 	$Tabs/Retro.pressed.connect(_switch.bind(true))
 	$Tabs/Close.pressed.connect(close_requested.emit)
@@ -60,20 +77,59 @@ func attach(retro: Control) -> void:
 
 func present(on: bool) -> void:
 	visible = on
-	$Channel.visible = not _show_retro
+	$Channel.visible = not _show_retro and not $CameraMotion.visible
 	if _retro:
 		_retro.visible = on and _show_retro
 
 
 func restore(game) -> void:
+	camera_motion = preload("res://game/camera_profile.gd").restore(game.tuning.section("camera_motion"))
+	$CameraMotion.restore(camera_motion)
+	var timing: Dictionary = game.tuning.section("casting")
+	casting.mode = timing.mode if timing.get("mode") in STARTS else "independent"
+	casting.overlay = timing.overlay if timing.get("overlay") is bool else false
+	casting.left_speed = game._slider_value($Casting/Left, timing.get("left_speed"), 1.0)
+	casting.right_speed = game._slider_value($Casting/Right, timing.get("right_speed"), 1.0)
+	_show_casting()
 	for section in ["channel", "grasp_camera"]:
 		var saved: Dictionary = game.tuning.section(section)
 		var values := channel if section == "channel" else grasp
-		for key in values:
-			values[key] = game._slider_value(fields[key], saved.get(key), values[key])
+		for key in fields:
+			if values.has(key):
+				values[key] = game._slider_value(fields[key], saved.get(key), values[key])
 		if section == "channel":
 			channel.motion = saved.motion if saved.get("motion") in MODES else "expressive"
 	_switch(false)
+
+func _show_casting() -> void:
+	for mode in STARTS:
+		$Casting.get_node(mode.capitalize()).set_active(mode == casting.mode)
+	$Casting/Explanation.text = STARTS[casting.mode]
+	$Casting/Overlay.set_active(casting.overlay)
+	$Casting/ResetMeter.disabled = not casting.overlay
+	$Casting/Left.set_value_no_signal(casting.left_speed)
+	$Casting/Right.set_value_no_signal(casting.right_speed)
+	$Casting/Left._update_label()
+	$Casting/Right._update_label()
+
+func _select_start(mode: String) -> void:
+	casting.mode = mode
+	_show_casting()
+	changed.emit()
+
+func _speed(value: float, key: String) -> void:
+	casting[key] = value
+	changed.emit()
+
+func _toggle_overlay(on: bool) -> void:
+	casting.overlay = on
+	$Casting/ResetMeter.disabled = not on
+	changed.emit()
+
+func _reset_casting() -> void:
+	casting.left_speed = 1.0
+	casting.right_speed = 1.0
+	_select_start("independent")
 
 func _cycle_motion() -> void:
 	channel.motion = MODES[(MODES.find(channel.motion) + 1) % MODES.size()]
@@ -90,7 +146,23 @@ func _reset() -> void:
 	set_values(grasp if lifting else channel)
 	changed.emit()
 
+func _open_camera_motion() -> void:
+	$Tabs/Preview.button_pressed = false
+	$Tabs/Preview.hide()
+	$Tabs/Motion.hide()
+	$Tabs/Camera.set_active(false)
+	$Tabs/Grasp.set_active(false)
+	$Tabs/Retro.set_active(false)
+	$Tabs/CameraMotion.set_active(true)
+	_show_retro = false
+	$CameraMotion.show()
+	$Footer.position.y = $CameraMotion.offset_bottom + 6
+	present(visible)
+
 func _switch(to_retro: bool, lift := false) -> void:
+	$CameraMotion.hide()
+	$Tabs/CameraMotion.set_active(false)
+	$Tabs/Preview.show()
 	var update := not to_retro and lift != lifting
 	if not to_retro:
 		lifting = lift
@@ -101,8 +173,8 @@ func _switch(to_retro: bool, lift := false) -> void:
 	$Channel/FingerSpeed.visible = not lifting
 	$Channel/FingerNoise.visible = not lifting
 	$Channel/Rule.visible = not lifting
-	$Channel.offset_bottom = 270 if lifting else 368
-	$Footer.position.y = 276 if lifting and not to_retro else 374
+	$Channel.size.y = 206 if lifting else 304
+	$Footer.position.y = $Channel.offset_top + (206 if lifting and not to_retro else 304) + 6
 	set_values(grasp if lifting else channel)
 	if update:
 		profile_changed.emit()
