@@ -11,7 +11,7 @@
 [ext_resource type="AudioStream" path="res://audio/drone.wav" id="Drone"]
 [ext_resource type="AudioStream" path="res://audio/defeat.wav" id="Defeat"]
 [ext_resource type="AudioStream" path="res://audio/escape.wav" id="Escape"]
-[ext_resource type="AudioStream" path="res://audio/rime_cast.wav" id="Rime"]
+[ext_resource type="AudioStream" path="res://game/abilities/rimebind/audio/SFX_Rimebind_Cast.wav" id="Rime"]
 
 [node name="Audio" type="Node"]
 

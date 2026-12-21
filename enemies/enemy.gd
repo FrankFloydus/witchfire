@@ -3,7 +3,7 @@ extends CharacterBody3D
 signal shoot(origin: Vector3, direction: Vector3)
 signal died(at: Vector3)
 
-const RIME := preload("res://enemies/rime.tscn")
+const RIME := preload("res://game/abilities/shared/frozen/VFX_Frozen_Enemy.tscn")
 
 @export var active := false
 @export_range(1, 100, 1) var max_hp := 4

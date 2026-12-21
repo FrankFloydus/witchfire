@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/abilities/rimebind/projectile/VFX_Rimebind_Projectile_L.tscn" id="bolt"]
+
+[node name="RimeBoltRight" instance=ExtResource("bolt")]
+right = true

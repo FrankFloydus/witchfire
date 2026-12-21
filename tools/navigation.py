@@ -51,6 +51,7 @@ def lookup(root, query):
     if not term:
         raise ValueError("Supply a content name")
     matches = {}
+    exact_ids = set()
     for path in sorted(paths):
         file = Path(path)
         if not naming.production(path, policy) or file.suffix in (".uid", ".import", ".md"):
@@ -62,15 +63,16 @@ def lookup(root, query):
             labels = [naming.compact(label) for label in naming.TITLE.findall(source) + naming.ID.findall(source)]
             if term in labels:
                 rank = 0
+                exact_ids.update(naming.ID.findall(source))
             elif any(term in label for label in labels):
                 rank = min(rank, 2)
         if rank < 4:
             matches[path] = rank
     if not matches:
         return "No production filename or resource title found"
-    # Exact spell title can differ from its current filename. Use the actual path as the search seed.
+    # Tests may still use the stable ID after an asset rename.
     lines = sorted(matches, key=lambda p: (matches[p], p))[:10]
-    keys = {p.split("/")[-1].split(".")[0] for p in lines} | {term}
+    keys = {p.split("/")[-1].split(".")[0] for p in lines} | {term} | exact_ids
     if len(matches) > 10:
         lines.append(f"Showing 10 of {len(matches)} matches")
     for topic in guide_review.groups(matches):

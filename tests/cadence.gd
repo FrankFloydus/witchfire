@@ -153,7 +153,7 @@ func _run() -> void:
 	hands = game.get_node("Stage/Atelier")
 	var book := Loadout.new()
 	book.starting_spell = "undertow" # A preview fallback cannot equip a missing spell.
-	book.spells.assign([QUICK, preload("res://spells/casting/rime.tres"),
+	book.spells.assign([QUICK, preload("res://data/abilities/AB_Rimebind.tres"),
 		preload("res://spells/casting/single.tres"), preload("res://spells/casting/sustained.tres")])
 	hands.spell_library = book
 	root.add_child(game)

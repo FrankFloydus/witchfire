@@ -135,6 +135,7 @@ Run the following scripts with the same guard as the [Atelier checks](#playable-
 
 | Headless test at 60 Hz | Watch for |
 | --- | --- |
+| [rime_migration](../tests/rime_migration.gd) | Stable ID and UID, serialized library paths, both projectile profiles and wrist scenes, Play and Training spellbooks and shared Frozen in slot 7. |
 | [rime_cast](../tests/rime_cast.gd) | Picker, Push marker, mixed hold and tap, cancellation, cover, expiry, pursuit and a segment starting inside a target. |
 | [rime_aim](../tests/rime_aim.gd) | Both wrists on a slanted plane at 0.75, 1.3, 3.5, 9 and 24 m. Ten shots isolate fixed aim and recoil. Ten more measure drift at contact with idle breathing active. Repeat in Forward+ at 1280 × 720 for the Play aspect ratio. |
 | [rime_enemy](../tests/rime_enemy.gd) | Attack cancellation, reapplication, grip, pause and fresh windup after thaw. |

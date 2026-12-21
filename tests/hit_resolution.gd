@@ -99,7 +99,7 @@ func _hit(enemy: Node, damage: int, ice := false):
 	var hit := {"collider": enemy, "position": enemy.get_node("Chest").global_position}
 	var ctx := HitContext.new(null, hit, damage, "projectile", Vector3.FORWARD)
 	if ice:
-		ctx.effects.append(preload("res://spells/combat/freeze.tres").resolve())
+		ctx.effects.append(preload("res://data/combat/effects/EFF_ApplyFrozen.tres").resolve())
 	ctx.payload = &"rime_left" if ice else &"witchfire"
 	return probe.resolve(ctx)
 

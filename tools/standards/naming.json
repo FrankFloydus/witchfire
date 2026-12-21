@@ -43,6 +43,7 @@
     "BM": ["tres", "Beam profile", "delivery/beams"],
     "AOE": ["tres", "Area profile", "delivery/areas"],
     "DMG": ["tres", "Damage profile", "combat/damage"],
+    "HFX": ["tres", "Hand effect profile", "presentation/hand_effects"],
     "IMP": ["tres", "Impact profile", "presentation/impacts"],
     "DEC": ["tres", "Decal profile", "presentation/decals"],
     "CAM": ["tres", "Camera profile", "presentation/camera"],

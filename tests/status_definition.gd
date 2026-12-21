@@ -1,7 +1,7 @@
 extends SceneTree
 ## Exercise receiver dispatch without loading a level, a cast or the resolver.
 const Status := preload("res://spells/combat/status_definition.gd")
-const FROZEN: Status = preload("res://spells/combat/frozen.tres")
+const FROZEN: Status = preload("res://data/combat/statuses/STS_Frozen.tres")
 const POINT := Vector3(.3, 1.2, -2.)
 var errors := 0
 

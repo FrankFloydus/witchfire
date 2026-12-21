@@ -55,7 +55,7 @@ Among the orb shots only combined damage scales with charge. The larger sphere, 
 
 Use [the six F6 gestures](animation-direction.md#paired-gesture-studies) to compare preparation at constant payload. Impact emits once between the two Push anchors. Twin reaches full charge at 0.760 s and Level at 0.850 s. The [pressure wave](../../spells/pressure_wave.tres) travels at 29 m/s for up to 18 m. Its swept box grows over the first 4 m. Charge widens the front and scales trial damage from 2 to 5 per target. Scenery stops the center ray. Side contacts need a clear eye-to-target ray. One cast can hit many targets but each body counts once. Compare three hits and five at full charge from the central spawn facing Quintet.
 
-**Level Push Frost · F6 trial.** Tap 7 in Live. Reuse 5's Thrust, Impact, pressure wave and camera. At contact the [same Apply Frozen effect](../../spells/combat/freeze.tres) as Rimebind coats each struck dummy. Keep raw damage and travel the same as 5. The [comparison](../verification.md#level-push-frost) isolates the gameplay effect from the visual identity of the projectile.
+**Level Push Frost · F6 trial.** Tap 7 in Live. Reuse 5's Thrust, Impact, pressure wave and camera. At contact the [same Apply Frozen effect](../../data/combat/effects/EFF_ApplyFrozen.tres) as Rimebind coats each struck dummy. Keep raw damage and travel the same as 5. The [comparison](../verification.md#level-push-frost) isolates the gameplay effect from the visual identity of the projectile.
 
 ## Rimebind
 

@@ -19,7 +19,7 @@ func apply_freeze(point: Vector3, right: bool, duration: float) -> void:
 	if not is_finite(duration) or duration <= 0.:
 		return
 	if not _ice:
-		_ice = preload("res://world/props/practice_ice.tscn").instantiate()
+		_ice = preload("res://game/environments/training_ground/VFX_Frozen_TrainingDummy.tscn").instantiate()
 		$Effigy.add_child(_ice)
 	_ice.bind_ice($Effigy/Effigy, point, right, duration)
 

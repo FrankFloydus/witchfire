@@ -6,8 +6,8 @@
 [ext_resource type="Resource" path="res://spells/witchfire.tres" id="witchfire"]
 [ext_resource type="Resource" path="res://spells/combined.tres" id="combined"]
 [ext_resource type="Resource" path="res://spells/enemy.tres" id="enemy"]
-[ext_resource type="Resource" path="res://spells/rime_left.tres" id="rime_left"]
-[ext_resource type="Resource" path="res://spells/rime_right.tres" id="rime_right"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Rimebind_L.tres" id="rime_left"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Rimebind_R.tres" id="rime_right"]
 [ext_resource type="Script" path="res://effects/scorch/scorches.gd" id="soot"]
 
 [ext_resource type="Resource" path="res://spells/pressure_wave.tres" id="pressure_wave"]

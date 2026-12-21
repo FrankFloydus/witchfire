@@ -1,7 +1,7 @@
 extends SceneTree
 ## F6 proof. The only gameplay difference between 5 and 7 is a second on-hit resource.
 const Calculator := preload("res://spells/combat/damage_calculator.gd")
-const Freeze := preload("res://spells/combat/freeze.tres")
+const Freeze := preload("res://data/combat/effects/EFF_ApplyFrozen.tres")
 const Damage := preload("res://spells/combat/damage.tres")
 var game
 var errors := 0
@@ -56,7 +56,7 @@ func _rules() -> void:
 	var source = game.atelier.paired_slots[4]
 	var variant = game.atelier.paired_slots[6]
 	_check(source.gesture.phases == variant.gesture.phases and source.on_hit == [Damage]
-		and variant.on_hit == [Damage, Freeze] and preload("res://spells/casting/rime.tres").on_hit[1] == Freeze,
+		and variant.on_hit == [Damage, Freeze] and preload("res://data/abilities/AB_Rimebind.tres").on_hit[1] == Freeze,
 		"Expected shared phase tracks and Rimebind freeze")
 	var bad = variant.duplicate(true)
 	bad.on_hit.append(Freeze)

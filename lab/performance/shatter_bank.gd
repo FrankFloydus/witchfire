@@ -1,9 +1,9 @@
 extends Node3D
 ## Performance Lab only. Run Play's real death scene with the same controls
 ## for each comparison. The caller owns the measurement and cleanup clocks.
-const SCENE := preload("res://effects/frozen_death/burst.tscn")
-const Burst := preload("res://effects/frozen_death/burst.gd")
-const CRACK := preload("res://audio/rime_death.wav")
+const SCENE := preload("res://game/abilities/shared/frozen/shatter/VFX_Frozen_Shatter.tscn")
+const Burst := preload("res://game/abilities/shared/frozen/shatter/frozen_shatter.gd")
+const CRACK := preload("res://game/abilities/shared/frozen/audio/SFX_Frozen_Death.wav")
 const MAX_ACTORS := 50
 const FULL := 1000
 const LIMIT := 5000

@@ -51,7 +51,12 @@ RECIPES = {
                                       "enemies/*/small/*.png", "enemies/*/point/*.png"),
     "world/props/bake_training_dummy.gd": ("world/props/meshes/training_dummy.res",),
     "world/props/bake_cutouts.gd": ("world/props/meshes/*_sprite.res",),
-    "tools/rime_audio.py": ("audio/rime_*.wav",),
+    "tools/rime_audio.py": (
+        "game/abilities/rimebind/audio/SFX_Rimebind_Draw.wav",
+        "game/abilities/rimebind/audio/SFX_Rimebind_Cast.wav",
+        "game/abilities/rimebind/audio/SFX_Rimebind_Impact.wav",
+        "game/abilities/shared/frozen/audio/SFX_Frozen_Thaw.wav",
+        "game/abilities/shared/frozen/audio/SFX_Frozen_Death.wav"),
     "tools/wf.py": ("docs/generated/*.md", "plugins/*/.codex-plugin/plugin.json"),
 }
 QUOTED = re.compile(r"""(["'\x60])([^"'\x60\r\n]{1,260})\1""")

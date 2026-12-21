@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://dab48cja50lp3" path="res://spells/casting/cast.tres" id="cast"]
 [ext_resource type="Script" uid="uid://dfe4vmmq10u2s" path="res://spells/casting/definition.gd" id="definition"]
 [ext_resource type="Script" uid="uid://dj40qmfkxjdbe" path="res://spells/casting/loadout.gd" id="loadout"]
-[ext_resource type="Resource" uid="uid://btim0mjum747e" path="res://spells/casting/rime.tres" id="rime"]
+[ext_resource type="Resource" uid="uid://btim0mjum747e" path="res://data/abilities/AB_Rimebind.tres" id="rime"]
 
 [resource]
 script = ExtResource("loadout")

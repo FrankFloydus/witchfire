@@ -7,7 +7,7 @@ extends SceneTree
 
 const KINDS := [&"witchfire", &"void", &"combined", &"enemy"]
 const RIME := [&"rime_left", &"rime_right"]
-const Shard := preload("res://effects/rime/shard.gd")
+const Shard := preload("res://game/abilities/shared/frozen/ice_shard.gd")
 const TILE := Vector2i(362, 298)
 const TIMES := [2, 6, 12, 19]
 const EYE := Vector3(.92, 1.55, .63)

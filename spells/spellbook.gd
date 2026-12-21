@@ -7,7 +7,7 @@ signal camera_contact(point: Vector3, feedback: Dictionary)
 signal struck
 signal slain
 
-const FROZEN_DEATH := preload("res://effects/frozen_death/burst.tscn")
+const FROZEN_DEATH := preload("res://game/abilities/shared/frozen/shatter/VFX_Frozen_Shatter.tscn")
 const DamageCalculator := preload("res://spells/combat/damage_calculator.gd")
 const HitContext := preload("res://spells/combat/hit_context.gd")
 const CastContext := preload("res://spells/casting/cast_context.gd")
@@ -147,7 +147,7 @@ func _contact(flight: Flight, hit: Dictionary) -> void:
 		if not flight.emission:
 			# Direct payload calls from legacy scenes have no ability definition.
 			if rime:
-				contact.effects.append(preload("res://spells/combat/freeze.tres").resolve())
+				contact.effects.append(preload("res://data/combat/effects/EFF_ApplyFrozen.tres").resolve())
 			contact.side = flight.side if not flight.side.is_empty() else ("right" if kind == &"rime_right" else "")
 			contact.spell_id = String(kind)
 		var result := combat.resolve(contact)

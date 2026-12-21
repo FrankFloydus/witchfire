@@ -41,15 +41,15 @@ Historical prompts available with `python tools/wf.py prompt NAME` include canto
 ## Editable scenes
 
 - [audio](../../audio)  1 scenes
-- [effects](../../effects)  18 scenes
-- [enemies](../../enemies)  3 scenes
-- [game](../../game)  3 scenes
+- [effects](../../effects)  12 scenes
+- [enemies](../../enemies)  2 scenes
+- [game](../../game)  11 scenes
 - [lab](../../lab)  50 scenes
 - [player](../../player)  11 scenes
 - [presentation](../../presentation)  1 scenes
 - [spells](../../spells)  1 scenes
 - [ui](../../ui)  21 scenes
-- [world](../../world)  62 scenes
+- [world](../../world)  61 scenes
 
 ## Player tuning
 

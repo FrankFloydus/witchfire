@@ -14,7 +14,7 @@
 
 [ext_resource type="Script" path="res://spells/combat/effect.gd" id="effect"]
 [ext_resource type="Resource" path="res://spells/combat/damage.tres" id="damage"]
-[ext_resource type="Resource" path="res://spells/combat/freeze.tres" id="freeze"]
+[ext_resource type="Resource" path="res://data/combat/effects/EFF_ApplyFrozen.tres" id="freeze"]
 
 [sub_resource type="Resource" id="Rules"]
 script = ExtResource("cast_rules")

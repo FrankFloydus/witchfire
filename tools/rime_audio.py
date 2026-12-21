@@ -1,4 +1,4 @@
-"""Rebuild the original Rimebind cues with NumPy and SciPy."""
+"""Rebuild the Rimebind and shared Frozen cues with NumPy and SciPy."""
 from pathlib import Path
 
 import numpy as np
@@ -6,7 +6,9 @@ from scipy.io.wavfile import write
 from scipy.signal import butter, sosfilt
 
 RATE = 24000
-ROOT = Path(__file__).resolve().parents[1] / "audio"
+ROOT = Path(__file__).resolve().parents[1]
+RIMEBIND = ROOT / "game/abilities/rimebind/audio"
+FROZEN = ROOT / "game/abilities/shared/frozen/audio"
 
 
 class Cue:
@@ -39,14 +41,15 @@ class Cue:
             self.ice(t, self.rng.uniform(1170, 2410), scale * .68, self.rng.uniform(.017, .092))
             self.layer(t, self.rng.uniform(3010, 4880), scale * .32, .043, sweep=280)
 
-    def save(self, name, peak):
+    def save(self, path, peak):
         for delay, gain in [(.041, .17), (.073, .12), (.127, -.08)]:
             n = round(delay * RATE)
             self.mix[n:] += self.mix[:-n] * gain
         self.mix *= np.clip((self.t[-1] - self.t) / .04, 0, 1)
         level = np.tanh(self.mix / np.max(abs(self.mix)) * 1.68)
         level *= peak / np.max(abs(level))
-        write(ROOT / f"rime_{name}.wav", RATE, np.round(level * 32767).astype("<i2"))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write(path, RATE, np.round(level * 32767).astype("<i2"))
 
 
 def build():
@@ -55,7 +58,7 @@ def build():
     draw.ice(.014, 1397, .17, .14)
     draw.ice(.042, 932, .23, .08)
     draw.mix = draw.mix[::-1]
-    draw.save("draw", .27)
+    draw.save(RIMEBIND / "SFX_Rimebind_Draw.wav", .27)
 
     cast = Cue(.67, 22)
     cast.layer(0, (1200, 6300), .72, .014, .0003)
@@ -64,7 +67,7 @@ def build():
     cast.layer(.017, (1800, 5800), .42, .09, .033)
     cast.ice(.004, 1397, .34, .112)
     cast.ice(.015, 2093, .25, .102)
-    cast.save("cast", .6)
+    cast.save(RIMEBIND / "SFX_Rimebind_Cast.wav", .6)
 
     hit = Cue(1.05, 23)
     hit.fracture(0, .87)
@@ -74,7 +77,7 @@ def build():
     hit.ice(.018, 932, .19, .18)
     hit.ice(.14, 1397, .16, .21)
     hit.ice(.23, 2093, .089, .23)
-    hit.save("impact", .74)
+    hit.save(RIMEBIND / "SFX_Rimebind_Impact.wav", .74)
 
     thaw = Cue(.94, 24)
     thaw.layer(0, 83, .55, .075, sweep=54)
@@ -83,7 +86,7 @@ def build():
     for i in range(8):
         thaw.ice(.10 + .055 * i, thaw.rng.uniform(810, 2160), .13 - .01 * i, .078)
     thaw.layer(.04, (2650, 5800), .25, .204, .06)
-    thaw.save("thaw", .55)
+    thaw.save(FROZEN / "SFX_Frozen_Thaw.wav", .55)
 
     burst = Cue(1.86, 25)
     burst.layer(0, (95, 1550), .86, .085)
@@ -97,7 +100,7 @@ def build():
         t = .39 + burst.rng.random() ** 2 * .88
         burst.ice(t, burst.rng.uniform(1190, 2370), .23 * (1.42 - t), .112)
         burst.layer(t, (1700, 6600), .32 * (1.42 - t), .011)
-    burst.save("death", .86)
+    burst.save(FROZEN / "SFX_Frozen_Death.wav", .86)
 
 
 if __name__ == "__main__":

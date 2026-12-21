@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://spells/casting/sustained.tres" id="sustained"]
 [ext_resource type="Resource" path="res://spells/casting/grasp.tres" id="grasp"]
 [ext_resource type="Resource" path="res://spells/casting/undertow.tres" id="undertow"]
-[ext_resource type="Resource" path="res://spells/casting/rime.tres" id="rime"]
+[ext_resource type="Resource" path="res://data/abilities/AB_Rimebind.tres" id="rime"]
 [ext_resource type="Resource" path="res://spells/casting/charge.tres" id="charge"]
 
 [resource]

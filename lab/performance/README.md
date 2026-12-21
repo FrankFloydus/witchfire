@@ -19,7 +19,7 @@ Open [performance_lab.tscn](performance_lab.tscn) in Godot and press **F6**. The
 | Budget | Create and free | 5,000 |
 | Both | Reuse | 5,000 |
 
-The [Shatter experiment](shatter_bank.gd) runs the existing [frozen death scene](../../effects/frozen_death/burst.tscn). Each batch shares at most 5,000 particles when budgeting is on. Each victim gets the smaller of 1,000 and the whole part of 5,000 divided by the victim count. Large slivers thin out more slowly than powder. For 20 deaths, each burst changes from 104 slivers and 896 powder particles to 52 and 198. Body plates, camera, formation, flash and audio settings stay the same. Seeds follow victim order.
+The [Shatter experiment](shatter_bank.gd) runs the existing [frozen death scene](../../game/abilities/shared/frozen/shatter/VFX_Frozen_Shatter.tscn). Each batch shares at most 5,000 particles when budgeting is on. Each victim gets the smaller of 1,000 and the whole part of 5,000 divided by the victim count. Large slivers thin out more slowly than powder. For 20 deaths, each burst changes from 104 slivers and 896 powder particles to 52 and 198. Body plates, camera, formation, flash and audio settings stay the same. Seeds follow victim order.
 
 **Trial decision.** Test reuse and particle density independently before changing Play. The cap responds to simultaneous deaths, without using previous frame times. Two local pools keep different emitter buffer sizes separate. Each retains up to 50 instances. A comparison with 20 enemies ends with 40 idle effects. Unpooled waves bypass both pools. No enemy pooling, global warm-up, sound manager or shared light budget is involved.
 

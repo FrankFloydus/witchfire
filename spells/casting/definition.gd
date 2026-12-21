@@ -14,7 +14,7 @@ const Emission := preload("res://spells/casting/emission.gd")
 @export var gesture: Gesture
 @export var presentation: Presentation
 @export var emissions: Array[Emission] = []
-## Drag damage.tres or freeze.tres here. Empty means no gameplay effects on contact.
+## Drag damage.tres or EFF_ApplyFrozen.tres here. Empty means no gameplay effects on contact.
 @export var on_hit: Array[Effect] = []
 
 func effect_problem() -> String:

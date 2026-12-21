@@ -5,7 +5,7 @@ Run the [scanner](../../tools/project_inventory.py) before moving a file. It rea
 ```sh
 python -B tools/project_inventory.py
 python -B tools/project_inventory.py --json
-python -B tools/wf.py refs spells/combat/freeze.tres
+python -B tools/wf.py refs data/combat/effects/EFF_ApplyFrozen.tres
 python -B tests/project_inventory.py
 ```
 
@@ -45,17 +45,19 @@ $report.manual | Where-Object { $_.reason -eq 'case' }
 
 ## Designer data
 
-The checkpoint's 50 `designer_candidates` include 43 spell resources, five casting blends, [tuning](../../game/tuning.json) and [hand framing transitions](../../player/atelier/paint/stance.json). Review these for `data/`, their reusable resource classes for `framework/` and their scene and art owners for `game/`. [Apply Frozen](../../spells/combat/freeze.tres) is shared by [Rimebind](../../spells/casting/rime.tres), [Level Push Frost](../../spells/casting/twin_push/level_frost.tres) and the [spellbook](../../spells/spellbook.gd). Preserve IDs and test all three callers.
+The checkpoint's 50 `designer_candidates` include 43 spell resources, five casting blends, [tuning](../../game/tuning.json) and [hand framing transitions](../../player/atelier/paint/stance.json). Review these for `data/`, their reusable resource classes for `framework/` and their scene and art owners for `game/`. [Apply Frozen](../../data/combat/effects/EFF_ApplyFrozen.tres) is shared by [Rimebind](../../data/abilities/AB_Rimebind.tres), [Level Push Frost](../../spells/casting/twin_push/level_frost.tres) and the [spellbook](../../spells/spellbook.gd). Preserve IDs and test all three callers.
+
+R2 moved six of these resources to `data/`. Follow [Rimebind](../../spells/casting/README.md#rimebind) for the owners and [audio](../creative/audio-direction.md) for the five generated sounds. Compare the three entry points above and run [the ice checks](../verification.md#rimebind) after moves, including a clean import to catch stale paths masked by the UID cache.
 
 Change [paired motion sources](../../lab/hand_library/twin_push/) and the [Atelier exporter](../../tools/hand_axes/export_game.py) alongside their destinations. Keep local saves, credentials, private notes, editor caches and proof renders outside the inventory. The scanner includes the proof folder’s `.gdignore` marker.
 
 ## Extraction backlog
 
-These design candidates are still mixed with scene or script logic. The list records decisions for later review. R0 and R1 leave their values and behavior intact.
+These design candidates are still mixed with scene or script logic. The list records decisions for later review. R0 through R2 leave their values and behavior intact.
 
 | Review first | Present owner | Proposed boundary |
 | --- | --- | --- |
-| Projectile damage, speed and range | [Left](../../spells/rime_left.tres) and [right](../../spells/rime_right.tres) | Share delivery defaults. Keep per-wrist visuals and intentional overrides. |
+| Projectile damage, speed and range | [Left](../../data/delivery/projectiles/PRJ_Rimebind_L.tres) and [right](../../data/delivery/projectiles/PRJ_Rimebind_R.tres) | Share delivery defaults. Keep per-wrist visuals and intentional overrides. |
 | Charge thresholds and response | [Spellbook](../../spells/spellbook.gd) and [calculator](../../spells/combat/damage_calculator.gd) | Put tuning on a profile. Preserve rounding and live beam ticks. |
 | Impact sound, wall marks, death | [Spellbook](../../spells/spellbook.gd) | Move payload exceptions into contact profiles in 2B.3. Preserve existing shatter rules until creature reactions are defined. |
 | Interrupt threshold, pursuit and attacks | [Enemy](../../enemies/enemy.gd) and [Cantor](../../enemies/cantor/cantor.tscn) | Review the 2 damage interruption threshold, HP, distance and attack profiles. Keep contact timing on animation markers. |

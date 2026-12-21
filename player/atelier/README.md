@@ -25,7 +25,7 @@ In the [F6 practice hall](../../docs/architecture.md#training-ground), unmodifie
 
 With Quick Cast on both wrists, hold both mouse buttons to repeat each side. Release one and the other keeps firing. Only **C** gathers the combined orb. The [full regression loadout](../../tests/full_casts.tres) also pairs Ward with Rimebind and tests two streams. Each wrist has its own clock, beam and target. A target can have only one grip owner. Changing one spell keeps the opposite wrist active. Switching hands with X, opening the book or starting a combined cast interrupts both.
 
-**Rimebind trial.** In Tab choose Rimebind on either wrist. The current short list places it one step after Quick Cast with **Q** on the left (RMB) or **E** on the right (LMB). Aim at the Warden's chest and tap. Ice uses the Quick Cast drawing, its [Push anchor](paint/anchors.tscn) and a separate [blend](../../effects/hand_cast/rime.tres). Leave Quick Cast on the other wrist and hold it for three hits to shatter the frozen Warden. To see the thaw, let him live.
+**Rimebind trial.** In Tab choose Rimebind on either wrist. The current short list places it one step after Quick Cast with **Q** on the left (RMB) or **E** on the right (LMB). Aim at the Warden's chest and tap. Ice uses the Quick Cast drawing, its [Push anchor](paint/anchors.tscn) and a separate [blend](../../data/presentation/hand_effects/HFX_Rimebind.tres). Leave Quick Cast on the other wrist and hold it for three hits to shatter the frozen Warden. To see the thaw, let him live.
 
 ## Tuning
 

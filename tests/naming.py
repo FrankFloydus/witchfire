@@ -39,6 +39,7 @@ class Naming(unittest.TestCase):
             (["TEX", "FrostNova_L_01_BC", "abilities/frost_nova"], "game/abilities/frost_nova/TEX_FrostNova_L_01_BC.png"),
             (["LEG", "Robe_TheFinalHour"], "data/items/legendaries/robes/LEG_Robe_TheFinalHour.tres"),
             (["ITM", "Ring_Iron"], "data/items/bases/rings/ITM_Ring_Iron.tres"),
+            (["HFX", "Rimebind"], "data/presentation/hand_effects/HFX_Rimebind.tres"),
             (["AB", "FrostNova"], "data/abilities/AB_FrostNova.tres"),
         ]:
             self.assertEqual(naming.suggest(self.root, args), result)
@@ -59,6 +60,13 @@ class Naming(unittest.TestCase):
         for args in [["GD", "foo", "../framework"], ["TEX", "Ice", "shared/../oops"], ["AB", "Frost", "game"]]:
             with self.assertRaises(ValueError):
                 naming.suggest(self.root, args)
+
+    def test_migrated_lookup(self):
+        path = "data/abilities/AB_Rimebind.tres"
+        self.write(path, '[resource]\nid = "rime"\ntitle = "Rimebind"')
+        self.write("tests/rime_cast.gd")
+        self.assertIn("tests/rime_cast.gd", navigation.lookup(self.root, "Rimebind"))
+        self.assertEqual("Edit existing " + path, naming.suggest(self.root, ["AB", "Rimebind"]))
 
     def test_legacy_and_conflicts(self):
         old = "spells/casting/rime.tres"

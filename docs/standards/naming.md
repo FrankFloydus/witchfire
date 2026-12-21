@@ -6,8 +6,9 @@ Run from the Godot root. Search before creation. Edit an existing asset in place
 
 ```sh
 python -B tools/wf.py lookup Rimebind
-python -B tools/wf.py refs spells/casting/rime.tres
+python -B tools/wf.py refs data/abilities/AB_Rimebind.tres
 python -B tools/wf.py where AB FrostNova
+python -B tools/wf.py where HFX Rimebind
 python -B tools/wf.py where TEX Warden_Armor_BC characters/enemies/warden/textures png
 python -B tools/wf.py where GD cast_resolver framework/combat
 python -B tools/wf.py naming
@@ -22,7 +23,7 @@ python -B tools/wf.py naming
 | Reusable rules and resource classes | `framework/combat/damage/damage_calculator.gd`. Domains are core, abilities, combat, delivery, characters, items, presentation and world. Inject content through resources. |
 | Designer values | `data/abilities/AB_FrostNova.tres` or `data/combat/statuses/STS_Frozen.tres`. Use an inline subresource for private values and a reference for shared definitions. |
 | One character | `game/characters/witch/` or `game/characters/enemies/warden/`. Keep scene, animation, textures, materials, audio and bespoke visuals together. |
-| Spell art | `game/abilities/rimebind/VFX_Rimebind_Impact.tscn`. Reusable ice goes under `game/abilities/shared/ice/`. |
+| Spell art | [Right impact](../../game/abilities/rimebind/impact/VFX_Rimebind_Impact_R.tscn). Reusable ice goes under `game/abilities/shared/frozen/`. |
 | Wearable | `game/equipment/robes/blood_reliquary/` for visuals and local scripts. `LEG Robe_BloodReliquary` routes to `data/items/legendaries/robes/`. `ITM Ring_Iron` routes to `data/items/bases/rings/`. Keep item level and rolled rarity out of the filename. |
 | Room, UI, common asset | `game/environments/catacombs/`, `game/ui/hud/` or the nearest shared folder. Reserve `game/shared/` for cross-domain reuse. |
 | Other work | Editor addons in `addons/`, isolated trials in `lab/`, fixtures in `tests/`, pipeline in `tools/`, English guides in `docs/` and local output in ignored `proof/`. Check [existing lab dependencies](inventory.md) before retiring any trial. |
@@ -47,9 +48,9 @@ For a new category update the policy, tests and this guide in the same change. R
 | Phase | Status | Exit |
 | --- | --- | --- |
 | R0 | Complete | [Inventory](inventory.md) lists references, outputs and manual review areas against the pre-migration checkpoint. |
-| R1 | Complete | Agents query paths before creation. Checks run locally and in CI. No content has moved. |
-| R2 | Proposed next | Pilot Rimebind and Frozen. Trace consumers and generated paths. Preserve IDs, UIDs, the active list, F5 and F6 behavior and tests. |
-| R3 | Planned | Move remaining domains separately, preserving hand, web export and tuning workflows. Classify live lab assets before isolation. |
+| R1 | Complete | Agents query paths before creation. Checks run locally and in CI. |
+| R2 | Complete | [Rimebind and Frozen](../../spells/casting/README.md#rimebind) moved with their scenes, scripts, shaders and audio. Run the [migration test](../verification.md#rimebind) after path changes. |
+| R3 | Next | Move remaining domains separately, preserving hand, web export and tuning workflows. Classify live lab assets before isolation. |
 | R4 | Planned | Extract confirmed designer controls without changing balance. |
 | R5 | Planned | Verify references, generated data, catalogs, exports and gameplay against the checkpoint. |
 | R6 | Planned | Retire obsolete routes, migration exceptions and old documentation after consumer checks. |

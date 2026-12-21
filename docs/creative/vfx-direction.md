@@ -4,7 +4,7 @@ Look at [the painted surge](../../effects/textures/surge.png) beside [the four h
 
 ## Frozen practice targets
 
-In [Training Ground](../architecture.md#training-ground), compare 5 and 7 from spawn against Quintet. The same wave should pass through the same three bodies. Look for an icy center group against two warm outer targets. The [overlay](../../world/props/practice_ice.gdshader) spreads from contact across the weave and keeps the target rings legible. [Fourteen shards](../../world/props/practice_ice.gd) follow each effigy through recoil. The default 2.4 s effect starts shedding at 1.98 s and clears the overlay on expiry. Rimebind uses the same receiver on one target. Check [both display modes](../verification.md#level-push-frost).
+In [Training Ground](../architecture.md#training-ground), compare 5 and 7 from spawn against Quintet. The same wave should pass through the same three bodies. Look for an icy center group against two warm outer targets. The [overlay](../../game/environments/training_ground/SHD_Frozen_TrainingDummy.gdshader) spreads from contact across the weave and keeps the target rings legible. [Fourteen shards](../../game/environments/training_ground/practice_ice.gd) follow each effigy through recoil. The default 2.4 s effect starts shedding at 1.98 s and clears the overlay on expiry. Rimebind uses the same receiver on one target. Check [both display modes](../verification.md#level-push-frost).
 
 ## Light the painted hand
 
@@ -17,7 +17,7 @@ In the [cast definition](../../spells/casting/README.md) under **Presentation â†
 | Blend | Gestures | Flames | Bloom | Reflected light | Motes | Burst | Sustain |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Kindle | Quick Cast, Invocation | 0.65 | 0.78 | 0.85 | 9 | 1 | 0.53 |
-| [Rime](../../effects/hand_cast/rime.tres) | Rimebind | 0 | 0.63 | 0.88 | 4 | 0.80 | 0.49 |
+| [Rime](../../data/presentation/hand_effects/HFX_Rimebind.tres) | Rimebind | 0 | 0.63 | 0.88 | 4 | 0.80 | 0.49 |
 | Gather | Single and combined charges | 1 | 1 | 1 | 15 | 1 | 0.28 |
 | Stream | Sustained | 0.75 | 0.65 | 0.76 | 9 | 0.60 | 0.81 |
 | Veil | Ward, Grasp, Undertow | 0.27 | 0.66 | 0.68 | 13 | 0.63 | 0.54 |

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/combat/statuses/frozen.gd" id="frozen"]
+
+[resource]
+resource_name = "Frozen"
+script = ExtResource("frozen")
+id = &"frozen"
+default_duration = 2.4

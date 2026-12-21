@@ -45,6 +45,7 @@ Generated from [the rules](../../tools/standards/naming.json) by `python -B tool
 | `ENM_` | Enemy | tres | `data/characters/enemies` |
 | `GEN_` | Generation profile | tres | `data/encounters/generation` |
 | `GST_` | Gesture | tres | `data/gestures` |
+| `HFX_` | Hand effect profile | tres | `data/presentation/hand_effects` |
 | `IMP_` | Impact profile | tres | `data/presentation/impacts` |
 | `IMPL_` | Implicit | tres | `data/items/implicits` |
 | `ITM_` | Item or equipment base | tres | `data/items/bases[/<slot>]` |

@@ -3,9 +3,9 @@ extends SceneTree
 const Damage := preload("res://spells/combat/damage_effect.gd")
 const Apply := preload("res://spells/combat/apply_status_effect.gd")
 const Hit := preload("res://spells/combat/hit_context.gd")
-const Freeze := preload("res://spells/combat/freeze.tres")
-const Frozen := preload("res://spells/combat/frozen.tres")
-const Rime := preload("res://spells/casting/rime.tres")
+const Freeze := preload("res://data/combat/effects/EFF_ApplyFrozen.tres")
+const Frozen := preload("res://data/combat/statuses/STS_Frozen.tres")
+const Rime := preload("res://data/abilities/AB_Rimebind.tres")
 var errors := 0
 var casts := []
 var modifications := 0

@@ -1,6 +1,6 @@
 # Author a cast for Play
 
-Open [play.tres](play.tres) in Godot. This is the **Spell Library** on [Atelier](../../player/atelier/atelier.gd) in the F5 dungeon. Its list orders the Tab columns. The current shortlist contains Quick Cast, Rimebind and Quick Fist. Keep the order editable. [Full regression library](../../tests/full_casts.tres) supplies all nine original wrist definitions and the paired charge for tests. `starting_spell` selects the initial wrist choice, `combined` drives C and the charge preview, and `grip_preview` drives the Grasp camera preview.
+Open [play.tres](play.tres) in Godot. This is the **Spell Library** on [Atelier](../../player/atelier/atelier.gd) in the F5 dungeon. Its list orders the Tab columns. The current shortlist contains Quick Cast, [Rimebind](#rimebind) and Quick Fist. Keep the order editable. [Full regression library](../../tests/full_casts.tres) supplies all nine original wrist definitions and the paired charge for tests. `starting_spell` selects the initial wrist choice, `combined` drives C and the charge preview, and `grip_preview` drives the Grasp camera preview.
 
 ## Dual casting trial
 
@@ -32,7 +32,7 @@ Aim right at the entrance target before moving or casting to defer the first ene
 Edit **On Hit** on the ability in the Inspector. Every projectile and stream uses this list. Each [EffectDefinition](../combat/effect.gd) describes one operation. An empty list delivers no gameplay effect. The driver rejects missing entries, invalid values, duplicate damage and repeated status IDs.
 
 - **DamageEffect** · Drag [Delivery Damage](../combat/damage.tres) into the list. `Fixed Damage` of 0 uses the projectile or live beam amount. A positive override replaces that amount, including charge scaling. The [calculator](../combat/damage_calculator.gd) preserves rounded linear wave damage, combined orb thresholds and existing flat values.
-- **ApplyStatusEffect** · Drag [Apply Frozen](../combat/freeze.tres) into the list. Its `Status` points to [Frozen](../combat/frozen.tres), which defines the ID, default duration of 2.4 s and [receiver behavior](../combat/frozen.gd). `Duration Override` of 0 inherits that default. To give just one ability a 1.25 s freeze, choose **Make Unique** on its application entry and set `Duration Override` to 1.25. Leave the status shared. Omit damage for a standalone freeze.
+- **ApplyStatusEffect** · Drag [Apply Frozen](../../data/combat/effects/EFF_ApplyFrozen.tres) into the list. Its `Status` points to [Frozen](../../data/combat/statuses/STS_Frozen.tres), which defines the ID, default duration of 2.4 s and [receiver behavior](../../framework/combat/statuses/frozen.gd). `Duration Override` of 0 inherits that default. To give just one ability a 1.25 s freeze, choose **Make Unique** on its application entry and set `Duration Override` to 1.25. Leave the status shared. Omit damage for a standalone freeze.
 
 Changes to shared resources affect every user. The two existing effect paths are stable. For an older inline resource referencing the former concrete `effect.gd`, recreate its entry with the corresponding type and transfer any override.
 
@@ -52,7 +52,7 @@ For Training add a paired definition to `Stage/Atelier.paired_slots` in the prac
 
 Paired emissions currently accept `between` or `screen` origins. Launching from each individual wrist socket within a single paired activation would require explicit wrist selection in [Origin](origin.gd).
 
-[Quick Cast](cast.tres) and [Rimebind](rime.tres) both use `cast`. Quick Cast repeats while held. Rimebind fires once per press with its own preparation, sound, kick and payload.
+[Quick Cast](cast.tres) and [Rimebind](../../data/abilities/AB_Rimebind.tres) both use `cast`. Quick Cast repeats while held. Rimebind fires once per press with its own preparation, sound, kick and payload.
 
 [Quick Fist](examples/quick_fist.tres) is a tap variant in the current shortlist. It selects Curl, Squeeze, Crush, Squeeze and Curl from Grasp with increasing key times between the original first and last samples. The gesture lasts 0.32 s and fires once at closure (0.14 s). There is no catch action. Returning through a marker does not fire it again. Use optional key sequences only for tap and repeat. Author a new [source clip](../../lab/hand_library/README.md) if the required pose does not exist.
 
@@ -78,3 +78,9 @@ Call [combat.resolve](../combat/resolver.gd) once per contact. It returns and em
 Use `game.spells.combat.snapshot()` for the latest 128 contact summaries in resolution order. They contain session-local IDs and values, so freed targets are safe to inspect. Use `resolved` for contact geometry while the target exists. A projectile's meter session is captured at launch. A beam feeds the live meter at each tick. Backspace resets the meter independently of this diagnostic history. [Run the checks](../../docs/verification.md#hit-resolution) before changing this boundary.
 
 Keep shared resources read-only during play. The catalog does not implement damage, status stacking, surface decals or death selection. Preserve [Rimebind's existing reactions](../../docs/creative/spell-design.md#rimebind) when adjusting the cast.
+
+## Rimebind
+
+In Godot search for `AB_Rimebind`. The [ability](../../data/abilities/AB_Rimebind.tres) keeps ID `rime`. Its emission selects [left](../../data/delivery/projectiles/PRJ_Rimebind_L.tres) or [right](../../data/delivery/projectiles/PRJ_Rimebind_R.tres) by payload ID through the [Spellbook](../spellbook.tscn). Tune preparation in [HFX_Rimebind](../../data/presentation/hand_effects/HFX_Rimebind.tres). Find wrist-specific [visuals](../../effects/README.md#rimebind) and [sounds](../../docs/creative/audio-direction.md) under `game/abilities/rimebind/`.
+
+[Apply Frozen](../../data/combat/effects/EFF_ApplyFrozen.tres) also serves Training slot 7. Edit [STS_Frozen](../../data/combat/statuses/STS_Frozen.tres) for shared defaults. Its [rule](../../framework/combat/statuses/frozen.gd) delegates to the target. Enemy ice and shatter live under `game/abilities/shared/frozen/`. [Training ice](../../game/environments/training_ground/VFX_Frozen_TrainingDummy.tscn) belongs to the dummy. Run [both wrist and training checks](../../docs/verification.md#rimebind) before changing these bindings.

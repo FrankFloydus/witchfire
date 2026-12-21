@@ -9,7 +9,7 @@
 [ext_resource type="ShaderMaterial" path="res://effects/witchfire/bolt_draw.tres" id="green"]
 [ext_resource type="ShaderMaterial" path="res://effects/void/bolt_draw.tres" id="violet"]
 [ext_resource type="PackedScene" path="res://effects/hand_cast/aura.tscn" id="aura"]
-[ext_resource type="PackedScene" path="res://effects/hand_cast/rime.tscn" id="rime"]
+[ext_resource type="PackedScene" path="res://game/abilities/rimebind/hand/VFX_Rimebind_Hand.tscn" id="rime"]
 
 [sub_resource type="Resource" id="Witchfire"]
 script = ExtResource("palette")
