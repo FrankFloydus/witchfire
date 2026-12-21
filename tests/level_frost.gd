@@ -48,11 +48,9 @@ func _aim(at: Vector3) -> void:
 func _rules() -> void:
 	var book = game.spells
 	for sample in [[0., 1], [.539, 1], [.54, 2], [.994, 2], [.995, 4], [1., 4]]:
-		_check(Calculator.projectile(book._book.combined, sample[0], book.half_power,
-			book.full_power, book.half_damage) == sample[1], "Combined threshold")
+		_check(Calculator.projectile(book._book.combined, sample[0]) == sample[1], "Combined threshold")
 	for sample in [[0., 2], [.09, 2], [.5, 4], [1., 5]]:
-		_check(Calculator.projectile(book._book.pressure_wave, sample[0], book.half_power,
-			book.full_power, book.half_damage) == sample[1], "Wave interpolation")
+		_check(Calculator.projectile(book._book.pressure_wave, sample[0]) == sample[1], "Wave interpolation")
 	var source = game.atelier.paired_slots[4]
 	var variant = game.atelier.paired_slots[6]
 	_check(source.gesture.phases == variant.gesture.phases and source.on_hit == [Damage]

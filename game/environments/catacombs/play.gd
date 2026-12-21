@@ -289,7 +289,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if not (ended or panel or atlas) and event is InputEventKey and not event.echo:
-		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and (event.keycode == KEY_C or atelier.paired_action(event)):
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and (event.keycode == KEY_C or atelier.trial_action(event)):
 			get_viewport().set_input_as_handled()
 			return
 		if sights.shortcut(event):

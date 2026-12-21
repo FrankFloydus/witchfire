@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/environments/catacombs/dungeon.gd" id="script"]
+[ext_resource type="Resource" path="res://data/encounters/generation/GEN_Dungeon.tres" id="profile"]
 [ext_resource type="PackedScene" path="res://game/environments/catacombs/tiles/RM_Tile_Vestibule.tscn" id="Vestibule"]
 [ext_resource type="PackedScene" path="res://game/environments/catacombs/rooms/RM_Narthex.tscn" id="Entrance"]
 [ext_resource type="PackedScene" path="res://game/environments/catacombs/tiles/RM_Tile_Passages.tscn" id="Passages"]
@@ -14,6 +15,7 @@
 
 [node name="Catacombs" type="Node3D"]
 script = ExtResource("script")
+profile = ExtResource("profile")
 
 [node name="Vestibule" parent="." instance=ExtResource("Vestibule")]
 position = Vector3(0, 0, 0)

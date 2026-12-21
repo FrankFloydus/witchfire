@@ -6,20 +6,37 @@ signal wounded
 signal defeated
 signal footstep
 
-@export_group("Movement")
-@export_range(0.5, 15.0) var walk_speed := 3.64
-@export_range(0.5, 15.0) var sprint_speed := 5.84
-## Metres between opposite foot contacts. These also set head and wrist pace.
-@export_range(0.4, 3.0, 0.01) var walk_step := 1.4
-@export_range(0.4, 3.0, 0.005) var sprint_step := 1.825
-@export_range(0.2, 2.0, 0.01) var jump_height := 0.9
-@export_range(5.0, 40.0, 0.1) var gravity := 20.0
-## Horizontal steering in m/s². Releasing the controls preserves momentum.
-@export_range(0.0, 40.0, 0.5) var air_control := 13.0
+const PlayerProfile := preload("res://framework/characters/player_profile.gd")
+
+## Copy on assignment so per-instance changes never alter the shared movement resource.
+@export var profile: PlayerProfile:
+	set(value):
+		if not value or not value.movement:
+			push_error("Witch requires a player profile with movement")
+			return
+		profile = value
+		max_hp = value.max_hp
+		walk_speed = value.movement.walk_speed
+		sprint_speed = value.movement.sprint_speed
+		walk_step = value.movement.walk_step
+		sprint_step = value.movement.sprint_step
+		jump_height = value.movement.jump_height
+		gravity = value.movement.gravity
+		air_control = value.movement.air_control
+		bob = value.movement.bob
+
+var max_hp: int
+var walk_speed: float
+var sprint_speed: float
+var walk_step: float
+var sprint_step: float
+var jump_height: float
+var gravity: float
+var air_control: float
+var bob: float
+
 @export_range(0.0001, 0.02, 0.0001) var sensitivity := 0.00232
-@export_range(0.0, 0.15) var bob := 0.039
 @export_group("Combat")
-@export var max_hp := 100
 @export_range(0.15, 2.0, 0.01) var cast_period := 0.30
 @export_range(0.1, 4.0, 0.01) var full_charge := 0.83
 @export var kick_scale := 1.0
@@ -51,6 +68,10 @@ var _kick := 0.0
 var _shock := 0.0
 ## Play binds both wrists here. Offline clip exporters also use this controller.
 var gestures: Node
+
+func _init() -> void:
+	# The offline animation exporter creates the script without the scene.
+	profile = preload("res://data/characters/player/CHR_Witch.tres")
 
 func _wake() -> void:
 	if not awake:

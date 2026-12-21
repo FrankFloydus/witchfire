@@ -26,11 +26,19 @@ func _sync() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_Z and event.pressed and not event.echo \
 			and not event.get_modifiers_mask() and not get_tree().paused:
-		if not atelier.playback.active("both") and not atelier.playback.held("both"):
+		if not _trial_running():
 			_cycle_gestures()
 		get_viewport().set_input_as_handled()
 		return
 	super(event)
+
+func _trial_running() -> bool:
+	if atelier.playback.active("both") or atelier.playback.held("both"):
+		return true
+	for side in atelier.HANDS:
+		if atelier.wrist_trial and atelier.playback.active(side) == atelier.wrist_trial.id:
+			return true
+	return false
 
 func _cycle_gestures() -> void:
 	gesture_mode = (gesture_mode + 1) % MODES.size() as GestureMode
@@ -38,7 +46,9 @@ func _cycle_gestures() -> void:
 	cast_meter.visible = telemetry.enabled and gesture_mode == GestureMode.LIVE
 	# Only this room's catalog changes. Keep the authored slots as the Live originals.
 	var entries: Dictionary = atelier.playback.catalog.entries
-	for spell: Definition in atelier.paired_slots:
+	var trials: Array = atelier.paired_slots.duplicate()
+	trials.append(atelier.wrist_trial)
+	for spell: Definition in trials:
 		if not spell or not entries.has(spell.id) or spell.id == atelier.spell_library.combined:
 			continue
 		if gesture_mode == GestureMode.LIVE:

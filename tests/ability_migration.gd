@@ -4,6 +4,7 @@ const PLAY := preload("res://data/catalogs/CAT_Play.tres")
 const FULL := preload("res://tests/full_casts.tres")
 const PAYLOADS := ["void", "witchfire", "combined", "enemy", "rime_left", "rime_right", "pressure_wave"]
 const FULL_IDS := ["cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow", "rime", "charge"]
+const NEW_TRIALS := ["double_crush", "stretch"]
 # Slot order. Each row gives phase count, sample count, Impact and end in milliseconds.
 const PAIRED := {
 	"twin_push": [3, 24, 270, 590],
@@ -28,7 +29,11 @@ func _ids(entries: Array) -> Array:
 func _ability(spell: Resource) -> void:
 	_check(spell.resource_path.begins_with("res://data/abilities/AB_") and spell.effect_problem().is_empty(),
 		"Ability resource for " + spell.id)
-	if spell.id in PAIRED:
+	if spell.id in NEW_TRIALS:
+		var clip := motion._clip_for("both", spell)
+		_check(clip != null and clip.marks.has("Thrust") and clip.marks.has("Impact")
+			and clip.marks.Thrust < clip.marks.Impact, "Missing drive on " + spell.id)
+	elif spell.id in PAIRED:
 		var clip := motion._clip_for("both", spell)
 		_check(clip != null and [spell.gesture.phases.size(), clip.frames.size(),
 			roundi(clip.marks.get("Impact", -1.) * 1000.), roundi(clip.duration * 1000.)] == PAIRED[spell.id],
@@ -39,7 +44,7 @@ func _ability(spell: Resource) -> void:
 		for side in (["both"] if spell.id == "charge" else ["left", "right"]):
 			_check(motion._clip_for(side, spell) != null, "Invalid gesture for %s on %s" % [spell.id, side])
 	var shots: Array = spell.emissions.filter(func(event): return event.action == "projectile")
-	if spell.id in PAIRED or spell.id == "charge":
+	if spell.id in PAIRED or spell.id in NEW_TRIALS or spell.id == "charge":
 		var payload := "combined" if spell.id == "charge" else "pressure_wave"
 		_check(shots.size() == 1 and shots[0].payload_for("both") == payload, "Paired payload for " + spell.id)
 	elif spell.id in ["cast", "single", "invocation", "snap", "rime", "quick_fist"]:
@@ -52,7 +57,14 @@ func _level(scene: PackedScene, training: bool) -> void:
 	var level := scene.instantiate()
 	var atelier = level.get_node("Stage/Atelier")
 	_check(atelier.spell_library == PLAY, "Unexpected catalog in " + scene.resource_path)
-	_check(_ids(atelier.paired_slots) == (PAIRED.keys() if training else []), "Paired bindings in " + scene.resource_path)
+	_check(_ids(atelier.paired_slots) == (PAIRED.keys() + NEW_TRIALS if training else []), "Paired bindings in " + scene.resource_path)
+	_check((atelier.wrist_trial != null) == training, "Wrist trial leaked across scenes")
+	if training and atelier.wrist_trial:
+		_check(atelier.wrist_trial.id == "alt_cast", "Unexpected wrist shortcut")
+		for side in ["left", "right"]:
+			var clip := motion._clip_for(side, atelier.wrist_trial)
+			_check(clip != null and clip.marks.has("Cast") and clip.frames.all(func(frame):
+				return frame.hands.size() == 1 and frame.hands[0].side == side), "Alt Cast wrist " + side)
 	for slot in atelier.paired_slots:
 		if slot:
 			_ability(slot)

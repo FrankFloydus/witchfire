@@ -59,13 +59,16 @@ def lookup(root, query):
         stem = naming.compact(file.stem)
         rank = 1 if term == stem else 2 if term in stem else 4
         if file.suffix == ".tres":
-            source = (root / path).read_text(encoding="utf-8-sig").rsplit("[resource]", 1)[-1]
-            labels = [naming.compact(label) for label in naming.TITLE.findall(source) + naming.ID.findall(source)]
-            if term in labels:
-                rank = 0
-                exact_ids.update(naming.ID.findall(source))
-            elif any(term in label for label in labels):
-                rank = min(rank, 2)
+            source = (root / path).read_text(encoding="utf-8-sig")
+            # A title in a catalog should find that entry's ID, not every sibling.
+            for entry in re.split(r"(?m)^\[(?:sub_resource\b|resource\])", source):
+                ids = naming.ID.findall(entry)
+                labels = [naming.compact(label) for label in naming.TITLE.findall(entry) + ids]
+                if term in labels:
+                    rank = 0
+                    exact_ids.update(ids)
+                elif any(term in label for label in labels):
+                    rank = min(rank, 2)
         if rank < 4:
             matches[path] = rank
     if not matches:

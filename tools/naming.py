@@ -1,14 +1,11 @@
 """Project file placement and naming. Works in a standalone checkout-index tree."""
 from collections import defaultdict
-from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
 RULES = Path("tools/standards/naming.json")
-BASELINE = Path("tools/standards/legacy_paths.txt")
-CHECKPOINT = "5517e2738aab215a87380ad4899571cf62fbea04b09015e4339be824f1430bfd"
 TABLE = Path("docs/generated/naming.md")
 SNAKE = r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*"
 WORD = r"[A-Z][A-Za-z0-9]*"
@@ -147,10 +144,10 @@ def suggest(root, args):
     if path in paths:
         return "Edit existing " + path
     for existing in sorted(paths):
-        if args[0] == "AB" and existing.startswith(("spells/casting/", "data/abilities/")) and existing.endswith(".tres"):
+        if args[0] == "AB" and existing.startswith("data/abilities/") and existing.endswith(".tres"):
             title = TITLE.search((root / existing).read_text(encoding="utf-8-sig"))
             if title and compact(title[1]) == compact(args[1]):
-                return f"Edit existing {existing}\nMigration target only: {path}"
+                return "Edit existing " + existing
         if production(existing, policy) and existing != path:
             if PurePosixPath(existing).name.casefold() == PurePosixPath(path).name.casefold():
                 raise ValueError(f"Name already in use at {existing}")
@@ -170,14 +167,12 @@ def production(path, policy):
     return not top.startswith(".") and top not in policy["excluded_roots"]
 
 
-def check(root, policy, paths, legacy):
+def check(root, policy, paths):
     errors = []
     names = defaultdict(list)
     abilities = {}
     known = {p.casefold(): p for p in paths}
     canonical = {}
-    for path in sorted(legacy - paths):
-        errors.append(f"{path} retired. Mark its line with - in {BASELINE}")
     for path in sorted(paths):
         if not production(path, policy):
             continue
@@ -197,10 +192,9 @@ def check(root, policy, paths, legacy):
             continue
         if path != "project.godot":
             names[file.name.casefold()].append(path)
-            if path not in legacy:
-                issue = problem(path, policy)
-                if issue:
-                    errors.append(f"{path} - {issue}")
+            issue = problem(path, policy)
+            if issue:
+                errors.append(f"{path} - {issue}")
         if file.suffix not in (".gd", ".tres", ".tscn", ".godot", ".gdshader", ".gdshaderinc"):
             continue
         source = (root / path).read_text(encoding="utf-8-sig")
@@ -214,27 +208,28 @@ def check(root, policy, paths, legacy):
             for name in CLASS.findall(source):
                 if not re.fullmatch(WORD, name):
                     errors.append(f"{path} - class_name must use PascalCase")
-        if path.startswith(("data/", "spells/casting/")) and file.suffix == ".tres":
-            resource = source.rsplit("[resource]", 1)[-1]
-            for value in ID.findall(resource):
+        if path.startswith("data/") and file.suffix == ".tres":
+            # Private catalog entries also carry stable gameplay IDs.
+            for value in ID.findall(source):
                 if not re.fullmatch(SNAKE, value):
                     errors.append(f"{path} - keep stable snake_case IDs")
-            title = TITLE.search(resource)
-            if path.startswith("data/abilities/") or (path.startswith("spells/casting/") and title):
+            if path.startswith("data/abilities/"):
+                resource = source.rsplit("[resource]", 1)[-1]
+                title = TITLE.search(resource)
                 key = ID.search(resource)
                 if not title or not key:
                     errors.append(f"{path} - an ability requires id and title")
                     continue
-                if path.startswith("data/") and compact(title[1]) != compact(file.stem[3:]):
+                if compact(title[1]) != compact(file.stem[3:]):
                     errors.append(f"{path} - match the ability title {title[1]!r} and keep its ID")
                 for field in ("id/" + key[1], "title/" + compact(title[1])):
                     if field in abilities:
                         errors.append(f"{path} - duplicate ability {field} in {abilities[field]}")
                     abilities[field] = path
-            if path.startswith("data/") and re.search(r'^\[gd_resource type="(?:\w*Material\w*|\w*Texture\w*|Animation|ArrayMesh)"', source):
+            if re.search(r'^\[gd_resource type="(?:\w*Material\w*|\w*Texture\w*|Animation|ArrayMesh)"', source):
                 errors.append(f"{path} - put art resources with their owner under game/")
     for group in names.values():
-        if len(group) > 1 and any(p not in legacy for p in group):
+        if len(group) > 1:
             errors.append("Duplicate production filename " + ", ".join(group))
     return errors
 
@@ -242,15 +237,7 @@ def check(root, policy, paths, legacy):
 def validate(root, report=False):
     policy = load(root)
     paths = files(root)
-    lines = (root / BASELINE).read_text(encoding="utf-8").splitlines()
-    # A migration may retire an exact path with a leading minus. No additions.
-    original = "".join(line.removeprefix("-") + "\n" for line in lines)
-    if sha256(original.encode()).hexdigest() != CHECKPOINT:
-        raise ValueError(f"{BASELINE} must preserve the paths and order of 21a601f. Only prefix retired paths with -")
-    legacy = {p for p in lines if not p.startswith("-")}
-    if any(p.split("/")[0] not in policy["legacy_roots"] + ["game"] for p in legacy):
-        raise ValueError("A legacy root still has active files")
-    errors = check(root, policy, paths, legacy)
+    errors = check(root, policy, paths)
     if report:
-        print(f"Naming checks / {len(errors)} issues / {len(legacy)} checkpoint paths ({sum(p.endswith('.gd') for p in legacy)} scripts)")
+        print(f"Naming checks / {len(errors)} issues")
     return errors

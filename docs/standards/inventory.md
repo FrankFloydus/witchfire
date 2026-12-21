@@ -1,4 +1,4 @@
-# R0 · Project inventory
+# Project inventory
 
 Run the [scanner](../../tools/project_inventory.py) before moving a file. It reads the working tree, including new files, and writes only to stdout. It needs Python 3.10+ and works without Git, Godot or an import cache.
 
@@ -28,12 +28,12 @@ The scanner identifies 117 known generated files at this checkpoint. The remaini
 
 ## Dependency checks
 
-The static paths from [Play](../../game/environments/catacombs/LVL_Main.tscn) reached 520 files including the entry scene. [Training](../../game/environments/training_ground/LVL_PracticeHall.tscn) reached 498 and [Performance Lab](../../lab/performance/performance_lab.tscn) reached 196. These sets overlap. At R0, Play and Training each reached 17 files in `lab/`. After R3 the same sets of 520, 498 and 196 still resolve. Play and Training now reach zero files under lab. [Atelier](../../game/characters/witch/atelier/SCN_Witch_Atelier.tscn) loads the Undertow palette and [Focus](../../game/characters/witch/atelier/SCN_Witch_Focus.tscn) uses the beam, captive, veil and sounds. The [grasp](../../game/abilities/grasp/) and [sustained](../../game/abilities/sustained/) studies now consume production assets.
+The static paths from [Play](../../game/environments/catacombs/LVL_Main.tscn) reached 520 files including the entry scene. [Training](../../game/environments/training_ground/LVL_PracticeHall.tscn) reached 498 and [Performance Lab](../../lab/performance/performance_lab.tscn) reached 196. These sets overlap. At R0, Play and Training each reached 17 files in `lab/`. R3 preserved all three sets. R5 checked each mapped dependency. With the new profiles and gestures, the sets contain 544, 520 and 209 files respectively. Play and Training now reach zero files under lab. [Atelier](../../game/characters/witch/atelier/SCN_Witch_Atelier.tscn) loads the Undertow palette and [Focus](../../game/characters/witch/atelier/SCN_Witch_Focus.tscn) uses the beam, captive, veil and sounds. The [grasp](../../game/abilities/grasp/) and [sustained](../../game/abilities/sustained/) studies now consume production assets.
 
-Inspect Play's current lab paths and case warnings in PowerShell.
+Inspect Play's current lab paths and case warnings in PowerShell 7.
 
 ```powershell
-$report = python -B tools/project_inventory.py --json | ConvertFrom-Json
+$report = python -B tools/project_inventory.py --json | ConvertFrom-Json -AsHashtable
 $report.entry_points.'game/environments/catacombs/LVL_Main.tscn' | Where-Object { $_ -like 'lab/*' }
 $report.manual | Where-Object { $_.reason -eq 'case' }
 ```
@@ -51,16 +51,17 @@ Follow [the spell migration checks](../verification.md#cast-definitions), [Rimeb
 
 Change [paired motion sources](../../lab/hand_library/twin_push/) and the [Atelier exporter](../../tools/hand_axes/export_game.py) alongside their destinations. Keep local saves, credentials, private notes, editor caches and proof renders outside the inventory. The scanner includes the proof folder’s `.gdignore` marker.
 
-## Extraction backlog
+## Designer controls
 
-These design candidates are still mixed with scene or script logic. The list records decisions for later review. R0 through R3 leave their values and behavior intact.
+Open a resource under `data/` in the Inspector and restart Play after edits. Keep shared rules in `framework/` and art, animation markers and scene bindings in `game/`.
 
-| Review first | Present owner | Proposed boundary |
+| Tweak | Start here | Keep separate |
 | --- | --- | --- |
-| Projectile damage, speed and range | [Left](../../data/delivery/projectiles/PRJ_Rimebind_L.tres) and [right](../../data/delivery/projectiles/PRJ_Rimebind_R.tres) | Share delivery defaults. Keep per-wrist visuals and intentional overrides. |
-| Charge thresholds and response | [Spellbook](../../game/abilities/shared/spellbook.gd) and [calculator](../../framework/combat/damage/damage_calculator.gd) | Put tuning on a profile. Preserve rounding and live beam ticks. |
-| Impact sound, wall marks, death | [Spellbook](../../game/abilities/shared/spellbook.gd) | Move payload exceptions into contact profiles in 2B.3. Preserve existing shatter rules until creature reactions are defined. |
-| Interrupt threshold, pursuit and attacks | [Enemy](../../game/characters/enemies/shared/enemy.gd) and [Cantor](../../game/characters/enemies/cantor/SCN_Cantor.tscn) | Review the 2 damage interruption threshold, HP, distance and attack profiles. Keep contact timing on animation markers. |
-| Movement and HP | [Witch](../../game/characters/witch/witch.gd) | Player movement profile and base stats. Retain player preference storage. |
-| Wearables and presentation | [Glove names](../../game/characters/witch/atelier/atelier.gd) and [tuning store](../../framework/core/tuning_store.gd) | Separate item identity, generated art and per-model fits. Preserve editor autosave and exported settings. |
-| Rooms and spawns | [Plan](../../framework/world/dungeon_plan.gd) and [dungeon](../../game/environments/catacombs/dungeon.gd) | Expose encounter composition and layout knobs. Preserve seed consumption order. |
+| Projectile speed, damage and range | [Quick Cast](../../data/delivery/projectiles/PRJ_QuickCast_Defaults.tres), [Rimebind](../../data/delivery/projectiles/PRJ_Rimebind_Defaults.tres) | [Payload overrides](../cast-authoring.md#delivery-and-charge) and per-wrist visuals |
+| Charge response | [Combined](../../data/combat/damage/DMG_Combined.tres), [Pressure Wave](../../data/combat/damage/DMG_PressureWave.tres) | On-hit overrides and live beam ticks |
+| Enemy health, interrupts and combat | [Warden](../../data/characters/enemies/ENM_Warden.tres), [Cantor](../../data/characters/enemies/ENM_Cantor.tres) then Pursuit and Attack | [Animation contacts](../architecture.md#combat) |
+| Player health and movement | [Witch](../../data/characters/player/CHR_Witch.tres), [Movement](../../data/characters/movement/MOV_Witch.tres) | [Preferences and editor saves](../architecture.md#tuning) |
+| Glove titles and order | [Catalog](../../data/catalogs/CAT_Gloves.tres) | [Materials and overlays](../gloves.md), [equipment fits](../hand-atelier.md) |
+| Layout and spawns | [Generation](../../data/encounters/generation/GEN_Dungeon.tres) | Seed and the [authored layout](../architecture.md#dungeon) |
+
+Impact sounds, wall marks and deaths remain in [2B.3](../ability-roadmap.md). Preserve shatter and other contact behavior until those rules are defined.

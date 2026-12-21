@@ -1,11 +1,14 @@
 extends Node3D
-## The reference seed is baked into editable chamber scenes. Other seeds
-## assemble the same authored assets from the original two RNG streams.
+## Stock rules and seed retain editable chambers. Other combinations assemble
+## the same authored assets from the original two RNG streams.
+const Profile := preload("res://framework/world/dungeon_profile.gd")
+const AUTHORED_SEED := 7649
 @export var extend_dungeon := true
-@export var layout_seed := 7649
-@export_range(0.0,1.0,0.01) var extra_routes := 0.42
+@export var layout_seed := AUTHORED_SEED
+@export var profile := Profile.new():
+	set(value):
+		profile = value if value else Profile.new()
 const STEP := 4
-const PITCH := 7
 const AXES := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 const Plan := preload("res://framework/world/dungeon_plan.gd")
 const Chamber := preload("res://game/environments/catacombs/rooms/chamber.gd")
@@ -41,17 +44,27 @@ var goal: Marker3D
 var lamps := []
 var _configured := false
 
+func _uses_authored_layout() -> bool:
+	if layout_seed != AUTHORED_SEED:
+		return false
+	# Compare the values, including edits made directly on the shared resource.
+	var authored := Profile.new()
+	for field in authored.get_script().get_script_property_list():
+		if field.usage & PROPERTY_USAGE_STORAGE and profile.get(field.name) != authored.get(field.name):
+			return false
+	return true
+
 func _enter_tree() -> void:
 	if _configured: return
 	_configured=true
 	layout_seed=get_tree().get_meta(&"witchfire_seed",layout_seed)
-	var plan:=Plan.new()
-	plan.generate(layout_seed,extra_routes)
+	var plan := Plan.new(profile)
+	plan.generate(layout_seed)
 	for p in plan.tiles:
 		if extend_dungeon or p==Vector2i.ZERO or plan.tiles[p].room==1:
 			tiles[p]=true
 	lamps=plan.lamps
-	if layout_seed!=7649 or not is_equal_approx(extra_routes,.42):
+	if not _uses_authored_layout():
 		_assemble(plan)
 	if not extend_dungeon:
 		for node in $Wings.get_children(): node.free()

@@ -6,6 +6,7 @@ uniform sampler2D depth : hint_depth_texture, filter_nearest, repeat_disable;
 uniform vec3 mint = vec3(.035, 1., .555);
 uniform vec3 violet = vec3(.52, .105, 1.);
 uniform float travelled = 0.;
+uniform float reach = 18.;
 uniform float power = 0.;
 
 void vertex() {
@@ -37,7 +38,7 @@ void fragment() {
     float lift = (.61 + .14 * rise) * x * x + .135 * p.x;
     float wave = .037 * sin(x * 9. - phase + p.x);
     float y = p.y + .39 - lift - wave;
-    float cell = 2.55 + 1.55 * rise + .86 * sin(phase + p.x) + 4.4 * smoothstep(9., 18., travelled);
+    float cell = 2.55 + 1.55 * rise + .86 * sin(phase + p.x) + 4.4 * smoothstep(reach * .5, reach, travelled);
     vec2 curl = roll(vec2(.12 + .8 * x, .71 - y / (1. + .28 * power)), cell);
     vec2 wake = roll(vec2(1.02 - x, .65 + (y + .18 - .14 * x) * 1.52), cell + .64);
 
@@ -55,7 +56,7 @@ void fragment() {
     float coverage = max(curl.y, .64 * wake.y);
     float alpha = max(.87 * coverage, edge + .32 * glow);
     alpha *= smoothstep(.10, .38, length(p)) * (1. - smoothstep(.77, 1.065, x));
-    alpha *= (1. - smoothstep(.91, 1.11, abs(p.y))) * (1. - smoothstep(14., 18., travelled));
+    alpha *= (1. - smoothstep(.91, 1.11, abs(p.y))) * (1. - smoothstep(reach * (7. / 9.), reach, travelled));
     // Ease the paint into the architecture where the flanks skim a wall.
     float z = textureLod(depth, SCREEN_UV, 0.).r;
     vec4 wall = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2. - 1., z, 1.);

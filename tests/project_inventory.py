@@ -109,8 +109,27 @@ class ProjectInventory(unittest.TestCase):
                       "game/environments/training_ground/LVL_PracticeHall.tscn"):
             deps = set(report["entry_points"][scene])
             self.assertIn("game/characters/witch/atelier/SCN_Witch_Atelier.tscn", deps)
-            self.assertIn("data/catalogs/CAT_Play.tres", deps)
-            self.assertFalse([p for p in deps if p.startswith(("lab/", "tests/"))])
+            profiles = {
+                "data/catalogs/CAT_Play.tres", "data/catalogs/CAT_Gloves.tres",
+                "data/characters/player/CHR_Witch.tres", "data/characters/movement/MOV_Witch.tres",
+                "data/combat/damage/DMG_Combined.tres", "data/combat/damage/DMG_PressureWave.tres",
+                "data/delivery/projectiles/PRJ_QuickCast_Defaults.tres",
+                "data/delivery/projectiles/PRJ_Rimebind_Defaults.tres",
+            }
+            if scene.endswith("LVL_Main.tscn"):
+                profiles.add("data/encounters/generation/GEN_Dungeon.tres")
+                for actor in ("Cantor", "Warden"):
+                    profiles.update({f"data/characters/enemies/ENM_{actor}.tres",
+                                     f"data/characters/enemies/ai_profiles/AI_{actor}.tres",
+                                     f"data/characters/attacks/ATK_{actor}.tres"})
+            else:
+                for name in ("AltCast", "DoubleCrush", "Stretch"):
+                    track = f"game/abilities/shared/BAKE_{name}.json"
+                    self.assertIn(track, deps)
+                    self.assertEqual(report["files"][track]["origin"], "generated")
+            self.assertFalse(profiles - deps, scene)
+            self.assertTrue(profiles <= set(report["designer_candidates"]))
+            self.assertFalse([p for p in deps if not p.startswith(("framework/", "game/", "data/"))])
         self.assertFalse([r for r in report["manual"]
                           if r["source"].startswith(("game/", "data/", "framework/"))
                           and r["reason"] in ("case", "uid", "unresolved")])

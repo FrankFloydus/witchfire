@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/characters/enemy_profile.gd" id="profile"]
+[ext_resource type="Resource" path="res://data/characters/enemies/ai_profiles/AI_Warden.tres" id="pursuit"]
+[ext_resource type="Resource" path="res://data/characters/attacks/ATK_Warden.tres" id="attack"]
+
+[resource]
+resource_name = "Warden"
+script = ExtResource("profile")
+max_hp = 4
+interrupt_threshold = 2
+pursuit = ExtResource("pursuit")
+attack = ExtResource("attack")

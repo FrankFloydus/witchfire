@@ -1,15 +1,15 @@
 [gd_resource type="Resource" format=3 uid="uid://qhbw6sxqsgw6"]
 
+[ext_resource type="Script" uid="uid://csxon0nbj7rv0" path="res://framework/abilities/gestures/gesture_phase.gd" id="3_jqtls"]
 [ext_resource type="Script" uid="uid://yevwykg5i4q7" path="res://framework/abilities/casting/cast_rules.gd" id="cast_rules"]
+[ext_resource type="Resource" path="res://data/combat/effects/EFF_Damage.tres" id="damage"]
 [ext_resource type="Script" uid="uid://dfe4vmmq10u2s" path="res://framework/abilities/casting/ability_definition.gd" id="definition"]
+[ext_resource type="Script" uid="uid://dvlab4a1m8de5" path="res://framework/combat/effects/effect_definition.gd" id="effect"]
 [ext_resource type="Script" uid="uid://b2knlbvrfs2tf" path="res://framework/abilities/casting/cast_emission.gd" id="emission"]
 [ext_resource type="Script" uid="uid://btnc8nwgwi51v" path="res://framework/abilities/gestures/gesture_definition.gd" id="gesture"]
 [ext_resource type="Resource" path="res://data/presentation/hand_effects/HFX_Gather.tres" id="light"]
 [ext_resource type="Script" uid="uid://be0nacxvrkymi" path="res://framework/abilities/casting/cast_origin.gd" id="origin"]
 [ext_resource type="Script" uid="uid://cblqkeui0th5r" path="res://framework/abilities/casting/cast_presentation.gd" id="presentation"]
-
-[ext_resource type="Script" path="res://framework/combat/effects/effect_definition.gd" id="effect"]
-[ext_resource type="Resource" path="res://data/combat/effects/EFF_Damage.tres" id="damage"]
 
 [sub_resource type="Resource" id="Event0"]
 script = ExtResource("emission")

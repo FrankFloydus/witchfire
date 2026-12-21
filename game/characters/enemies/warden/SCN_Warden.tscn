@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" path="res://game/characters/enemies/warden/SFX_Warden_Brace.wav" id="12_tell"]
 [ext_resource type="AudioStream" path="res://game/characters/enemies/warden/SFX_Warden_Strike.wav" id="13_release"]
 [ext_resource type="AudioStream" path="res://game/characters/enemies/warden/SFX_Warden_Boot.wav" id="14_boot"]
+[ext_resource type="Resource" path="res://data/characters/enemies/ENM_Warden.tres" id="profile"]
 
 [sub_resource type="CylinderShape3D" id="Shape_body"]
 height = 2.15
@@ -38,6 +39,7 @@ collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_enemy")
+profile = ExtResource("profile")
 
 [node name="Body" type="CollisionShape3D" parent="."]
 position = Vector3(0, 1.095, 0)

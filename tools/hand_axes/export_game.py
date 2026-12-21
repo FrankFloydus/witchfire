@@ -102,10 +102,10 @@ def export(review=None, gear_only=False):
             path.write_bytes(png)
     if not gear_only:
         for name, content in generated.items():
-            (wardrobe.parent / name).write_text(content, encoding="utf-8")
+            (wardrobe.parent / name).write_text(content, encoding="utf-8", newline="\n")
         (DEST / "BAKE_WitchMotion.json").write_bytes(tracks)
         print(f"{len(drawings)} inked drawings and {len(json.loads(tracks))} clips exported.")
-    wardrobe.write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
+    wardrobe.write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8", newline="\n")
     resources = ['[gd_resource type="Resource" format=3]', '',
                  f'[ext_resource type="Script" path="{RESOURCE}/paint/atlas_pages.gd" id="script"]']
     entries = []
@@ -117,7 +117,7 @@ def export(review=None, gear_only=False):
         entries.append(f'ExtResource("p{i}")')
     resources.extend(['', '[resource]', 'script = ExtResource("script")',
                       'textures = Array[Texture2D]([' + ', '.join(entries) + '])', ''])
-    wardrobe.with_name("BAKE_WardrobePages.tres").write_text("\n".join(resources), encoding="utf-8")
+    wardrobe.with_name("BAKE_WardrobePages.tres").write_text("\n".join(resources), encoding="utf-8", newline="\n")
     print(f"{count} equipment layers on {len(manifest['poses'])} drawings in {len(entries)} pages.")
 
 

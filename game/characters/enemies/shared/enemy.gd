@@ -5,22 +5,49 @@ signal died(at: Vector3)
 
 const RIME := preload("res://game/abilities/shared/frozen/VFX_Frozen_Enemy.tscn")
 
+const EnemyProfile := preload("res://framework/characters/enemy_profile.gd")
+
+## Snapshot before tree entry so an individual spawn can override the shared defaults.
+@export var profile: EnemyProfile:
+	set(value):
+		if not value or not value.pursuit or not value.attack:
+			push_error("Enemy requires a profile with pursuit and attack")
+			return
+		profile = value
+		max_hp = value.max_hp
+		interrupt_threshold = value.interrupt_threshold
+		speed = value.pursuit.speed
+		awareness = value.pursuit.awareness
+		stand_off = value.pursuit.stand_off
+		sight_margin = value.pursuit.sight_margin
+		abandon_margin = value.pursuit.abandon_margin
+		arrival_radius = value.pursuit.arrival_radius
+		attack_range = value.attack.attack_range
+		melee_reach = value.attack.melee_reach
+		melee_damage = value.attack.melee_damage
+		initial_delay = value.attack.initial_delay
+		cooldown = value.attack.cooldown
+
 @export var active := false
-@export_range(1, 100, 1) var max_hp := 4
+## The scene supplies the nodes and animation tracks for this attack type.
 @export var ranged := false
-@export_group("Pursuit")
-@export_range(0.1, 10.0, 0.01, "suffix:m/s") var speed := 1.95
-@export_range(0.1, 50.0, 0.01, "suffix:m") var awareness := 12.5
-@export_range(0.1, 20.0, 0.01, "suffix:m") var stand_off := 1.89
-@export_group("Attack")
 ## Use the attack clip's Contact (Warden) or Release (Cantor) marker.
 ## Disable this option to follow the method key instead.
 @export var follow_attack_marker := true
-@export_range(0.1, 20.0, 0.01, "suffix:m") var attack_range := 1.98
-@export_range(0.1, 20.0, 0.01, "suffix:m") var melee_reach := 2.33
-@export_range(1, 100, 1) var melee_damage := 16
-@export_range(0.0, 10.0, 0.01, "suffix:s") var initial_delay := 0.0
-@export_range(0.0, 10.0, 0.01, "suffix:s") var cooldown := 1.16
+
+var max_hp: int
+var interrupt_threshold: int
+var speed: float
+var awareness: float
+var stand_off: float
+var sight_margin: float
+var abandon_margin: float
+var arrival_radius: float
+var attack_range: float
+var melee_reach: float
+var melee_damage: int
+var initial_delay: float
+var cooldown: float
 
 @onready var hp := max_hp
 @onready var _anim: AnimationPlayer = $AnimationPlayer
@@ -44,6 +71,10 @@ var winding_up: bool:
 	get: return _windup
 var frozen: bool:
 	get: return _rime != null and _rime.active
+
+
+func _init() -> void:
+	profile = EnemyProfile.new()
 
 
 func _ready() -> void:
@@ -114,7 +145,7 @@ func _physics_process(delta: float) -> void:
 	var gap := _flat_distance(player_feet)
 	if not _alert and gap > awareness:
 		return
-	var visible_target := gap < awareness + 2.5 and _clear_to(player_feet)
+	var visible_target := gap < awareness + sight_margin and _clear_to(player_feet)
 	if visible_target:
 		_last_seen = player_feet
 		if not _alert:
@@ -123,7 +154,7 @@ func _physics_process(delta: float) -> void:
 			$Notice.play()
 	elif not _alert:
 		return
-	elif gap > awareness + 6.5 or _flat_distance(_last_seen) < 0.15:
+	elif gap > awareness + abandon_margin or _flat_distance(_last_seen) < arrival_radius:
 		_alert = false
 		_play(&"idle")
 		return
@@ -235,7 +266,7 @@ func take_hit(damage: int, point: Vector3) -> void:
 	set_process(true)
 	$Feedback.stop()
 	$Feedback.play(&"flash")
-	if frozen or (_windup and damage < 2):
+	if frozen or (_windup and damage < interrupt_threshold):
 		return
 	_windup = false
 	$Tell.stop()

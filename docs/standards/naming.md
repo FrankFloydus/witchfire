@@ -2,7 +2,7 @@
 
 ## First file
 
-Run from the Godot root. Search before creation. Edit an existing asset in place until its migration. `where` prints a destination without creating a file. Use the path of any existing match. `refs` lists direct users and dependencies before a move.
+Run from the Godot root. Search before creation. Edit an existing asset in place. `where` prints a destination without creating a file. Use the path of any existing match. `refs` lists direct users and dependencies before a move.
 
 ```sh
 python -B tools/wf.py lookup Rimebind
@@ -39,9 +39,9 @@ Keep the shared spell library in [CAT_Play](../../data/catalogs/CAT_Play.tres). 
 
 ## Enforcement and migration
 
-The gate checks new production paths, names, registered types and extensions, owner roots, duplicate filenames, folder case, orphan sidecars, GDScript class names, explicit resource IDs in data and ability title/ID conflicts. It checks direct literal Godot resource paths even in grandfathered files. Dynamic references, intent, semantic ownership, node and member names, exact texture meaning and generated outputs require review. [R0](inventory.md) lists the manual checks.
+The gate checks all production paths, names, registered types and extensions, owner roots, duplicate filenames, folder case, orphan sidecars, GDScript class names, explicit resource IDs in data and ability title/ID conflicts. It checks literal Godot resource paths across the production tree. Dynamic references, intent, semantic ownership, node and member names, exact texture meaning and generated outputs require review. [R0](inventory.md) lists the manual checks.
 
-The [checkpoint list](../../tools/standards/legacy_paths.txt) pins exact paths from `21a601f`. Never add an exception to fit new work. During an authorized move, prefix the retired line with `-`, keep the rest identical and update references, exporters and guides. Check affected scenes and tests. Preserve importer products, script UIDs and stored tuning. A case-only rename needs a distinct temporary path on Windows.
+There are no migration exceptions. Before retiring a path check `refs`, computed strings, tools, generated data, shortcuts and editor consumers. Update references, exporters and guides. Check affected scenes and tests. Preserve importer products, script UIDs and stored tuning. A case-only rename needs a distinct temporary path on Windows.
 
 For a new category update the policy, tests and this guide in the same change. Run `python -B tools/wf.py sync` to regenerate the table. [The coordinator](../automation.md#guide-review) records the affected reviews and runs `finish`.
 
@@ -53,9 +53,9 @@ For a new category update the policy, tests and this guide in the same change. R
 | R1 | Complete | Agents query paths before creation. Checks run locally and in CI. |
 | R2 | Complete | [Rimebind and Frozen](../cast-authoring.md#rimebind) moved with their scenes, scripts, shaders and audio. Run the [migration test](../verification.md#rimebind) after path changes. |
 | R3 | Complete | [Spells](../cast-authoring.md) and remaining production domains moved. Play and Training have no static dependencies under lab. See [migration checks](../verification.md#project-structure). |
-| R4 | Planned | Extract confirmed designer controls without changing balance. |
-| R5 | Planned | Verify references, generated data, catalogs, exports and gameplay against the checkpoint. |
-| R6 | Planned | Retire obsolete routes, migration exceptions and old documentation after consumer checks. |
+| R4 | Complete | [Designer controls](inventory.md#designer-controls) extracted with the existing balance. |
+| R5 | Complete | [Parity checks](../verification.md#project-structure) cover dependencies, generated assets, catalogs, export and gameplay. |
+| R6 | Complete | Removed the exception list and retired lookup and review routes. Keep the inherited Training entry for existing editor sessions. |
 
 ## R3 ownership map
 

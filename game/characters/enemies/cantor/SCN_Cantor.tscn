@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" path="res://game/characters/enemies/cantor/SFX_Cantor_Release.wav" id="13_release"]
 [ext_resource type="ShaderMaterial" path="res://game/characters/enemies/cantor/MAT_Cantor_Gaze.tres" id="14_gaze"]
 [ext_resource type="ShaderMaterial" path="res://game/characters/enemies/cantor/MAT_Cantor_Aura.tres" id="15_aura"]
+[ext_resource type="Resource" path="res://data/characters/enemies/ENM_Cantor.tres" id="profile"]
 
 [sub_resource type="QuadMesh" id="Mesh_halo"]
 size = Vector2(1, 1)
@@ -42,13 +43,8 @@ collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_enemy")
-max_hp = 3
+profile = ExtResource("profile")
 ranged = true
-speed = 1.24
-stand_off = 7.2
-attack_range = 10.7
-initial_delay = 1.52
-cooldown = 2.31
 
 [node name="Body" type="CollisionShape3D" parent="."]
 position = Vector3(0, 1.395, 0)

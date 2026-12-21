@@ -27,6 +27,14 @@ window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[file_customization]
+
+folder_colors={
+"res://data/": "green",
+"res://framework/": "red",
+"res://game/": "orange"
+}
+
 [input]
 
 walk_up={

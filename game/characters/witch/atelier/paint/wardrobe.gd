@@ -6,6 +6,7 @@ const ANIMATIONS := {"vest119": "vigil", "ossuary": "ossuary"}
 @export var pages: AtlasPages
 var _layers: Array[Dictionary] = []
 var _cloth_index := -1
+var _wrist_turn := Transform2D.IDENTITY
 # Empty uses the per-item choice exported by Atelier. Preview overrides
 # belong to this session only and never update the player's fittings.
 var preview_mode := ""
@@ -143,6 +144,7 @@ func _add_piece(cel: Dictionary, slot: String, parts: Dictionary) -> void:
 	var at := Vector2(tile.at[0], tile.at[1])
 	var size := Vector2(tile.size[0], tile.size[1]) if tile.has("size") else Vector2.ZERO
 	_add_layer(Transform2D(0.0, at), tile.rect, size)
+	_layers.back().ring = slot != "cuff"
 	if tile.has("effect"):
 		_bind_effect(parts[slot], tile.effect, tile.get("clip", []))
 
@@ -182,11 +184,24 @@ func _bind_effect(id: String, matrix: Array, clip: Array = [], rolled := "", sle
 	_moving.append(effect)
 	_layers.back().effect = effect
 
-func _draw_effect(effect: Dictionary) -> void:
+func _joint(joint: Vector3, width: float) -> Transform2D:
+	if joint.z == 0.:
+		return Transform2D.IDENTITY
+	var pivot := Vector2(width - joint.x if _right else joint.x, joint.y)
+	return Transform2D(-joint.z if _right else joint.z, pivot).translated_local(-pivot)
+
+func articulate(wrist: Vector3, width: float) -> void:
+	var bend := _joint(wrist, width)
+	if _wrist_turn == bend:
+		return
+	_wrist_turn = bend
+	queue_redraw()
+
+func _draw_effect(effect: Dictionary, turn: Transform2D) -> void:
 	var r: Array = effect.frames[effect.cel]
 	var rect := Rect2(r[0], r[1], r[2], r[3])
 	var texture := pages.textures[int(r[4])]
-	draw_set_transform_matrix(effect.placement)
+	draw_set_transform_matrix(turn * effect.placement)
 	if effect.has("flask"):
 		var m: Array = effect.flask
 		draw_texture_rect_region(pages.textures[int(m[4])], Rect2(0, 0, 1, 1), Rect2(m[0], m[1], m[2], m[3]), FLASK)
@@ -209,10 +224,11 @@ func _draw() -> void:
 	for i in _layers.size():
 		var layer := _layers[i]
 		var region: Rect2 = layer.region
-		draw_set_transform_matrix(layer.placement)
+		var turn := _wrist_turn if layer.get("ring", false) else Transform2D.IDENTITY
+		draw_set_transform_matrix(turn * layer.placement)
 		draw_texture_rect_region(pages.textures[layer.page], Rect2(Vector2.ZERO, layer.extent), region)
 		if layer.has("effect"):
-			_draw_effect(layer.effect)
+			_draw_effect(layer.effect, turn)
 		# Baked transforms include the sleeve fit and roll. Keep the animation
 		# directly on its cloth, whatever the cuff order.
 		if i == _cloth_index:

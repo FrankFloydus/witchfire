@@ -128,6 +128,19 @@ func _invalid() -> void:
 	spell.gesture.phases = [phase]
 	_check(motion.valid_cast("both", spell.id), "Invalid control")
 	var frames: Array = phase.source.data
+	spell.rules.hands = "either"
+	_check(not motion.valid_cast("left", spell.id), "Paired source used on a single wrist by mistake")
+	phase.extract_wrist = true
+	for side in ["left", "right"]:
+		var clip := motion._clip_for(side, spell)
+		_check(clip != null and clip.frames[0].hands.size() == 1 and clip.frames[0].hands[0].side == side, "Wrong wrist extraction")
+	_check(frames[0].hands.size() == 2, "Extraction modified the source")
+	frames[0].hands.reverse()
+	_check(not motion.valid_cast("left", spell.id), "Accepted inverted wrist samples")
+	frames[0].hands.reverse()
+	spell.rules.hands = "both"
+	_check(not motion.valid_cast("both", spell.id), "Wrist extraction allowed on both hands")
+	phase.extract_wrist = false
 	for change in [{"time": 0.}, {"time": INF}, {"duration": -1.}, {"marker": 5}, {"marker": "Start"},
 			{"hands": [frames[0].hands[0]]}, {"hands": [frames[0].hands[1], frames[0].hands[0]]}]:
 		var original = frames[1]

@@ -5,21 +5,18 @@ const FITS := preload("res://game/characters/witch/atelier/paint/BAKE_Wardrobe.j
 const HANDS := ["left", "right"]
 const SLOTS := ["index", "middle", "thumb", "cuff"]
 const ALL_PIECES := 0xff
-const GLOVES := {
-	"linen": "Linen Wraps",
-	"kid": "Kidskin Gloves",
-	"lace": "Mourning Lace",
-	"scale": "Serpent Gloves",
-	"chapel": "Chapel Gloves",
-}
+const GloveCatalog := preload("res://framework/items/glove_catalog.gd")
 const CastDriver := preload("res://framework/abilities/casting/cast_driver.gd")
 const Loadout := preload("res://framework/abilities/casting/ability_loadout.gd")
 const Definition := preload("res://framework/abilities/casting/ability_definition.gd")
 @export var spell_library: Loadout = Motion.Catalog.DEFAULT
 ## Optional one-based number row for paired actions. Tab keeps its gear shortcuts.
 @export var paired_slots: Array[Definition] = []
+## Optional independent tap trial on U (left) and I (right), outside the mouse loadout.
+@export var wrist_trial: Definition
 @export var left_magic: Resource
 @export var right_magic: Resource
+@export var glove_catalog: GloveCatalog = preload("res://data/catalogs/CAT_Gloves.tres")
 # Keep the public ordered IDs used by capture tools and Play tests.
 var KINDS: Array[String] = []
 var _titles: Array[String] = []
@@ -53,7 +50,8 @@ var _worn := 0
 var _restore := ALL_PIECES
 var _styles: Array[Dictionary] = []
 var glove := ""
-var _restore_glove := "linen"
+var glove_titles: Dictionary[String, String] = {}
+var _restore_glove := ""
 var _last_heading := NAN
 var _last_strafe := 0.0
 var _lean := 0.0
@@ -82,7 +80,7 @@ func _ready() -> void:
 	picker.gloves_pressed.connect(toggle_gloves)
 	picker.glove_chosen.connect(choose_glove)
 	picker.robe_glow_changed.connect(_adjust_glow)
-	picker.setup_gloves(GLOVES)
+	_setup_gloves()
 	_robes.sort_custom(picker.robe_before)
 	# Index zero is for removing the robe in Tab, outside both cycles.
 	_robes.push_front({"id": "none", "name": "None", "rarity": ""})
@@ -114,6 +112,13 @@ func _load_spells() -> void:
 			book.issues.append("Invalid paired shortcut " + spell.id)
 			continue
 		book.entries[spell.id] = spell
+	if wrist_trial:
+		if not wrist_trial.rules or wrist_trial.rules.hands != "either" or wrist_trial.rules.activation != "tap" \
+				or not wrist_trial.id.is_valid_identifier() or book.entries.has(wrist_trial.id):
+			book.issues.append("Invalid wrist shortcut " + wrist_trial.id)
+			wrist_trial = null
+		else:
+			book.entries[wrist_trial.id] = wrist_trial
 	# C and the two camera previews can outlive a reduced Tab loadout.
 	# Validate their defaults like authored entries, without adding menu rows.
 	var charge := preload("res://data/abilities/AB_Combined.tres")
@@ -136,7 +141,7 @@ func _load_spells() -> void:
 					usable = false
 		if not usable:
 			book.entries.erase(id)
-		elif spell.rules.hands != "both" and not (hidden_grip and id == grip.id):
+		elif spell != wrist_trial and spell.rules.hands != "both" and not (hidden_grip and id == grip.id):
 			KINDS.append(id)
 			_titles.append(spell.title)
 			_hints.append(spell.hint)
@@ -236,8 +241,26 @@ func _next_legendary() -> void:
 	_robe = _first_legendary if _robe < _first_legendary else wrapi(_robe + 1, _first_legendary, _robes.size())
 	_dress()
 
+func _setup_gloves() -> void:
+	if glove_catalog:
+		for i in glove_catalog.models.size():
+			var model := glove_catalog.models[i]
+			if not model or model.title.strip_edges().is_empty() or glove_titles.has(model.id):
+				push_error("Missing or duplicate glove entry at row %d" % (i + 1))
+				continue
+			# Linen uses its own painted sheets. All other IDs need an overlay material.
+			if model.id != "linen" and not paint.MATERIALS.has(model.id):
+				push_error("Missing glove material for " + model.id)
+				continue
+			glove_titles[model.id] = model.title
+	if not glove_titles.is_empty():
+		_restore_glove = glove_titles.keys().front()
+	picker.setup_gloves(glove_titles)
+
 func choose_glove(id: String) -> void:
 	if id != "":
+		if not glove_titles.has(id):
+			return
 		_restore_glove = id
 	glove = id
 	paint.set_glove(glove)
@@ -247,8 +270,9 @@ func toggle_gloves() -> void:
 	choose_glove(_restore_glove if glove.is_empty() else "")
 
 func cycle_gloves() -> void:
-	var ids := GLOVES.keys()
-	choose_glove(ids[(ids.find(glove) + 1) % ids.size()])
+	var ids := glove_titles.keys()
+	if not ids.is_empty():
+		choose_glove(ids[(ids.find(glove) + 1) % ids.size()])
 
 func toggle_jewelry() -> void:
 	if _worn == 0:
@@ -309,23 +333,30 @@ func _menu(open: bool) -> void:
 	picker.menu(open)
 	game._sync()
 
-func paired_action(event: InputEventKey) -> String:
-	if selecting or paired_slots.is_empty():
-		return ""
+func trial_action(event: InputEventKey) -> Definition:
+	if selecting or (event.pressed and event.get_modifiers_mask()):
+		return null
 	var key := event.physical_keycode if event.physical_keycode else event.keycode
+	if key in [KEY_U, KEY_I]:
+		return wrist_trial
+	if key < KEY_1 or key > KEY_9:
+		return null
 	var index := key - KEY_1
-	if index < 0 or index >= mini(9, paired_slots.size()) or not paired_slots[index]:
-		return ""
-	if event.pressed and (event.ctrl_pressed or event.meta_pressed or event.alt_pressed or event.shift_pressed):
-		return ""
-	return paired_slots[index].id
+	return paired_slots[index] if index < paired_slots.size() else null
 
 func shortcut(event: InputEventKey) -> bool:
 	# Routed by play.gd only during Atelier play and its paused spellbook.
-	var paired := paired_action(event)
-	if paired:
-		if not event.echo:
-			_paired_input(paired, event.pressed)
+	var trial := trial_action(event)
+	if trial and not event.echo:
+		if trial == wrist_trial:
+			var key := event.physical_keycode if event.physical_keycode else event.keycode
+			var side := "left" if key == KEY_U else "right"
+			if event.pressed and enabled and not _preview and not playback.active(side) and not playback.held(side):
+				hero._wake()
+				playback.press(side, trial.id)
+				playback.release(side)
+		else:
+			_paired_input(trial.id, event.pressed)
 		return true
 	if event.pressed and _glow_enabled() and not (event.ctrl_pressed or event.meta_pressed or event.alt_pressed):
 		var code := event.keycode

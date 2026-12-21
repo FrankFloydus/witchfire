@@ -8,7 +8,7 @@ Run `python -B tools/wf.py begin`. Read [handoff](docs/handoff.md) and one relev
 
 ## Before adding or moving production files
 
-Every writer checks `wf.py lookup Subject`, then `wf.py where PREFIX Subject [owner]`. Follow [placement](docs/standards/naming.md). Edit existing paths in place. Preserve IDs and UIDs. Never expand the baseline. Run `wf.py naming` before handoff. Give delegates exact paths, one section and a test.
+Every writer checks `wf.py lookup Subject`, then `wf.py where PREFIX Subject [owner]`. Follow [placement](docs/standards/naming.md). Edit existing paths in place. Preserve IDs and UIDs. Every production file must pass the same checks. Keep review routes in tools/guide_review.py current when ownership changes. Run `wf.py naming` before handoff. Give delegates exact paths, one section and a test.
 
 ## Creative continuity
 

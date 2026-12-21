@@ -4,6 +4,8 @@ Start with the [current entrance](../images/creative/015.png) and [live grip](..
 
 ## Current actors
 
+Edit [health, interruption, pursuit and attack settings](../architecture.md#combat) through the actor profiles. Keep the attack clip markers on the scenes.
+
 Each [enemy](../../game/characters/enemies/shared/enemy.gd) is a solid CharacterBody3D with one painted, upright camera-facing Sprite3D. A discrete frame key changes the whole pose. The [shader](../../game/characters/enemies/shared/SHD_Enemy_Painting.gdshader) lights matching color and relief crops. Preserve the 4 × 2 layout, 0.36 alpha cut and Cantor's fractional crops. Use the [sprite recipe](../../plugins/witchfire-art-director/skills/wf-art-director/references/sprites.md) for registration and packing. Cell numbers start at zero.
 
 - [Warden](../../game/characters/enemies/warden/SCN_Warden.tscn) · [sheet](../../game/characters/enemies/warden/TEX_Warden_BC.png) · 4 HP. Keep the mace low on viewer left and the red buckler on viewer right. An articulated swing exposed seams and crossed the face. The short shield bash leaves the skull readable. [Walk](../../game/characters/enemies/warden/AN_Warden_Walk.tres) alternates planted and passing boots in 0–3 over 1.38 m, scaled to actual pace. [Attack](../../game/characters/enemies/warden/AN_Warden_Attack.tres) goes from guard 4 to brace 5, bash 6 at Contact (0.66 s), then 5 and 4. Check reach and clear sight at contact.

@@ -47,6 +47,10 @@ RECIPES = {
         "game/characters/witch/atelier/paint/pose_data.gd", "game/characters/witch/atelier/paint/SHD_PoseData.gdshaderinc", "game/characters/witch/atelier/paint/BAKE_WardrobePages.tres",
         "game/characters/witch/atelier/paint/TEX_Wardrobe_*.png", "game/characters/witch/atelier/paint/BAKE_Wardrobe.json"),
     "lab/hand_library/twin_push/": ("game/abilities/shared/twin_push/BAKE_TwinPush_*.json",),
+    "lab/hand_library/twin_push/arc_triangle.py": (
+        "game/abilities/shared/BAKE_AltCast.json",),
+    "lab/hand_library/twin_push/crush_stretch.py": (
+        "game/abilities/shared/BAKE_DoubleCrush.json", "game/abilities/shared/BAKE_Stretch.json"),
     "game/ui/display/bake_variants.gd": ("game/environments/catacombs/*/small/TEX_Small_*.png", "game/environments/catacombs/*/point/TEX_Point_*.png",
                                       "game/characters/enemies/*/small/TEX_Small_*.png", "game/characters/enemies/*/point/TEX_Point_*.png"),
     "game/environments/training_ground/props/bake_training_dummy.gd": ("game/environments/training_ground/props/meshes/MSH_Prop_TrainingDummy.res",),

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://framework/delivery/projectiles/projectile_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_QuickCast_Defaults.tres" id="defaults"]
 [ext_resource type="PackedScene" path="res://game/abilities/void/VFX_Void_Bolt.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://game/abilities/void/VFX_Void_Impact.tscn" id="3"]
 
@@ -9,5 +10,4 @@ script = ExtResource("1")
 id = &"void"
 projectile = ExtResource("2")
 impact = ExtResource("3")
-speed = 29
-damage = 1
+defaults = ExtResource("defaults")

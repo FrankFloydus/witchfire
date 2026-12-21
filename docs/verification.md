@@ -10,6 +10,19 @@ After a domain move, run a clean import in a separate copy without the editor ca
 
 Run `python -B tests/naming.py` and `python -B tests/project_inventory.py` for [placement](standards/naming.md), lookup, graph coverage and [inventory](standards/inventory.md). Run `python -B tests/guide_review.py` and `python -B tests/guide_links.py` for review receipts and links. Use `python -B tools/wf.py check` for the working tree and `python -B tools/wf.py check --staged` for a prepared index. Each public Markdown page under docs should be reachable in at most two links from the [index](index.md). Keep the handoff within 1,600 characters.
 
+### Designer profile checks
+
+Run the following scripts with the same guarded 60 Hz headless command as the Play checks. Use Forward+ for the crest and equipment comparisons.
+
+- [Cast profiles](../tests/cast_profiles.gd) checks shared projectile defaults, local overrides, both power curves and wave reach at 9, 18 and 36 m. Follow with Level Frost and beam resolution.
+- [Character profiles](../tests/character_profiles.gd) checks movement, health, interruption, per-spawn isolation and both attack markers.
+- [Glove profiles](../tests/glove_profiles.gd) checks order, titles and empty selection. Follow with the glove selector and overlay checks.
+- [Dungeon profiles](../tests/dungeon_profiles.gd) checks the authored layout and seed, spawn and layout overrides. Follow with the full gameplay cycle.
+
+R5 compared a clean copy before extraction with the result. The same 48 checks returned identical logs, with four new profile tests. All 128 seed snapshots matched, including ordered room and decoration data. The seven payloads matched at 1,003 launch powers in both scenes. Compare regenerated hand data, motion, audio and derived textures by content, normalizing text line endings. For the two cutouts and the dummy, Godot can regenerate internal names. Compare surface arrays, format, bounds and names after loading the meshes.
+
+For a distribution smoke test use a disposable Windows Desktop preset with all resources, include `data/*.json,game/*.json` and exclude `lab/*,tests/*,tools/*,plugins/*,docs/*,proof/*`. Run `godot --headless --path . --export-pack Pack ../play.zip -- --test-no-mouse-capture` with that preset named Pack. Check archive entries for development files. Boot it with `godot --headless --main-pack ../play.zip --quit-after 65 -- --test-no-mouse-capture`. Repeat with the Practice Hall scene before the guard. This tests resource packaging and startup. Building a standalone executable requires matching export templates.
+
 ## Creative references
 
 Use the [visual library](creative/gallery.md) for paired casts and reactions in the live dungeon. Its capture script is a study with a fixed input schedule. Run the tests relevant to the specific behavior as well. If the owner accepts a new direction, follow [guide review](automation.md#guide-review) to replace the superseded example and test the updated brief.
@@ -44,7 +57,7 @@ Run these scripts with the same Godot flags. Use Forward+ for visual checks.
 
 ## Cast definitions
 
-Run [ability_migration](../tests/ability_migration.gd) headless at 60 Hz with `-- --test-no-mouse-capture`. It checks the Play catalog UID, spell order, defaults, wrist payloads, both levels and all seven paired slots against `c90d2d9`, including assembled sample counts, impact times and durations. Rebuild [the tracks](../lab/hand_library/README.md#training-gesture-trials) in a disposable copy and compare the 14 JSON files. Verify [browser samples](../tools/hand_axes/README.md#game-preview) when IDs or filenames change.
+Run [ability_migration](../tests/ability_migration.gd) headless at 60 Hz with `-- --test-no-mouse-capture`. It checks the Play catalog UID, spell order, defaults, wrist payloads, both levels and the original seven paired slots against `c90d2d9`, including assembled sample counts, impact times and durations. Rebuild [the tracks](../lab/hand_library/README.md#training-gesture-trials) in a disposable copy and compare the 14 Twin files and the three independent trial files. Verify [browser samples](../tools/hand_axes/README.md#game-preview) when IDs or filenames change.
 
 Run the [foundation check](../tests/cast_foundation.gd) and [picker check](../tests/cast_picker.gd) with the Play checks above. Expect zero errors. The isolated loadout fires on Grasp closure without a captive, checks delayed emissions and wrist restrictions and rejects unsafe early exits. Keep the editable [catalog](../data/catalogs/CAT_Play.tres) separate from the [regression library](../tests/full_casts.tres) with nine wrist spells and paired charge. Check Rimebind below when changing any shared marker or origin.
 
@@ -125,13 +138,23 @@ The headless run also checks a fixed override, mutation after launch, freeze wit
 
 ### F6 paired gestures
 
+[Framing](../tests/gesture_framing.gd) samples one authored cycle per ability and allowed side, plus idle and movement, at roughly 60 Hz. It includes archived Snap. Inspect `proof/gesture-framing.csv` for time-averaged active wrist scale, exact key scale peaks and sampled coverage by both hands with Ragged Violet and saved hand tuning. The center is the middle 30% of width and one third of height. Focus covers a smaller window measuring 10% of width and 11% of height. Reticle frames count samples with an opaque pixel at the exact center of the 640 × 360 pass. This isolates the hands and sleeves from HUD and VFX. A blocked reticle fails the three new gesture checks with the current framing. Review large charge peaks in context.
+
+[Reference trials](../tests/gesture_trials.gd) check both throwing wrists, synchronized fist closure, tear displacement, the unused 0 key, actual launch count, slow playback and interruption. Use the same fixed clock for normal and rendered runs. Append `--write-movie res://proof/gestures.avi` before `--script` and `--reel` after the guard on the rendered run for a 60 Hz comparison. The reel skips slow and interruption tests. Inspect `proof/gestures/` for bare native and equipped Retro frames.
+
+```sh
+godot --minimized --rendering-method forward_plus --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/gesture_framing.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/gesture_trials.gd -- --test-no-mouse-capture
+godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/gesture_trials.gd -- --test-no-mouse-capture
+```
+
 ```sh
 godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/gesture_phases.gd -- --test-no-mouse-capture
 godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/twin_push.gd -- --test-no-mouse-capture
 godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/twin_push.gd -- --test-no-mouse-capture
 ```
 
-[Phase tests](../tests/gesture_phases.gd) exercise slices, ordering and invalid inputs. [The room test](../tests/twin_push.gd) checks the seven paired slots, per-key release, early and full charge, preview isolation, mixed brace joins, Seal wrist drift, Level knuckle height, wrist travel and lock timing, live hits, a miss and cancellation. The rendered run saves `proof/push-*.png`. Compare `level-ready` with `level-front` and inspect `seal-sign` beside `native-seal`. For a silent motion reel add `--write-movie res://proof/push-compare.avi` before `--script` and append `--reel` after the guard. Its order is 5, 6, 4, 3, 1, 2. Add `--drive` after `--reel` to record only 5 and 6, first hands alone and then live. For a fixed-time comparison substitute `res://lab/hand_library/twin_push/drive_proof.gd` for the rendered test above. Inspect `proof/drive/after` at 0, 70, 100, 170 and 340 ms after Thrust with sleeves and bare arms in native and Retro.
+[Phase tests](../tests/gesture_phases.gd) exercise slices, ordering and invalid inputs. [The room test](../tests/twin_push.gd) checks the nine paired slots, per-key release, early and full charge, preview isolation, mixed brace joins, Seal wrist drift, Level knuckle height, wrist travel and lock timing, live hits, a miss and cancellation. The rendered run saves `proof/push-*.png`. Compare `level-ready` with `level-front` and inspect `seal-sign` beside `native-seal`. For a silent motion reel add `--write-movie res://proof/push-compare.avi` before `--script` and append `--reel` after the guard. Its order is 5, 6, 4, 3, 1, 2. Add `--drive` after `--reel` to record only 5 and 6, first hands alone and then live. For a fixed-time comparison substitute `res://lab/hand_library/twin_push/drive_proof.gd` for the rendered test above. Inspect `proof/drive/after` at 0, 70, 100, 170 and 340 ms after Thrust with sleeves and bare arms in native and Retro.
 
 ## Rimebind
 

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/combat/damage/charge_response.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+response = "linear"
+full_damage = 5

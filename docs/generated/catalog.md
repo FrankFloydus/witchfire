@@ -45,10 +45,11 @@ Historical prompts available with `python tools/wf.py prompt NAME` include canto
 
 ## Player tuning
 
-Script defaults from [Witch](../../game/characters/witch/witch.gd). Scene overrides take precedence.
+Defaults from [CHR_Witch](../../data/characters/player/CHR_Witch.tres), [MOV_Witch](../../data/characters/movement/MOV_Witch.tres) and [Witch](../../game/characters/witch/witch.gd). Scene overrides take precedence.
 
 | Group | Setting | Default |
 | --- | --- | --- |
+| Player | `max_hp` | 100 |
 | Movement | `walk_speed` | 3.64 |
 | Movement | `sprint_speed` | 5.84 |
 | Movement | `walk_step` | 1.4 |
@@ -56,9 +57,8 @@ Script defaults from [Witch](../../game/characters/witch/witch.gd). Scene overri
 | Movement | `jump_height` | 0.9 |
 | Movement | `gravity` | 20.0 |
 | Movement | `air_control` | 13.0 |
-| Movement | `sensitivity` | 0.00232 |
 | Movement | `bob` | 0.039 |
-| Combat | `max_hp` | 100 |
+| Input | `sensitivity` | 0.00232 |
 | Combat | `cast_period` | 0.30 |
 | Combat | `full_charge` | 0.83 |
 | Combat | `kick_scale` | 1.0 |
@@ -229,6 +229,7 @@ Source PNG dimensions exclude derived runtime variants and packed maps.
 - [lab/hand_library/painted_rig/guides/13_Snap_Press_L.png](../../lab/hand_library/painted_rig/guides/13_Snap_Press_L.png)  1024 x 1024
 - [lab/hand_library/painted_rig/guides/14_Snap_Strike_L.png](../../lab/hand_library/painted_rig/guides/14_Snap_Strike_L.png)  1024 x 1024
 - [lab/hand_library/painted_rig/guides/15_Ward_Seal_L.png](../../lab/hand_library/painted_rig/guides/15_Ward_Seal_L.png)  1024 x 1024
+- [lab/hand_library/painted_rig/tri_push/TriPush_L.png](../../lab/hand_library/painted_rig/tri_push/TriPush_L.png)  1254 x 1254
 - [lab/hand_library/poses/channel_left.png](../../lab/hand_library/poses/channel_left.png)  836 x 941
 - [lab/hand_library/poses/channel_right.png](../../lab/hand_library/poses/channel_right.png)  836 x 941
 - [lab/hand_library/poses/clasp_left.png](../../lab/hand_library/poses/clasp_left.png)  627 x 615

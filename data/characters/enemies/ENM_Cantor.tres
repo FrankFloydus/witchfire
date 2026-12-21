@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/characters/enemy_profile.gd" id="profile"]
+[ext_resource type="Resource" path="res://data/characters/enemies/ai_profiles/AI_Cantor.tres" id="pursuit"]
+[ext_resource type="Resource" path="res://data/characters/attacks/ATK_Cantor.tres" id="attack"]
+
+[resource]
+resource_name = "Cantor"
+script = ExtResource("profile")
+max_hp = 3
+interrupt_threshold = 2
+pursuit = ExtResource("pursuit")
+attack = ExtResource("attack")

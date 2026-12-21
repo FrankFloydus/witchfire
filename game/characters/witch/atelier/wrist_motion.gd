@@ -70,8 +70,11 @@ class Clip:
 			bones = {}
 			for joint: String in a.bones:
 				bones[joint] = lerpf(a.bones[joint], b.bones.get(joint, 0.0), weight)
-		return {"pose": a.pose, "side": a.side, "matrix": matrix, "bones": bones,
+		var result := {"pose": a.pose, "side": a.side, "matrix": matrix, "bones": bones,
 			"stance": lerpf(a.get("stance", 1.0), b.get("stance", 1.0), weight)}
+		if a.has("center_at"):
+			result.center_at = a.center_at
+		return result
 
 class Grip:
 	var speed := 1.0

@@ -3,12 +3,16 @@ extends Resource
 ## A library clip uses its stem for a wrist or its full ID for both hands.
 @export var source: JSON
 @export var clip := ""
+## A paired JSON can carry both variants for independent one-handed casts.
+@export var extract_wrist := false
 ## Optional slice. Include the start marker and leave the end to the next phase.
 @export var start_marker := ""
 @export var end_marker := ""
 
 func append_to(side: String, library: Dictionary, frames: Array, seen: Dictionary) -> bool:
 	if (source != null) == (not clip.is_empty()):
+		return false
+	if extract_wrist and (not source or side not in ["left", "right"]):
 		return false
 	var samples: Array
 	if source:
@@ -46,7 +50,7 @@ func append_to(side: String, library: Dictionary, frames: Array, seen: Dictionar
 	var offset: float = 0.0 if frames.is_empty() else frames.back().time + frames.back().duration
 	for i in range(first, end):
 		var frame: Dictionary = samples[i]
-		if not _valid_hands(frame.get("hands"), side):
+		if not _valid_hands(frame.get("hands"), "both" if extract_wrist else side):
 			return false
 		if frame.marker:
 			if seen.has(frame.marker):
@@ -54,6 +58,8 @@ func append_to(side: String, library: Dictionary, frames: Array, seen: Dictionar
 			seen[frame.marker] = true
 		# Retain the painted samples. Only the playback clock belongs to this cast.
 		var key := frame.duplicate()
+		if extract_wrist:
+			key.hands = [frame.hands[int(side == "right")]]
 		key.time = offset + (frame.time - samples[first].time)
 		frames.append(key)
 	return true

@@ -25,6 +25,10 @@ python -B lab/hand_library/twin_push/drive.py
 
 The first two bake the rising stroke and Seal's original short exit under [twin_push](../../game/abilities/shared/twin_push/). The third reads `game/characters/witch/atelier/BAKE_WitchMotion.json` and the release entries to finish Grasp and Seal on their exact brace poses. The last bakes the independent `BAKE_TwinPush_Drive*.json` tracks shared by 5, 6 and 7. Keep `BAKE_TwinPush_LevelRelease.json` and `BAKE_TwinPush_LevelRecovery.json` on 4. Recheck source keys after any changes to Grasp, Invocation or Ward. These tracks are independent of the web clip count. Curl uses distal joints from `hand_paint.gd` only on keys with finger rotations. Original rigid Grasp keys retain their painting. Check [the F6 comparison](../../docs/verification.md#f6-paired-gestures) before changing any shared phase.
 
+The independent F6 tap trials use the same wrist coordinates. Run `python -B lab/hand_library/twin_push/arc_triangle.py` for Alt Cast and `python -B lab/hand_library/twin_push/crush_stretch.py` for Double Crush and Stretch. They write three full tracks directly under [shared](../../game/abilities/shared/). Run [gesture_trials](../../tests/gesture_trials.gd) after either bake. Keep the timing markers with their visible poses.
+
+Double Crush and Stretch center at 300. Existing combined tracks keep 360. Use the [framing report](../../docs/verification.md#f6-paired-gestures) before changing a wrist scale.
+
 ## Ward
 
 The [left](ward/left.tres) and [right](ward/right.tres) tracks each run for 1.86 s over 57 samples. Raise at 0.10 s takes Rest into the sign. Ward at frame 10 (0.30 s) uses the intact painting. Hold at 0.43 s and Lower at 1.43 s share a wrist transform and finger angles. Index, middle and thumb move on separate curves in that loop. A final reach at 45 leads into a fast pull. Frames 46–52 rotate the whole sign and its fittings around the wrist with the Palm track. Keep Index at zero while Middle and Thumb relax. Recover at 53 (1.70 s) returns to Rest.

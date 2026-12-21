@@ -40,7 +40,7 @@ Use [Witchfire](../../game/abilities/witchfire/VFX_Witchfire_Bolt.tscn) and [Voi
 
 ## Training pressure wave
 
-The [split crest](../../game/abilities/pressure_wave/VFX_PressureWave_Front.tscn) follows the physics front, with mint and violet light on the two sides. The center dips below the sight. At full hold the hands glow independently without the combined sphere. Check both hues near launch, the seam on the violet roll, the far fade and the individual hit flashes on Quintet in Retro and native. The wave reuses Combined impact art, sounds once across targets and leaves no burn mark. Z isolates the gesture between casts.
+The [split crest](../../game/abilities/pressure_wave/VFX_PressureWave_Front.tscn) follows the physics front, with mint and violet light on the two sides. The center dips below the sight. Follow the [wave profile](../../data/delivery/areas/AOE_PressureWave.tres) for reach. At the stock 18 m, crest opacity fades from 14 m and light from 15 m. Both fade spans scale with launch range. At full hold the hands glow independently without the combined sphere. Check both hues near launch, the seam on the violet roll, the far fade and the individual hit flashes on Quintet in Retro and native. The wave reuses Combined impact art, sounds once across targets and leaves no burn mark. Z isolates the gesture between casts.
 
 ## Rimebind
 

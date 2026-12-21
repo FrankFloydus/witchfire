@@ -24,6 +24,8 @@ The HUD sits on CanvasLayer 10. Only buttons and sliders receive pointer input. 
 
 **R → Camera Motion** opens the [profile panel](../game/ui/hud/UI_CameraMotionPage.tscn) for Quick Cast, Level Push and Charged Push. Switch profiles under Hand position. Kick, Lens, Shake, Axes and Hit edit the selected response. Global amount applies to all three. Reset profile preserves that amount. Opening the page ends the old lens preview. Close R and cast to try the changes. See [field meanings and storage](architecture.md#tuning).
 
+In the [F6 Training Ground](play-review.md#training) keep the gesture legend clear of the DPS meter. Z cycles Live, Hands only and Hands 40%. The gear book keeps its own number shortcuts.
+
 **R → Hand position** shares height, angle and spacing across the classic and Atelier wrists. F5 and F6 save edits to [the project profile](../data/tuning/TUN_Game.json). The [Game preview](../tools/hand_axes/README.md#game-preview) reads these settings even while playback is paused. Use Expressive idle to see the complete adjustment.
 
 The bundled Cinzel SemiBold font uses the SIL Open Font License in `fonts/Cinzel-OFL.txt`.

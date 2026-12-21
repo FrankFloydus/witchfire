@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://cf6qmcyil8nrg"]
+
+[ext_resource type="Script" uid="uid://0b8ctjdnbda8" path="res://framework/items/glove_catalog.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://c3aftreshtum7" path="res://framework/items/glove_definition.gd" id="definition"]
+
+[sub_resource type="Resource" id="Linen"]
+script = ExtResource("definition")
+id = "linen"
+title = "Linen Wraps"
+
+[sub_resource type="Resource" id="Kid"]
+script = ExtResource("definition")
+id = "kid"
+title = "Kidskin Gloves"
+
+[sub_resource type="Resource" id="Lace"]
+script = ExtResource("definition")
+id = "lace"
+title = "Mourning Lace"
+
+[sub_resource type="Resource" id="Scale"]
+script = ExtResource("definition")
+id = "scale"
+title = "Serpent Gloves"
+
+[sub_resource type="Resource" id="Chapel"]
+script = ExtResource("definition")
+id = "chapel"
+title = "Chapel Gloves"
+
+[resource]
+script = ExtResource("catalog")
+models = Array[ExtResource("definition")]([SubResource("Linen"), SubResource("Kid"), SubResource("Lace"), SubResource("Scale"), SubResource("Chapel")])

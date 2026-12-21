@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/characters/movement_profile.gd" id="profile"]
+
+[resource]
+resource_name = "Witch Movement"
+script = ExtResource("profile")
+walk_speed = 3.64
+sprint_speed = 5.84
+walk_step = 1.4
+sprint_step = 1.825
+jump_height = 0.9
+gravity = 20.0
+air_control = 13.0
+bob = 0.039

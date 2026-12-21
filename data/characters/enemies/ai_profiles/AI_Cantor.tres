@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/characters/pursuit_profile.gd" id="profile"]
+
+[resource]
+resource_name = "Cantor Pursuit"
+script = ExtResource("profile")
+speed = 1.24
+awareness = 12.5
+stand_off = 7.2
+sight_margin = 2.5
+abandon_margin = 6.5
+arrival_radius = 0.15

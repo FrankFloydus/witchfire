@@ -40,6 +40,18 @@ Keep depth and height independent. Track a point on the back of each hand as the
 
 Each mixture has an authored bridge into a compatible brace. Compare the join, nail direction, apparent volume, sleeves and idle recovery at normal speed and slowed down. [Phase composition](../cast-authoring.md#reuse-a-gesture) joins tracks on a clock. It cannot infer missing anatomical poses.
 
+## Reference gesture trials
+
+In F6 compare the three tap trials at normal speed before using Z for slow review. Times are milliseconds at default speed. Use the slow reference takes for finger order and the quick ones for acceleration. Keep the 5/6 drive independent.
+
+| Key | Motion and action marker | Return to Idle |
+| --- | --- | --- |
+| U / I · Alt Cast | Take one wrist low, cup the weight and open on the rising arc. Cast at 395 during Turn Palm, keep rising palm up to 462, roll over the top through Edge at 490 and let the fingers drop after the wrist. | 914 |
+| 8 · Double Crush | Use Grasp Curl from 119 through 420, including the drive at 360. Channel makes a false triangle here. Pass through Squeeze into both fists on Impact at 450. Keep the squeeze until 700. | 980 |
+| 9 · Stretch | Clench at the center, test the resistance, take up slack. Pull at 455 and break at 522. Bring the wrists together at idle scale, then carry them to the edges before opening. | 960 |
+
+Live uses existing bolts and a pressure wave to show timing. These trials add no gravity, target binding or dismemberment rules. [Rebuild the three clips](../../lab/hand_library/README.md#training-gesture-trials) and check [the rendered trials](../verification.md#f6-paired-gestures).
+
 ## Revise and review
 
 1. Edit Grasp [left](../../lab/fingers/grasp/hand/left_wrist.tres) or [right](../../lab/fingers/grasp/hand/wrist.tres), Undertow [left](../../lab/hand_library/corrections/undertow_left.tres) or [right](../../lab/hand_library/corrections/undertow_right.tres). Move a contact drawing with its marker. Follow the [full export](../hand-atelier.md#full-export) through paired preview regeneration. The [exporter](../../tools/hand_axes/animation_export.gd) still samples some study scenes. Their old input rules are historical.
@@ -47,6 +59,10 @@ Each mixture has an authored bridge into a compatible brace. Compare the join, n
 3. Follow [verification](../verification.md#playable-hand-atelier) for locomotion, motion, camera, inputs and Play. R rehearses the lens and hands with combat paused. Verify the actual hit in the dungeon. Keep the [owner's notes and fits](../../tools/hand_axes/README.md#keep-feedback) across revisions. Earlier drawing approvals do not establish approval of new movement or equipment.
 
 ## Pose regression details
+
+Compare mean wrist scale and actual field coverage with the [framing check](../verification.md#f6-paired-gestures). A charge can come close if it leaves the target visible. For a tear, build force from wrist displacement and timing. Enlarging the fists by 26% made Stretch crowd the camera.
+
+The [Tri Push study](../../lab/hand_library/painted_rig/README.md#tri-push-study) was retired after gameplay review. Keep it outside the playable set.
 
 In the [painted rig](../../lab/hand_library/painted_rig/README.md), follow the 15 gray guides for framing and overlap. Use `masters/rest_left.png` for paint. Reflect once in `pose-source.js` with violet right light. Protect both rims in `shadow-ink.js`. Preserve independent timings and `pose-fits.json`. Check the rig with `tools/hand_axes/check_blender.py`. Compare both drawings, affected clips and paired playback with G and V.
 

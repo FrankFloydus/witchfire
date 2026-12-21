@@ -3,7 +3,6 @@ extends "res://framework/delivery/projectiles/projectile_profile.gd"
 @export_range(0.1, 10.0, .05) var half_width := 1.65
 @export_range(0.1, 10.0, .05) var full_half_width := 3.25
 @export_range(0.1, 4.0, .05) var half_height := .85
-@export_range(1, 200) var full_damage := 5
 
 class Sweep:
 	var touched := {}
@@ -12,6 +11,7 @@ class Sweep:
 	var power: float
 	var extent: float
 	var height: float
+	var reach: float
 	var travelled := 0.
 	var query := PhysicsShapeQueryParameters3D.new()
 
@@ -20,6 +20,7 @@ class Sweep:
 		power = clampf(charge, 0., 1.)
 		extent = lerpf(spell.half_width, spell.full_half_width, power)
 		height = spell.half_height
+		reach = spell.reach
 		query.collision_mask = 2
 		query.shape = BoxShape3D.new()
 
@@ -28,7 +29,7 @@ class Sweep:
 		var distance := start.distance_to(end)
 		travelled += distance
 		var width := lerpf(.48, extent, smoothstep(0., 4., travelled))
-		art.set_front(width, height, travelled, power)
+		art.set_front(width, height, travelled, power, reach)
 		query.shape.size = Vector3(2. * width, 2. * height, distance + .06)
 		query.transform = Transform3D(art.global_basis, start.lerp(end, .5))
 		var hits := []

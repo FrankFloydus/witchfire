@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/delivery/projectiles/projectile_defaults.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+speed = 29.0
+damage = 1
+reach = 26.0

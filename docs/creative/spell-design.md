@@ -45,7 +45,7 @@ For instance, a single charge released after 0.350 s carries 35% power and launc
 | Cantor `enemy` | 5.45 | 12 |
 | Rimebind `rime_left` / `rime_right` | 19 | 1 plus a 2.4 s freeze on a survivor |
 
-Among the orb shots only combined damage scales with charge. The larger sphere, camera response and audio signal preparation. A stronger single shot would require a gameplay decision.
+Tune [shared defaults, per-wrist exceptions and charge curves](../cast-authoring.md#delivery-and-charge) on the payload. Among the orb shots only combined damage scales with charge. The larger sphere, camera response and audio signal preparation. A stronger single shot would require a gameplay decision.
 
 **Sustained.** [Flame](../../game/abilities/sustained/sustained_flame.gd) casts from Eye to 7.5 m, projects Beam at up to 0.74 m depth and checks cover again from the palm. The active camera aligns the visible jet to the painting during shake or zoom. Damage waits for 0.085 s of ignition. Each wrist deals 1 per 0.34 s tick, counting a given enemy once across the center and four side rays. Side spread grows to 0.42 m. On release the painted tail can finish without dealing another tick.
 
@@ -53,7 +53,9 @@ Among the orb shots only combined damage scales with charge. The larger sphere, 
 
 ## Training pressure wave
 
-Use [the six F6 gestures](animation-direction.md#paired-gesture-studies) to compare preparation at constant payload. Impact emits once between the two Push anchors. Twin reaches full charge at 0.760 s and Level at 0.850 s. The [pressure wave](../../data/delivery/areas/AOE_PressureWave.tres) travels at 29 m/s for up to 18 m. Its swept box grows over the first 4 m. Charge widens the front and scales trial damage from 2 to 5 per target. Scenery stops the center ray. Side contacts need a clear eye-to-target ray. One cast can hit many targets but each body counts once. Compare three hits and five at full charge from the central spawn facing Quintet.
+Use [the first six F6 gestures](animation-direction.md#paired-gesture-studies) to compare preparation at constant payload. Impact emits once between the two Push anchors. Twin reaches full charge at 0.760 s and Level at 0.850 s. The [pressure wave](../../data/delivery/areas/AOE_PressureWave.tres) travels at 29 m/s for up to 18 m. Its swept box grows over the first 4 m. Charge widens the front and scales trial damage from 2 to 5 per target. Scenery stops the center ray. Side contacts need a clear eye-to-target ray. One cast can hit many targets but each body counts once. Compare three hits and five at full charge from the central spawn facing Quintet.
+
+The [reference gestures](animation-direction.md#reference-gesture-trials) use the existing straight shot at Cast and a shared wave at Impact for timing. No ballistic trajectory, grab or pull is implied by these trial payloads.
 
 **Level Push Frost · F6 trial.** Tap 7 in Live. Reuse 5's Thrust, Impact, pressure wave and camera. At contact the [same Apply Frozen effect](../../data/combat/effects/EFF_ApplyFrozen.tres) as Rimebind coats each struck dummy. Keep raw damage and travel the same as 5. The [comparison](../verification.md#level-push-frost) isolates the gameplay effect from the visual identity of the projectile.
 

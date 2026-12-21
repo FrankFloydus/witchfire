@@ -1,4 +1,4 @@
-"""Naming, placement, documentation routing and checkpoint regressions."""
+"""Naming, placement and documentation routing regressions."""
 from pathlib import Path
 import posixpath
 import tempfile
@@ -62,34 +62,40 @@ class Naming(unittest.TestCase):
             with self.assertRaises(ValueError):
                 naming.suggest(self.root, args)
 
-    def test_migrated_lookup(self):
+    def test_ability_lookup(self):
         path = "data/abilities/AB_Rimebind.tres"
         self.write(path, '[resource]\nid = "rime"\ntitle = "Rimebind"')
         self.write("tests/rime_cast.gd")
         self.assertIn("tests/rime_cast.gd", navigation.lookup(self.root, "Rimebind"))
         self.assertEqual("Edit existing " + path, naming.suggest(self.root, ["AB", "Rimebind"]))
-
-    def test_legacy_and_conflicts(self):
-        old = "spells/casting/rime.tres"
-        source = '[resource]\nid = "rime"\ntitle = "Rimebind"'
-        self.write(old, source)
-        self.assertIn(old, navigation.lookup(self.root, "Rimebind"))
+        self.assertEqual("Edit existing " + path, naming.suggest(self.root, ["AB", "Rime_Bind"]))
         for i in range(12):
             self.write(f"game/shared/TEX_Rime_{i:02}.png")
-        self.assertEqual(navigation.lookup(self.root, "rime").splitlines()[0], old)
+        self.assertEqual(navigation.lookup(self.root, "rime").splitlines()[0], path)
+
+    def test_ability_and_data_conflicts(self):
         alt = naming.suggest(self.root, ["AB", "FrostNova_Alt"])
         self.write(alt, '[resource]\nid = "frost_nova_alt"\ntitle = "Frost Nova Alt"')
-        self.assertFalse(naming.check(self.root, self.rules, naming.files(self.root), {old}))
-        self.assertIn("Edit existing " + old, naming.suggest(self.root, ["AB", "Rimebind"]))
-        self.write("data/abilities/AB_Rimebind.tres", source)
+        self.assertEqual(naming.validate(self.root), [])
+        self.write("data/abilities/AB_Frost_NovaAlt.tres", '[resource]\nid = "frost_nova_alt"\ntitle = "Frost NovaAlt"')
         self.write("data/abilities/AB_Mist.tres", '[resource]\nid = "Ice"\ntitle = "Fog"')
         self.write("data/characters/enemies/ENM_Mist.tres", '[gd_resource type="ShaderMaterial"]')
         texture = "data/presentation/hand_effects/HFX_Halo.tres"
         self.write(texture, '[gd_resource type="GradientTexture2D"]')
-        problems = naming.check(self.root, self.rules, naming.files(self.root), {old})
+        problems = naming.validate(self.root)
         self.assertTrue(any(texture in issue and "art resources" in issue for issue in problems))
-        for word in ("duplicate ability id", "ability title", "snake_case IDs", "art resources"):
+        for word in ("duplicate ability id", "duplicate ability title", "match the ability title", "snake_case IDs", "art resources"):
             self.assertTrue(any(word in issue for issue in problems), problems)
+
+    def test_catalog_entry_ids(self):
+        catalog = "data/catalogs/CAT_Gloves.tres"
+        fixture = '[sub_resource type="Resource" id="Linen"]\nid = "Bad_ID"\n[resource]\n'
+        self.write(catalog, fixture)
+        self.assertTrue(any("snake_case IDs" in msg for msg in naming.validate(self.root)))
+        self.write(catalog, fixture.replace("Bad_ID", "linen").replace("[resource]", 'title = "Linen Wraps"\n[resource]'))
+        self.assertFalse(naming.validate(self.root))
+        self.assertIn(catalog, navigation.lookup(self.root, "LinenWraps"))
+        self.assertIn(catalog, navigation.lookup(self.root, "linen"))
 
     def test_path_case_sidecars_and_duplicates(self):
         self.write("game/abilities/frost/TEX_Frost.png")
@@ -97,17 +103,24 @@ class Naming(unittest.TestCase):
         self.write("game/shared/TEX_Missing.png.import")
         self.write("game/shared/SCN_Frost.tscn", '[ext_resource path="res://game/shared/TEX_frost.png"]')
         self.write("framework/core/test.gd", 'class_name bad_name\nconst X = preload("res://missing.tres")')
-        errors = naming.check(self.root, self.rules, naming.files(self.root), set())
+        errors = naming.validate(self.root)
         for word in ("Duplicate", "use game/shared/TEX_Frost.png", "companion", "missing.tres", "class_name"):
             self.assertTrue(any(word in e for e in errors), errors)
         with self.assertRaises(ValueError):
             naming.suggest(self.root, ["TEX", "Frost", "abilities/fire"])
 
-    def test_checkpoint_cannot_grow(self):
-        self.write(naming.BASELINE, "game/bad.png\n")
-        with self.assertRaisesRegex(ValueError, "21a601f"):
-            naming.validate(self.root)
-        self.assertTrue(naming.check(self.root, self.rules, set(), {"spells/casting/old.tres"}))
+    def test_retired_paths_are_checked(self):
+        old = "spells/casting/rime.tres"
+        self.write(old, '[resource]\nid = "rime"\ntitle = "Rimebind"')
+        self.assertEqual(naming.suggest(self.root, ["AB", "Rimebind"]), "data/abilities/AB_Rimebind.tres")
+        self.write("game/cast_camera.gd", 'const MAIN = preload("res://missing.tscn")')
+        self.write("enemies/cantor/alert.wav")
+        self.write("enemies/warden/alert.wav")
+        errors = naming.validate(self.root)
+        for path in (old, "game/cast_camera.gd", "enemies/cantor/alert.wav", "enemies/warden/alert.wav"):
+            self.assertTrue(any(e.startswith(path + " - ") and "reference" not in e for e in errors), errors)
+        self.assertIn("game/cast_camera.gd - res:// reference missing missing.tscn", errors)
+        self.assertIn("Duplicate production filename enemies/cantor/alert.wav, enemies/warden/alert.wav", errors)
 
     def test_short_document_routes(self):
         # Keep the existing Markdown graph navigable without a second index.

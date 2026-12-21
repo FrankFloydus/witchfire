@@ -1,5 +1,898 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4w7421k5pgds"]
 
 [ext_resource type="PackedScene" path="res://game/environments/training_ground/LVL_PracticeHall.tscn" id="hall"]
 
-[node name="TrainingGround" instance=ExtResource("hall")]
+[node name="TrainingGround" unique_id=695634435 instance=ExtResource("hall")]
+
+[node name="Paving1_1" parent="Stage/Dungeon/Floor" index="0"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -12, 0, -12)
+
+[node name="Paving1_2" parent="Stage/Dungeon/Floor" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -8)
+
+[node name="Paving1_3" parent="Stage/Dungeon/Floor" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -4)
+
+[node name="Paving1_4" parent="Stage/Dungeon/Floor" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
+
+[node name="Paving1_5" parent="Stage/Dungeon/Floor" index="4"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -12, 0, 4)
+
+[node name="Paving1_6" parent="Stage/Dungeon/Floor" index="5"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -12, 0, 8)
+
+[node name="Paving1_7" parent="Stage/Dungeon/Floor" index="6"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -12, 0, 12)
+
+[node name="Paving2_1" parent="Stage/Dungeon/Floor" index="7"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -8, 0, -12)
+
+[node name="Paving2_2" parent="Stage/Dungeon/Floor" index="8"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 0, -8)
+
+[node name="Paving2_3" parent="Stage/Dungeon/Floor" index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+
+[node name="Paving2_4" parent="Stage/Dungeon/Floor" index="10"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 0, 0)
+
+[node name="Paving2_5" parent="Stage/Dungeon/Floor" index="11"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 0, 4)
+
+[node name="Paving2_6" parent="Stage/Dungeon/Floor" index="12"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 0, 8)
+
+[node name="Paving2_7" parent="Stage/Dungeon/Floor" index="13"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 0, 12)
+
+[node name="Paving3_1" parent="Stage/Dungeon/Floor" index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -12)
+
+[node name="Paving3_2" parent="Stage/Dungeon/Floor" index="15"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -4, 0, -8)
+
+[node name="Paving3_3" parent="Stage/Dungeon/Floor" index="16"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4, 0, -4)
+
+[node name="Paving3_4" parent="Stage/Dungeon/Floor" index="17"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 0, 0)
+
+[node name="Paving3_5" parent="Stage/Dungeon/Floor" index="18"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4, 0, 4)
+
+[node name="Paving3_6" parent="Stage/Dungeon/Floor" index="19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+
+[node name="Paving3_7" parent="Stage/Dungeon/Floor" index="20"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -4, 0, 12)
+
+[node name="Paving4_1" parent="Stage/Dungeon/Floor" index="21"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, -12)
+
+[node name="Paving4_2" parent="Stage/Dungeon/Floor" index="22"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -8)
+
+[node name="Paving4_3" parent="Stage/Dungeon/Floor" index="23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Paving4_4" parent="Stage/Dungeon/Floor" index="24"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Paving4_5" parent="Stage/Dungeon/Floor" index="25"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, 4)
+
+[node name="Paving4_6" parent="Stage/Dungeon/Floor" index="26"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 8)
+
+[node name="Paving4_7" parent="Stage/Dungeon/Floor" index="27"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0, 0, 12)
+
+[node name="Paving5_1" parent="Stage/Dungeon/Floor" index="28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -12)
+
+[node name="Paving5_2" parent="Stage/Dungeon/Floor" index="29"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, -8)
+
+[node name="Paving5_3" parent="Stage/Dungeon/Floor" index="30"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 4, 0, -4)
+
+[node name="Paving5_4" parent="Stage/Dungeon/Floor" index="31"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, 0)
+
+[node name="Paving5_5" parent="Stage/Dungeon/Floor" index="32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Paving5_6" parent="Stage/Dungeon/Floor" index="33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+
+[node name="Paving5_7" parent="Stage/Dungeon/Floor" index="34"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, 12)
+
+[node name="Paving6_1" parent="Stage/Dungeon/Floor" index="35"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0, -12)
+
+[node name="Paving6_2" parent="Stage/Dungeon/Floor" index="36"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 8, 0, -8)
+
+[node name="Paving6_3" parent="Stage/Dungeon/Floor" index="37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+
+[node name="Paving6_4" parent="Stage/Dungeon/Floor" index="38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Paving6_5" parent="Stage/Dungeon/Floor" index="39"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0, 4)
+
+[node name="Paving6_6" parent="Stage/Dungeon/Floor" index="40"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0, 8)
+
+[node name="Paving6_7" parent="Stage/Dungeon/Floor" index="41"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 8, 0, 12)
+
+[node name="Paving7_1" parent="Stage/Dungeon/Floor" index="42"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
+
+[node name="Paving7_2" parent="Stage/Dungeon/Floor" index="43"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -8)
+
+[node name="Paving7_3" parent="Stage/Dungeon/Floor" index="44"]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 12, 0, -4)
+
+[node name="Paving7_4" parent="Stage/Dungeon/Floor" index="45"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 12, 0, 0)
+
+[node name="Paving7_5" parent="Stage/Dungeon/Floor" index="46"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, 4)
+
+[node name="Paving7_6" parent="Stage/Dungeon/Floor" index="47"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, 8)
+
+[node name="Paving7_7" parent="Stage/Dungeon/Floor" index="48"]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 12, 0, 12)
+
+[node name="Vault1_1" parent="Stage/Dungeon/Vaults" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, -12)
+
+[node name="Vault1_2" parent="Stage/Dungeon/Vaults" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, -8)
+
+[node name="Vault1_3" parent="Stage/Dungeon/Vaults" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, -4)
+
+[node name="Vault1_4" parent="Stage/Dungeon/Vaults" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, 0)
+
+[node name="Vault1_5" parent="Stage/Dungeon/Vaults" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, 4)
+
+[node name="Vault1_6" parent="Stage/Dungeon/Vaults" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, 8)
+
+[node name="Vault1_7" parent="Stage/Dungeon/Vaults" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, 12)
+
+[node name="Vault2_1" parent="Stage/Dungeon/Vaults" index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, -12)
+
+[node name="Vault2_2" parent="Stage/Dungeon/Vaults" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, -8)
+
+[node name="Vault2_3" parent="Stage/Dungeon/Vaults" index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, -4)
+
+[node name="Vault2_4" parent="Stage/Dungeon/Vaults" index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, 0)
+
+[node name="Vault2_5" parent="Stage/Dungeon/Vaults" index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, 4)
+
+[node name="Vault2_6" parent="Stage/Dungeon/Vaults" index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, 8)
+
+[node name="Vault2_7" parent="Stage/Dungeon/Vaults" index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, 12)
+
+[node name="Vault3_1" parent="Stage/Dungeon/Vaults" index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, -12)
+
+[node name="Vault3_2" parent="Stage/Dungeon/Vaults" index="15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, -8)
+
+[node name="Vault3_3" parent="Stage/Dungeon/Vaults" index="16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, -4)
+
+[node name="Vault3_4" parent="Stage/Dungeon/Vaults" index="17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, 0)
+
+[node name="Vault3_5" parent="Stage/Dungeon/Vaults" index="18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, 4)
+
+[node name="Vault3_6" parent="Stage/Dungeon/Vaults" index="19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, 8)
+
+[node name="Vault3_7" parent="Stage/Dungeon/Vaults" index="20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, 12)
+
+[node name="Vault4_1" parent="Stage/Dungeon/Vaults" index="21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, -12)
+
+[node name="Vault4_2" parent="Stage/Dungeon/Vaults" index="22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, -8)
+
+[node name="Vault4_3" parent="Stage/Dungeon/Vaults" index="23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, -4)
+
+[node name="Vault4_4" parent="Stage/Dungeon/Vaults" index="24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, 0)
+
+[node name="Vault4_5" parent="Stage/Dungeon/Vaults" index="25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, 4)
+
+[node name="Vault4_6" parent="Stage/Dungeon/Vaults" index="26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, 8)
+
+[node name="Vault4_7" parent="Stage/Dungeon/Vaults" index="27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, 12)
+
+[node name="Vault5_1" parent="Stage/Dungeon/Vaults" index="28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, -12)
+
+[node name="Vault5_2" parent="Stage/Dungeon/Vaults" index="29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, -8)
+
+[node name="Vault5_3" parent="Stage/Dungeon/Vaults" index="30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, -4)
+
+[node name="Vault5_4" parent="Stage/Dungeon/Vaults" index="31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, 0)
+
+[node name="Vault5_5" parent="Stage/Dungeon/Vaults" index="32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, 4)
+
+[node name="Vault5_6" parent="Stage/Dungeon/Vaults" index="33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, 8)
+
+[node name="Vault5_7" parent="Stage/Dungeon/Vaults" index="34"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, 12)
+
+[node name="Vault6_1" parent="Stage/Dungeon/Vaults" index="35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, -12)
+
+[node name="Vault6_2" parent="Stage/Dungeon/Vaults" index="36"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, -8)
+
+[node name="Vault6_3" parent="Stage/Dungeon/Vaults" index="37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, -4)
+
+[node name="Vault6_4" parent="Stage/Dungeon/Vaults" index="38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, 0)
+
+[node name="Vault6_5" parent="Stage/Dungeon/Vaults" index="39"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, 4)
+
+[node name="Vault6_6" parent="Stage/Dungeon/Vaults" index="40"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, 8)
+
+[node name="Vault6_7" parent="Stage/Dungeon/Vaults" index="41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, 12)
+
+[node name="Vault7_1" parent="Stage/Dungeon/Vaults" index="42"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, -12)
+
+[node name="Vault7_2" parent="Stage/Dungeon/Vaults" index="43"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, -8)
+
+[node name="Vault7_3" parent="Stage/Dungeon/Vaults" index="44"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, -4)
+
+[node name="Vault7_4" parent="Stage/Dungeon/Vaults" index="45"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, 0)
+
+[node name="Vault7_5" parent="Stage/Dungeon/Vaults" index="46"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, 4)
+
+[node name="Vault7_6" parent="Stage/Dungeon/Vaults" index="47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, 8)
+
+[node name="Vault7_7" parent="Stage/Dungeon/Vaults" index="48"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, 12)
+
+[node name="Ossuary1" parent="Stage/Dungeon/North" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -14)
+
+[node name="UpperWall1" parent="Stage/Dungeon/North" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.52, -14)
+
+[node name="Candle1_1" parent="Stage/Dungeon/North" index="2"]
+transform = Transform3D(0.8499189, 0, 0, 0, 0.8499189, 0, 0, 0, 0.8499189, -11.432, 0, -13.32)
+
+[node name="Candle1_2" parent="Stage/Dungeon/North" index="3"]
+transform = Transform3D(1.2948786, 0, 0, 0, 1.2948786, 0, 0, 0, 1.2948786, -11.0504, 0, -13.32)
+
+[node name="Candle1_3" parent="Stage/Dungeon/North" index="4"]
+transform = Transform3D(0.7709501, 0, 0, 0, 0.7709501, 0, 0, 0, 0.7709501, -10.772, 0, -13.32)
+
+[node name="Wall2" parent="Stage/Dungeon/North" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
+
+[node name="UpperWall2" parent="Stage/Dungeon/North" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, -14)
+
+[node name="Arch2" parent="Stage/Dungeon/North" index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
+
+[node name="UpperArch2" parent="Stage/Dungeon/North" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, -14)
+
+[node name="Sconce2" parent="Stage/Dungeon/North" index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
+
+[node name="Flame2" parent="Stage/Dungeon/North" index="10"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, -8, 1.73, -13.52)
+
+[node name="UpperChains2" parent="Stage/Dungeon/North" index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.52, -14)
+
+[node name="Wall3" parent="Stage/Dungeon/North" index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -14)
+
+[node name="UpperWall3" parent="Stage/Dungeon/North" index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.52, -14)
+
+[node name="Banner3" parent="Stage/Dungeon/North" index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -14)
+
+[node name="Wall4" parent="Stage/Dungeon/North" index="15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="UpperWall4" parent="Stage/Dungeon/North" index="16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, -14)
+
+[node name="Arch4" parent="Stage/Dungeon/North" index="17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="Cage" parent="Stage/Dungeon/North" index="18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="GrateGlow" parent="Stage/Dungeon/North" index="19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="UpperBanner" parent="Stage/Dungeon/North" index="20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, -14)
+
+[node name="Wall5" parent="Stage/Dungeon/North" index="21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -14)
+
+[node name="UpperWall5" parent="Stage/Dungeon/North" index="22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.52, -14)
+
+[node name="Banner5" parent="Stage/Dungeon/North" index="23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -14)
+
+[node name="Wall6" parent="Stage/Dungeon/North" index="24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -14)
+
+[node name="UpperWall6" parent="Stage/Dungeon/North" index="25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, -14)
+
+[node name="Arch6" parent="Stage/Dungeon/North" index="26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -14)
+
+[node name="UpperArch6" parent="Stage/Dungeon/North" index="27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, -14)
+
+[node name="Sconce6" parent="Stage/Dungeon/North" index="28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -14)
+
+[node name="Flame6" parent="Stage/Dungeon/North" index="29"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 8, 1.73, -13.52)
+
+[node name="UpperChains6" parent="Stage/Dungeon/North" index="30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.52, -14)
+
+[node name="Ossuary7" parent="Stage/Dungeon/North" index="31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -14)
+
+[node name="UpperWall7" parent="Stage/Dungeon/North" index="32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.52, -14)
+
+[node name="Candle7_1" parent="Stage/Dungeon/North" index="33"]
+transform = Transform3D(0.8063824, 0, 0, 0, 0.8063824, 0, 0, 0, 0.8063824, 10.688, 0, -13.32)
+
+[node name="Candle7_2" parent="Stage/Dungeon/North" index="34"]
+transform = Transform3D(1.3061693, 0, 0, 0, 1.3061693, 0, 0, 0, 1.3061693, 11.0696, 0, -13.32)
+
+[node name="Candle7_3" parent="Stage/Dungeon/North" index="35"]
+transform = Transform3D(0.6852865, 0, 0, 0, 0.6852865, 0, 0, 0, 0.6852865, 11.348, 0, -13.32)
+
+[node name="Ossuary1" parent="Stage/Dungeon/East" index="0"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, -12)
+
+[node name="UpperWall1" parent="Stage/Dungeon/East" index="1"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, -12)
+
+[node name="Candle1_1" parent="Stage/Dungeon/East" index="2"]
+transform = Transform3D(6.245194e-08, 0, -0.827201, 0, 0.827201, 0, 0.827201, 0, 6.245194e-08, 13.32, 0, -11.432)
+
+[node name="Candle1_2" parent="Stage/Dungeon/East" index="3"]
+transform = Transform3D(1.0524174e-07, 0, -1.393969, 0, 1.393969, 0, 1.393969, 0, 1.0524174e-07, 13.32, 0, -11.0504)
+
+[node name="Candle1_3" parent="Stage/Dungeon/East" index="4"]
+transform = Transform3D(4.8634412e-08, 0, -0.6441823, 0, 0.6441823, 0, 0.6441823, 0, 4.8634412e-08, 13.32, 0, -10.772)
+
+[node name="Wall2" parent="Stage/Dungeon/East" index="5"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, -8)
+
+[node name="UpperWall2" parent="Stage/Dungeon/East" index="6"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, -8)
+
+[node name="Arch2" parent="Stage/Dungeon/East" index="7"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, -8)
+
+[node name="UpperArch2" parent="Stage/Dungeon/East" index="8"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, -8)
+
+[node name="Sconce2" parent="Stage/Dungeon/East" index="9"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, -8)
+
+[node name="Flame2" parent="Stage/Dungeon/East" index="10"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 13.52, 1.73, -8)
+
+[node name="UpperChains2" parent="Stage/Dungeon/East" index="11"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, -8)
+
+[node name="Wall3" parent="Stage/Dungeon/East" index="12"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, -4)
+
+[node name="UpperWall3" parent="Stage/Dungeon/East" index="13"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, -4)
+
+[node name="Chains3" parent="Stage/Dungeon/East" index="14"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, -4)
+
+[node name="Wall4" parent="Stage/Dungeon/East" index="15"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 0)
+
+[node name="UpperWall4" parent="Stage/Dungeon/East" index="16"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, 0)
+
+[node name="Arch4" parent="Stage/Dungeon/East" index="17"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 0)
+
+[node name="Cage" parent="Stage/Dungeon/East" index="18"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 0)
+
+[node name="GrateGlow" parent="Stage/Dungeon/East" index="19"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 0)
+
+[node name="UpperBanner" parent="Stage/Dungeon/East" index="20"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, 0)
+
+[node name="Wall5" parent="Stage/Dungeon/East" index="21"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 4)
+
+[node name="UpperWall5" parent="Stage/Dungeon/East" index="22"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, 4)
+
+[node name="Chains5" parent="Stage/Dungeon/East" index="23"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 4)
+
+[node name="Wall6" parent="Stage/Dungeon/East" index="24"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 8)
+
+[node name="UpperWall6" parent="Stage/Dungeon/East" index="25"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, 8)
+
+[node name="Arch6" parent="Stage/Dungeon/East" index="26"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 8)
+
+[node name="UpperArch6" parent="Stage/Dungeon/East" index="27"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, 8)
+
+[node name="Sconce6" parent="Stage/Dungeon/East" index="28"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 8)
+
+[node name="Flame6" parent="Stage/Dungeon/East" index="29"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 13.52, 1.73, 8)
+
+[node name="UpperChains6" parent="Stage/Dungeon/East" index="30"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, 8)
+
+[node name="Ossuary7" parent="Stage/Dungeon/East" index="31"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 0, 12)
+
+[node name="UpperWall7" parent="Stage/Dungeon/East" index="32"]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 14, 4.52, 12)
+
+[node name="Candle7_1" parent="Stage/Dungeon/East" index="33"]
+transform = Transform3D(5.779397e-08, 0, -0.7655043, 0, 0.7655043, 0, 0.7655043, 0, 5.779397e-08, 13.32, 0, 10.688)
+
+[node name="Candle7_2" parent="Stage/Dungeon/East" index="34"]
+transform = Transform3D(9.382493e-08, 0, -1.2427489, 0, 1.2427489, 0, 1.2427489, 0, 9.382493e-08, 13.32, 0, 11.0696)
+
+[node name="Candle7_3" parent="Stage/Dungeon/East" index="35"]
+transform = Transform3D(5.1013856e-08, 0, -0.675699, 0, 0.675699, 0, 0.675699, 0, 5.1013856e-08, 13.32, 0, 11.348)
+
+[node name="Ossuary1" parent="Stage/Dungeon/South" index="0"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12, 0, 14)
+
+[node name="UpperWall1" parent="Stage/Dungeon/South" index="1"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12, 4.52, 14)
+
+[node name="Candle1_1" parent="Stage/Dungeon/South" index="2"]
+transform = Transform3D(-0.7856489, 0, 6.8683605e-08, 0, 0.7856489, 0, -6.8683605e-08, 0, -0.7856489, 11.432, 0, 13.32)
+
+[node name="Candle1_2" parent="Stage/Dungeon/South" index="3"]
+transform = Transform3D(-1.4038864, 0, 1.2273165e-07, 0, 1.4038864, 0, -1.2273165e-07, 0, -1.4038864, 11.0504, 0, 13.32)
+
+[node name="Candle1_3" parent="Stage/Dungeon/South" index="4"]
+transform = Transform3D(-0.6833281, 0, 5.973844e-08, 0, 0.6833281, 0, -5.973844e-08, 0, -0.6833281, 10.772, 0, 13.32)
+
+[node name="Wall2" parent="Stage/Dungeon/South" index="5"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8, 0, 14)
+
+[node name="UpperWall2" parent="Stage/Dungeon/South" index="6"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8, 4.52, 14)
+
+[node name="Arch2" parent="Stage/Dungeon/South" index="7"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8, 0, 14)
+
+[node name="UpperArch2" parent="Stage/Dungeon/South" index="8"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8, 4.52, 14)
+
+[node name="Sconce2" parent="Stage/Dungeon/South" index="9"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8, 0, 14)
+
+[node name="Flame2" parent="Stage/Dungeon/South" index="10"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 8, 1.73, 13.52)
+
+[node name="UpperChains2" parent="Stage/Dungeon/South" index="11"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8, 4.52, 14)
+
+[node name="Wall3" parent="Stage/Dungeon/South" index="12"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4, 0, 14)
+
+[node name="UpperWall3" parent="Stage/Dungeon/South" index="13"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4, 4.52, 14)
+
+[node name="Banner3" parent="Stage/Dungeon/South" index="14"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4, 0, 14)
+
+[node name="Wall4" parent="Stage/Dungeon/South" index="15"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 14)
+
+[node name="UpperWall4" parent="Stage/Dungeon/South" index="16"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 4.52, 14)
+
+[node name="Arch4" parent="Stage/Dungeon/South" index="17"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 14)
+
+[node name="Cage" parent="Stage/Dungeon/South" index="18"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 14)
+
+[node name="GrateGlow" parent="Stage/Dungeon/South" index="19"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 14)
+
+[node name="UpperBanner" parent="Stage/Dungeon/South" index="20"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 4.52, 14)
+
+[node name="Wall5" parent="Stage/Dungeon/South" index="21"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4, 0, 14)
+
+[node name="UpperWall5" parent="Stage/Dungeon/South" index="22"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4, 4.52, 14)
+
+[node name="Banner5" parent="Stage/Dungeon/South" index="23"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4, 0, 14)
+
+[node name="Wall6" parent="Stage/Dungeon/South" index="24"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8, 0, 14)
+
+[node name="UpperWall6" parent="Stage/Dungeon/South" index="25"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8, 4.52, 14)
+
+[node name="Arch6" parent="Stage/Dungeon/South" index="26"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8, 0, 14)
+
+[node name="UpperArch6" parent="Stage/Dungeon/South" index="27"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8, 4.52, 14)
+
+[node name="Sconce6" parent="Stage/Dungeon/South" index="28"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8, 0, 14)
+
+[node name="Flame6" parent="Stage/Dungeon/South" index="29"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, -8, 1.73, 13.52)
+
+[node name="UpperChains6" parent="Stage/Dungeon/South" index="30"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8, 4.52, 14)
+
+[node name="Ossuary7" parent="Stage/Dungeon/South" index="31"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12, 0, 14)
+
+[node name="UpperWall7" parent="Stage/Dungeon/South" index="32"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12, 4.52, 14)
+
+[node name="Candle7_1" parent="Stage/Dungeon/South" index="33"]
+transform = Transform3D(-0.7834931, 0, 6.849514e-08, 0, 0.7834931, 0, -6.849514e-08, 0, -0.7834931, -10.688, 0, 13.32)
+
+[node name="Candle7_2" parent="Stage/Dungeon/South" index="34"]
+transform = Transform3D(-1.4172386, 0, 1.2389893e-07, 0, 1.4172386, 0, -1.2389893e-07, 0, -1.4172386, -11.0696, 0, 13.32)
+
+[node name="Candle7_3" parent="Stage/Dungeon/South" index="35"]
+transform = Transform3D(-0.7964904, 0, 6.96314e-08, 0, 0.7964904, 0, -6.96314e-08, 0, -0.7964904, -11.348, 0, 13.32)
+
+[node name="Ossuary1" parent="Stage/Dungeon/West" index="0"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 12)
+
+[node name="UpperWall1" parent="Stage/Dungeon/West" index="1"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, 12)
+
+[node name="Candle1_1" parent="Stage/Dungeon/West" index="2"]
+transform = Transform3D(1.1171816e-08, 0, 0.9368493, 0, 0.9368493, 0, -0.9368493, 0, 1.1171816e-08, -13.32, 0, 11.432)
+
+[node name="Candle1_2" parent="Stage/Dungeon/West" index="3"]
+transform = Transform3D(1.7094672e-08, 0, 1.4335299, 0, 1.4335299, 0, -1.4335299, 0, 1.7094672e-08, -13.32, 0, 11.0504)
+
+[node name="Candle1_3" parent="Stage/Dungeon/West" index="4"]
+transform = Transform3D(9.537505e-09, 0, 0.7997988, 0, 0.7997988, 0, -0.7997988, 0, 9.537505e-09, -13.32, 0, 10.772)
+
+[node name="Wall2" parent="Stage/Dungeon/West" index="5"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 8)
+
+[node name="UpperWall2" parent="Stage/Dungeon/West" index="6"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, 8)
+
+[node name="Arch2" parent="Stage/Dungeon/West" index="7"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 8)
+
+[node name="UpperArch2" parent="Stage/Dungeon/West" index="8"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, 8)
+
+[node name="Sconce2" parent="Stage/Dungeon/West" index="9"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 8)
+
+[node name="Flame2" parent="Stage/Dungeon/West" index="10"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, -13.52, 1.73, 8)
+
+[node name="UpperChains2" parent="Stage/Dungeon/West" index="11"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, 8)
+
+[node name="Wall3" parent="Stage/Dungeon/West" index="12"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 4)
+
+[node name="UpperWall3" parent="Stage/Dungeon/West" index="13"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, 4)
+
+[node name="Chains3" parent="Stage/Dungeon/West" index="14"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 4)
+
+[node name="Wall4" parent="Stage/Dungeon/West" index="15"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 0)
+
+[node name="UpperWall4" parent="Stage/Dungeon/West" index="16"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, 0)
+
+[node name="Arch4" parent="Stage/Dungeon/West" index="17"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 0)
+
+[node name="Cage" parent="Stage/Dungeon/West" index="18"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 0)
+
+[node name="GrateGlow" parent="Stage/Dungeon/West" index="19"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, 0)
+
+[node name="UpperBanner" parent="Stage/Dungeon/West" index="20"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, 0)
+
+[node name="Wall5" parent="Stage/Dungeon/West" index="21"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, -4)
+
+[node name="UpperWall5" parent="Stage/Dungeon/West" index="22"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, -4)
+
+[node name="Chains5" parent="Stage/Dungeon/West" index="23"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, -4)
+
+[node name="Wall6" parent="Stage/Dungeon/West" index="24"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, -8)
+
+[node name="UpperWall6" parent="Stage/Dungeon/West" index="25"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, -8)
+
+[node name="Arch6" parent="Stage/Dungeon/West" index="26"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, -8)
+
+[node name="UpperArch6" parent="Stage/Dungeon/West" index="27"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, -8)
+
+[node name="Sconce6" parent="Stage/Dungeon/West" index="28"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, -8)
+
+[node name="Flame6" parent="Stage/Dungeon/West" index="29"]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, -13.52, 1.73, -8)
+
+[node name="UpperChains6" parent="Stage/Dungeon/West" index="30"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, -8)
+
+[node name="Ossuary7" parent="Stage/Dungeon/West" index="31"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 0, -12)
+
+[node name="UpperWall7" parent="Stage/Dungeon/West" index="32"]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -14, 4.52, -12)
+
+[node name="Candle7_1" parent="Stage/Dungeon/West" index="33"]
+transform = Transform3D(9.41158e-09, 0, 0.7892389, 0, 0.7892389, 0, -0.7892389, 0, 9.41158e-09, -13.32, 0, -10.688)
+
+[node name="Candle7_2" parent="Stage/Dungeon/West" index="34"]
+transform = Transform3D(1.6052267e-08, 0, 1.3461156, 0, 1.3461156, 0, -1.3461156, 0, 1.6052267e-08, -13.32, 0, -11.0696)
+
+[node name="Candle7_3" parent="Stage/Dungeon/West" index="35"]
+transform = Transform3D(9.672086e-09, 0, 0.8110845, 0, 0.8110845, 0, -0.8110845, 0, 9.672086e-09, -13.32, 0, -11.348)
+
+[node name="NorthVotives1" parent="Stage/Dungeon/Lamps" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.06, 0.43, -13.32)
+
+[node name="NorthTorch2" parent="Stage/Dungeon/Lamps" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.86, -13.52)
+
+[node name="NorthGrate" parent="Stage/Dungeon/Lamps" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, -13.16)
+
+[node name="NorthTorch6" parent="Stage/Dungeon/Lamps" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.86, -13.52)
+
+[node name="NorthVotives7" parent="Stage/Dungeon/Lamps" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.06, 0.43, -13.32)
+
+[node name="EastVotives1" parent="Stage/Dungeon/Lamps" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.32, 0.43, -11.06)
+
+[node name="EastTorch2" parent="Stage/Dungeon/Lamps" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.52, 1.86, -8)
+
+[node name="EastGrate" parent="Stage/Dungeon/Lamps" index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.16, 1.54, 0)
+
+[node name="EastTorch6" parent="Stage/Dungeon/Lamps" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.52, 1.86, 8)
+
+[node name="EastVotives7" parent="Stage/Dungeon/Lamps" index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.32, 0.43, 11.06)
+
+[node name="SouthVotives1" parent="Stage/Dungeon/Lamps" index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.06, 0.43, 13.32)
+
+[node name="SouthTorch2" parent="Stage/Dungeon/Lamps" index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.86, 13.52)
+
+[node name="SouthGrate" parent="Stage/Dungeon/Lamps" index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 13.16)
+
+[node name="SouthTorch6" parent="Stage/Dungeon/Lamps" index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.86, 13.52)
+
+[node name="SouthVotives7" parent="Stage/Dungeon/Lamps" index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.06, 0.43, 13.32)
+
+[node name="WestVotives1" parent="Stage/Dungeon/Lamps" index="15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.32, 0.43, 11.06)
+
+[node name="WestTorch2" parent="Stage/Dungeon/Lamps" index="16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.52, 1.86, 8)
+
+[node name="WestGrate" parent="Stage/Dungeon/Lamps" index="17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.16, 1.54, 0)
+
+[node name="WestTorch6" parent="Stage/Dungeon/Lamps" index="18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.52, 1.86, -8)
+
+[node name="WestVotives7" parent="Stage/Dungeon/Lamps" index="19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.32, 0.43, -11.06)
+
+[node name="Moon" parent="Stage/Dungeon/Lamps" index="20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3, 0)
+
+[node name="NorthWest" parent="Stage/Dungeon/Lamps" index="21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 2.9, -7.6)
+
+[node name="SouthWestLeft" parent="Stage/Dungeon/Lamps" index="22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.9, 6.4)
+
+[node name="NorthEast" parent="Stage/Dungeon/Lamps" index="23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 2.9, -7.6)
+
+[node name="SouthEast" parent="Stage/Dungeon/Lamps" index="24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 2.9, 7.6)
+
+[node name="NorthVault" parent="Stage/Dungeon/Lamps" index="25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, -8)
+
+[node name="EastVault" parent="Stage/Dungeon/Lamps" index="26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 5.6, 0)
+
+[node name="SouthVault" parent="Stage/Dungeon/Lamps" index="27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 8)
+
+[node name="WestVault" parent="Stage/Dungeon/Lamps" index="28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5.6, 0)
+
+[node name="SouthWestRight" parent="Stage/Dungeon/Lamps" index="29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 2.9, 8.8)
+
+[node name="NorthWestVault" parent="Stage/Dungeon/Lamps" index="30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 5.1, -9.4)
+
+[node name="SouthWestVault" parent="Stage/Dungeon/Lamps" index="31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 5.1, 9.4)
+
+[node name="NorthEastVault" parent="Stage/Dungeon/Lamps" index="32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 5.1, -9.4)
+
+[node name="SouthEastVault" parent="Stage/Dungeon/Lamps" index="33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 5.1, 9.4)
+
+[node name="Practice" parent="Stage" index="2"]
+transform = Transform3D(0.7071069, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, 0.7071069, -9, 0, -9)
+
+[node name="Pair" parent="Stage" index="3"]
+transform = Transform3D(0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.7071069, 9, 0, -9)
+
+[node name="Target1" parent="Stage/Pair" index="0"]
+transform = Transform3D(0.998742, 0, 0.050143965, 0, 1, 0, -0.050143965, 0, 0.998742, -0.63, 0, 0.18)
+
+[node name="Target2" parent="Stage/Pair" index="1"]
+transform = Transform3D(0.998811, 0, -0.04874967, 0, 1, 0, 0.04874967, 0, 0.998811, 0.63, 0, -0.18)
+
+[node name="Trio" parent="Stage" index="4"]
+transform = Transform3D(-0.7071065, 0, -0.7071071, 0, 1, 0, 0.7071071, 0, -0.7071065, 9, 0, 9)
+
+[node name="Target1" parent="Stage/Trio" index="0"]
+transform = Transform3D(0.9952476, 0, 0.09737645, 0, 1, 0, -0.09737645, 0, 0.9952476, -1.26, 0, -0.15)
+
+[node name="Target2" parent="Stage/Trio" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
+
+[node name="Target3" parent="Stage/Trio" index="2"]
+transform = Transform3D(0.9952476, 0, -0.09737645, 0, 1, 0, 0.09737645, 0, 0.9952476, 1.26, 0, -0.15)
+
+[node name="Quintet" parent="Stage" index="5"]
+transform = Transform3D(-0.7071065, 0, 0.7071071, 0, 1, 0, -0.7071071, 0, -0.7071065, -9, 0, 9)
+
+[node name="Target1" parent="Stage/Quintet" index="0"]
+transform = Transform3D(0.98048437, 0, 0.19659704, 0, 1, 0, -0.19659704, 0, 0.98048437, -2.52, 0, 0.16)
+
+[node name="Target2" parent="Stage/Quintet" index="1"]
+transform = Transform3D(0.9953627, 0, 0.09619303, 0, 1, 0, -0.09619303, 0, 0.9953627, -1.26, 0, -0.31)
+
+[node name="Target3" parent="Stage/Quintet" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
+
+[node name="Target4" parent="Stage/Quintet" index="3"]
+transform = Transform3D(0.9953627, 0, -0.09619303, 0, 1, 0, 0.09619303, 0, 0.9953627, 1.26, 0, -0.31)
+
+[node name="Target5" parent="Stage/Quintet" index="4"]
+transform = Transform3D(0.98048437, 0, -0.19659704, 0, 1, 0, 0.19659704, 0, 0.98048437, 2.52, 0, 0.16)
+
+[node name="Witch" parent="Stage" index="6"]
+transform = Transform3D(0.7071069, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, 0.7071069, 0, 0, 0)
+
+[node name="Body" parent="Stage/Witch" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Eye" parent="Stage/Witch/Head" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.999872, 0.015999319, 0, -0.015999319, 0.999872, 0, 1.55, 0)
+
+[node name="Lantern" parent="Stage/Witch/Head/Eye" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -0.36)
+
+[node name="Sorcery" parent="Stage/Witch/Head/Eye" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, -0.25, -0.82)
+
+[node name="GreenFlame" parent="Stage/Witch/Head/Eye" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, -0.25, -0.82)
+
+[node name="GestureTrial" parent="HUD" index="2"]
+anchors_preset = 5
+
+[editable path="Stage/Witch"]

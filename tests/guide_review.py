@@ -20,7 +20,7 @@ class GuideReview(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.addCleanup(os.chdir, old)
         os.chdir(temp.name)
-        self.fx = Path("effects/hand_cast/charged.tres")
+        self.fx = Path("data/presentation/hand_effects/HFX_Charged.tres")
         self.guide = Path("docs/creative/vfx-direction.md")
         for path in (self.fx, self.guide):
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -91,9 +91,14 @@ class GuideReview(unittest.TestCase):
         self.assertEqual(set(review.pending(self.paths)), {"vfx", "guides"})
 
     def test_shared_and_new_domains(self):
-        self.assertEqual(set(review.groups(["player/atelier/focus.gd"])), {"spells","enemies","vfx"})
-        self.assertEqual(set(review.groups(["player/atelier/paint/paint.gdshader"])), {"gear","gloves","hands"})
+        self.assertEqual(set(review.groups(["game/characters/witch/atelier/cast_focus.gd"])), {"spells","enemies","vfx"})
+        self.assertEqual(set(review.groups(["game/characters/witch/atelier/paint/SHD_Paint.gdshader"])), {"gear","gloves","hands"})
         self.assertEqual(set(review.groups(["future-loot/table.json"])), {"project"})
+        self.assertEqual(set(review.groups(["data/catalogs/CAT_Gloves.tres"])), {"gear", "gloves"})
+        self.assertEqual(set(review.groups(["data/characters/movement/MOV_Witch.tres"])), {"play", "audio"})
+        self.assertEqual(set(review.groups(["framework/characters/pursuit_profile.gd"])), {"enemies"})
+        self.assertEqual(set(review.groups(["lab/fingers/grasp/sound/bake.py", "tools/rime_audio.py"])), {"audio"})
+        self.assertEqual(set(review.groups(["game/abilities/shared/BAKE_Stretch.json"])), {"hands", "spells", "vfx"})
         for prefixes, topics in review.RULES:
             self.assertTrue(set(topics.split()).issubset(review.AREAS))
             for prefix in prefixes:

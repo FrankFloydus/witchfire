@@ -1,6 +1,7 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://framework/delivery/projectiles/projectile_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://data/delivery/projectiles/PRJ_Rimebind_Defaults.tres" id="defaults"]
 [ext_resource type="PackedScene" path="res://game/abilities/rimebind/projectile/VFX_Rimebind_Projectile_R.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://game/abilities/rimebind/impact/VFX_Rimebind_Impact_R.tscn" id="3"]
 
@@ -9,6 +10,5 @@ script = ExtResource("1")
 id = &"rime_right"
 projectile = ExtResource("2")
 impact = ExtResource("3")
-speed = 19.0
-damage = 1
+defaults = ExtResource("defaults")
 impact_duration = 1.15

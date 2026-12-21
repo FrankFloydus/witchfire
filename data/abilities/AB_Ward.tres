@@ -1,5 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://d2fhooi634rq5"]
 
+[ext_resource type="Script" uid="uid://csxon0nbj7rv0" path="res://framework/abilities/gestures/gesture_phase.gd" id="2_50v68"]
+[ext_resource type="Script" uid="uid://dvlab4a1m8de5" path="res://framework/combat/effects/effect_definition.gd" id="4_qlfuf"]
 [ext_resource type="Script" uid="uid://yevwykg5i4q7" path="res://framework/abilities/casting/cast_rules.gd" id="cast_rules"]
 [ext_resource type="Script" uid="uid://dfe4vmmq10u2s" path="res://framework/abilities/casting/ability_definition.gd" id="definition"]
 [ext_resource type="Script" uid="uid://b2knlbvrfs2tf" path="res://framework/abilities/casting/cast_emission.gd" id="emission"]

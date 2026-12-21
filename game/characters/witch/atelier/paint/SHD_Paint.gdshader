@@ -15,6 +15,7 @@ uniform vec3 sleeve_x = vec3(0.);
 uniform vec3 sleeve_y = vec3(0.);
 varying vec2 sleeve_px;
 uniform bool opening = false;
+uniform vec3 wrist_bend = vec3(0.);
 uniform bool hook = false;
 uniform float arm_extra = 0.;
 uniform int joint_count = 0;
@@ -150,7 +151,16 @@ void fragment() {
 	if (right_hand) {
 		p.x = size.x - p.x;
 	}
-	// Continue the painted forearm below the cuff when the wrist is raised.
+	// Bend at the carpus while the sleeve keeps following the forearm.
+	if (wrist_bend.z != 0.) {
+		vec2 local = p - wrist_bend.xy;
+		float radius = length(local);
+		float forward = dot(local, vec2(.93, -.368)) / max(1., radius);
+		float flex = wrist_bend.z * smoothstep(-.86, .485, forward) * smoothstep(0., 160., radius);
+		p = unrotate(p, wrist_bend.xy, vec2(cos(flex), sin(flex)));
+	}
+	// Continue the painted forearm in bind space. A flexed thumb can
+	// cross the extension line in screen space and must stay rigid.
 	if (arm_extra > 0. && p.y > size.y * .80) {
 		float dy = (p.y - size.y * .80) * arm_extra / (size.y * .14 + arm_extra);
 		p += vec2(.57, -1.) * dy;

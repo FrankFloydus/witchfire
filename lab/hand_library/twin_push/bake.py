@@ -61,6 +61,21 @@ def bake(name, end, rows):
     save(name, frames)
 
 
+def save_gesture(name, end, rows, *, center_at=None):
+    frames = []
+    for i, (ms, marker, left, right) in enumerate(rows):
+        stop = rows[i + 1][0] if i + 1 < len(rows) else end
+        assert ms < stop
+        if center_at:
+            left = dict(left, center_at=center_at)
+            right = dict(right, center_at=center_at)
+        frames.append(dict(time=ms / 1000, duration=(stop - ms) / 1000,
+                           marker=marker, hands=[left, right]))
+    path = ROOT / f"game/abilities/shared/BAKE_{name}.json"
+    path.write_text("[\n" + ",\n".join(json.dumps(f, separators=(",", ":")) for f in frames)
+                    + "\n]\n", encoding="utf-8", newline="\n")
+
+
 def main():
     idle_l = (153, 660, .862, .011, "rest", REST, 1)
     idle_r = (156, 663, .862, -.011, "rest", REST, 1)

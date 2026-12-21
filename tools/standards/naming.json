@@ -1,15 +1,4 @@
 {
-  "legacy_roots": [
-    "audio",
-    "branding",
-    "effects",
-    "enemies",
-    "player",
-    "presentation",
-    "spells",
-    "ui",
-    "world"
-  ],
   "game": {
     "TEX": ["png,webp,jpg,jpeg,svg,tga,exr,hdr,dds,bmp,ktx,tres", "Texture, gradient or icon"],
     "MAT": ["tres,res", "Material"],

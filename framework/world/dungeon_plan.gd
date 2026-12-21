@@ -1,7 +1,9 @@
 extends RefCounted
 ## Deterministic port of plan.js. Insertion order matters, including corridor
 ## bends and the random floor turns consumed while digging.
+const Profile := preload("res://framework/world/dungeon_profile.gd")
 const AXES := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+var profile: Profile
 var state: int
 var tiles := {}
 var rooms := {}
@@ -11,6 +13,9 @@ var finish: Vector2i
 var lamps := []
 var pieces := []
 var seed_value: int
+
+func _init(rules: Profile = null) -> void:
+	profile = rules if rules else Profile.new()
 
 func roll() -> float:
 	state = (state + 0x6d2b79f5) & 0xffffffff
@@ -26,8 +31,8 @@ func chamber(i: int) -> void:
 	var first := i == 1
 	var x := (i % 3 - 1)*7 + (0 if first else floori(roll()*3)-1)
 	var z := -2-floori(i/3.0)*7-(floori(roll()*2) if i>=3 else 0)
-	var w := 1 if first or roll()<.52 else 2
-	var d := 1 if first or i<3 or roll()<.6 else 2
+	var w := 1 if first or roll() < profile.narrow_room_chance else 2
+	var d := 1 if first or i < 3 or roll() < profile.shallow_room_chance else 2
 	rooms[i] = {x=x,z=z,w=w,d=d,i=i,type=0 if first else 1+floori(roll()*3)}
 	for j in range(-w,w+1):
 		for k in range(-d,d+1):
@@ -82,7 +87,7 @@ func style(p: Vector2i,t: Dictionary,d: int) -> String:
 		if f<pair[0]: return pair[1]
 	return "stone"
 
-func generate(number: int, extra_routes := .42) -> void:
+func generate(number: int, extra_routes := profile.extra_routes) -> void:
 	seed_value=number
 	state=number & 0xffffffff
 	var remain := [0,2,3,4,5,6,7,8]
@@ -134,17 +139,20 @@ func generate(number: int, extra_routes := .42) -> void:
 	for p: Vector2i in tiles:
 		if not (tiles.has(p+Vector2i.RIGHT) and tiles.has(p+Vector2i.DOWN) and tiles.has(p+Vector2i.ONE)): continue
 		var i: int=tiles[p].room
-		if i>=0 and rooms[i].type==3 and roll()<.55: continue
+		if i >= 0 and rooms[i].type == 3 and roll() < profile.pillar_omission_chance: continue
 		pillars.append(p)
 	for r in rooms.values():
 		if r.i==1:
 			var side:=1 if number%2!=0 else -1
-			monsters.append(["warden",-side*(.83+.14*roll()),-6.12-roll()*.72,1])
-			monsters.append(["cantor",side*(.94+.21*roll()),-8.68-roll()*.61,1])
+			# Consume both positions even when a slot is empty so later rooms stay stable.
+			var warden := ["warden", -side * (.83 + .14 * roll()), -6.12 - roll() * .72, 1]
+			var cantor := ["cantor", side * (.94 + .21 * roll()), -8.68 - roll() * .61, 1]
+			if profile.spawn_warden: monsters.append(warden)
+			if profile.spawn_cantor: monsters.append(cantor)
 		else:
-			var kind:="warden" if roll()<.6 else "cantor"
+			var kind := "warden" if roll() < profile.warden_chance else "cantor"
 			monsters.append([kind,r.x*4,r.z*4,r.i])
-			if roll()<.64 or r.i==final_room:
+			if roll() < profile.pair_chance or (profile.always_pair_at_exit and r.i == final_room):
 				monsters.append(["cantor" if kind=="warden" else "warden",r.x*4+(4 if roll()>.5 else -4),r.z*4-2.7,r.i])
 	decorate()
 

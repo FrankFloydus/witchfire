@@ -117,7 +117,7 @@ func _compare() -> void:
 	var playback = game.atelier.playback
 	var slots: Array = game.atelier.paired_slots
 	var orb = playback.catalog.get_spell("charge")
-	_check(slots.size() == 7, "Expected six training gestures and one effect variant")
+	_check(slots.size() == 9, "Expected nine paired shortcuts")
 	_drive(slots)
 	_mode(1)
 	_check(not game.cast_meter.visible, "DPS obscures the hand study")
@@ -125,6 +125,9 @@ func _compare() -> void:
 		var definition = playback.catalog.get_spell(slot.id)
 		_check(definition.emissions.is_empty() and not slot.emissions.is_empty(), "Mutated live emissions")
 		_check(definition.gesture.speed == slot.gesture.speed, "Real time mode")
+		if slot.id in ["double_crush", "stretch"]:
+			_check(definition.gesture.phases == slot.gesture.phases, "Trial changed the live gesture")
+			continue
 		var reference = slots[4] if slot.id in ["level_push", "level_charge", "level_frost"] else slots[0]
 		if slot.id == "seal_push":
 			reference = slots[3]

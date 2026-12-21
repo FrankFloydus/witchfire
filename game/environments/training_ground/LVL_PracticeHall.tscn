@@ -10,6 +10,9 @@
 [ext_resource type="Resource" path="res://data/abilities/AB_LevelPush.tres" id="push_level"]
 [ext_resource type="Resource" path="res://data/abilities/AB_LevelPushCharged.tres" id="hold_level"]
 [ext_resource type="Resource" path="res://data/abilities/AB_LevelPushFrost.tres" id="frost_level"]
+[ext_resource type="Resource" path="res://data/abilities/AB_DoubleCrush.tres" id="double_crush"]
+[ext_resource type="Resource" path="res://data/abilities/AB_Stretch.tres" id="stretch"]
+[ext_resource type="Resource" path="res://data/abilities/AB_AltCast.tres" id="alt_cast"]
 [ext_resource type="Script" path="res://game/environments/training_ground/practice_hall.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Paving.tscn" id="paving"]
 [ext_resource type="PackedScene" path="res://game/environments/catacombs/architecture/SCN_Architecture_Vault.tscn" id="vault"]
@@ -1323,7 +1326,8 @@ rotation = Vector3(-0.016, 0, 0)
 [node name="Spells" parent="Stage" instance=ExtResource("5")]
 
 [node name="Atelier" parent="Stage" instance=ExtResource("gestures")]
-paired_slots = Array[ExtResource("cast_definition")]([ExtResource("push_tap"), ExtResource("push_hold"), ExtResource("push_grasp"), ExtResource("push_seal"), ExtResource("push_level"), ExtResource("hold_level"), ExtResource("frost_level")])
+paired_slots = Array[ExtResource("cast_definition")]([ExtResource("push_tap"), ExtResource("push_hold"), ExtResource("push_grasp"), ExtResource("push_seal"), ExtResource("push_level"), ExtResource("hold_level"), ExtResource("frost_level"), ExtResource("double_crush"), ExtResource("stretch")])
+wrist_trial = ExtResource("alt_cast")
 
 [node name="CastCamera" parent="." instance=ExtResource("camera")]
 

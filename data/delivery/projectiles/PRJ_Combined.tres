@@ -1,13 +1,20 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://b6hw8h86o2mjo"]
 
-[ext_resource type="Script" path="res://framework/delivery/projectiles/projectile_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://ce7prlorxen3s" path="res://framework/delivery/projectiles/projectile_profile.gd" id="1"]
 [ext_resource type="PackedScene" path="res://game/abilities/combined/VFX_Combined_Bolt.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://game/abilities/combined/VFX_Combined_Impact.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/combat/damage/DMG_Combined.tres" id="charge"]
+[ext_resource type="Script" uid="uid://bw3er1upjm1ew" path="res://framework/delivery/projectiles/projectile_defaults.gd" id="defaults"]
+
+[sub_resource type="Resource" id="Flight"]
+script = ExtResource("defaults")
+speed = 25
+damage = 4
 
 [resource]
 script = ExtResource("1")
 id = &"combined"
 projectile = ExtResource("2")
 impact = ExtResource("3")
-speed = 25
-damage = 4
+defaults = SubResource("Flight")
+charge = ExtResource("charge")

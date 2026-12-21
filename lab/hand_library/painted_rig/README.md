@@ -27,6 +27,14 @@ Open the project copy in Blender 4.2.1 LTS. Select the orthographic camera `HC |
 | 15 | [Ward Seal](15_Ward_Seal_L.png) | [Guide](guides/15_Ward_Seal_L.png) |
 | 16 | Originale | Reference pose only |
 
+## Tri Push study
+
+Retired after gameplay review. Keep [the Blender pose](tri_push/TriPushTilt.blend) and [the painting](tri_push/TriPush_L.png) here for reference only. The runtime, game exporter and F6 shortcuts exclude this pose.
+
+[TriPushForward.blend](tri_push/TriPushForward.blend) is the approved base pose for this adjustment. Its independent Actions let the thumb tips pass at different depths.
+
+The earlier [TriPush.blend](tri_push/TriPush.blend) preserves the cupped finger reference in scene `Tri Push | Sphere study` at frame 1. Its thumbs were too high. Edit `Tri Push | Cup around ball` on the left rig. The right hand mirrors the collection. Hide `Tri Push | Fitting sphere` with its Outliner eye to check the silhouette. Use A for dorsal contact, B and C for finger depth and D for the +14 degree view. Keep the 15-pose master and its manifest unchanged.
+
 ## Check the project copy
 
 From the repository root, with Blender on the path, run the [read-only check](../../../tools/hand_axes/check_blender.py).

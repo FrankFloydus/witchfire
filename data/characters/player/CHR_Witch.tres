@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://framework/characters/player_profile.gd" id="profile"]
+[ext_resource type="Resource" path="res://data/characters/movement/MOV_Witch.tres" id="movement"]
+
+[resource]
+resource_name = "Witch"
+script = ExtResource("profile")
+max_hp = 100
+movement = ExtResource("movement")

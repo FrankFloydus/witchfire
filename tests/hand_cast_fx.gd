@@ -40,7 +40,7 @@ func _run() -> void:
 	_check(not left.visible and not right.visible, "Idle must be unlit")
 	_check(trial.robe == "ragged", "Missing starting robe")
 	trial.toggle_jewelry()
-	for id in trial.GLOVES:
+	for id in trial.glove_titles:
 		trial.choose_glove(id)
 		for pose in trial.paint.ART:
 			for side in 2:

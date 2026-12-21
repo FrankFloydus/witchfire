@@ -139,18 +139,20 @@ func _place(side: int) -> void:
 	var unit: float = factor * ART[pose][0]
 	# The Atelier leaves 16 reference pixels of forearm below the aperture.
 	var anchor := float(side)
+	var weight: float = hand.get("stance", 1.0)
+	var center_at: float = hand.get("center_at", 360.0)
 	if _centered[side]:
 		# Bring both wrists together relative to the orb, easing back to the
 		# side anchors on recovery, even when the viewport is ultrawide.
 		var inward: float = 1280.0 - m[4] if side else m[4]
-		anchor = lerpf(anchor, 0.5, smoothstep(158.0, 360.0, inward))
+		# A sign held close to the camera can meet before the wrists do.
+		anchor = lerpf(anchor, 0.5, smoothstep(158.0, center_at, inward))
 	var origin := Vector2(m[4] * factor + (size.x - 1280.0 * factor) * anchor,
 			size.y + (m[5] - 704.0) * factor)
 	var wrist := Transform2D(Vector2(m[0], m[1]) * unit, Vector2(m[2], m[3]) * unit, origin)
 	# All gear shares the same wrist. Casting blends to the original
 	# release transform so the projectile and the spell anchors still agree.
 	if _offset_px != Vector2.ZERO or _angle_rad != 0.0:
-		var weight: float = hand.get("stance", 1.0)
 		wrist.origin += _offset_px * Vector2(-1.0 if side else 1.0, 1.0) * factor * weight
 		wrist = wrist.rotated_local((-_angle_rad if side else _angle_rad) * weight)
 	if pose == "ward_seal":
@@ -166,7 +168,8 @@ func _place(side: int) -> void:
 	var safe_y := (wrist * edge).y + minf(0.0, arm_x * extent.x * 0.4)
 	var descent := wrist.y.y - 0.57 * arm_x
 	if descent > 0.0:
-		extra = clampf((size.y + 3.0 * factor - safe_y) / descent, 0.0, extent.y * 0.5)
+		var limit := 1.15 if hand.bones.has("Flex") else 0.5
+		extra = clampf((size.y + 3.0 * factor - safe_y) / descent, 0.0, extent.y * limit)
 	sprite.material.set_shader_parameter(&"arm_extra", extra)
 
 
@@ -189,6 +192,12 @@ func _setup(ink: ShaderMaterial, rig: Dictionary, pose: String) -> void:
 
 
 func _animate(ink: ShaderMaterial, rig: Dictionary, bones: Dictionary, side: int, pose: String) -> void:
+	# The three ring mounts follow the same articulations as their fingers.
+	var flex := clampf(bones.get("Flex", 0.0), 0., .72)
+	var pivot: Vector2 = ART[pose][side + 1]
+	var bend := Vector3(pivot.x, pivot.y, flex)
+	ink.set_shader_parameter(&"wrist_bend", bend)
+	_wardrobes[side].articulate(bend, _sprites[side].texture.get_width())
 	var opening := pose == "turn_palm" and bones.has("Index")
 	ink.set_shader_parameter(&"opening", opening)
 	ink.set_shader_parameter(&"joint_count", 0 if bones.is_empty() else rig.size())

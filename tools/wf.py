@@ -79,17 +79,32 @@ def version(manifest, files):
     return f"{old[0]}.{old[1]}.{old[2]+1}"
 
 
+def tuning_rows(group, script, profile=None):
+    """Resolve numeric fields including values omitted by Godot when equal to their script defaults."""
+    overrides = {}
+    if profile:
+        body = Path(profile).read_text(encoding="utf-8").split("[resource]", 1)[1]
+        overrides = dict(re.findall(r"^(\w+) = ([-+\d.eE]+)$", body, re.M))
+    for line in Path(script).read_text(encoding="utf-8").splitlines():
+        if match := re.match(r'^@export_group\("([^"]+)"', line):
+            group = match[1]
+        elif match := re.match(r"^@export.*?\bvar (\w+) := ([-+\d.eE]+)\s*$", line):
+            value = overrides.get(match[1], match[2])
+            yield f"| {group} | `{match[1]}` | {value} |"
+
+
 def player_reference():
     """Extract editable gameplay defaults and named clip events in reading order."""
     lines = ["", "## Player tuning", "",
-             "Script defaults from [Witch](../../game/characters/witch/witch.gd). Scene overrides take precedence.",
+             "Defaults from [CHR_Witch](../../data/characters/player/CHR_Witch.tres), "
+             "[MOV_Witch](../../data/characters/movement/MOV_Witch.tres) and "
+             "[Witch](../../game/characters/witch/witch.gd). Scene overrides take precedence.",
              "", "| Group | Setting | Default |", "| --- | --- | --- |"]
-    group = "Player"
-    for line in Path("game/characters/witch/witch.gd").read_text(encoding="utf-8").splitlines():
-        if match := re.match(r'^@export_group\("([^"]+)"', line):
-            group = match[1]
-        elif match := re.match(r"^@export.*?\bvar (\w+) := ([\d.]+)\s*$", line):
-            lines.append(f"| {group} | `{match[1]}` | {match[2]} |")
+    lines.extend(tuning_rows("Player", "framework/characters/player_profile.gd",
+                             "data/characters/player/CHR_Witch.tres"))
+    lines.extend(tuning_rows("Movement", "framework/characters/movement_profile.gd",
+                             "data/characters/movement/MOV_Witch.tres"))
+    lines.extend(tuning_rows("Input", "game/characters/witch/witch.gd"))
 
     lines.extend(["", "## Player animation markers", "",
                   "Source times in seconds before playback speed adjustment.", "",

@@ -23,7 +23,7 @@ Review the repository Stop hook in `/hooks` before trusting it. Project and hook
 | `begin` or `begin rings` | Show the current scope and optionally one art brief |
 | `brief cards` or `prompt vesper` | Retrieve just the matching references or original brief |
 | `where PREFIX Subject [owner]` or `naming` | [Plan production paths or check the whole production tree](standards/naming.md) |
-| `lookup NAME` or `refs PATH` | Locate existing subjects, guide owners and test candidates, or follow direct references |
+| `lookup NAME` or `refs PATH` | Find subjects by filename, ID or title, including catalog entries such as "Mourning Lace", or follow direct references |
 | `read PATH.md[#heading]` | Show a heading list or extract one section, including its subsections |
 | `inventory` or `inventory json` | [R0 summary and reference graph](standards/inventory.md) |
 | `impact` | Group staged, unstaged and untracked work by area |
@@ -36,9 +36,9 @@ Review the repository Stop hook in `/hooks` before trusting it. Project and hook
 
 The Stop hook watches relevant working changes. It never saves conversations, stages files or pushes. It updates derived records and can return a failed check once for correction. The pre-commit guard validates a temporary copy of the exact staged tree. CI runs the same read-only check after checkout.
 
-Use [one route](index.md). Keep [handoff](handoff.md) under 1,600 characters and put detailed owner checks in the linked domain pages. Consult large guides by section. The [catalog](generated/catalog.md) gathers animation markers under the Witch and source illustrations from game and lab. Keep the director routes and inventory recipes aligned when moving assets. The [prefix table](generated/naming.md) regenerates on sync. Naming checks run in `check`, `finish`, the Stop hook on changes, the registered pre-commit guard and CI. The same [rules](../tools/guide_review.py) route impact and guide review.
+Use [one route](index.md). Keep [handoff](handoff.md) under 1,600 characters and put detailed owner checks in the linked domain pages. Consult large guides by section. The [catalog](generated/catalog.md) gathers animation markers under the Witch and source illustrations from game and lab. Keep the director routes and inventory recipes aligned when moving assets. The [prefix table](generated/naming.md) regenerates on sync. Naming checks run in `check`, `finish`, the Stop hook on changes, the registered pre-commit guard and CI. The same [rules](../tools/guide_review.py) route impact and guide review. Changes to sound generators alone also trigger audio review.
 
-The catalog inventories controller defaults, animation markers, source dimensions, editable scene counts, specialist roles and per-topic art routes. A changed director package advances its patch version once relative to HEAD unless its author already advanced it. After changing a recipe, use `codex plugin add witchfire-art-director@witchfire-local` to refresh an installed bundle if needed. The director always prefers the repository version. Hooks do not install software.
+The catalog reads health and movement from CHR_Witch and MOV_Witch, falling back to numeric script defaults for omitted values. Keep those sources aligned in `player_reference()` when changing player profiles. It also inventories controller defaults, animation markers, source dimensions, editable scene counts, specialist roles and per-topic art routes. A changed director package advances its patch version once relative to HEAD unless its author already advanced it. After changing a recipe, use `codex plugin add witchfire-art-director@witchfire-local` to refresh an installed bundle if needed. The director always prefers the repository version. Hooks do not install software.
 
 ## Guide review
 

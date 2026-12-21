@@ -1,6 +1,7 @@
 extends SceneTree
 ## Paired glove controls in both dungeon entry paths.
 const IDS := ["linen", "kid", "lace", "scale", "chapel"]
+const TITLES := ["Linen Wraps", "Kidskin Gloves", "Mourning Lace", "Serpent Gloves", "Chapel Gloves"]
 const OUT := "res://proof/hand_axes/game/"
 var errors := 0
 var trial
@@ -46,8 +47,10 @@ func _menu(game: Node) -> void:
 	var panel: Control = trial.picker.wardrobe.get_parent()
 	_check(paused and grid.is_visible_in_tree(), "Missing glove controls in spellbook")
 	_check(panel.get_global_rect().encloses(trial.picker.wardrobe.get_global_rect()), "Wardrobe overflow")
+	_check(grid.get_child_count() == IDS.size() + 1, "Unexpected glove count")
 	for i in IDS.size():
 		var button: Button = grid.get_child(i + 1)
+		_check(button.text == TITLES[i], "Glove label for " + IDS[i])
 		_check(button.name == IDS[i] and button.size.x >= button.get_combined_minimum_size().x, "Glove button layout")
 		button.pressed.emit()
 		_expect(IDS[i])

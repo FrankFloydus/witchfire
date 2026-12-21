@@ -16,9 +16,6 @@ const PressureWave := preload("res://framework/delivery/areas/pressure_wave.gd")
 @export var spells: Array[Resource]
 @export var shatter: PackedScene
 @export var death_duration := 5.35
-@export var half_power := 0.54
-@export var full_power := 0.995
-@export var half_damage := 2
 
 class Flight:
 	var sweep: PressureWave.Sweep
@@ -85,7 +82,7 @@ func _spawn(kind: StringName, source: Vector3, direction: Vector3, power: float,
 	flight.spell = spell
 	flight.velocity = path * spell.speed
 	flight.remaining = spell.reach
-	flight.damage = DamageCalculator.projectile(spell, power, half_power, full_power, half_damage)
+	flight.damage = DamageCalculator.projectile(spell, power)
 	if spell is PressureWave:
 		flight.sweep = PressureWave.Sweep.new(spell, eye, power)
 		flight.mask = 1 # Only solid scenery stops the travelling front.

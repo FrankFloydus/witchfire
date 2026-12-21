@@ -21,7 +21,7 @@ Press **F5** or use the local **Play.lnk** shortcut. The [main dungeon](../game/
 | K | Pause to browse 16 crosshairs. Size previews and saves one scale for all designs, from 75% to 200% in 25% steps. Equip an unlocked design or try a locked one for 15 seconds. |
 | V / R | Toggle Retro / open Tuning |
 
-In the [F6 practice hall](architecture.md#training-ground), unmodified 1–6 during combat select the [paired trials](creative/animation-direction.md#paired-gesture-studies). Use Tab for numbered gear controls.
+In the [F6 practice hall](architecture.md#training-ground), unmodified 1–7 during combat select the [paired trials](creative/animation-direction.md#paired-gesture-studies) and Frost comparison. U/I and 8/9 run the [reference gestures](creative/animation-direction.md#reference-gesture-trials). Use Tab for numbered gear controls. The F6 studies live in Godot only. Check ring placement on the articulated Push and through the Alt Cast wrist bend.
 
 With Quick Cast on both wrists, hold both mouse buttons to repeat each side. Release one and the other keeps firing. Only **C** gathers the combined orb. The [full regression loadout](../tests/full_casts.tres) also pairs Ward with Rimebind and tests two streams. Each wrist has its own clock, beam and target. A target can have only one grip owner. Changing one spell keeps the opposite wrist active. Switching hands with X, opening the book or starting a combined cast interrupts both.
 

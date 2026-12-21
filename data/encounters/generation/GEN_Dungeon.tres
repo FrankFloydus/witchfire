@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://dyq7bh2vdj8n4"]
+
+[ext_resource type="Script" path="res://framework/world/dungeon_profile.gd" id="profile"]
+
+[resource]
+resource_name = "Catacombs"
+script = ExtResource("profile")
+extra_routes = 0.42
+narrow_room_chance = 0.52
+shallow_room_chance = 0.6
+pillar_omission_chance = 0.55
+spawn_warden = true
+spawn_cantor = true
+warden_chance = 0.6
+pair_chance = 0.64
+always_pair_at_exit = true
