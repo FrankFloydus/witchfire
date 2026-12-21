@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/hands/right_hand.tscn" id="1_hand"]
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/grasp/right_sustain/wrist.tres" id="2_wrist"]
+[ext_resource type="AnimationLibrary" path="res://player/hands/animation/right.tres" id="3_base"]
+[ext_resource type="ShaderMaterial" path="res://lab/fingers/grasp/right_sustain/ink.tres" id="4_ink"]
+
+[node name="Preview" instance=ExtResource("1_hand")]
+position = Vector2(365, 706)
+
+[node name="Paint" parent="Wrist" index="0"]
+material = ExtResource("4_ink")
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries = {&"": ExtResource("3_base"), &"sustain": ExtResource("2_wrist")}
+autoplay = &"sustain/press"

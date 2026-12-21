@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/hands/left_hand.tscn" id="1_hand"]
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/sustained/hand/wrist.tres" id="2_wrist"]
+[ext_resource type="AnimationLibrary" path="res://player/hands/animation/left.tres" id="3_base"]
+
+[node name="Preview" instance=ExtResource("1_hand")]
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries = {&"": ExtResource("3_base"), &"sustain": ExtResource("2_wrist")}
+autoplay = &"sustain/press"

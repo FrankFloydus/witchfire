@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/fingers/sustained/flame.gd" id="code"]
+[ext_resource type="PackedScene" path="res://lab/fingers/sustained/jet/jet.tscn" id="vfx"]
+[ext_resource type="AudioStream" path="res://lab/fingers/sustained/sound/ignite.wav" id="ignite"]
+[ext_resource type="AudioStream" path="res://lab/fingers/sustained/sound/roar.wav" id="roar"]
+[ext_resource type="AudioStream" path="res://lab/fingers/sustained/sound/snuff.wav" id="snuff"]
+
+[node name="GreenFlame" type="Node3D"]
+process_mode = 1
+process_priority = 12
+process_physics_priority = 3
+script = ExtResource("code")
+
+[node name="Jet" parent="." instance=ExtResource("vfx")]
+
+[node name="Glow" type="OmniLight3D" parent="."]
+light_color = Color(0.19, 1, 0.53, 1)
+light_energy = 0.0
+light_specular = 0.08
+omni_range = 3.25
+omni_attenuation = 1.65
+
+[node name="Impact" type="OmniLight3D" parent="."]
+light_color = Color(0.22, 1, 0.49, 1)
+light_energy = 0.0
+light_specular = 0.08
+omni_range = 2.85
+omni_attenuation = 1.45
+
+[node name="Ignite" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ignite")
+volume_db = -11.0
+
+[node name="Roar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("roar")
+volume_db = -9.0
+
+[node name="Snuff" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snuff")
+volume_db = -13.0

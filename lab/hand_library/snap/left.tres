@@ -1,0 +1,53 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+resource_name = "Snap left"
+length = 0.66
+step = 0.0025
+markers = [
+	{ "color": Color(0.32, 0.92, 0.74, 1), "name": &"Press", "time": 0.09 },
+	{ "color": Color(0.32, 0.92, 0.74, 1), "name": &"Tension", "time": 0.245 },
+	{ "color": Color(1, 0.48, 0.18, 1), "name": &"Snap", "time": 0.335 },
+	{ "color": Color(0.32, 0.92, 0.74, 1), "name": &"Recoil", "time": 0.38 },
+	{ "color": Color(0.32, 0.92, 0.74, 1), "name": &"Recover", "time": 0.5 }
+]
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.13, 0.175, 0.215, 0.245, 0.275, 0.305, 0.335, 0.3575, 0.38, 0.4075, 0.44, 0.47, 0.5, 0.532, 0.564, 0.596, 0.628, 0.66),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(151.445, 659.8137), Vector2(149.5, 662.5), Vector2(147, 664.5), Vector2(149, 662), Vector2(161, 646), Vector2(182, 621), Vector2(194, 607.5), Vector2(196.5, 605), Vector2(195.5, 606.2), Vector2(194.5, 607), Vector2(196.1, 607.6), Vector2(209, 619.5), Vector2(220, 630), Vector2(217, 626.5), Vector2(210, 622), Vector2(205, 624), Vector2(201, 626), Vector2(185, 637), Vector2(164, 653), Vector2(151, 661), Vector2(151.445, 659.8137), Vector2(151.445, 659.8137)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.13, 0.175, 0.215, 0.245, 0.275, 0.305, 0.335, 0.3575, 0.38, 0.4075, 0.44, 0.47, 0.5, 0.532, 0.564, 0.596, 0.628, 0.66),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.011462943, 0.021, 0.027, 0.019, -0.028, -0.084, -0.121, -0.132, -0.141, -0.148, -0.143, -0.058, 0.035, 0.017, -0.013, -0.02, -0.017, -0.006, 0.009, 0.017, 0.011462943, 0.011462943]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.06, 0.09, 0.13, 0.175, 0.215, 0.245, 0.275, 0.305, 0.335, 0.3575, 0.38, 0.4075, 0.44, 0.47, 0.5, 0.532, 0.564, 0.596, 0.628, 0.66),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.86227565, 0.86227565), Vector2(0.865, 0.865), Vector2(0.868, 0.868), Vector2(0.869, 0.869), Vector2(0.873, 0.873), Vector2(0.884, 0.884), Vector2(0.891, 0.891), Vector2(0.895, 0.895), Vector2(0.897, 0.897), Vector2(0.899, 0.899), Vector2(0.899, 0.899), Vector2(0.901, 0.901), Vector2(0.9, 0.9), Vector2(0.895, 0.895), Vector2(0.891, 0.891), Vector2(0.889, 0.889), Vector2(0.887, 0.887), Vector2(0.88, 0.88), Vector2(0.87, 0.87), Vector2(0.864, 0.864), Vector2(0.86227565, 0.86227565), Vector2(0.86227565, 0.86227565)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:pose")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["rest", "snap_press", "snap_strike", "rest"]
+}

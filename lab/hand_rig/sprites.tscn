@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://lab/hand_rig/sheets/palm.png" id="skin"]
+[ext_resource type="Texture2D" path="res://lab/hand_rig/sheets/emerald.png" id="jewel"]
+[ext_resource type="Script" path="res://lab/hand_rig/sprites.gd" id="clip"]
+
+[node name="Gather" type="Node2D"]
+script = ExtResource("clip")
+texture_filter = 1
+
+[node name="Hand" type="Sprite2D" parent="."]
+texture = ExtResource("skin")
+centered = false
+hframes = 6
+vframes = 6
+
+[node name="Emerald" type="Sprite2D" parent="."]
+texture = ExtResource("jewel")
+centered = false
+hframes = 6
+vframes = 6

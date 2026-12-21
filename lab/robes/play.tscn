@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/main.tscn" id="game"]
+[ext_resource type="Script" path="res://lab/robes/player.gd" id="script"]
+[ext_resource type="PackedScene" path="res://lab/fingers/idle/skin.tscn" id="skin"]
+[ext_resource type="PackedScene" path="res://lab/robes/wardrobe.tscn" id="wardrobe"]
+
+[node name="Witchfire" instance=ExtResource("game")]
+
+[node name="Fitting" type="Node" parent="."]
+process_mode = 1
+process_priority = 20
+script = ExtResource("script")
+
+[node name="Skin" parent="Fitting" instance=ExtResource("skin")]
+visible = false
+position = Vector2(-175, -275)
+
+[node name="Wardrobe" parent="Fitting" instance=ExtResource("wardrobe")]

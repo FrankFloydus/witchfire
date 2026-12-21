@@ -20,17 +20,18 @@ func _ready() -> void:
 	for i in 8:
 		$Label/Pieces.get_child(i).pressed.connect(switch.bind(i))
 
-func setup() -> void:
-	for paint: ShaderMaterial in rig.ink:
-		assert(paint.resource_local_to_scene)
-	super()
-	for paint: ShaderMaterial in rig.ink:
-		bind_skin(paint)
+func bind_sheets(paint: ShaderMaterial) -> void:
+	# Live hands already have the unmarked skin and violet sleeves.
+	bind_original(paint,true)
 
-func bind_skin(paint: ShaderMaterial) -> void:
-	paint.set_shader_parameter("dorsum_art",painted_skin)
+# The bench and A6 board start from the historical, fully dressed sheets.
+func bind_skin(paint: ShaderMaterial, study_ink := false) -> void:
+	paint.set_shader_parameter("original_layers",true)
 	paint.set_shader_parameter("untattooed_sheet",clean_dorsum)
 	paint.set_shader_parameter("untattooed_channel",clean_channel)
+	paint.set_shader_parameter("study_ink",study_ink)
+	if not study_ink: return
+	paint.set_shader_parameter("dorsum_art",painted_skin)
 	paint.set_shader_parameter("ink_basis",PackedVector4Array([ink_rest, ink_clasp, ink_push, ink_channel]))
 	paint.set_shader_parameter("ink_angle",ink_degrees*(PI/180.))
 

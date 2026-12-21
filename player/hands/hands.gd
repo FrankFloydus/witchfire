@@ -26,6 +26,13 @@ var _lift := 0.0
 var _power := 0.0
 var _charging := false
 var _releasing := false
+var _offset_px := Vector2.ZERO
+var _angle_rad := 0.0
+
+func set_hand_framing(height_px: float, angle_deg: float, spacing_px := 0.0) -> void:
+	_offset_px = Vector2(spacing_px, -height_px)
+	_angle_rad = deg_to_rad(angle_deg)
+	_apply_sway()
 
 func _ready() -> void:
 	resized.connect(_fit)
@@ -105,8 +112,16 @@ func _place_hand(hand: Node2D, side: float, material: ShaderMaterial) -> void:
 		offset.y -= _lift
 	else:
 		offset.y -= _lift * home
+	# Keep both hand sets in 720p reference pixels. At full reach the
+	# authored launch and convergence markers are independent of tuning.
+	if _offset_px != Vector2.ZERO or _angle_rad != 0.0:
+		var unit := minf(size.x / 1280.0, size.y / 720.0)
+		offset += _offset_px * Vector2(-side, 1.0) * home * unit / rig.scale.y
+		roll -= side * _angle_rad * home
 	hand.rotation = roll
 	hand.position = offset + wrist.position - wrist.position.rotated(roll)
+	# The original sheet ends just below the lower edge at the authored height.
+	material.set_shader_parameter(&"sleeve_extra", maxf(0.0, -_offset_px.y - 36.0) * 1.65 * home)
 	material.set_shader_parameter(&"clock", _clock)
 	material.set_shader_parameter(&"pixel_scale", wrist.get_screen_transform().x.length())
 	material.set_shader_parameter(&"radius", $Frame/Rig/Orb.scale.x * 94.0 / wrist.scale.x)

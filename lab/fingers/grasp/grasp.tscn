@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/fingers/grasp/grasp.gd" id="1"]
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/grasp/hand/wrist.tres" id="2"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/hand/cels.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/binding/captive.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/veil/veil.tscn" id="5"]
+[ext_resource type="AudioStream" path="res://lab/fingers/grasp/sound/seize.wav" id="6"]
+[ext_resource type="AudioStream" path="res://lab/fingers/grasp/sound/crack.wav" id="7"]
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/grasp/hand/left_wrist.tres" id="8"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/hand/left_cels.tscn" id="9"]
+
+[node name="Grasp" type="Node"]
+process_mode = 1
+process_priority = 6
+process_physics_priority = 1
+script = ExtResource("1")
+wrist_clips = ExtResource("2")
+left_wrist_clips = ExtResource("8")
+
+[node name="Cels" parent="." instance=ExtResource("3")]
+
+[node name="LeftCels" parent="." instance=ExtResource("9")]
+
+[node name="Captive" parent="." instance=ExtResource("4")]
+
+[node name="Veil" parent="." instance=ExtResource("5")]
+
+[node name="Seize" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6")
+volume_db = -9.0
+
+[node name="Crack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7")
+volume_db = -7.0

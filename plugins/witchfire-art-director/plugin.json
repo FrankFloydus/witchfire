@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "witchfire-art-director",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "The local Witchfire art workflow for ink-painted game assets, card illustrations, wearable jewelry, UI, animation and VFX.",
   "extensions": {
     "com.openai": {

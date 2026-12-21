@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="92">
+  <stop offset="0" stop-color="#fffddb"/>
+  <stop offset="0.36" stop-color="#ffdfa0"/>
+  <stop offset="0.78" stop-color="#d49448"/>
+  <stop offset="1" stop-color="#ffe9b2"/>
+</linearGradient>
+<linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="92">
+  <stop offset="0" stop-color="#c0fff1"/>
+  <stop offset="0.36" stop-color="#76ffd0"/>
+  <stop offset="0.78" stop-color="#3ae6ad"/>
+  <stop offset="1" stop-color="#219b80"/>
+</linearGradient>
+<linearGradient id="spell" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="92">
+  <stop offset="0" stop-color="#fff0ff"/>
+  <stop offset="0.36" stop-color="#deaeff"/>
+  <stop offset="0.78" stop-color="#c782fb"/>
+  <stop offset="1" stop-color="#9952ea"/>
+</linearGradient>
+</defs>
+<path d="M25 67C2 45 27 16 53 21Q47 15 38 14Q68 5 85 34Q70 22 62 26Q71 29 73 38Q55 25 36 37Q22 45 25 67Z" stroke="#0b0711" stroke-width="5.6" fill="none"/><path d="M25 67C2 45 27 16 53 21Q47 15 38 14Q68 5 85 34Q70 22 62 26Q71 29 73 38Q55 25 36 37Q22 45 25 67Z" fill="url(#flame)"/><path d="M21 47C20 29 45 23 59 24L52 17Q66 20 74 25Q65 22 56 26Q34 25 21 47Z" fill="#ccfff2"/><path d="M25 67Q19 51 24 43Q29 36 41 35Q21 43 25 67Z" fill="#238169"/><path d="M52 32L63 30 73 38Q63 34 52 32Z" fill="#ccfff2"/><g transform="rotate(180 50 50)">
+<path d="M25 67C2 45 27 16 53 21Q47 15 38 14Q68 5 85 34Q70 22 62 26Q71 29 73 38Q55 25 36 37Q22 45 25 67Z" stroke="#0b0711" stroke-width="5.6" fill="none"/><path d="M25 67C2 45 27 16 53 21Q47 15 38 14Q68 5 85 34Q70 22 62 26Q71 29 73 38Q55 25 36 37Q22 45 25 67Z" fill="url(#spell)"/><path d="M21 47C20 29 45 23 59 24L52 17Q66 20 74 25Q65 22 56 26Q34 25 21 47Z" fill="#eadbff"/><path d="M25 67Q19 51 24 43Q29 36 41 35Q21 43 25 67Z" fill="#7030ad"/><path d="M52 32L63 30 73 38Q63 34 52 32Z" fill="#eadbff"/>
+</g><path d="M6 38Q7 55 18 63L17 69Q6 61 6 38Z" stroke="#0b0711" stroke-width="4.6" fill="none"/><path d="M6 38Q7 55 18 63L17 69Q6 61 6 38Z" fill="url(#metal)"/>
+<g transform="rotate(180 50 50)">
+<path d="M6 38Q7 55 18 63L17 69Q6 61 6 38Z" stroke="#0b0711" stroke-width="4.6" fill="none"/><path d="M6 38Q7 55 18 63L17 69Q6 61 6 38Z" fill="url(#metal)"/>
+</g>
+<circle cx="50" cy="50" r="7.3" fill="#0b0711"/><circle cx="50" cy="50" r="4.35" fill="#ffffe8"/>
+</svg>

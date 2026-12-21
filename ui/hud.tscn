@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://ui/hud.gd" id="code"]
 [ext_resource type="PackedScene" path="res://ui/header.tscn" id="header"]
 [ext_resource type="PackedScene" path="res://ui/settings.tscn" id="settings"]
+[ext_resource type="PackedScene" path="res://ui/hand_settings.tscn" id="hand_settings"]
 [ext_resource type="PackedScene" path="res://ui/map.tscn" id="map"]
 [ext_resource type="PackedScene" path="res://ui/health.tscn" id="health"]
 [ext_resource type="PackedScene" path="res://ui/hints.tscn" id="hints"]
@@ -41,6 +42,9 @@ theme = ExtResource("theme")
 visible = false
 
 [node name="Settings" parent="Play" instance=ExtResource("settings")]
+visible = false
+
+[node name="HandSettings" parent="Play" instance=ExtResource("hand_settings")]
 visible = false
 
 [node name="Outcome" parent="." instance=ExtResource("end")]

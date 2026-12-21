@@ -7,8 +7,6 @@
 [resource]
 resource_name = "iron"
 vertex_color_use_as_albedo = true
-texture_filter = 2
-normal_scale = 0.76
 albedo_texture = ExtResource("1_rv3go")
 metallic = 1.0
 metallic_texture = ExtResource("2_eju70")
@@ -16,7 +14,9 @@ metallic_texture_channel = 2
 roughness_texture = ExtResource("2_eju70")
 roughness_texture_channel = 1
 normal_enabled = true
+normal_scale = 0.76
 normal_texture = ExtResource("3_847tj")
 ao_enabled = true
 ao_texture = ExtResource("2_eju70")
+texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0

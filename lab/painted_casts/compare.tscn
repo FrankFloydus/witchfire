@@ -1,0 +1,302 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/painted_casts/compare.gd" id="code"]
+[ext_resource type="PackedScene" path="res://lab/painted_casts/player.tscn" id="player"]
+[ext_resource type="ShaderMaterial" path="res://presentation/retro.tres" id="post"]
+[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+
+[sub_resource type="Gradient" id="haze"]
+offsets = PackedFloat32Array(0,0.55,1)
+colors = PackedColorArray(0.223,0.19,0.237,1, 0.125,0.11,0.16,1, 0.052,0.048,0.074,1)
+
+[sub_resource type="GradientTexture2D" id="panel"]
+gradient = SubResource("haze")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.49,0.4)
+fill_to = Vector2(0.99,0.85)
+
+[node name="CastStudy" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("code")
+
+
+[node name="Night" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.056,0.05,0.074,1)
+
+[node name="Stage" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Paint" type="TextureRect" parent="Stage"]
+offset_left = 28.0
+offset_top = 112.0
+offset_right = 628.0
+offset_bottom = 590.0
+clip_contents = true
+mouse_filter = 2
+texture = SubResource("panel")
+expand_mode = 1
+
+[node name="Player" parent="Stage/Paint" instance=ExtResource("player")]
+position = Vector2(582,478)
+scale = Vector2(0.904,0.904)
+
+[node name="Study" type="TextureRect" parent="Stage"]
+offset_left = 652.0
+offset_top = 112.0
+offset_right = 1252.0
+offset_bottom = 590.0
+clip_contents = true
+mouse_filter = 2
+texture = SubResource("panel")
+expand_mode = 1
+
+[node name="Player" parent="Stage/Study" instance=ExtResource("player")]
+position = Vector2(582,478)
+scale = Vector2(0.904,0.904)
+
+[node name="Display" type="ColorRect" parent="."]
+material = ExtResource("post")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Desk" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Title" type="Label" parent="Desk"]
+offset_left = 28
+offset_top = 18
+offset_right = 270
+offset_bottom = 54
+mouse_filter = 2
+text = "The Emerald"
+vertical_alignment = 1
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 28
+
+[node name="Original" type="Label" parent="Desk"]
+offset_left = 28
+offset_top = 72
+offset_right = 628
+offset_bottom = 108
+mouse_filter = 2
+text = "Original painting"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="Model" type="Label" parent="Desk"]
+offset_left = 652
+offset_top = 72
+offset_right = 1252
+offset_bottom = 108
+mouse_filter = 2
+text = "Painted    ·    Left middle finger"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="Time" type="Label" parent="Desk"]
+offset_left = 1127
+offset_top = 608
+offset_right = 1252
+offset_bottom = 646
+mouse_filter = 2
+text = "0000 ms"
+vertical_alignment = 1
+horizontal_alignment = 2
+theme_type_variation = &"Output"
+theme_override_font_sizes/font_size = 16
+
+[node name="Phase" type="Label" parent="Desk"]
+offset_left = 539
+offset_top = 72
+offset_right = 741
+offset_bottom = 108
+mouse_filter = 2
+text = "Rest"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_type_variation = &"Output"
+theme_override_font_sizes/font_size = 14
+
+[node name="Hint" type="Label" parent="Desk"]
+offset_left = 212
+offset_top = 662
+offset_right = 1252
+offset_bottom = 698
+mouse_filter = 2
+text = "Space    Play / Pause     ·     Arrows    Step     ·     M    Release     ·     Home    First pose     ·     V    Both hands     ·     L    Light"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 14
+
+[node name="Witchfire" parent="Desk" instance=ExtResource("button")]
+offset_left = 278
+offset_top = 19
+offset_right = 458
+offset_bottom = 57
+text = "Witchfire"
+key_text = "1"
+toggle_mode = true
+button_pressed = true
+focus_mode = 0
+alignment = 2
+
+[node name="Charged" parent="Desk" instance=ExtResource("button")]
+offset_left = 468
+offset_top = 19
+offset_right = 635
+offset_bottom = 57
+text = "Charged"
+key_text = "2"
+toggle_mode = true
+button_pressed = false
+focus_mode = 0
+alignment = 2
+
+[node name="Wide" parent="Desk" instance=ExtResource("button")]
+offset_left = 662
+offset_top = 19
+offset_right = 793
+offset_bottom = 57
+text = "Wide"
+key_text = "V"
+toggle_mode = true
+button_pressed = false
+focus_mode = 0
+alignment = 2
+
+[node name="Effects" parent="Desk" instance=ExtResource("button")]
+offset_left = 803
+offset_top = 19
+offset_right = 946
+offset_bottom = 57
+text = "Flames"
+key_text = "F"
+toggle_mode = true
+button_pressed = true
+focus_mode = 0
+alignment = 2
+
+[node name="Ring" parent="Desk" instance=ExtResource("button")]
+offset_left = 956
+offset_top = 19
+offset_right = 1088
+offset_bottom = 57
+text = "Ring"
+key_text = "E"
+toggle_mode = true
+button_pressed = true
+focus_mode = 0
+alignment = 2
+
+[node name="Retro" parent="Desk" instance=ExtResource("button")]
+offset_left = 1098
+offset_top = 19
+offset_right = 1252
+offset_bottom = 57
+text = "Retro"
+key_text = "R"
+toggle_mode = true
+button_pressed = false
+focus_mode = 0
+alignment = 2
+
+[node name="Play" parent="Desk" instance=ExtResource("button")]
+offset_left = 28
+offset_top = 608
+offset_right = 152
+offset_bottom = 646
+text = "Pause"
+key_text = ""
+toggle_mode = false
+button_pressed = false
+focus_mode = 0
+alignment = 1
+
+[node name="Slow" parent="Desk" instance=ExtResource("button")]
+offset_left = 162
+offset_top = 608
+offset_right = 290
+offset_bottom = 646
+text = "0.25x"
+key_text = "S"
+toggle_mode = true
+button_pressed = false
+focus_mode = 0
+alignment = 2
+
+[node name="Launch" parent="Desk" instance=ExtResource("button")]
+offset_left = 300
+offset_top = 608
+offset_right = 454
+offset_bottom = 646
+text = "Release"
+key_text = "M"
+toggle_mode = false
+button_pressed = false
+focus_mode = 0
+alignment = 2
+
+[node name="Timeline" type="HSlider" parent="Desk"]
+offset_left = 477.0
+offset_top = 611.0
+offset_right = 1120.0
+offset_bottom = 644.0
+max_value = 1.18
+step = 0.001
+focus_mode = 0
+mouse_default_cursor_shape = 2
+scrollable = false
+
+[node name="Marker" type="ColorRect" parent="Desk"]
+offset_left = 644
+offset_top = 637
+offset_right = 646
+offset_bottom = 647
+color = Color(0.46,0.93,0.81,0.94)
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Desk"]
+offset_left = 28.0
+offset_top = 69.0
+offset_right = 1252.0
+offset_bottom = 70.0
+color = Color(0.431,0.354,0.255,1)
+mouse_filter = 2
+
+[node name="FullSet" parent="Desk" instance=ExtResource("button")]
+offset_left = 28
+offset_top = 661
+offset_right = 200
+offset_bottom = 699
+text = "Full set"
+key_text = "K"
+toggle_mode = true
+focus_mode = 0
+alignment = 2

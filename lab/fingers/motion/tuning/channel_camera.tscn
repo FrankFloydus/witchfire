@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/fingers/motion/tuning/channel_camera.gd" id="1"]
+
+[node name="ChannelCamera" type="Camera3D"]
+process_priority = 6
+process_mode = 1
+script = ExtResource("1")

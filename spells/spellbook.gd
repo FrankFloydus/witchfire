@@ -98,6 +98,9 @@ func _contact(flight: Flight, hit: Dictionary) -> void:
 	_orient(flash, normal, true)
 	if not collider.has_method(&"take_hit"):
 		_fold_at_edge(flash, point)
+		if collider is StaticBody3D:
+			$Scorches.stamp(hit.position, normal, 1.12 if flight.spell.id == &"combined" else .85,
+				flash.get_node("Bloom").material_override)
 	struck.emit()
 
 func _fold_at_edge(flash: Node3D, point: Vector3) -> void:

@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://lab/hand_rig/materials/emerald.gdshader" id="shader"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/gleam = 0.43

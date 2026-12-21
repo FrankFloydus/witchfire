@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/fingers/idle/skin.gd" id="1_skin"]
+[ext_resource type="PackedScene" path="res://lab/fingers/idle/right_bones.tscn" id="2_bones"]
+
+[node name="RightSkin" type="Node2D"]
+script = ExtResource("1_skin")
+
+[node name="Flex" parent="." instance=ExtResource("2_bones")]

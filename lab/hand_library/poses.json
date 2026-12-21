@@ -1,0 +1,397 @@
+{
+	"frames": [
+		{
+			"file": "masters/rest_left.png",
+			"pose": "rest",
+			"rect": [
+				0,
+				0,
+				906,
+				868
+			],
+			"sha256": "61309bba1336c476d5ff54578c0615e80ad193883521d3b2580ef952b1a019d3",
+			"side": "left",
+			"source": "source/rest.png"
+		},
+		{
+			"file": "masters/rest_right.png",
+			"pose": "rest",
+			"rect": [
+				906,
+				0,
+				906,
+				868
+			],
+			"sha256": "79dfe7315c5b9d704d85c7b83f46770794bb121c7b03dcbeb538b0b78dd9e0dd",
+			"side": "right",
+			"source": "source/rest.png"
+		},
+		{
+			"file": "poses/clasp_left.png",
+			"pose": "clasp",
+			"rect": [
+				0,
+				0,
+				627,
+				615
+			],
+			"sha256": "b99a4e88f30a0d93bf57818914b9320497eef6a8cad944892a604d9786da7f1c",
+			"side": "left",
+			"source": "source/cast.png"
+		},
+		{
+			"file": "poses/clasp_right.png",
+			"pose": "clasp",
+			"rect": [
+				627,
+				0,
+				627,
+				615
+			],
+			"sha256": "051a162228bbecedc4369207373d1ab90f802332250a52eeb8f695d54e57d947",
+			"side": "right",
+			"source": "source/cast.png"
+		},
+		{
+			"file": "poses/push_left.png",
+			"pose": "push",
+			"rect": [
+				0,
+				627,
+				627,
+				627
+			],
+			"sha256": "cbc17efa94effa495c5d81da91d861451fb9679102354aa61f81b086518d3df2",
+			"side": "left",
+			"source": "source/cast.png"
+		},
+		{
+			"file": "poses/push_right.png",
+			"pose": "push",
+			"rect": [
+				627,
+				627,
+				627,
+				627
+			],
+			"sha256": "e6aa5b0f2f1c7ecd09856a0348dfafa07328e199f92cab47dd2c781bf2690e20",
+			"side": "right",
+			"source": "source/cast.png"
+		},
+		{
+			"file": "poses/channel_left.png",
+			"pose": "channel",
+			"rect": [
+				0,
+				0,
+				836,
+				941
+			],
+			"sha256": "16f9c431c03ec623e55950558271d3abf4e75773a5eba48d89e6d616c7a0657f",
+			"side": "left",
+			"source": "source/channel.png"
+		},
+		{
+			"file": "poses/channel_right.png",
+			"pose": "channel",
+			"rect": [
+				836,
+				0,
+				836,
+				941
+			],
+			"sha256": "9394d9e5aa204d2ed5228618146301b4307a354dede8a244fbebb3a03ce02789",
+			"side": "right",
+			"source": "source/channel.png"
+		},
+		{
+			"file": "poses/grasp_reach_left.png",
+			"pose": "grasp_reach",
+			"rect": [
+				0,
+				0,
+				627,
+				617
+			],
+			"sha256": "15ef0dbf9608b186565cbe5dfd85d6d00287b474306576f296955561389ded04",
+			"side": "left",
+			"source": "source/grasp0.png"
+		},
+		{
+			"file": "poses/grasp_reach_right.png",
+			"pose": "grasp_reach",
+			"rect": [
+				627,
+				0,
+				627,
+				617
+			],
+			"sha256": "4b74d78d0976dd6d57bc2d53b388547579f717845b498bdb01f6e5fdfdb0b98a",
+			"side": "right",
+			"source": "source/grasp0.png"
+		},
+		{
+			"file": "poses/grasp_curl_left.png",
+			"pose": "grasp_curl",
+			"rect": [
+				0,
+				627,
+				627,
+				616
+			],
+			"sha256": "f95961ad0b0d061c9165aa2107c4691b1aa9ac9844a0470dc50eca144febc8fd",
+			"side": "left",
+			"source": "source/grasp0.png"
+		},
+		{
+			"file": "poses/grasp_curl_right.png",
+			"pose": "grasp_curl",
+			"rect": [
+				627,
+				627,
+				627,
+				616
+			],
+			"sha256": "b4b937a2545b46b042d99af1b9d6acc8f6f1d0339eeb8914db059cd592b30af4",
+			"side": "right",
+			"source": "source/grasp0.png"
+		},
+		{
+			"file": "poses/grasp_squeeze_left.png",
+			"pose": "grasp_squeeze",
+			"rect": [
+				0,
+				0,
+				627,
+				622
+			],
+			"sha256": "0f41fb6ffe0730e1469a2faf43930c8a82ac7f0940121d715854df883253bd1f",
+			"side": "left",
+			"source": "source/grasp1.png"
+		},
+		{
+			"file": "poses/grasp_squeeze_right.png",
+			"pose": "grasp_squeeze",
+			"rect": [
+				627,
+				0,
+				627,
+				622
+			],
+			"sha256": "cbc7f7b926bbced2f061d1036ff3ffe99d5dc2fe71fe88f341cd21843ca6e97d",
+			"side": "right",
+			"source": "source/grasp1.png"
+		},
+		{
+			"file": "poses/grasp_crush_left.png",
+			"pose": "grasp_crush",
+			"rect": [
+				0,
+				627,
+				627,
+				621
+			],
+			"sha256": "478810e1886477a0b2ebc8e46ecd998dd02c415c324bd9a06d75559ddf2751c0",
+			"side": "left",
+			"source": "source/grasp1.png"
+		},
+		{
+			"file": "poses/grasp_crush_right.png",
+			"pose": "grasp_crush",
+			"rect": [
+				627,
+				627,
+				627,
+				621
+			],
+			"sha256": "2f38a19dcf09e49990dea49534a0e531fa73770166a664599a981dc3f31f321a",
+			"side": "right",
+			"source": "source/grasp1.png"
+		},
+		{
+			"file": "poses/turn_back_left.png",
+			"pose": "turn_back",
+			"rect": [
+				0,
+				0,
+				627,
+				623
+			],
+			"sha256": "a107878ce4d851f614cf8e17a0b032670a87aa053285ebb0bc82f4da62c42812",
+			"side": "left",
+			"source": "source/turn0.png"
+		},
+		{
+			"file": "poses/turn_back_right.png",
+			"pose": "turn_back",
+			"rect": [
+				627,
+				0,
+				627,
+				623
+			],
+			"sha256": "8d7b0acd805d46a26b37d012d914d1f003a561d5e5c68f6db1af71aceed7f204",
+			"side": "right",
+			"source": "source/turn0.png"
+		},
+		{
+			"file": "poses/turn_edge_left.png",
+			"pose": "turn_edge",
+			"rect": [
+				0,
+				627,
+				627,
+				627
+			],
+			"sha256": "df573ddd81b8c179fa19af8d197fa013be336b5fa140bc92628a4cfeb2793701",
+			"side": "left",
+			"source": "source/turn0.png"
+		},
+		{
+			"file": "poses/turn_edge_right.png",
+			"pose": "turn_edge",
+			"rect": [
+				627,
+				627,
+				627,
+				627
+			],
+			"sha256": "8a1702a3c4607b5ab5bb0f8f563e5017ca8a08107c03357d30ccad375268931e",
+			"side": "right",
+			"source": "source/turn0.png"
+		},
+		{
+			"file": "poses/turn_palm_left.png",
+			"pose": "turn_palm",
+			"rect": [
+				0,
+				0,
+				627,
+				610
+			],
+			"sha256": "cf1fc16c9ebd936a7759d9d7bd41f3e025f118c2ad972d4357e0284b2f87b3e2",
+			"side": "left",
+			"source": "source/turn1.png"
+		},
+		{
+			"file": "poses/turn_palm_right.png",
+			"pose": "turn_palm",
+			"rect": [
+				627,
+				0,
+				627,
+				610
+			],
+			"sha256": "a90ad20c5aae8079b477990cd7714ded864d22890e9229b366f8003e2d96af64",
+			"side": "right",
+			"source": "source/turn1.png"
+		},
+		{
+			"file": "poses/palm_open_left.png",
+			"pose": "palm_open",
+			"rect": [
+				0,
+				0,
+				627,
+				621
+			],
+			"sha256": "c959b6491d138fe051f223941f61db1fad792c2de10cf64866dfe83a5afd790f",
+			"side": "left",
+			"source": "source/palm0.png"
+		},
+		{
+			"file": "poses/palm_open_right.png",
+			"pose": "palm_open",
+			"rect": [
+				627,
+				0,
+				627,
+				621
+			],
+			"sha256": "8e519d2dd21b007ef3973c4d01ba661c1d69854612adb5796ace29766bbd9295",
+			"side": "right",
+			"source": "source/palm0.png"
+		},
+		{
+			"file": "poses/palm_curl_left.png",
+			"pose": "palm_curl",
+			"rect": [
+				0,
+				627,
+				627,
+				627
+			],
+			"sha256": "24d986f2f40bd03e79d94f7df509e53bbd52040eac20adc6ad112dfd4f2f429e",
+			"side": "left",
+			"source": "source/palm0.png"
+		},
+		{
+			"file": "poses/palm_curl_right.png",
+			"pose": "palm_curl",
+			"rect": [
+				627,
+				627,
+				627,
+				627
+			],
+			"sha256": "d4a4066ce9c28794fdc734b2e39cd103cd5bf9988cf06f9ce0e96ca4cf8c7654",
+			"side": "right",
+			"source": "source/palm0.png"
+		},
+		{
+			"file": "poses/palm_closing_left.png",
+			"pose": "palm_closing",
+			"rect": [
+				0,
+				0,
+				627,
+				623
+			],
+			"sha256": "01b9e23e79ff3a8c6af9bcc06948faa32f5456593fc25df736d0ca16620df493",
+			"side": "left",
+			"source": "source/palm1.png"
+		},
+		{
+			"file": "poses/palm_closing_right.png",
+			"pose": "palm_closing",
+			"rect": [
+				627,
+				0,
+				627,
+				623
+			],
+			"sha256": "eb680faf456f1baa957c3b75cd17a18815494cd485aed960e890c1e36873f78a",
+			"side": "right",
+			"source": "source/palm1.png"
+		},
+		{
+			"file": "poses/palm_closed_left.png",
+			"pose": "palm_closed",
+			"rect": [
+				0,
+				627,
+				627,
+				627
+			],
+			"sha256": "0e77b91c4cd644bbd1709a0fa57768a79798f5a2361ffa828088885a81f68212",
+			"side": "left",
+			"source": "source/palm1.png"
+		},
+		{
+			"file": "poses/palm_closed_right.png",
+			"pose": "palm_closed",
+			"rect": [
+				627,
+				627,
+				627,
+				627
+			],
+			"sha256": "0f283df5b3cd99c472e963ad8a7c578143f4c9e4add642967f10cfe2d6d004ac",
+			"side": "right",
+			"source": "source/palm1.png"
+		}
+	],
+	"integration": "study_only",
+	"status": "forearm_treatment_accepted",
+	"version": "painted-forearms-v1"
+}

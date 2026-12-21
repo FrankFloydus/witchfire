@@ -1,5 +1,7 @@
 # Finger motion study
 
+Open [Hand motion](motion/README.md) to test the orb, walking, sprinting, jumping and landing. Use [Idle](idle/README.md) for the fixed-wrist comparison. The older experiment below applies fingertip motion across the casting poses.
+
 Open [fingers.tscn](fingers.tscn) in Godot 4.8 and press **F6**. The scene inherits the playable room. **K** toggles finger motion while playing. Compare a few breaths at rest, cast separately with each mouse button, then hold both and release. **V** still toggles Retro. This study leaves the main game and the ring fitting lab independent.
 
 ## Tune the movement

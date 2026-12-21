@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[node name="Anchors" type="Node2D"]
+
+[node name="Beam" type="Marker2D" parent="."]
+position = Vector2(121, -252)
+
+[node name="Push" type="Marker2D" parent="."]
+position = Vector2(125, -277)
+
+[node name="Snap" type="Marker2D" parent="."]
+position = Vector2(372, -403)
+
+[node name="Invocation" type="Marker2D" parent="."]
+position = Vector2(211, -302)
+
+[node name="Charge" type="Marker2D" parent="."]
+position = Vector2(534, -352)
+
+[node name="Convergence" type="Marker2D" parent="."]
+position = Vector2(521, -388)

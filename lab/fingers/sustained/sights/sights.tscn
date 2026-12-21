@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/fingers/sustained/sights/sights.gd" id="code"]
+[ext_resource type="PackedScene" path="res://lab/fingers/sustained/sights/tile.tscn" id="tile"]
+[ext_resource type="PackedScene" path="res://ui/frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://ui/icons/cross.svg" id="cross"]
+
+[ext_resource type="Material" path="res://lab/fingers/sustained/sights/aim.tres" id="aim"]
+[ext_resource type="PackedScene" path="res://lab/fingers/sustained/sights/notice.tscn" id="notice"]
+
+[node name="Sights" type="Control"]
+process_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("code")
+
+[node name="Ink" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Aim" type="TextureRect" parent="Ink"]
+texture_filter = 4
+material = ExtResource("aim")
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -21.0
+offset_right = 21.0
+offset_bottom = 21.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Trial" type="Label" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_top = 65.0
+offset_right = 192.0
+offset_bottom = 89.0
+horizontal_alignment = 1
+theme_type_variation = &"ShortcutText"
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.03,0.015,0.03,0.89)
+theme_override_colors/font_color = Color(1.0,0.86,0.62,1)
+mouse_filter = 2
+
+[node name="Unlock" parent="." instance=ExtResource("notice")]
+
+[node name="Picker" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+color = Color(0.025, 0.013, 0.043, 0.68)
+
+[node name="Book" parent="Picker" instance=ExtResource("frame")]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -330.0
+offset_right = 450.0
+offset_bottom = 330.0
+mouse_filter = 0
+
+[node name="Title" type="Label" parent="Picker/Book"]
+offset_left = 30.0
+offset_top = 15.0
+offset_right = 271.0
+offset_bottom = 67.0
+theme_type_variation = &"QuestText"
+theme_override_font_sizes/font_size = 26
+text = "Crosshairs"
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="Retro" parent="Picker/Book" instance=ExtResource("button")]
+offset_left = 248.0
+offset_top = 23.0
+offset_right = 368.0
+offset_bottom = 59.0
+toggle_mode = true
+text = "Retro"
+key_text = "V"
+accessibility_name = "Toggle Retro"
+
+[node name="Count" type="Label" parent="Picker/Book"]
+offset_left = 411.0
+offset_top = 22.0
+offset_right = 568.0
+offset_bottom = 60.0
+theme_type_variation = &"Output"
+theme_override_font_sizes/font_size = 14
+text = "1 / 16 Unlocked"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Preview" type="TextureRect" parent="Picker/Book"]
+offset_left = 594.0
+offset_top = 20.0
+offset_right = 636.0
+offset_bottom = 62.0
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+
+[node name="Selection" type="Label" parent="Picker/Book"]
+offset_left = 647.0
+offset_top = 22.0
+offset_right = 824.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_type_variation = &"QuestText"
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+
+[node name="Close" parent="Picker/Book" instance=ExtResource("button")]
+custom_minimum_size = Vector2(36, 36)
+offset_left = 836.0
+offset_top = 23.0
+offset_right = 872.0
+offset_bottom = 59.0
+icon = ExtResource("cross")
+text = ""
+key_text = ""
+accessibility_name = "Close crosshairs"
+icon_alignment = 1
+alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Picker/Book"]
+offset_left = 28.0
+offset_top = 80.0
+offset_right = 872.0
+offset_bottom = 576.0
+mouse_filter = 2
+columns = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="A1" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="A2" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="A3" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="A4" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="B2" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="C2" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="C4" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="D2" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="E1" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="E2" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="E3" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="E4" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="F1" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="F2" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="F3" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="F4" parent="Picker/Book/Grid" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Rule" type="ColorRect" parent="Picker/Book"]
+offset_left = 28.0
+offset_top = 591.0
+offset_right = 872.0
+offset_bottom = 592.0
+mouse_filter = 2
+color = Color(0.67,0.52,0.30,0.42)
+
+[node name="Goal" type="Label" parent="Picker/Book"]
+offset_left = 32.0
+offset_top = 600.0
+offset_right = 581.0
+offset_bottom = 644.0
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="Action" type="Label" parent="Picker/Book"]
+offset_left = 585.0
+offset_top = 600.0
+offset_right = 868.0
+offset_bottom = 644.0
+theme_type_variation = &"Output"
+theme_override_font_sizes/font_size = 15
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 1

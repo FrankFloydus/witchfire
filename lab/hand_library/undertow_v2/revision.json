@@ -1,0 +1,78 @@
+{
+	"frames": [
+		{
+			"base": "a107878ce4d851f614cf8e17a0b032670a87aa053285ebb0bc82f4da62c42812",
+			"file": "undertow_v2/poses/turn_back_left.png",
+			"id": "turn_back-left",
+			"sha256": "9942e2df98eb5b3872e2f6750d1f716ea9bbb6a6a99eb5d86eaccbd450ef000e"
+		},
+		{
+			"base": "8d7b0acd805d46a26b37d012d914d1f003a561d5e5c68f6db1af71aceed7f204",
+			"file": "undertow_v2/poses/turn_back_right.png",
+			"id": "turn_back-right",
+			"sha256": "44afa4150f55be31a5ccf3cd77e5b4bab3812290fc00bac9cecb7f340f985167"
+		},
+		{
+			"base": "df573ddd81b8c179fa19af8d197fa013be336b5fa140bc92628a4cfeb2793701",
+			"file": "undertow_v2/poses/turn_edge_left.png",
+			"id": "turn_edge-left",
+			"sha256": "3720275a9c8c6cedb6bacd80707875f651081448612a5005dd81aa0b06fdea59"
+		},
+		{
+			"base": "8a1702a3c4607b5ab5bb0f8f563e5017ca8a08107c03357d30ccad375268931e",
+			"file": "undertow_v2/poses/turn_edge_right.png",
+			"id": "turn_edge-right",
+			"sha256": "e2bb134551a1209c0a5e2e72301ef062278a6bf30da1767a4e953d9d937f62bb"
+		},
+		{
+			"base": "cf1fc16c9ebd936a7759d9d7bd41f3e025f118c2ad972d4357e0284b2f87b3e2",
+			"file": "undertow_v2/poses/turn_palm_left.png",
+			"id": "turn_palm-left",
+			"sha256": "c9b314abc0c1289d41844681a7fe51e606d0e65573e0f6c4f41460c515ff5592"
+		},
+		{
+			"base": "a90ad20c5aae8079b477990cd7714ded864d22890e9229b366f8003e2d96af64",
+			"file": "undertow_v2/poses/turn_palm_right.png",
+			"id": "turn_palm-right",
+			"sha256": "85b2373e19eccdf2b5352f3f495f156d5e8aa22fdc39e36a8e5aad4b3638ff80"
+		},
+		{
+			"base": "c959b6491d138fe051f223941f61db1fad792c2de10cf64866dfe83a5afd790f",
+			"file": "undertow_v2/poses/palm_open_left.png",
+			"id": "palm_open-left",
+			"sha256": "4b7834e7b7ef22dc0f5d668736486621339e733ebb57fc27a7e2e8a007a158dd"
+		},
+		{
+			"base": "8e519d2dd21b007ef3973c4d01ba661c1d69854612adb5796ace29766bbd9295",
+			"file": "undertow_v2/poses/palm_open_right.png",
+			"id": "palm_open-right",
+			"sha256": "797974aece8b918625ccef9f4b861c6d178ed5e1b8d5c58718b0462e84d1a70a"
+		},
+		{
+			"base": "24d986f2f40bd03e79d94f7df509e53bbd52040eac20adc6ad112dfd4f2f429e",
+			"file": "undertow_v2/poses/palm_curl_left.png",
+			"id": "palm_curl-left",
+			"sha256": "dbb2db6c9b83eedcf951acd5a3500b5ec7ad35ab332257237f0fad1805d7582e"
+		},
+		{
+			"base": "d4a4066ce9c28794fdc734b2e39cd103cd5bf9988cf06f9ce0e96ca4cf8c7654",
+			"file": "undertow_v2/poses/palm_curl_right.png",
+			"id": "palm_curl-right",
+			"sha256": "276cfabc3dc5dcfd82c23709920505a22c0250d8c971dbf3c49ee140fc071e3b"
+		},
+		{
+			"base": "0e77b91c4cd644bbd1709a0fa57768a79798f5a2361ffa828088885a81f68212",
+			"file": "undertow_v2/poses/palm_closed_left.png",
+			"id": "palm_closed-left",
+			"sha256": "5cee24db2bad1d6c02772d3eadb20e479557be42135599f1a1a1a6967884873e"
+		},
+		{
+			"base": "0f283df5b3cd99c472e963ad8a7c578143f4c9e4add642967f10cfe2d6d004ac",
+			"file": "undertow_v2/poses/palm_closed_right.png",
+			"id": "palm_closed-right",
+			"sha256": "20418efb9b14bf542281d0dfb8cc101f0b56c4ce091775c640cd9d592516f674"
+		}
+	],
+	"status": "pending_review",
+	"version": "undertow-v2"
+}

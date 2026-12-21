@@ -1,23 +1,7 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://r17v7lp62u20"]
 
-[ext_resource type="Script" path="res://lab/ring/middle_fit.gd" id="1"]
+[ext_resource type="Script" uid="uid://fp0cfiro676p" path="res://lab/ring/middle_fit.gd" id="1"]
 
 [resource]
 resource_name = "Left middle finger"
 script = ExtResource("1")
-rest_base = Vector2(290, 118)
-rest_tip = Vector2(339, 58)
-rest_at = 0.234
-rest_wrap = Vector3(18.5, -27, 11)
-clasp_base = Vector2(296, 105)
-clasp_tip = Vector2(331, 32)
-clasp_at = 0.297
-clasp_wrap = Vector3(17.8, -37.3, 11)
-push_base = Vector2(270, 166)
-push_tip = Vector2(284, 84)
-push_at = 0.453
-push_wrap = Vector3(18.5, -8.2, 4.5)
-cupped_base = Vector2(352, 335)
-cupped_tip = Vector2(431, 288)
-cupped_at = 0.57
-cupped_wrap = Vector3(23.8, -44, 15.65)

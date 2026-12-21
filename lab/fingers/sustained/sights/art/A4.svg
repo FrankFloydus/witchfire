@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="92">
+  <stop offset="0" stop-color="#fffddb"/>
+  <stop offset="0.36" stop-color="#ffdfa0"/>
+  <stop offset="0.78" stop-color="#d49448"/>
+  <stop offset="1" stop-color="#ffe9b2"/>
+</linearGradient>
+</defs>
+<path d="M50 4L54 21Q56 28 64 34Q57 33 53 31L50 38 47 31Q43 33 36 34Q44 28 46 21Z" stroke="#0b0711" stroke-width="5" fill="none"/><path d="M50 4L54 21Q56 28 64 34Q57 33 53 31L50 38 47 31Q43 33 36 34Q44 28 46 21Z" fill="url(#metal)"/><path d="M50 4V26L39 33 45 26Z" fill="#ffffe8"/><path d="M50 6L53.8 23 61 33 50 26Z" fill="#c68138"/><path d="M45 27L50 19 55 27 50 35Z" fill="#0b0711"/><path d="M47 27L50 22 53 27 50 32Z" fill="#cc8eff"/>
+<g transform="rotate(180 50 50)">
+<path d="M50 4L54 21Q56 28 64 34Q57 33 53 31L50 38 47 31Q43 33 36 34Q44 28 46 21Z" stroke="#0b0711" stroke-width="5" fill="none"/><path d="M50 4L54 21Q56 28 64 34Q57 33 53 31L50 38 47 31Q43 33 36 34Q44 28 46 21Z" fill="url(#metal)"/><path d="M50 4V26L39 33 45 26Z" fill="#ffffe8"/><path d="M50 6L53.8 23 61 33 50 26Z" fill="#c68138"/><path d="M45 27L50 19 55 27 50 35Z" fill="#0b0711"/><path d="M47 27L50 22 53 27 50 32Z" fill="#cc8eff"/>
+</g><path d="M5 50L23 45 33 37 29 47 37 50 29 53 33 63 23 55Z" stroke="#0b0711" stroke-width="5" fill="none"/><path d="M5 50L23 45 33 37 29 47 37 50 29 53 33 63 23 55Z" fill="url(#metal)"/><path d="M5 50H34L29 47 33 37 22 46Z" fill="#ffefb8"/><path d="M8 50H23L30 54 28 51Z" fill="#c68138"/>
+<g transform="rotate(180 50 50)">
+<path d="M5 50L23 45 33 37 29 47 37 50 29 53 33 63 23 55Z" stroke="#0b0711" stroke-width="5" fill="none"/><path d="M5 50L23 45 33 37 29 47 37 50 29 53 33 63 23 55Z" fill="url(#metal)"/><path d="M5 50H34L29 47 33 37 22 46Z" fill="#ffefb8"/><path d="M8 50H23L30 54 28 51Z" fill="#c68138"/>
+</g>
+<circle cx="50" cy="50" r="7.3" fill="#0b0711"/><circle cx="50" cy="50" r="4.35" fill="#ffffe8"/>
+</svg>

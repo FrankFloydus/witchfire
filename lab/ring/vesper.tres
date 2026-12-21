@@ -1,16 +1,14 @@
-[gd_resource type="Resource" format=3]
+[gd_resource type="Resource" format=3 uid="uid://cxchc0k7p5vk0"]
 
-[ext_resource type="Script" path="res://lab/ring/middle_setting.gd" id="1"]
-[ext_resource type="Texture2D" path="res://lab/ring/art/vesper.png" id="2"]
-
+[ext_resource type="Script" uid="uid://d2bv8u4qwmutl" path="res://lab/ring/middle_setting.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ce2g8fy71fu6e" path="res://lab/ring/art/vesper.png" id="2"]
 [ext_resource type="Resource" path="res://lab/ring/middle_fit.tres" id="3"]
 
 [resource]
 resource_name = "Vesper"
 script = ExtResource("1")
-fit = ExtResource("3")
 item_name = "Vesper"
 face = ExtResource("2")
-ink_extent = Vector2(0.916,0.572)
 rigid_fraction = 0.4
 head_size = Vector2(53, 30)
+ink_extent = Vector2(0.916, 0.572)

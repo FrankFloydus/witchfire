@@ -1,0 +1,204 @@
+extends CanvasLayer
+signal selected(side: String, index: int)
+signal closed
+signal browse(slot: int)
+signal chosen(slot: int, item: Dictionary)
+signal robe_glow_changed(amount: float)
+signal jewelry_pressed
+signal gloves_pressed
+signal glove_chosen(id: String)
+signal slot_pressed(slot: int, cycle: bool)
+
+const BUTTON := preload("res://ui/button.tscn")
+const LEVELS := ["1–20", "21–40", "41–60", "61–80", "81–100"]
+const LEGENDARY := len(LEVELS)
+const GOTHIC := LEGENDARY + 1
+# The same ten painted sleeves as the web Atelier's Gothic collection.
+const GOTHIC_ROBES := [
+	"vest136", "vest137", "vest138", "vest139", "vest140",
+	"vest141", "vest142", "vest143", "vest144", "vest145",
+]
+@onready var wardrobe := $Shade/Wardrobe/Body
+@onready var glow := $Shade/Wardrobe/Body/Heading/RobeGlow/Slider
+@onready var gloves := $Shade/Wardrobe/Body/Gloves
+@onready var catalog := $Shade/Wardrobe/Catalog
+@onready var tabs := $Shade/Wardrobe/Catalog/Tabs
+@onready var items := $Shade/Wardrobe/Catalog/List/Items
+var _toggles: Array[Button] = []
+var _designs: Array[Button] = []
+var _slot := -1
+var _groups: Array[Array] = []
+var _current := {}
+var _names := {}
+var _empty := {}
+
+func _ready() -> void:
+	for column in [$Shade/Panel/Body/Hands/Left, $Shade/Panel/Body/Hands/Right]:
+		for button in column.get_children():
+			if button is Button:
+				button.pressed.connect(selected.emit.bind(String(column.name).to_lower(), button.get_index() - 1))
+	$Shade/Panel/Body/Resume.pressed.connect(closed.emit)
+	wardrobe.get_node("Robe").pressed.connect(browse.emit.bind(-1))
+	glow.value_changed.connect(robe_glow_changed.emit)
+	wardrobe.get_node("Jewelry").pressed.connect(jewelry_pressed.emit)
+	for hand in wardrobe.get_node("Hands").get_children():
+		for row in hand.get_children():
+			var slot := _toggles.size()
+			var toggle: Button = row.get_node("Toggle")
+			toggle.set(&"key_text", str(slot + 1))
+			toggle.pressed.connect(slot_pressed.emit.bind(slot, false))
+			_toggles.append(toggle)
+			var design: Button = row.get_node("Style")
+			design.pressed.connect(browse.emit.bind(slot))
+			_designs.append(design)
+	catalog.get_node("Header/Back").pressed.connect(close_catalog)
+	catalog.get_node("Header/Remove").pressed.connect(func(): _choose(_empty))
+	var labels := LEVELS + ["Legendary", "Gothic"]
+	for i in labels.size():
+		_groups.append([])
+		var tab := _button(tabs, labels[i])
+		tab.custom_minimum_size.x = 112 if i == LEGENDARY else (88 if i == GOTHIC else 64)
+		tab.pressed.connect(_show_group.bind(i))
+
+func _button(container: Container, title: String) -> Button:
+	var button := BUTTON.instantiate() as Button
+	button.theme_type_variation = &"Preset"
+	button.focus_mode = Control.FOCUS_NONE
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.toggle_mode = true
+	button.text = title
+	button.set(&"key_text", "")
+	container.add_child(button)
+	return button
+
+func refresh_glow(amount: float, available: bool, enabled: bool) -> void:
+	glow.get_parent().visible = available
+	glow.editable = available and enabled
+	glow.modulate.a = 1.0 if enabled else 0.55
+	glow.tooltip_text = "Adjust this robe’s glow" if enabled else "Select Animated + Glow with J to adjust this robe"
+	glow.set_value_no_signal(amount)
+	glow._update_label()
+
+func setup_gloves(models: Dictionary) -> void:
+	gloves.get_node("Toggle").pressed.connect(gloves_pressed.emit)
+	for id: String in models:
+		var button := _button(gloves, models[id])
+		button.name = id
+		button.pressed.connect(glove_chosen.emit.bind(id))
+
+func refresh_gloves(id: String) -> void:
+	close_catalog()
+	var toggle: Button = gloves.get_node("Toggle")
+	toggle.text = "Gloves   ·   " + ("Off" if id.is_empty() else "On")
+	toggle.set_pressed_no_signal(not id.is_empty())
+	for button in gloves.get_children():
+		if button != toggle:
+			button.set_pressed_no_signal(button.name == id)
+
+func _group(item: Dictionary) -> int:
+	if item.rarity == "legendary":
+		return LEGENDARY
+	return clampi((int(item.get("level", 1)) - 1) / 20, 0, LEVELS.size() - 1)
+
+func show_catalog(slot: int, title: String, options: Array, current: Dictionary) -> void:
+	_slot = slot
+	_current = current
+	_empty = {}
+	_names.clear()
+	for group in _groups:
+		group.clear()
+	for item: Dictionary in options:
+		if item.id == "none":
+			_empty = item
+			continue
+		_names[item.id] = item.name
+		_groups[_group(item)].append(item)
+		if slot == -1 and item.id in GOTHIC_ROBES:
+			_groups[GOTHIC].append(item)
+	tabs.get_child(GOTHIC).visible = not _groups[GOTHIC].is_empty()
+	for i in _groups.size():
+		tabs.get_child(i).disabled = _groups[i].is_empty()
+	catalog.get_node("Header/Title").text = title
+	if slot == -1:
+		wardrobe.get_node("Robe").set_pressed_no_signal(current.id != "none")
+	wardrobe.hide()
+	catalog.show()
+	_show_group(GOTHIC if current in _groups[GOTHIC] else _group(current))
+
+func _show_group(index: int) -> void:
+	for tab in tabs.get_children():
+		tab.set_pressed_no_signal(tab.get_index() == index)
+	for child in items.get_children():
+		items.remove_child(child)
+		child.queue_free()
+	items.get_parent().scroll_vertical = 0
+	var group := _groups[index]
+	group.sort_custom(func(a, b): return a.get("level", 0) < b.get("level", 0))
+	for item: Dictionary in group:
+		var button := _button(items, item.name)
+		button.name = item.id
+		button.tooltip_text = _describe(item, "")
+		if item.has("level"):
+			button.set(&"key_text", "Lv %d" % item.level)
+			button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		if item.rarity == "legendary" and _names.has(item.get("baseId")):
+			button.tooltip_text += "\nBased on " + _names[item.baseId]
+		if item.id == _current.id:
+			button.set_pressed_no_signal(true)
+			_reveal.call_deferred(button)
+		button.pressed.connect(_choose.bind(item))
+
+func _reveal(button: Button) -> void:
+	if is_instance_valid(button) and button.get_parent() == items:
+		items.get_parent().ensure_control_visible(button)
+
+func _choose(item: Dictionary) -> void:
+	close_catalog()
+	chosen.emit(_slot, item)
+
+func close_catalog() -> void:
+	catalog.hide()
+	wardrobe.show()
+
+func _describe(item: Dictionary, shortcut: String) -> String:
+	var title: String = item.name
+	if item.rarity:
+		title += "   ·   " + String(item.rarity).capitalize()
+	if item.has("level"):
+		title += "   ·   Level %d" % item.level
+	return title + ("\nNext style   ·   " + shortcut if shortcut else "")
+
+func refresh_equipment(robe: Dictionary, worn: int, styles: Array[Dictionary]) -> void:
+	close_catalog()
+	var garment: Button = wardrobe.get_node("Robe")
+	garment.text = "Robe   ·   " + robe.name
+	garment.tooltip_text = _describe(robe, "L")
+	garment.set_pressed_no_signal(robe.id != "none")
+	var count := 0
+	for slot in _toggles.size():
+		var active := (worn & (1 << slot)) != 0
+		_toggles[slot].set_pressed_no_signal(active)
+		if active:
+			count += 1
+		_designs[slot].text = styles[slot].name
+		_designs[slot].tooltip_text = _describe(styles[slot], "Shift + " + str(slot + 1))
+	var jewels: Button = wardrobe.get_node("Jewelry")
+	jewels.text = "Jewelry   ·   " + ("%d / 8" % count if count else "Off")
+	jewels.set_pressed_no_signal(count != 0)
+
+func refresh(left: int, right: int, names: Array, hints: Array) -> void:
+	$Bar/Left.text = "Q    " + names[left] + "   ·   RMB"
+	$Bar/Right.text = "LMB   ·   " + names[right] + "    E"
+	for column in [$Shade/Panel/Body/Hands/Left, $Shade/Panel/Body/Hands/Right]:
+		var selection := left if column.name == &"Left" else right
+		for i in names.size():
+			var button: Button = column.get_child(i + 1)
+			button.set_pressed_no_signal(i == selection)
+			button.tooltip_text = hints[i]
+		column.get_node("Hint").text = hints[selection]
+
+func menu(open: bool) -> void:
+	close_catalog()
+	$Bar.visible = not open
+	$Shade.visible = open

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/hand_rig/casts/sprites.gd" id="code"]
+[ext_resource type="Resource" path="res://lab/hand_rig/casts/sheets/anchors.tres" id="anchors"]
+[ext_resource type="Texture2D" path="res://lab/hand_rig/casts/sheets/witchfire.png" id="cast"]
+[ext_resource type="Texture2D" path="res://lab/hand_rig/casts/sheets/charged_a.png" id="gather"]
+[ext_resource type="Texture2D" path="res://lab/hand_rig/casts/sheets/charged_b.png" id="release"]
+[ext_resource type="Texture2D" path="res://lab/hand_rig/casts/sheets/witchfire_emerald.png" id="ring"]
+[ext_resource type="Texture2D" path="res://lab/hand_rig/casts/sheets/charged_a_emerald.png" id="ring_a"]
+[ext_resource type="Texture2D" path="res://lab/hand_rig/casts/sheets/charged_b_emerald.png" id="ring_b"]
+
+[node name="Casts" type="Node2D"]
+texture_filter = 2
+script = ExtResource("code")
+hands = Array[Texture2D]([ExtResource("cast"), ExtResource("gather"), ExtResource("release")])
+rings = Array[Texture2D]([ExtResource("ring"), ExtResource("ring_a"), ExtResource("ring_b")])
+anchors = ExtResource("anchors")
+
+[node name="Hand" type="Sprite2D" parent="."]
+position = Vector2(-207, -331)
+texture = ExtResource("cast")
+centered = false
+hframes = 4
+vframes = 4
+
+[node name="Emerald" type="Sprite2D" parent="."]
+position = Vector2(90, -236)
+texture = ExtResource("ring")
+centered = false
+hframes = 4
+vframes = 4

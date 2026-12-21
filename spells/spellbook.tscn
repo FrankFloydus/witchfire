@@ -6,8 +6,13 @@
 [ext_resource type="Resource" path="res://spells/witchfire.tres" id="witchfire"]
 [ext_resource type="Resource" path="res://spells/combined.tres" id="combined"]
 [ext_resource type="Resource" path="res://spells/enemy.tres" id="enemy"]
+[ext_resource type="Script" path="res://effects/scorch/scorches.gd" id="soot"]
 
 [node name="Spellbook" type="Node3D"]
 script = ExtResource("1")
 spells = Array[Resource]([ExtResource("void"), ExtResource("witchfire"), ExtResource("combined"), ExtResource("enemy")])
 shatter = ExtResource("2")
+
+[node name="Scorches" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("soot")

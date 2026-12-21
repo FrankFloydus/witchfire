@@ -50,6 +50,8 @@ var _in_flight := false
 var _clock := 0.0
 var _kick := 0.0
 var _shock := 0.0
+## Assigned only while the playable Atelier owns both wrists.
+var gestures: Node
 
 func _wake() -> void:
 	if not awake:
@@ -57,6 +59,8 @@ func _wake() -> void:
 		awakened.emit()
 
 func cancel() -> void:
+	if gestures:
+		gestures.cancel()
 	_buttons = 0
 	_charging = false
 	_releasing = false
@@ -92,6 +96,11 @@ func _turn(offset: Vector2) -> void:
 	_pitch = clampf(_pitch - offset.y, -PI * 0.499, PI * 0.499)
 
 func trigger(bit: int, down: bool) -> void:
+	if gestures:
+		if down:
+			_wake()
+		gestures.trigger("right" if bit == 1 else "left", down)
+		return
 	if down:
 		if _buttons & bit:
 			return
@@ -127,6 +136,8 @@ func _repeat() -> void:
 		hands.play_cast(&"void" if i == 0 else &"witchfire")
 
 func _launch(kind: StringName) -> void:
+	if gestures:
+		return
 	var combined := kind == &"combined"
 	var power := maxf(0.09, charge) if combined else 0.33
 	var canvas_point: Vector2 = hands.get_launch_position(kind)
@@ -144,6 +155,8 @@ func _launch(kind: StringName) -> void:
 
 func take_hit(damage: int, _point: Vector3) -> void:
 	if hp <= 0:
+		return
+	if gestures and gestures.block_hit():
 		return
 	hp = maxi(0, hp - damage)
 	_shock = 1.0
@@ -232,8 +245,8 @@ func _process(delta: float) -> void:
 	if _charging:
 		charge = minf(1.0, charge + delta / full_charge)
 	var pulse := sin(_clock * 16.0) * 0.085
-	_sorcery.light_energy = charge * void_light * (1.0 + pulse)
-	_flame.light_energy = charge * witchfire_light * (1.0 - pulse)
+	_sorcery.light_energy = (gestures.glow("right") if gestures else charge) * void_light * (1.0 + pulse)
+	_flame.light_energy = (gestures.glow("left") if gestures else charge) * witchfire_light * (1.0 - pulse)
 	_kick *= exp(-12.6 * delta)
 	_shock *= exp(-11.0 * delta)
 	eye.position.x = bob * _pace * 0.42 * cos(_stride)

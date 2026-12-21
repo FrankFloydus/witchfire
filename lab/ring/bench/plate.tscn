@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/ring/bench/plate.gd" id="code"]
+
+[sub_resource type="Gradient" id="violet"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.2235,0.184,0.259,1, 0.1255,0.106,0.1647,1, 0.076,0.067,0.095,1)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("violet")
+width = 512
+height = 256
+fill = 1
+fill_from = Vector2(0.48, 0.46)
+fill_to = Vector2(1.02, 0.79)
+
+[node name="Plate" type="Control"]
+clip_contents = true
+offset_right = 812.0
+offset_bottom = 404.0
+script = ExtResource("code")
+
+[node name="Light" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("light")
+expand_mode = 1
+
+[node name="Illustration" type="ColorRect" parent="."]
+offset_right = 800.0
+offset_bottom = 840.0
+mouse_filter = 2
+
+[node name="Guides" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

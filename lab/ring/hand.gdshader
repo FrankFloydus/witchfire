@@ -91,7 +91,7 @@ void fragment() {
     vec4 skin = channel ? paint(cupped,uv,classic) : paint(illustration,uv,classic);
     vec3 relief_tex = channel ? paint(cupped_relief,uv,false).rgb : paint(relief,uv,false).rgb;
     if (!show_original) {
-        dress(claw,uv,skin,relief_tex);
+        if (!wardrobe || original_layers) dress(claw,uv,skin,relief_tex);
         if (wardrobe) wear_set(claw,uv,skin,relief_tex);
     }
     if (claw.x<0. || claw.x>=512. || claw.y<0. || claw.y>=h) skin.a=0.;

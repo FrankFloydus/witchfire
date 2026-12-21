@@ -1,0 +1,6 @@
+{
+  "frames": [
+    {"id":"ward_seal-left","sha256":"528b77472ad173f16f0672404cf87cf74655276c39db036c74ee702dbc283f46","index":{"from":[333,188],"to":[353,136],"radius":18.3,"roll":-10,"tilt":-12,"t":0.44,"hidden":false},"middle":{"from":[285,180],"to":[289,121],"radius":18,"roll":-20,"tilt":-14,"t":0.45,"hidden":false},"thumb":{"from":[387,282],"to":[419,244],"radius":20,"roll":-7,"tilt":-13,"t":0.5,"hidden":false},"cuff":{"from":[186.6,435.5],"to":[244,342.5],"radius":47.1,"roll":-25,"tilt":-14,"t":0.5,"hidden":false}},
+    {"id":"ward_seal-right","sha256":"56f4a29bac5b3d281e38dcc335e4eddfeae82b1bdaa13081d60cf419eac18073","index":{"from":[294,191],"to":[267,134],"radius":18.2,"roll":10,"tilt":-12,"t":0.44,"hidden":false},"middle":{"from":[337,185],"to":[334,128],"radius":18.4,"roll":20,"tilt":-14,"t":0.45,"hidden":false},"thumb":{"from":[244,279],"to":[219,243],"radius":21,"roll":7,"tilt":-13,"t":0.5,"hidden":false},"cuff":{"from":[439.9,435.8],"to":[382.4,342.9],"radius":47.1,"roll":25,"tilt":-14,"t":0.5,"hidden":false}}
+  ]
+}

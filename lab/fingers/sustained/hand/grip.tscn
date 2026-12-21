@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/fingers/sustained/hand/grip.gd" id="1_driver"]
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/sustained/hand/wrist.tres" id="2_wrist"]
+[ext_resource type="PackedScene" path="res://lab/fingers/sustained/hand/push.tscn" id="3_push"]
+
+[node name="Grip" type="Node"]
+process_mode = 1
+process_priority = 4
+script = ExtResource("1_driver")
+wrist_clips = ExtResource("2_wrist")
+
+[node name="Push" parent="." instance=ExtResource("3_push")]
+visible = false
+position = Vector2(-175, -316)

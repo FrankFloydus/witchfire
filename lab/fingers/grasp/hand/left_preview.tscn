@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/hands/left_hand.tscn" id="base"]
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/grasp/hand/left_wrist.tres" id="gesture"]
+[ext_resource type="AnimationLibrary" path="res://player/hands/animation/left.tres" id="normal"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/hand/left_cels.tscn" id="art"]
+[ext_resource type="ShaderMaterial" path="res://lab/fingers/grasp/hand/left_paint.tres" id="paint"]
+
+[node name="LeftGrasp" instance=ExtResource("base")]
+position = Vector2(915, 706)
+
+[node name="Paint" parent="Wrist" index="0"]
+material = ExtResource("paint")
+
+[node name="LeftCels" parent="Wrist" index="2" instance=ExtResource("art")]
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries = {&"": ExtResource("normal"), &"grasp": ExtResource("gesture")}
+autoplay = &"grasp/crush"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="AnimationPlayer" method="play"]

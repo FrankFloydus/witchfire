@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/motion/channel/left.tres" id="1_gestures"]
+[ext_resource type="PackedScene" path="res://lab/fingers/motion/channel/left_paint.tscn" id="skin_paint"]
+
+[node name="Flex" type="Node2D"]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+
+[node name="Palm" type="Bone2D" parent="Skeleton2D"]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 1.0
+bone_angle = 0.0
+
+[node name="Index" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(244, 138)
+rest = Transform2D(1, 0, 0, 1, 244, 138)
+auto_calculate_length_and_angle = false
+length = 36.249138
+bone_angle = -24.443955
+
+[node name="Tip" type="Bone2D" parent="Skeleton2D/Palm/Index"]
+position = Vector2(33, -15)
+rest = Transform2D(1, 0, 0, 1, 33, -15)
+auto_calculate_length_and_angle = false
+length = 65.863495
+bone_angle = -30.068583
+
+[node name="Middle" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(266, 180)
+rest = Transform2D(1, 0, 0, 1, 266, 180)
+auto_calculate_length_and_angle = false
+length = 38.013156
+bone_angle = 1.507436
+
+[node name="Tip" type="Bone2D" parent="Skeleton2D/Palm/Middle"]
+position = Vector2(38, 1)
+rest = Transform2D(1, 0, 0, 1, 38, 1)
+auto_calculate_length_and_angle = false
+length = 50.695167
+bone_angle = 14.858614
+
+[node name="Thumb" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(311, 288)
+rest = Transform2D(1, 0, 0, 1, 311, 288)
+auto_calculate_length_and_angle = false
+length = 71.309186
+bone_angle = -22.249024
+
+[node name="Ring" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(270, 214)
+rest = Transform2D(1, 0, 0, 1, 270, 214)
+auto_calculate_length_and_angle = false
+length = 45.70558
+bone_angle = 10.080598
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("1_gestures")}
+
+[node name="Paint" parent="." instance=ExtResource("skin_paint")]

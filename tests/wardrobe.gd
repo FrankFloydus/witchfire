@@ -1,7 +1,20 @@
 extends SceneTree
+const WRISTS := preload("res://lab/ring/bench/plate.gd").WRISTS
+const BASE := [preload("res://player/hands/materials/left.tres"),
+		preload("res://player/hands/materials/right.tres")]
+const ROW := [0,500,1000,1540,2120]
+# Tips of the original marks closest to each cuff, at the sheet's test scale.
+const INK_END := [
+	[Vector2i(233,221),Vector2i(823,234)], [Vector2i(237,218),Vector2i(814,238)],
+	[Vector2i(230,276),Vector2i(826,289)], [Vector2i(143,336),Vector2i(884,349)]
+]
 var errors := 0
 
 func _initialize():
+	if not OS.get_cmdline_user_args().has("--test-no-mouse-capture") or DisplayServer.get_name()=="headless":
+		quit(2)
+		return
+	root.unfocusable = true
 	run.call_deferred()
 
 func check(ok: bool, label: String):
@@ -25,6 +38,96 @@ func press(k):
 	event.pressed = false
 	Input.parse_input_event(event)
 	await process_frame
+
+# Render all four poses at fixed light and scale. The reference uses the
+# live hand shader, independently of the trial shader and its layer switches.
+func sheet(view: SubViewport, materials: Array, classic := false) -> Image:
+	for pose in 4:
+		for side in 2:
+			var rect := view.get_child(pose*2+side) as ColorRect
+			var paint := materials[side].duplicate() as ShaderMaterial
+			for param in ["points","radiance"]:
+				paint.set_shader_parameter(param,BASE[side].get_shader_parameter(param))
+			paint.set_shader_parameter("pixel_scale",1.)
+			paint.set_shader_parameter("heat",0.)
+			paint.set_shader_parameter("pose",pose)
+			paint.set_shader_parameter("classic",classic)
+			rect.material = paint
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	return view.get_texture().get_image()
+
+func same(a: Image, b: Image, area: Rect2i) -> bool:
+	return a.get_region(area).get_data()==b.get_region(area).get_data()
+
+func check_layers(kit) -> void:
+	var view := SubViewport.new()
+	view.size = Vector2i(1024,ROW[4])
+	view.transparent_bg = true
+	view.disable_3d = true
+	root.add_child(view)
+	for pose in 4:
+		for side in 2:
+			var rect := ColorRect.new()
+			var pivot: Vector2 = WRISTS[side][pose]
+			if side: pivot.x = 1024.-pivot.x
+			rect.size = Vector2(800,840)
+			rect.position = pivot + Vector2(-400,ROW[pose]-550)
+			view.add_child(rect)
+	var empty := await sheet(view,BASE)
+	var clear := await sheet(view,kit.rig.ink)
+	check(clear.get_data()==empty.get_data(),"Unequipped hands differ from the live bare materials")
+	var retro := await sheet(view,BASE,true)
+	clear = await sheet(view,kit.rig.ink,true)
+	check(clear.get_data()==retro.get_data(),"Retro unequipped hands differ from the live bare materials")
+	var original := [BASE[0].duplicate(),BASE[1].duplicate()]
+	for paint in original:
+		for i in 4:
+			var file: String = ["hands","hands-relief","channel","channel-relief"][i]
+			paint.set_shader_parameter(["illustration","relief","cupped","cupped_relief"][i],
+					load("res://player/hands/art/"+file+".png"))
+	var painted := await sheet(view,original)
+	for key in 8:
+		await press(KEY_1+key)
+		check(kit.active==1<<key,"Single key "+str(key+1))
+		var single := await sheet(view,kit.rig.ink)
+		var side := key/4
+		var slot := key%4
+		var loadout = kit.right if side else kit.left
+		for pose in 4:
+			var label := "Key %d, pose %d " % [key+1,pose]
+			var center: Vector2 = WRISTS[side][pose]
+			var span := 108
+			if slot!=3:
+				var socket = [loadout.index_fit,loadout.middle_fit,loadout.thumb_fit][slot]
+				var scale := 1024./1672. if pose==3 else 1.
+				center = socket.frame(pose).origin*scale
+				span = ceili(socket.wrap(pose).x*2.35*scale)
+			if side: center.x = 1024.-center.x
+			center.y += ROW[pose]
+			var zone := Rect2i(Vector2i(center.round()),Vector2i.ZERO).grow(span)
+			check(not same(single,empty,zone),label+"inactive")
+			if slot==3:
+				var jewel := Rect2i(Vector2i(center),Vector2i.ZERO).grow(11)
+				check(same(single,painted,jewel),label+"painted cuff missing")
+				var tip: Vector2i = INK_END[pose][side]+Vector2i(0,ROW[pose])
+				var ink := Rect2i(tip-Vector2i(2,5),Vector2i(5,5))
+				check(same(single,empty,ink),label+"ink restored above cuff")
+			# Check the entire row except this socket, including the opposite hand.
+			for area in [Rect2i(0,ROW[pose],1024,zone.position.y-ROW[pose]),
+					Rect2i(0,zone.end.y,1024,ROW[pose+1]-zone.end.y),
+					Rect2i(0,zone.position.y,zone.position.x,zone.size.y),
+					Rect2i(zone.end.x,zone.position.y,1024-zone.end.x,zone.size.y)]:
+				check(same(single,empty,area),label+"changed pixels outside its socket")
+		await press(KEY_1+key)
+		check(kit.active==0,"Remove individual piece "+str(key+1))
+	await press(KEY_4)
+	await press(KEY_8)
+	var cuffs := await sheet(view,kit.rig.ink)
+	check(cuffs.save_png("res://proof/kit-wrists.png")==OK,"Save isolated cuffs")
+	await press(KEY_4)
+	await press(KEY_8)
+	view.queue_free()
 
 func run():
 	var game = load("res://lab/ring/wardrobe_trial.tscn").instantiate()
@@ -78,6 +181,7 @@ func run():
 	await press(KEY_I)
 	check(kit.active==0,"Remove set")
 	await capture("kit-off")
+	await check_layers(kit)
 	await press(KEY_I)
 	check(kit.active==255,"Restore set")
 	matte.queue_free()
@@ -97,6 +201,7 @@ func run():
 	game.player.trigger(2,false)
 	game.player.trigger(1,false)
 	await capture("kit-push",9)
+	check(Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED,"Mouse captured")
 	game.get_node("Stage/Witch/Audio/Drone").stop()
 	game.queue_free()
 	for i in 10: await process_frame

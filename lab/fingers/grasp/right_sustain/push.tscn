@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/grasp/right_sustain/fingers.tres" id="1_gestures"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/right_sustain/paint.tscn" id="skin_paint"]
+
+[node name="Push" type="Node2D"]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+
+[node name="Palm" type="Bone2D" parent="Skeleton2D"]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 1.0
+bone_angle = 0.0
+
+[node name="Index" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(158, 124)
+rest = Transform2D(1, 0, 0, 1, 158, 124)
+auto_calculate_length_and_angle = false
+length = 41.725292
+bone_angle = -134.028978
+
+[node name="Tip" type="Bone2D" parent="Skeleton2D/Palm/Index"]
+position = Vector2(-29, -30)
+rest = Transform2D(1, 0, 0, 1, -29, -30)
+auto_calculate_length_and_angle = false
+length = 47.423623
+bone_angle = -132.43623
+
+[node name="Middle" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(225, 94)
+rest = Transform2D(1, 0, 0, 1, 225, 94)
+auto_calculate_length_and_angle = false
+length = 44.102154
+bone_angle = -122.969404
+
+[node name="Tip" type="Bone2D" parent="Skeleton2D/Palm/Middle"]
+position = Vector2(-24, -37)
+rest = Transform2D(1, 0, 0, 1, -24, -37)
+auto_calculate_length_and_angle = false
+length = 49.678969
+bone_angle = -130.100908
+
+[node name="Ring" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(292, 108)
+rest = Transform2D(1, 0, 0, 1, 292, 108)
+auto_calculate_length_and_angle = false
+length = 72.801099
+bone_angle = -110.924502
+
+[node name="Little" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(350, 159)
+rest = Transform2D(1, 0, 0, 1, 350, 159)
+auto_calculate_length_and_angle = false
+length = 47.265209
+bone_angle = -83.927544
+
+[node name="Thumb" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(115, 265)
+rest = Transform2D(1, 0, 0, 1, 115, 265)
+auto_calculate_length_and_angle = false
+length = 69.42622
+bone_angle = -168.366366
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("1_gestures")}
+
+[node name="Paint" parent="." instance=ExtResource("skin_paint")]

@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=4]
+
+[ext_resource type="Shader" path="res://player/hands/materials/hand.gdshader" id="1_3aqpv"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/channel.png" id="2_v8s5r"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/channel-relief.png" id="3_kboi7"]
+[ext_resource type="Texture2D" path="res://player/hands/art/hellfire.png" id="4_xgyks"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/hands.png" id="5_wubmg"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/hands-relief.png" id="6_hl1c6"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_3aqpv")
+shader_parameter/fire = ExtResource("4_xgyks")
+shader_parameter/illustration = ExtResource("5_wubmg")
+shader_parameter/relief = ExtResource("6_hl1c6")
+shader_parameter/cupped = ExtResource("2_v8s5r")
+shader_parameter/cupped_relief = ExtResource("3_kboi7")
+shader_parameter/points = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.13, 2.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/radiance = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 1.9, 1.52, 1.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/clock = 0.0
+shader_parameter/radius = 94.0
+shader_parameter/pixel_scale = 1.3
+shader_parameter/classic = false
+shader_parameter/right_hand = true
+shader_parameter/pose = 2
+shader_parameter/heat = 0.0
+shader_parameter/tint = Vector3(0.042, 1, 0.48)

@@ -1,6 +1,8 @@
-[gd_resource type="ParticleProcessMaterial" format=3]
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://c2vwkuhjqxsqq"]
 
 [resource]
+lifetime_randomness = 0.52
+particle_flag_align_y = true
 emission_shape = 1
 emission_sphere_radius = 0.058
 direction = Vector3(0, 0, 1)
@@ -12,7 +14,4 @@ damping_min = 1.45
 damping_max = 4.65
 scale_min = 0.24
 scale_max = 1.05
-lifetime_randomness = 0.52
-particle_flag_align_y = true
-anim_offset_min = 0.0
 anim_offset_max = 1.0

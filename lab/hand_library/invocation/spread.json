@@ -1,0 +1,116 @@
+{
+  "reference": "../corrections/turn.json",
+  "source": "source/spread_pair.png",
+  "usage": "Use only the distal hand of each cell. Register onto Turn Palm with register_spread.gd before preview. The protected forearms and wrist fittings always come from Turn Palm.",
+  "references": [
+    "../corrections/palm_pair.png",
+    "../source/rest.png"
+  ],
+  "prompt": "Edit image 1, the witch's two cupped palm-up hands. Image 2 is ONLY the paint, nail and color reference. Deliver one very precise new hand-drawn keyframe called Palm Spread in a first-person witch's spell animation. It is the VERY NEXT FRAME following the first reference, with both hands NOW OPEN and fingers unfurling upward, as if making a spirit rise from the ground. It must cut seamlessly with the previous frame. Keep the two forearms, wrists, thumb bases, palms and wrist creases in EXACTLY the same position, orientation and width as image 1. Change just the gesture of the fingers: EXTEND AND SPLAY the four slender fingers on each hand, like a long graceful fan. Show clear wedge-shaped TRANSPARENT negative space between each adjacent digit. Each index angles more upwards, middle (longest) reaches up and inward, ring more inward and little finger shorter, extends a little more horizontally. Keep them naturally staggered, not parallel. Thumbs are outward, lower and relaxed, separate from the four fingers. Both palms still face upwards and slightly toward camera, seen IN PERSPECTIVE like the first image. No stop-sign pose. Left hand has thumb on viewer's LEFT. Right thumb on viewer's RIGHT. Exactly five digits per hand with visible slender curved dark aubergine nail TIPS on ALL the digits. The bright finger pads are in front of the nail roots; only the dark pointed underside sticks beyond each pad. Keep these plum nails the same length and thinness as ref 1.\nMatch the existing original dark fantasy 2D game sprite illustration EXACTLY. Same dusty grey rose and mauve skin with violet shadows, same value range, few crisp angular gouache brush facets on every finger and around palm creases, tiny highlights, thin near-black shaded outlines, narrow painted mint rim LEFT, violet rim RIGHT. Smooth slim forearms, no bulging veins. NO shiny plastic 3d, no noise, no tattoos, no gear, jewelry, cloth or spells. \nWide 2:1 sprite sheet with exactly two equally sized side-by-side cells. Keep full forearm in both cells, running from the cropped outer lower corner to the wrist halfway up, both hands reaching in diagonally. Keep entire hands and nails inside their respective halves. Preserve some clear space around all tips, clear gap along center. True transparent background, clean cutout silhouettes. NO halo, floor shadow, glow, atmosphere, text, frame or border.",
+  "frames": [
+    {
+      "id": "palm_spread-left",
+      "file": "palm_spread_left.png",
+      "sha256": "6b073fa3b4e96fb51124403b4bed7f9fe055429c59fa3f6f0055d0c3fc436c7b",
+      "fits": {
+        "index": {
+          "from": [
+            307,
+            198
+          ],
+          "to": [
+            336,
+            122
+          ],
+          "radius": 19,
+          "roll": 180,
+          "tilt": -13,
+          "t": 0.45,
+          "hidden": false
+        },
+        "middle": {
+          "from": [
+            368,
+            204
+          ],
+          "to": [
+            416,
+            145
+          ],
+          "radius": 17,
+          "roll": 180,
+          "tilt": -16,
+          "t": 0.52,
+          "hidden": false
+        },
+        "thumb": {
+          "from": [
+            213,
+            224
+          ],
+          "to": [
+            174,
+            171
+          ],
+          "radius": 18,
+          "roll": 155,
+          "tilt": 8,
+          "t": 0.5,
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "palm_spread-right",
+      "file": "palm_spread_right.png",
+      "sha256": "8021661c678243c52e0739b095594681beaf8b2379dea4262a231305756e9f1a",
+      "fits": {
+        "index": {
+          "from": [
+            318,
+            198
+          ],
+          "to": [
+            289,
+            122
+          ],
+          "radius": 19,
+          "roll": 180,
+          "tilt": -13,
+          "t": 0.45,
+          "hidden": false
+        },
+        "middle": {
+          "from": [
+            257,
+            205
+          ],
+          "to": [
+            209,
+            146
+          ],
+          "radius": 17,
+          "roll": 180,
+          "tilt": -16,
+          "t": 0.52,
+          "hidden": false
+        },
+        "thumb": {
+          "from": [
+            412,
+            225
+          ],
+          "to": [
+            451,
+            171
+          ],
+          "radius": 18,
+          "roll": -155,
+          "tilt": 8,
+          "t": 0.5,
+          "hidden": false
+        }
+      }
+    }
+  ]
+}

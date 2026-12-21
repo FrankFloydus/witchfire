@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/atelier/paint/paint.gd" id="1"]
+[ext_resource type="ShaderMaterial" path="res://player/atelier/paint/left.tres" id="2"]
+[ext_resource type="ShaderMaterial" path="res://player/atelier/paint/right.tres" id="3"]
+[ext_resource type="Texture2D" path="res://player/atelier/art/rest-left.png" id="4"]
+[ext_resource type="Texture2D" path="res://player/atelier/art/rest-right.png" id="5"]
+[ext_resource type="PackedScene" path="res://player/atelier/paint/anchors.tscn" id="anchors"]
+[ext_resource type="PackedScene" path="res://player/atelier/paint/wardrobe.tscn" id="gear"]
+
+[node name="Paint" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Left" type="Sprite2D" parent="."]
+material = ExtResource("2")
+texture_filter = 2
+position = Vector2(151.445, 675.814)
+rotation = 0.011463
+scale = Vector2(0.42252, 0.42252)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-412, -873)
+
+[node name="Anchors" parent="Left" instance=ExtResource("anchors")]
+
+[node name="Wardrobe" parent="Left" instance=ExtResource("gear")]
+
+[node name="Right" type="Sprite2D" parent="."]
+material = ExtResource("3")
+texture_filter = 2
+position = Vector2(1122.75, 678.917)
+rotation = 0.011463
+scale = Vector2(0.42252, 0.42252)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-842, -873)
+
+[node name="Anchors" parent="Right" instance=ExtResource("anchors")]
+scale = Vector2(-1, 1)
+
+[node name="Wardrobe" parent="Right" instance=ExtResource("gear")]

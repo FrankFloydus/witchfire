@@ -1,0 +1,199 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/fingers/motion/tuning/controls.gd" id="code"]
+[ext_resource type="Script" path="res://lab/fingers/motion/tuning/degrees.gd" id="degrees"]
+[ext_resource type="PackedScene" path="res://ui/frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://ui/slider.tscn" id="slider"]
+[ext_resource type="Texture2D" path="res://ui/icons/diamond.svg" id="diamond"]
+[ext_resource type="Texture2D" path="res://ui/icons/lit.svg" id="lit"]
+[ext_resource type="Texture2D" path="res://ui/icons/cross.svg" id="cross"]
+[ext_resource type="Texture2D" path="res://ui/icons/pixels.svg" id="pixels"]
+
+[node name="Controls" type="Control"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -327.0
+offset_top = 66.0
+offset_right = -23.0
+offset_bottom = 498.0
+mouse_filter = 2
+script = ExtResource("code")
+
+[node name="Channel" parent="." instance=ExtResource("frame")]
+offset_top = 64.0
+offset_bottom = 368.0
+mouse_filter = 0
+
+[node name="Reset" parent="Channel" instance=ExtResource("button")]
+offset_left = 178.0
+offset_top = 18.0
+offset_right = 284.0
+offset_bottom = 54.0
+text = "Reset"
+key_text = ""
+alignment = 1
+
+[node name="FovPull" parent="Channel" instance=ExtResource("slider")]
+offset_left = 21.0
+offset_top = 85.0
+offset_right = 283.0
+offset_bottom = 109.0
+min_value = 0.0
+max_value = 15.0
+step = 0.5
+value = 5.0
+script = ExtResource("degrees")
+caption = "FoV reduction"
+suffix = "°"
+
+[node name="Shake" parent="Channel" instance=ExtResource("slider")]
+offset_left = 21.0
+offset_top = 129.0
+offset_right = 283.0
+offset_bottom = 153.0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.26
+caption = "Camera shake"
+suffix = "%"
+
+[node name="ShakeRate" parent="Channel" instance=ExtResource("slider")]
+offset_left = 21.0
+offset_top = 173.0
+offset_right = 283.0
+offset_bottom = 197.0
+min_value = 2.0
+max_value = 24.0
+step = 1.0
+value = 11.0
+caption = "Shake frequency"
+suffix = " Hz"
+
+[node name="Rule" type="ColorRect" parent="Channel"]
+offset_left = 20.0
+offset_top = 199.0
+offset_right = 284.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.7, 0.5, 0.24, 0.4)
+
+[node name="FingerSpeed" parent="Channel" instance=ExtResource("slider")]
+offset_left = 21.0
+offset_top = 227.0
+offset_right = 283.0
+offset_bottom = 251.0
+min_value = 0.6
+max_value = 2.5
+step = 0.05
+value = 1.65
+caption = "Finger speed"
+suffix = "%"
+
+[node name="FingerNoise" parent="Channel" instance=ExtResource("slider")]
+offset_left = 21.0
+offset_top = 271.0
+offset_right = 283.0
+offset_bottom = 295.0
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.6
+caption = "Finger tremor"
+suffix = "%"
+
+[node name="Tabs" parent="." instance=ExtResource("frame")]
+offset_bottom = 58.0
+mouse_filter = 0
+
+[node name="Camera" parent="Tabs" instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 11.0
+offset_right = 134.0
+offset_bottom = 47.0
+text = "Camera"
+icon = ExtResource("diamond")
+key_text = ""
+alignment = 1
+toggle_mode = true
+button_pressed = true
+
+[node name="Retro" parent="Tabs" instance=ExtResource("button")]
+offset_left = 142.0
+offset_top = 11.0
+offset_right = 240.0
+offset_bottom = 47.0
+text = "Retro"
+icon = ExtResource("pixels")
+key_text = ""
+alignment = 1
+toggle_mode = true
+
+[node name="Close" parent="Tabs" instance=ExtResource("button")]
+custom_minimum_size = Vector2(36, 36)
+offset_left = 248.0
+offset_top = 11.0
+offset_right = 284.0
+offset_bottom = 47.0
+text = ""
+icon = ExtResource("cross")
+key_text = ""
+alignment = 1
+icon_alignment = 1
+
+[node name="Preview" parent="Tabs" instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 82.0
+offset_right = 170.0
+offset_bottom = 118.0
+text = "Preview charge"
+icon = ExtResource("diamond")
+active_icon = ExtResource("lit")
+key_text = ""
+alignment = 1
+toggle_mode = true
+theme_type_variation = &"Preset"
+
+[node name="Footer" parent="." instance=ExtResource("frame")]
+offset_top = 374.0
+offset_bottom = 432.0
+mouse_filter = 0
+
+[node name="Copy" parent="Footer" instance=ExtResource("button")]
+offset_left = 20.0
+offset_top = 11.0
+offset_right = 170.0
+offset_bottom = 47.0
+text = "Copy tuning"
+key_text = ""
+alignment = 1
+
+[node name="Autosave" type="Label" parent="Footer"]
+offset_left = 178.0
+offset_top = 10.0
+offset_right = 284.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Autosave"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="Footer"]
+offset_left = 178.0
+offset_top = 27.0
+offset_right = 284.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_type_variation = &"Output"
+theme_override_font_sizes/font_size = 14
+text = "Saved"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Feedback" type="Timer" parent="Footer"]
+process_mode = 3
+wait_time = 2.0
+one_shot = true
+ignore_time_scale = true

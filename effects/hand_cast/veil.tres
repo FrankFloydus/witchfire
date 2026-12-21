@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://effects/hand_cast/blend.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+flames = 0.27
+bloom = 0.66
+reflected_light = 0.68
+motes = 13
+burst = 0.63
+sustain = 0.54

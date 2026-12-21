@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/hand_rig/casts/arm.gd" id="code"]
+[ext_resource type="PackedScene" path="res://lab/hand_rig/casts/sprites.tscn" id="cast"]
+[ext_resource type="ShaderMaterial" path="res://lab/hand_rig/casts/flames.tres" id="fire"]
+
+[node name="Left" type="Node2D"]
+script = ExtResource("code")
+
+[node name="Fire" type="ColorRect" parent="."]
+visible = false
+offset_left = -400
+offset_top = -550
+offset_right = 400
+offset_bottom = 290
+material = ExtResource("fire")
+mouse_filter = 2
+
+[node name="Casts" parent="." instance=ExtResource("cast")]

@@ -18,7 +18,7 @@ ROUTES = {
     "sprites": ("sprites", "sprites", "walking", "enemies/warden/warden.tscn", "enemies/warden/sentinel.png", "enemies/cantor/cantor.png"),
     "vfx": ("hands", "vfx", "surge", "effects/preview.tscn", "effects/textures/surge.png", "docs/images/impacts.png"),
     "hands": ("hands", "hands", "channel", "player/hands/hands.tscn", "player/hands/art/hands.png", "player/hands/art/channel.png"),
-    "rings": ("wearables", "jewelry", "vesper", "lab/ring/guide.tscn", "docs/images/fitting.png", "docs/images/vesper-compare.png"),
+    "rings": ("wearables", "jewelry", "vesper", "lab/ring/bench/bench.tscn", "docs/images/ring-bench.png", "docs/images/vesper-compare.png"),
     "cuffs": ("wearables", "jewelry", None, "lab/ring/wardrobe_trial.tscn", "docs/images/kit-rest.png", "docs/images/kit-channel.png"),
     "marks": ("wearables", "jewelry", None, "lab/ring/marks.tscn", "docs/images/marks.png", "docs/images/a6.png")
 }

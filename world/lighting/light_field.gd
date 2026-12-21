@@ -58,6 +58,9 @@ func _process(_delta: float) -> void:
 		_points[i] = Vector4(eye.x+x*cs-.45*sn,eye.y-.31,eye.z-x*sn-.45*cs,4.7)
 		var pulse: float = maxf(0.,1. - absf(_hero.cast_period - _hero._delays[2-i] - .12)/.12)
 		var color := Vector3(.09,1,.57) if i == 1 else Vector3(.79,.16,1.3)
+		if _hero.gestures:
+			power = 3.1 * pow(_hero.gestures.glow("left" if i == 1 else "right"), 2.)
+			pulse = 0.
 		_rgb[i] = color * (power + 2.18*pulse) * casting
 	var hot := []
 	for e: Dictionary in _level.lamps:
@@ -95,3 +98,6 @@ func _process(_delta: float) -> void:
 	_hero.hands.set_lights(_points,_rgb)
 	_hero.hands.set_retro(_display.retro)
 	_hero.hands.set_clock(t)
+	if _hero.gestures:
+		_hero.gestures.paint.set_lights(_points, _rgb)
+		_hero.gestures.paint.set_retro(_display.retro)

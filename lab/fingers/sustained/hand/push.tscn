@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/sustained/hand/fingers.tres" id="1_gestures"]
+[ext_resource type="PackedScene" path="res://lab/fingers/sustained/hand/paint.tscn" id="skin_paint"]
+
+[node name="Push" type="Node2D"]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+
+[node name="Palm" type="Bone2D" parent="Skeleton2D"]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 1.0
+bone_angle = 0.0
+
+[node name="Index" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(357, 125)
+rest = Transform2D(1, 0, 0, 1, 357, 125)
+auto_calculate_length_and_angle = false
+length = 42.201896
+bone_angle = -53.673174
+
+[node name="Tip" type="Bone2D" parent="Skeleton2D/Palm/Index"]
+position = Vector2(25, -34)
+rest = Transform2D(1, 0, 0, 1, 25, -34)
+auto_calculate_length_and_angle = false
+length = 45.96738
+bone_angle = -45.881404
+
+[node name="Middle" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(282, 94)
+rest = Transform2D(1, 0, 0, 1, 282, 94)
+auto_calculate_length_and_angle = false
+length = 44.294469
+bone_angle = -61.699244
+
+[node name="Tip" type="Bone2D" parent="Skeleton2D/Palm/Middle"]
+position = Vector2(21, -39)
+rest = Transform2D(1, 0, 0, 1, 21, -39)
+auto_calculate_length_and_angle = false
+length = 46.141088
+bone_angle = -60.101098
+
+[node name="Ring" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(219, 109)
+rest = Transform2D(1, 0, 0, 1, 219, 109)
+auto_calculate_length_and_angle = false
+length = 76.550637
+bone_angle = -70.144786
+
+[node name="Little" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(161, 157)
+rest = Transform2D(1, 0, 0, 1, 161, 157)
+auto_calculate_length_and_angle = false
+length = 48.507731
+bone_angle = -98.297145
+
+[node name="Thumb" type="Bone2D" parent="Skeleton2D/Palm"]
+position = Vector2(404, 267)
+rest = Transform2D(1, 0, 0, 1, 404, 267)
+auto_calculate_length_and_angle = false
+length = 67.911707
+bone_angle = -13.626995
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("1_gestures")}
+
+[node name="Paint" parent="." instance=ExtResource("skin_paint")]

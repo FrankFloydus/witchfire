@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://lab/fingers/idle/skin.tscn" id="skin"]
+[ext_resource type="Script" path="res://lab/fingers/motion/gait/gait.gd" id="driver"]
+[ext_resource type="AnimationLibrary" path="res://lab/fingers/motion/gait/left.tres" id="clips"]
+
+[node name="Left" instance=ExtResource("skin")]
+script = ExtResource("driver")
+
+[node name="Gait" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Flex")
+callback_mode_process = 2
+libraries = {&"": ExtResource("clips")}

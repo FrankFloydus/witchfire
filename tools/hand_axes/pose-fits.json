@@ -1,0 +1,190 @@
+{
+  "rest-left": {
+    "index": {"from": [634,598], "to": [790,489], "radius": 42, "roll": -12, "tilt": -14, "t": 0.45, "hidden": false},
+    "middle": {"from": [573,564], "to": [729,408], "radius": 37, "roll": -29, "tilt": -14, "t": 0.44, "hidden": false, "clip": [[536,496],[635,372],[756,434],[727,489],[703,502],[688,510],[680,515],[658,525],[638,535],[618,545],[594,560],[572,587]]},
+    "thumb": {"from": [638,795], "to": [798,704], "radius": 41, "roll": -8, "tilt": -19, "t": 0.52, "hidden": false},
+    "cuff": {"from": [325.7,983.3], "to": [446.3,823.8], "radius": 86.5, "roll": -25, "tilt": -14, "t": 0.5, "hidden": false}
+  },
+  "rest-right": {
+    "index": {"from": [620,598], "to": [464,489], "radius": 42, "roll": 12, "tilt": -14, "t": 0.45, "hidden": false},
+    "middle": {"from": [681,564], "to": [525,408], "radius": 37, "roll": 29, "tilt": -14, "t": 0.44, "hidden": false, "clip": [[718,496],[619,372],[498,434],[527,489],[551,502],[566,510],[574,515],[596,525],[616,535],[636,545],[660,560],[682,587]]},
+    "thumb": {"from": [616,795], "to": [456,704], "radius": 41, "roll": 8, "tilt": -19, "t": 0.52, "hidden": false},
+    "cuff": {"from": [928.3,983.3], "to": [807.7,823.8], "radius": 86.5, "roll": 25, "tilt": -14, "t": 0.5, "hidden": false}
+  },
+  "clasp-left": {
+    "index": {"from": [652,602], "to": [805,523], "radius": 41, "roll": -13, "tilt": -10, "t": 0.45, "hidden": false},
+    "middle": {"from": [598,558], "to": [711,423], "radius": 38, "roll": -23, "tilt": -10, "t": 0.44, "hidden": false},
+    "thumb": {"from": [652,848], "to": [834,767], "radius": 39, "roll": -8, "tilt": -15, "t": 0.53, "hidden": false},
+    "cuff": {"from": [325.6,984.0], "to": [446.3,824.5], "radius": 92.0, "roll": -22, "tilt": -12, "t": 0.5, "hidden": false}
+  },
+  "clasp-right": {
+    "index": {"from": [602,602], "to": [449,523], "radius": 41, "roll": 13, "tilt": -10, "t": 0.45, "hidden": false},
+    "middle": {"from": [656,558], "to": [543,423], "radius": 38, "roll": 23, "tilt": -10, "t": 0.44, "hidden": false},
+    "thumb": {"from": [602,848], "to": [420,767], "radius": 39, "roll": 8, "tilt": -15, "t": 0.53, "hidden": false},
+    "cuff": {"from": [928.4,984.0], "to": [807.7,824.5], "radius": 92.0, "roll": 22, "tilt": -12, "t": 0.5, "hidden": false}
+  },
+  "channel-left": {
+    "index": {"from": [582,545], "to": [651,395], "radius": 41, "roll": -34, "tilt": -13, "t": 0.45, "hidden": false},
+    "middle": {"from": [565,536], "to": [696,459], "radius": 37, "roll": -53, "tilt": -23, "t": 0.73, "hidden": false, "clip": [[639,529],[646,505],[655,480],[665,455],[675,430],[700,406],[749,428],[735,479],[697,501],[661,524],[641,531]]},
+    "thumb": {"from": [644,759], "to": [791,689], "radius": 37, "roll": -16, "tilt": -13, "t": 0.49, "hidden": false},
+    "cuff": {"from": [331.8,987.5], "to": [439.5,818.9], "radius": 83.5, "roll": -42, "tilt": -17, "t": 0.5, "hidden": false}
+  },
+  "channel-right": {
+    "index": {"from": [672,545], "to": [603,395], "radius": 41, "roll": 34, "tilt": -13, "t": 0.45, "hidden": false},
+    "middle": {"from": [689,536], "to": [558,459], "radius": 37, "roll": 53, "tilt": -23, "t": 0.73, "hidden": false, "clip": [[615,529],[608,505],[599,480],[589,455],[579,430],[554,406],[505,428],[519,479],[557,501],[593,524],[613,531]]},
+    "thumb": {"from": [610,759], "to": [463,689], "radius": 37, "roll": 16, "tilt": -13, "t": 0.49, "hidden": false},
+    "cuff": {"from": [922.2,987.5], "to": [814.5,818.9], "radius": 83.5, "roll": 42, "tilt": -17, "t": 0.5, "hidden": false}
+  },
+  "push-left": {
+    "index": {"from": [601,572], "to": [717,447], "radius": 39, "roll": -6, "tilt": -18, "t": 0.49, "hidden": false},
+    "middle": {"from": [524,546], "to": [578,369], "radius": 38, "roll": -10, "tilt": -15, "t": 0.49, "hidden": false},
+    "thumb": {"from": [655,794], "to": [802,764], "radius": 38, "roll": -5, "tilt": -19, "t": 0.52, "hidden": false},
+    "cuff": {"from": [329.4,986.0], "to": [441.4,820.4], "radius": 100.0, "roll": -9, "tilt": -18, "t": 0.5, "hidden": false}
+  },
+  "push-right": {
+    "index": {"from": [653,572], "to": [537,447], "radius": 39, "roll": 6, "tilt": -18, "t": 0.49, "hidden": false},
+    "middle": {"from": [730,546], "to": [676,369], "radius": 38, "roll": 10, "tilt": -15, "t": 0.49, "hidden": false},
+    "thumb": {"from": [599,794], "to": [452,764], "radius": 38, "roll": 5, "tilt": -19, "t": 0.52, "hidden": false},
+    "cuff": {"from": [924.6,986.0], "to": [812.6,820.4], "radius": 100.0, "roll": 9, "tilt": -18, "t": 0.5, "hidden": false}
+  },
+  "grasp_reach-left": {
+    "index": {"from": [586,556], "to": [700,438], "radius": 38, "roll": -13, "tilt": -10, "t": 0.49, "hidden": false},
+    "middle": {"from": [514,535], "to": [576,356], "radius": 38, "roll": -11, "tilt": -10, "t": 0.49, "hidden": false},
+    "thumb": {"from": [646,778], "to": [800,739], "radius": 39, "roll": -6, "tilt": -12, "t": 0.53, "hidden": false},
+    "cuff": {"from": [329.0,986.4], "to": [439.3,819.6], "radius": 99.0, "roll": -12, "tilt": -12, "t": 0.5, "hidden": false}
+  },
+  "grasp_reach-right": {
+    "index": {"from": [668,556], "to": [554,438], "radius": 38, "roll": 13, "tilt": -10, "t": 0.49, "hidden": false},
+    "middle": {"from": [740,535], "to": [678,356], "radius": 38, "roll": 11, "tilt": -10, "t": 0.49, "hidden": false},
+    "thumb": {"from": [608,778], "to": [454,739], "radius": 39, "roll": 6, "tilt": -12, "t": 0.53, "hidden": false},
+    "cuff": {"from": [925.0,986.4], "to": [814.7,819.6], "radius": 99.0, "roll": 12, "tilt": -12, "t": 0.5, "hidden": false}
+  },
+  "grasp_curl-left": {
+    "index": {"from": [605,571], "to": [750,476], "radius": 41, "roll": -14, "tilt": -13, "t": 0.46, "hidden": false},
+    "middle": {"from": [547,529], "to": [641,368], "radius": 38, "roll": -12, "tilt": -13, "t": 0.44, "hidden": false},
+    "thumb": {"from": [655,795], "to": [817,734], "radius": 39, "roll": -10, "tilt": -14, "t": 0.52, "hidden": false},
+    "cuff": {"from": [326.9,984.4], "to": [444.1,822.3], "radius": 94.5, "roll": -12, "tilt": -12, "t": 0.5, "hidden": false}
+  },
+  "grasp_curl-right": {
+    "index": {"from": [649,571], "to": [504,476], "radius": 41, "roll": 14, "tilt": -13, "t": 0.46, "hidden": false},
+    "middle": {"from": [707,529], "to": [613,368], "radius": 38, "roll": 12, "tilt": -13, "t": 0.44, "hidden": false},
+    "thumb": {"from": [599,795], "to": [437,734], "radius": 39, "roll": 10, "tilt": -14, "t": 0.52, "hidden": false},
+    "cuff": {"from": [927.1,984.4], "to": [809.9,822.3], "radius": 94.5, "roll": 12, "tilt": -12, "t": 0.5, "hidden": false}
+  },
+  "grasp_squeeze-left": {
+    "index": {"from": [620,580], "to": [768,518], "radius": 39, "roll": -14, "tilt": -21, "t": 0.5, "hidden": false},
+    "middle": {"from": [563,534], "to": [704,424], "radius": 41, "roll": -21, "tilt": -19, "t": 0.45, "hidden": false, "clip": [[542,480],[649,392],[737,442],[676,505],[656,520],[636,525],[600,531],[572,544]]},
+    "thumb": {"from": [655,794], "to": [801,716], "radius": 38, "roll": -13, "tilt": -18, "t": 0.53, "hidden": false},
+    "cuff": {"from": [328.4,985.7], "to": [445.0,823.3], "radius": 95.0, "roll": -13, "tilt": -14, "t": 0.5, "hidden": false}
+  },
+  "grasp_squeeze-right": {
+    "index": {"from": [634,580], "to": [486,518], "radius": 39, "roll": 14, "tilt": -21, "t": 0.5, "hidden": false},
+    "middle": {"from": [691,534], "to": [550,424], "radius": 41, "roll": 21, "tilt": -19, "t": 0.45, "hidden": false, "clip": [[712,480],[605,392],[517,442],[578,505],[598,520],[618,525],[654,531],[682,544]]},
+    "thumb": {"from": [599,794], "to": [453,716], "radius": 38, "roll": 13, "tilt": -18, "t": 0.53, "hidden": false},
+    "cuff": {"from": [925.6,985.7], "to": [809.0,823.3], "radius": 95.0, "roll": 13, "tilt": -14, "t": 0.5, "hidden": false}
+  },
+  "grasp_crush-left": {
+    "index": {"from": [674,619], "to": [761,613], "radius": 40, "roll": -26, "tilt": -47, "t": 0.56, "hidden": false},
+    "middle": {"from": [602,571], "to": [695,581], "radius": 33, "roll": -23, "tilt": -47, "t": 0.26, "hidden": false, "clip": [[573,540],[627,492],[704,525],[696,550],[674,557],[659,564],[631,578],[613,591],[580,598]]},
+    "thumb": {"from": [685,831], "to": [782,752], "radius": 42, "roll": -26, "tilt": -32, "t": 0.57, "hidden": false},
+    "cuff": {"from": [328.4,985.2], "to": [444.7,822.5], "radius": 100.0, "roll": -15, "tilt": -15, "t": 0.5, "hidden": false}
+  },
+  "grasp_crush-right": {
+    "index": {"from": [580,619], "to": [493,613], "radius": 40, "roll": 26, "tilt": -47, "t": 0.56, "hidden": false},
+    "middle": {"from": [652,571], "to": [559,581], "radius": 33, "roll": 23, "tilt": -47, "t": 0.26, "hidden": false, "clip": [[681,540],[627,492],[550,525],[558,550],[580,557],[595,564],[623,578],[641,591],[674,598]]},
+    "thumb": {"from": [569,831], "to": [472,752], "radius": 42, "roll": 26, "tilt": -32, "t": 0.57, "hidden": false},
+    "cuff": {"from": [925.6,985.2], "to": [809.3,822.5], "radius": 100.0, "roll": 15, "tilt": -15, "t": 0.5, "hidden": false}
+  },
+  "turn_edge-left": {
+    "index": {"from": [622,575], "to": [738,444], "radius": 40, "roll": -79, "tilt": -17, "t": 0.51, "hidden": false},
+    "middle": {"from": [636,579], "to": [786,478], "radius": 35, "roll": -100, "tilt": -20, "t": 0.6, "hidden": false, "clip": [[689,556],[702,540],[716,525],[729,510],[739,495],[751,475],[762,460],[774,450],[798,432],[828,474],[794,510],[775,525],[754,540],[736,555],[721,565],[714,552],[700,557]]},
+    "thumb": {"from": [534,736], "to": [611,637], "radius": 44, "roll": 4, "tilt": 8, "t": 0.48, "hidden": false},
+    "cuff": {"from": [328.9,986.2], "to": [446.7,824.6], "radius": 81.0, "roll": -80, "tilt": -16, "t": 0.5, "hidden": false}
+  },
+  "turn_edge-right": {
+    "index": {"from": [632,575], "to": [516,444], "radius": 40, "roll": 79, "tilt": -17, "t": 0.51, "hidden": false},
+    "middle": {"from": [618,579], "to": [468,478], "radius": 35, "roll": 100, "tilt": -20, "t": 0.6, "hidden": false, "clip": [[565,556],[552,540],[538,525],[525,510],[515,495],[503,475],[492,460],[480,450],[456,432],[426,474],[460,510],[479,525],[500,540],[518,555],[533,565],[540,552],[554,557]]},
+    "thumb": {"from": [720,736], "to": [643,637], "radius": 44, "roll": -4, "tilt": 8, "t": 0.48, "hidden": false},
+    "cuff": {"from": [925.1,986.2], "to": [807.3,824.6], "radius": 81.0, "roll": 80, "tilt": -16, "t": 0.5, "hidden": false}
+  },
+  "turn_palm-left": {
+    "index": {"from": [549,626], "to": [650,575], "radius": 35, "roll": 180, "tilt": -20, "t": 0.58, "hidden": false, "clip": [[520,548],[629,480],[707,560],[674,592],[654,606],[635,619],[615,629],[605,615],[592,599],[573,589],[551,584]]},
+    "middle": {"from": [640,660], "to": [735,589], "radius": 33, "roll": 180, "tilt": -21, "t": 0.57, "hidden": false, "clip": [[612,630],[645,613],[679,589],[733,533],[791,563],[773,600],[757,620],[738,630],[721,640],[706,650],[690,656],[672,657],[652,644],[634,637]]},
+    "thumb": {"from": [346,601], "to": [354,460], "radius": 43, "roll": 137, "tilt": 8, "t": 0.46, "hidden": false},
+    "cuff": {"from": [331.2,987.4], "to": [436.8,817.6], "radius": 98.5, "roll": 180, "tilt": -15, "t": 0.5, "hidden": false},
+    "order": ["cuff", "index", "middle", "thumb"]
+  },
+  "turn_palm-right": {
+    "index": {"from": [705,626], "to": [604,575], "radius": 35, "roll": -180, "tilt": -20, "t": 0.58, "hidden": false, "clip": [[734,548],[625,480],[547,560],[580,592],[600,606],[619,619],[639,629],[649,615],[662,599],[681,589],[703,584]]},
+    "middle": {"from": [614,660], "to": [519,589], "radius": 33, "roll": -180, "tilt": -21, "t": 0.57, "hidden": false, "clip": [[642,630],[609,613],[575,589],[521,533],[463,563],[481,600],[497,620],[516,630],[533,640],[548,650],[564,656],[582,657],[602,644],[620,637]]},
+    "thumb": {"from": [908,601], "to": [900,460], "radius": 43, "roll": -137, "tilt": 8, "t": 0.46, "hidden": false},
+    "cuff": {"from": [922.8,987.4], "to": [817.2,817.6], "radius": 98.5, "roll": -180, "tilt": -15, "t": 0.5, "hidden": false},
+    "order": ["cuff", "index", "middle", "thumb"]
+  },
+  "palm_closing-left": {
+    "index": {"from": [561,596], "to": [695,509], "radius": 40, "roll": 180, "tilt": 54, "t": 0.46, "hidden": true},
+    "middle": {"from": [613,641], "to": [769,571], "radius": 40, "roll": 180, "tilt": 52, "t": 0.47, "hidden": true},
+    "thumb": {"from": [418,614], "to": [484,488], "radius": 41, "roll": 133, "tilt": 18, "t": 0.47, "hidden": false},
+    "cuff": {"from": [330.8,987.3], "to": [445.5,823.4], "radius": 103.5, "roll": 180, "tilt": -15, "t": 0.5, "hidden": false}
+  },
+  "palm_closing-right": {
+    "index": {"from": [693,596], "to": [559,509], "radius": 40, "roll": -180, "tilt": 54, "t": 0.46, "hidden": true},
+    "middle": {"from": [641,641], "to": [485,571], "radius": 40, "roll": -180, "tilt": 52, "t": 0.47, "hidden": true},
+    "thumb": {"from": [836,614], "to": [770,488], "radius": 41, "roll": -133, "tilt": 18, "t": 0.47, "hidden": false},
+    "cuff": {"from": [923.2,987.3], "to": [808.5,823.4], "radius": 103.5, "roll": -180, "tilt": -15, "t": 0.5, "hidden": false}
+  },
+  "palm_closed-left": {
+    "index": {"from": [422,644], "to": [555,550], "radius": 40, "roll": 180, "tilt": 58, "t": 0.41, "hidden": true},
+    "middle": {"from": [462,714], "to": [617,609], "radius": 40, "roll": 180, "tilt": 59, "t": 0.45, "hidden": true},
+    "thumb": {"from": [331,704], "to": [371,608], "radius": 47, "roll": 137, "tilt": 20, "t": 0.47, "hidden": false},
+    "cuff": {"from": [330.0,986.3], "to": [441.7,820.4], "radius": 105.5, "roll": 180, "tilt": -16, "t": 0.5, "hidden": false}
+  },
+  "palm_closed-right": {
+    "index": {"from": [832,644], "to": [699,550], "radius": 40, "roll": -180, "tilt": 58, "t": 0.41, "hidden": true},
+    "middle": {"from": [792,714], "to": [637,609], "radius": 40, "roll": -180, "tilt": 59, "t": 0.45, "hidden": true},
+    "thumb": {"from": [923,704], "to": [883,608], "radius": 47, "roll": -137, "tilt": 20, "t": 0.47, "hidden": false},
+    "cuff": {"from": [924.0,986.3], "to": [812.3,820.4], "radius": 105.5, "roll": -180, "tilt": -16, "t": 0.5, "hidden": false}
+  },
+  "snap_press-left": {
+    "index": {"from": [568,551], "to": [670,402], "radius": 41, "roll": -36, "tilt": -13, "t": 0.46, "hidden": false},
+    "middle": {"from": [564,541], "to": [738,435], "radius": 35, "roll": -54, "tilt": -21, "t": 0.68, "hidden": false, "clip": [[638,533],[640,515],[655,495],[669,475],[681,455],[693,430],[719,410],[751,409],[762,458],[717,486],[679,512],[653,529]]},
+    "thumb": {"from": [616,738], "to": [757,649], "radius": 40, "roll": -4, "tilt": -12, "t": 0.52, "hidden": false},
+    "cuff": {"from": [325.0,983.0], "to": [445.0,823.0], "radius": 79.0, "roll": -25, "tilt": -14, "t": 0.5, "hidden": false},
+    "order": ["cuff", "middle", "index", "thumb"]
+  },
+  "snap_press-right": {
+    "index": {"from": [686,551], "to": [584,402], "radius": 41, "roll": 36, "tilt": -13, "t": 0.46, "hidden": false},
+    "middle": {"from": [690,541], "to": [516,435], "radius": 35, "roll": 54, "tilt": -21, "t": 0.68, "hidden": false, "clip": [[616,533],[614,515],[599,495],[585,475],[573,455],[561,430],[535,410],[503,409],[492,458],[537,486],[575,512],[601,529]]},
+    "thumb": {"from": [638,738], "to": [497,649], "radius": 40, "roll": 4, "tilt": -12, "t": 0.52, "hidden": false},
+    "cuff": {"from": [929.0,983.0], "to": [809.0,823.0], "radius": 79.0, "roll": 25, "tilt": -14, "t": 0.5, "hidden": false},
+    "order": ["cuff", "middle", "index", "thumb"]
+  },
+  "snap_strike-left": {
+    "index": {"from": [580,560], "to": [702,410], "radius": 40, "roll": -36, "tilt": -13, "t": 0.46, "hidden": false},
+    "middle": {"from": [571,568], "to": [745,584], "radius": 37, "roll": -38, "tilt": -40, "t": 0.54, "hidden": true},
+    "thumb": {"from": [617,742], "to": [754,629], "radius": 38, "roll": -4, "tilt": -12, "t": 0.52, "hidden": false},
+    "cuff": {"from": [331.0,988.0], "to": [451.0,828.0], "radius": 79.0, "roll": -25, "tilt": -14, "t": 0.5, "hidden": false},
+    "order": ["cuff", "middle", "index", "thumb"]
+  },
+  "snap_strike-right": {
+    "index": {"from": [674,560], "to": [552,410], "radius": 40, "roll": 36, "tilt": -13, "t": 0.46, "hidden": false},
+    "middle": {"from": [683,568], "to": [509,584], "radius": 37, "roll": 38, "tilt": -40, "t": 0.54, "hidden": true},
+    "thumb": {"from": [637,742], "to": [500,629], "radius": 38, "roll": 4, "tilt": -12, "t": 0.52, "hidden": false},
+    "cuff": {"from": [923.0,988.0], "to": [803.0,828.0], "radius": 79.0, "roll": 25, "tilt": -14, "t": 0.5, "hidden": false},
+    "order": ["cuff", "middle", "index", "thumb"]
+  },
+  "ward_seal-left": {
+    "index": {"from": [595,534], "to": [652,394], "radius": 37.5, "roll": -10, "tilt": -14, "t": 0.51, "hidden": false},
+    "middle": {"from": [510,509], "to": [533,340], "radius": 38, "roll": -11, "tilt": -18, "t": 0.47, "hidden": false},
+    "thumb": {"from": [632,786], "to": [757,659], "radius": 39, "roll": -7, "tilt": -13, "t": 0.58, "hidden": false},
+    "cuff": {"from": [328.4,986.1], "to": [442.9,822.1], "radius": 105.0, "roll": -25, "tilt": -14, "t": 0.5, "hidden": false},
+    "order": ["cuff", "middle", "index", "thumb"]
+  },
+  "ward_seal-right": {
+    "index": {"from": [659,534], "to": [602,394], "radius": 37.5, "roll": 10, "tilt": -14, "t": 0.51, "hidden": false},
+    "middle": {"from": [744,509], "to": [721,340], "radius": 38, "roll": 11, "tilt": -18, "t": 0.47, "hidden": false},
+    "thumb": {"from": [622,786], "to": [497,659], "radius": 39, "roll": 7, "tilt": -13, "t": 0.58, "hidden": false},
+    "cuff": {"from": [925.6,986.1], "to": [811.1,822.1], "radius": 105.0, "roll": 25, "tilt": -14, "t": 0.5, "hidden": false},
+    "order": ["cuff", "middle", "index", "thumb"]
+  }
+}

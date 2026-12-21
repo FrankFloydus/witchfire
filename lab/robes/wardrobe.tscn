@@ -1,0 +1,184 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/robes/wardrobe.gd" id="code"]
+[ext_resource type="Resource" path="res://lab/robes/ragged.tres" id="ragged"]
+[ext_resource type="Resource" path="res://lab/robes/vespers.tres" id="vespers"]
+[ext_resource type="PackedScene" path="res://lab/fingers/idle/skin.tscn" id="skin"]
+[ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://ui/button.tscn" id="button"]
+[ext_resource type="Shader" path="res://lab/robes/velvet.gdshader" id="velvet"]
+[ext_resource type="Script" path="res://lab/robes/frame.gd" id="frame"]
+
+[sub_resource type="ShaderMaterial" id="Surface"]
+shader = ExtResource("velvet")
+
+[node name="Wardrobe" type="Node"]
+process_mode = 3
+process_priority = 40
+script = ExtResource("code")
+violet = ExtResource("ragged")
+crimson = ExtResource("vespers")
+
+[node name="Desk" type="CanvasLayer" parent="."]
+layer = 4
+visible = false
+
+[node name="Velvet" type="ColorRect" parent="Desk"]
+material = SubResource("Surface")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Window" type="Control" parent="Desk"]
+clip_contents = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 87.0
+offset_bottom = -114.0
+mouse_filter = 2
+
+[node name="Original" parent="Desk/Window" instance=ExtResource("skin")]
+position = Vector2(70,50)
+
+[node name="Layered" parent="Desk/Window" instance=ExtResource("skin")]
+position = Vector2(710,50)
+
+[node name="Controls" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="Trim" type="Control" parent="Controls"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("frame")
+
+[node name="Source" type="Label" parent="Controls/Trim"]
+anchor_left = 0
+anchor_right = 0.5
+offset_top = 15.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.82,0.62,0.38,1)
+theme_override_font_sizes/font_size = 12
+text = "ORIGINAL ARTWORK"
+horizontal_alignment = 1
+
+[node name="SourceTitle" type="Label" parent="Controls/Trim"]
+anchor_left = 0
+anchor_right = 0.5
+offset_top = 35.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 25
+text = "Original"
+horizontal_alignment = 1
+
+[node name="Current" type="Label" parent="Controls/Trim"]
+anchor_left = 0.5
+anchor_right = 1
+offset_top = 15.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.82,0.62,0.38,1)
+theme_override_font_sizes/font_size = 12
+text = "LEFT HAND    ·    IDLE"
+horizontal_alignment = 1
+
+[node name="CurrentTitle" type="Label" parent="Controls/Trim"]
+anchor_left = 0.5
+anchor_right = 1
+offset_top = 35.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 25
+text = "Crimson Vespers"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Controls/Trim"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(0.78,0.68,0.56,1)
+text = "Q    Swap robes      ·      Space    Freeze pose      ·      V    Retro"
+horizontal_alignment = 1
+
+[node name="Rail" type="HBoxContainer" parent="Controls"]
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+offset_top = 64.0
+offset_bottom = 100.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Bare" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(82, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Bare"
+key_text = "0"
+
+[node name="Violet" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(92, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Violet"
+key_text = "1"
+
+[node name="Crimson" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(112, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Crimson"
+key_text = "2"
+
+[node name="Bracelet" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(125, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Bracelet"
+key_text = "B"
+
+[node name="Index" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(93, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Index"
+key_text = "3"
+
+[node name="Middle" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(102, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Middle"
+key_text = "4"
+
+[node name="Thumb" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Thumb"
+key_text = "5"
+
+[node name="Set" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(92, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Rings"
+key_text = "K"
+
+[node name="Compare" parent="Controls/Rail" instance=ExtResource("button")]
+custom_minimum_size = Vector2(122, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = false
+text = "Compare"
+key_text = "C"

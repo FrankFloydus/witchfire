@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="92">
+  <stop offset="0" stop-color="#fffddb"/>
+  <stop offset="0.36" stop-color="#ffdfa0"/>
+  <stop offset="0.78" stop-color="#d49448"/>
+  <stop offset="1" stop-color="#ffe9b2"/>
+</linearGradient>
+<linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="92">
+  <stop offset="0" stop-color="#c0fff1"/>
+  <stop offset="0.36" stop-color="#76ffd0"/>
+  <stop offset="0.78" stop-color="#3ae6ad"/>
+  <stop offset="1" stop-color="#219b80"/>
+</linearGradient>
+</defs>
+<path d="M16 28C12 58 33 72 50 72C67 72 88 58 84 28C105 60 77 86 55 86L50 94 45 86C23 86 -5 60 16 28Z" stroke="#0b0711" stroke-width="5.5" fill="none"/><path d="M16 28C12 58 33 72 50 72C67 72 88 58 84 28C105 60 77 86 55 86L50 94 45 86C23 86 -5 60 16 28Z" fill="url(#metal)"/><path d="M16 28C12 58 33 72 50 72L50 77C25 77 9 56 16 28Z" fill="#ffffe8"/><path d="M13 44Q13 77 45 82C24 82 9 62 13 44Z" fill="#ffd986"/>
+<g transform="translate(100 0) scale(-1 1)">
+<path d="M16 28C12 58 33 72 50 72L50 77C25 77 9 56 16 28Z" fill="#ffffe8"/><path d="M13 44Q13 77 45 82C24 82 9 62 13 44Z" fill="#ffd986"/>
+</g><path d="M50 73L54.6 79 50 85 45.4 79Z" stroke="#0b0711" stroke-width="4" fill="none"/><path d="M50 73L54.6 79 50 85 45.4 79Z" fill="#7effce"/><path d="M50 74L50 79 45.8 79Z" fill="#ffffe8"/><path d="M50 5Q52 21 65 23Q52 25 50 38Q48 25 35 23Q48 21 50 5Z" stroke="#0b0711" stroke-width="5" fill="none"/><path d="M50 5Q52 21 65 23Q52 25 50 38Q48 25 35 23Q48 21 50 5Z" fill="url(#flame)"/><path d="M50 8V24H39Q47 21 50 8Z" fill="#ffffe8"/><path d="M26 36.5L28.4 41 26 45.5 23.6 41Z" stroke="#0b0711" stroke-width="4" fill="none"/><path d="M26 36.5L28.4 41 26 45.5 23.6 41Z" fill="#ffefb8"/><path d="M26 37.5L26 41 24 41Z" fill="#ffffe8"/>
+<g transform="translate(100 0) scale(-1 1)">
+<path d="M26 36.5L28.4 41 26 45.5 23.6 41Z" stroke="#0b0711" stroke-width="4" fill="none"/><path d="M26 36.5L28.4 41 26 45.5 23.6 41Z" fill="#ffefb8"/><path d="M26 37.5L26 41 24 41Z" fill="#ffffe8"/>
+</g>
+<circle cx="50" cy="50" r="7.3" fill="#0b0711"/><circle cx="50" cy="50" r="4.35" fill="#ffffe8"/>
+</svg>

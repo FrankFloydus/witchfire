@@ -1,0 +1,62 @@
+{
+  "tool": "ImageGen",
+  "type": "Painted ring settings",
+  "transparent_background": true,
+  "order": "Cell numbers start at zero and proceed from left to right, then top to bottom. A null is held out of the catalog.",
+  "sheets": [
+    {
+      "file": "ringLegendA.png",
+      "sha256": "5bb510aeb58950b24b436cc70612a00d66b7dad8ac6d95ea8c742dd5b1795c46",
+      "width": 1254,
+      "height": 1254,
+      "firstHead": 25,
+      "cells": [
+        "whitehart",
+        "watchowl",
+        "vesperrose",
+        "nacre",
+        null,
+        "fishbone",
+        "graveclaw",
+        "thornram",
+        "firstbite",
+        "hornetqueen",
+        "swampking",
+        "deadroot",
+        "deathcap",
+        "crabclaw",
+        "nightlily",
+        "crowncobra"
+      ],
+      "omitted": "The second winged insect competes with the hornet and the existing moth cuff.",
+      "prompt": "A square high-resolution RGBA production sprite sheet for a dark gothic fantasy FPS. Exactly SIXTEEN **different** isolated ring settings, strictly arranged in a perfectly aligned 4 column × 4 row grid with invisible grid lines. True transparent background alpha outside each setting, including the breathing room. Each setting centered within the middle 78% of its own equal square cell, clear empty gutters, no outlines around cells, all tips intact, four visible rows. Each compact jewelry head shown straight from the front, flat orthographic elevation. Only the raised decorative centerpiece for a ring, never the metal band that wraps a finger. No loops or holes to hang from, no extra objects. Visceral late-medieval blackened and gilded relics. High-craft hand-painted 2D game equipment art, textured gouache with chips of light, dark ink contour, broad painterly shadows, tarnish, rubbed pewter and old brass. Sharp controlled clusters of highlights from upper left. Set deeply saturated precious accents into dark sculpted metal. Large focal shape readable at 24px, substantial relief like miniature cast sculpture, strange collectible artifacts. Vary outer silhouettes, avoid repeating a bezel. No backdrop, platform, halo, glow, frame, text, letters, UI, hands or full rings. No soft blurred edges, no photographic product render.\nAll sixteen in this exact order left to right.\nRow 1: a long narrow ivory stag skull with short pointed branching antlers and tiny green star between them / angry sculpted dark silver horned owl face, amber eyes and spread brows / richly carved red garnet rose bloom cupped by three black thorn leaves / a split oyster of tarnished silver with a large lustrous black pearl.\nRow 2: gilded death's-head hawkmoth wings of malachite, ivory skull marking / coiled skeletal fish fossil in a crescent around a smooth aquamarine / three upward hooked ivory talons growing out of a rusted copper claw root / symmetrical black ram horns curving inward cradling a burning carnelian.\nRow 3: a blackened iron mouth baring two long bone vampire fangs and a tiny round blood garnet below / crowned golden hornet with jet abdomen and silver filigree wings / dark verdigris toad crouched over a poisonous green pearl / a twisted, leafless silver tree with roots entwined around a lapis stone.\nRow 4: a pale skull-faced red amanita toadstool cluster / a bronze nautilus-free crab with broad silver pincers and blue crystal carapace / purple-black carved night lily with golden pointed stamens / a silver crowned cobra hood, tall and narrow, red enamel stripes and jasper eyes. Every object is completely independent with transparent space all around."
+    },
+    {
+      "file": "ringLegendB.png",
+      "sha256": "d3d55f197f1fc20fadbda88eda261d3437bda87c591153b0b964f70d02c0a0c5",
+      "width": 1254,
+      "height": 1254,
+      "firstHead": 40,
+      "cells": [
+        "deadmarshal",
+        "violettomb",
+        "crackedbell",
+        "redscript",
+        "bloodknife",
+        "thirstcup",
+        null,
+        "plaguebeak",
+        "marrowharp",
+        "lastwick",
+        "rimecourt",
+        "oathfist",
+        "lastjudge",
+        "grinningfool",
+        "cinderanvil",
+        "ivoryquill"
+      ],
+      "omitted": "The gate uses a lock motif already present on a cuff.",
+      "prompt": "Square high-resolution RGBA game production asset sheet. A strict 4-by-4 grid of exactly SIXTEEN highly distinct legendary ring settings. Use four columns and four rows with invisible guides and equal breathing space. Center each separate object within the central 78% of its square cell with 11% margin on all four sides. True transparent background between the objects. The isolated sculpted decorative face that sits on top of a ring, single compact wearable jewelry relief, upright front elevation only. NO ring bands, pendant holes, chains to hang from or necklace loops, no shadows outside the silhouette, no lettering, no circular coin frames, no grid lines, no borders, no scene or characters. Sharp hand-painted high fidelity dark fantasy FPS game art in the style of a medieval gothic book of cursed relics. Aged hand-wrought precious metal. Dark ink undercuts, broad brushwork and faceted gouache highlights, chips, tarnish, blood-stained old gold, blackened iron, aged gilt silver. Concentrated highlights from the upper left over rich deep shadows. Restrained colors with a bold accent per design. Sharp, weighty, deliberate individual silhouettes at very small scale, varying their profiles. No modern graphic logos, no HUD, glossy plastic or realism. Center and fully isolate ALL SIXTEEN, read in order from left to right.\nRow 1: grim iron great helm with narrow crimson visor and brass cross / ornate peaked black coffin lid with ivory ribs framing a purple crystal / visibly cracked verdigris funeral bell with a gold clapper / open miniature black grimoire with ivory pages and a red wax skull seal, no letters.\nRow 2: single downward-pointing silver sacrificial dagger with broad ruby hilt guard / short ceremonial tarnished gold chalice overflowing with crimson blood enamel / elaborate Gothic silver keyhole on a peaked black gate plate / brass plague doctor's beaked mask in three quarter profile with dark emerald round goggles.\nRow 3: small intricately carved bone lyre with three dark strings / a solitary half-melted ivory candle and carved red-orange flame supported by black iron / three jagged overlapping blue icicles rising from a silver crown / one ornate dark steel gauntlet clenched into a fist with gold knuckles.\nRow 4: gold coffin-shaped bronze balance scales with two tiny bowls / a silver medieval fool's face grinning in a red and black jester hat / heavy iron anvil with a blazing orange gemstone set into the horn / layered flowing white feather quill with a large black ink droplet at its tip. Clear empty transparent gutters. All sixteen are beautiful iconic individually painted objects."
+    }
+  ]
+}

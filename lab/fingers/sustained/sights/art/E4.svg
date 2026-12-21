@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="92">
+  <stop offset="0" stop-color="#fffddb"/>
+  <stop offset="0.36" stop-color="#ffdfa0"/>
+  <stop offset="0.78" stop-color="#d49448"/>
+  <stop offset="1" stop-color="#ffe9b2"/>
+</linearGradient>
+</defs>
+<path d="M5 38L34 50 5 62 11 50Z" stroke="#0b0711" stroke-width="5.8" fill="none"/><path d="M5 38L34 50 5 62 11 50Z" fill="url(#metal)"/><path d="M5 38L34 50H11Z" fill="#ffffe8"/><path d="M11 50H34L12 56Z" fill="#ffd986"/>
+<g transform="translate(100 0) scale(-1 1)">
+<path d="M5 38L34 50 5 62 11 50Z" stroke="#0b0711" stroke-width="5.8" fill="none"/><path d="M5 38L34 50 5 62 11 50Z" fill="url(#metal)"/><path d="M5 38L34 50H11Z" fill="#ffffe8"/><path d="M11 50H34L12 56Z" fill="#ffd986"/>
+</g><path d="M50 33L31 16 31 8 50 21 69 8 69 16Z" stroke="#0b0711" stroke-width="5.4" fill="none"/><path d="M50 33L31 16 31 8 50 21 69 8 69 16Z" fill="url(#metal)"/><path d="M31 8L50 21V27L31 14Z" fill="#ffffe8"/><path d="M50 21L69 8V14L50 27Z" fill="#ffd986"/>
+<g transform="rotate(180 50 50)">
+<path d="M50 33L31 16 31 8 50 21 69 8 69 16Z" stroke="#0b0711" stroke-width="5.4" fill="none"/><path d="M50 33L31 16 31 8 50 21 69 8 69 16Z" fill="url(#metal)"/><path d="M31 8L50 21V27L31 14Z" fill="#ffffe8"/><path d="M50 21L69 8V14L50 27Z" fill="#ffd986"/>
+</g>
+<circle cx="50" cy="50" r="7.3" fill="#0b0711"/><circle cx="50" cy="50" r="4.35" fill="#ffffe8"/>
+</svg>

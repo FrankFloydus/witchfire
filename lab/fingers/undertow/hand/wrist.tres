@@ -1,0 +1,189 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://lab/fingers/undertow/hand/palm.png" id="palm"]
+[ext_resource type="Texture2D" path="res://lab/fingers/undertow/hand/turn.png" id="turn"]
+
+[sub_resource type="Animation" id="untwist"]
+resource_name = "crush"
+length = 2.22
+step = 0.005
+markers = [{
+"color": Color(0.6, 0.6, 1, 1),
+"name": &"Turn",
+"time": 0.065
+}, {
+"color": Color(0.24, 0.93, 0.66, 1),
+"name": &"Catch",
+"time": 0.15
+}, {
+"color": Color(0.44, 0.78, 1, 1),
+"name": &"Hold",
+"time": 0.46
+}, {
+"color": Color(0.75, 0.34, 0.92, 1),
+"name": &"Release",
+"time": 1.66
+}, {
+"color": Color(1, 0.51, 0.12, 1),
+"name": &"Crush",
+"time": 1.82
+}, {
+"color": Color(0.84, 0.85, 0.77, 1),
+"name": &"Recover",
+"time": 1.97
+}]
+tracks/0/type = "value"
+tracks/0/path = NodePath("Wrist:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.058, 0.065, 0.11, 0.15, 0.21, 0.275, 0.365, 0.405, 0.46, 0.56, 0.675, 0.82, 0.955, 1.086, 1.295, 1.42, 1.53, 1.66, 1.7, 1.75, 1.79, 1.82, 1.853, 1.904, 1.97, 2.015, 2.055, 2.092, 2.13, 2.139, 2.171, 2.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(563.22, -68), Vector2(564, -55), Vector2(560, -40), Vector2(560, -37), Vector2(536, -31), Vector2(502, -37), Vector2(469, -62), Vector2(439, -106), Vector2(412, -151), Vector2(414, -155), Vector2(422, -145), Vector2(424, -139), Vector2(425, -136), Vector2(421, -138), Vector2(418, -143), Vector2(413, -149), Vector2(414, -153), Vector2(416, -152), Vector2(419, -149), Vector2(422, -145), Vector2(425, -149), Vector2(436, -156), Vector2(447, -159), Vector2(428, -139), Vector2(414, -126), Vector2(423, -135), Vector2(444, -131), Vector2(476, -98), Vector2(506, -63), Vector2(540, -38), Vector2(562, -36), Vector2(566, -39), Vector2(572, -51), Vector2(563.22, -68)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Wrist:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.058, 0.065, 0.11, 0.15, 0.21, 0.275, 0.365, 0.405, 0.46, 0.56, 0.675, 0.82, 0.955, 1.086, 1.295, 1.42, 1.53, 1.66, 1.7, 1.75, 1.79, 1.82, 1.853, 1.904, 1.97, 2.015, 2.055, 2.092, 2.13, 2.139, 2.171, 2.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.043, -0.104, -0.085, -0.063, -0.044, -0.058, -0.026, 0.022, 0.034, 0.015, 0.006, -0.005, 0.004, 0.017, 0.03, 0.039, 0.035, 0.024, 0.015, 0.041, 0.073, 0.091, 0.015, -0.035, -0.016, -0.005, -0.026, -0.058, -0.055, -0.085, -0.098, -0.066, 0]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Wrist:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.058, 0.065, 0.11, 0.15, 0.21, 0.275, 0.365, 0.405, 0.46, 0.56, 0.675, 0.82, 0.955, 1.086, 1.295, 1.42, 1.53, 1.66, 1.7, 1.75, 1.79, 1.82, 1.853, 1.904, 1.97, 2.015, 2.055, 2.092, 2.13, 2.139, 2.171, 2.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.992, 0.992), Vector2(0.965, 0.965), Vector2(0.967, 0.967), Vector2(0.939, 0.939), Vector2(0.912, 0.912), Vector2(0.901, 0.901), Vector2(0.907, 0.907), Vector2(0.921, 0.921), Vector2(0.925, 0.925), Vector2(0.924, 0.924), Vector2(0.93, 0.93), Vector2(0.932, 0.932), Vector2(0.93, 0.93), Vector2(0.926, 0.926), Vector2(0.919, 0.919), Vector2(0.914, 0.914), Vector2(0.914, 0.914), Vector2(0.918, 0.918), Vector2(0.924, 0.924), Vector2(0.927, 0.927), Vector2(0.948, 0.948), Vector2(0.974, 0.974), Vector2(0.96, 0.96), Vector2(0.952, 0.952), Vector2(0.964, 0.964), Vector2(0.96, 0.96), Vector2(0.93, 0.93), Vector2(0.912, 0.912), Vector2(0.938, 0.938), Vector2(0.973, 0.973), Vector2(0.988, 0.988), Vector2(1.008, 1.008), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:reach")
+tracks/3/interp = 2
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.058, 0.065, 0.11, 0.15, 0.21, 0.275, 0.365, 0.405, 0.46, 0.56, 0.675, 0.82, 0.955, 1.086, 1.295, 1.42, 1.53, 1.66, 1.7, 1.75, 1.79, 1.82, 1.853, 1.904, 1.97, 2.015, 2.055, 2.092, 2.13, 2.139, 2.171, 2.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, 0.048, 0.065, 0.305, 0.62, 0.85, 0.96, 0.97, 0.959, 0.95, 0.944, 0.941, 0.946, 0.952, 0.958, 0.964, 0.964, 0.958, 0.95, 0.94, 0.92, 0.91, 0.972, 0.98, 0.96, 0.93, 0.82, 0.56, 0.327, 0.113, 0.099, 0.036, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Wrist/Paint:material:shader_parameter/heat")
+tracks/4/interp = 2
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.058, 0.065, 0.11, 0.15, 0.21, 0.275, 0.365, 0.405, 0.46, 0.56, 0.675, 0.82, 0.955, 1.086, 1.295, 1.42, 1.53, 1.66, 1.7, 1.75, 1.79, 1.82, 1.853, 1.904, 1.97, 2.015, 2.055, 2.092, 2.13, 2.139, 2.171, 2.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.005, 0.017, 0.028, 0.068, 0.18, 0.25, 0.33, 0.52, 0.47, 0.386, 0.356, 0.35, 0.38, 0.36, 0.43, 0.46, 0.418, 0.425, 0.386, 0.46, 0.59, 0.72, 0.965, 0.89, 0.53, 0.236, 0.16, 0.091, 0.055, 0.029, 0.02, 0.006, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Wrist/Paint:material:shader_parameter/pose")
+tracks/5/interp = 0
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Wrist/Cels:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.065, 2.139),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Wrist/Paint:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.065, 2.139),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Wrist/Cels:texture")
+tracks/8/interp = 0
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.238, 2.01),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [ExtResource("turn"), ExtResource("palm"), ExtResource("turn")]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Wrist/Cels:material:shader_parameter/turning")
+tracks/9/interp = 0
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.238, 2.01),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Wrist/Cels:frame")
+tracks/10/interp = 0
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.108, 0.15, 0.238, 1.696, 1.759, 1.82, 1.97, 1.99, 2.01, 2.055, 2.098),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 0, 1, 2, 3, 2, 1, 2, 1, 0]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Wrist/Cels:offset")
+tracks/11/interp = 0
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.108, 0.15, 0.238, 1.696, 1.759, 1.82, 1.97, 1.99, 2.01, 2.055, 2.098),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-350, -258), Vector2(-325, -254), Vector2(-332, -257), Vector2(-314, -260), Vector2(-314, -260), Vector2(-306, -260), Vector2(-303, -260), Vector2(-306, -260), Vector2(-314, -260), Vector2(-332, -257), Vector2(-325, -254), Vector2(-350, -258)]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("Wrist/Cels:material:shader_parameter/power")
+tracks/12/interp = 2
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.033, 0.058, 0.065, 0.11, 0.15, 0.21, 0.275, 0.365, 0.405, 0.46, 0.56, 0.675, 0.82, 0.955, 1.086, 1.295, 1.42, 1.53, 1.66, 1.7, 1.75, 1.79, 1.82, 1.853, 1.904, 1.97, 2.015, 2.055, 2.092, 2.13, 2.139, 2.171, 2.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.005, 0.017, 0.028, 0.068, 0.18, 0.25, 0.33, 0.52, 0.47, 0.386, 0.356, 0.35, 0.38, 0.36, 0.43, 0.46, 0.418, 0.425, 0.386, 0.46, 0.59, 0.72, 0.965, 0.89, 0.53, 0.236, 0.16, 0.091, 0.055, 0.029, 0.02, 0.006, 0.0]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("Wrist/Cels:material:shader_parameter/clock")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 2.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.22]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("Wrist/Cels:effort")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.238, 0.365, 0.46, 1.66, 1.696, 1.759, 2.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.48, 1.0, 1.0, 0.68, 0.0, 0.0]
+}
+
+[resource]
+_data = {
+&"crush": SubResource("untwist")
+}

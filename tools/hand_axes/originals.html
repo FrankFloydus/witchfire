@@ -1,0 +1,209 @@
+<style>
+@media(min-width:971px) and (max-width:1390px){header #saveState{display:none}header nav button{padding-inline:10px}}
+@media(max-width:1110px){header nav button{padding-inline:8px}header{gap:9px}header nav button svg{display:none}}
+@media(max-width:465px){header nav{overflow-x:auto;justify-content:start}header nav button{font-size:11px;padding-inline:4px}}
+#originalHands{padding:0;background:#13121a;color:var(--paper);width:min(1350px,96vw);max-width:96vw;max-height:96dvh;
+  border:1px solid #6c5744;border-radius:8px;box-shadow:0 12px 64px #000b}
+#originalHands::backdrop{background:#08080df2}
+#originalHands .oHead,#originalHands .oFoot,#originalHands .oGroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#originalHands .oHead{background:linear-gradient(110deg,#261f27,#18151c);padding:16px 21px;justify-content:space-between;border-bottom:1px solid #42353d}
+#originalHands h2{font:var(--serif);font-size:21px;margin:0}
+#originalHands small{font-size:10px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+#originalHands .oField{background:radial-gradient(ellipse at 30% 42%,#24232e,#1f1d27 45%,#191721);
+  display:flex;justify-content:center;align-items:end;overflow:hidden}
+#originalHands canvas{display:block;width:100%;height:clamp(220px,calc(93dvh - 215px),728px);object-fit:contain;object-position:center bottom}
+#originalHands .oFoot{border-top:1px solid var(--line);padding:16px 22px;gap:10px;justify-content:space-between;background:#18161d;min-height:80px}
+#originalHands .oFoot b{font:var(--serif);font-size:13px;margin-right:6px;min-width:45px}
+#originalHands .oFoot kbd{font:11px monospace;border:1px solid #77674a;padding:1px 4px;color:#dcba7d;border-radius:3px}
+#originalHands button{padding:0 11px;gap:7px;min-height:34px}
+#originalHands .oNote{font-size:13px;color:#c3b9b8;padding:0 22px 15px;background:#18161d}
+#originalHands .oNote span{color:var(--gold)}
+#originalHands .slotFree{color:#978f9c;font-size:12px;padding:0 7px}
+@media(max-width:1150px){#originalHands .oFoot{display:grid;grid-template-columns:1fr auto}#originalHands #oAll{grid-row:1/3;grid-column:2}
+#originalHands .oFoot button{min-height:30px;height:30px}#originalHands canvas{height:clamp(220px,calc(93dvh - 254px),520px)}}
+@media(max-width:690px){#originalHands .oHead,#originalHands .oFoot{padding:12px;gap:10px}#originalHands .oFoot{display:flex}
+#originalHands canvas{height:auto;aspect-ratio:1.75}#originalHands .oGroup{gap:4px}#originalHands button{font-size:12px;padding:0 8px}#originalHands .oFoot kbd{display:none}
+#originalHands #oTabs{order:3}#originalHands h2{font-size:17px}#originalHands .oNote{font-size:12px;padding-inline:12px}}
+#originalHands.motion{width:min(1350px,96vw,max(795px,calc((89dvh - 162px)*16/9)))}
+#originalHands.motion .oHead{padding:10px 15px}
+#originalHands.motion h2{font-size:17px}
+#originalHands.motion #oStage{height:auto;aspect-ratio:16/9;object-position:center;max-height:max(210px,calc(89dvh - 162px))}
+#originalHands.motion #oStage.retro{image-rendering:pixelated}
+#originalHands #oMotion{border-color:#705837;color:var(--gold);margin-left:7px}
+#originalHands #oMotion[aria-pressed=true]{background:#47311d}
+#wTools{background:#19171e;border-top:1px solid #554637;padding:11px 14px 12px}
+#wBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#wBar output{font-variant-numeric:tabular-nums;color:var(--paper);min-width:92px;text-align:center}
+#wBar button,#wBar select{font-size:13px}
+#wBar #wPlay{min-width:88px}
+#wBar #wL[aria-pressed=true]{color:var(--mint);border-color:#588b76;background:#21342f}
+#wBar #wR[aria-pressed=true]{color:var(--purple);border-color:#85679c;background:#32263c}
+#wStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:10px}
+#originalHands #wStrip button{display:flex;flex-direction:column;gap:0;min-width:0;padding:0 0 3px;overflow:hidden;
+  line-height:18px;font-size:12px;font-variant-numeric:tabular-nums;background:#100f14;color:#b9afb2}
+#originalHands #wStrip button[aria-pressed=true]{background:#493521;border-color:var(--gold);color:#ffe8b9}
+#originalHands #wStrip canvas{display:block;width:100%;height:clamp(44px,7dvh,69px);object-fit:contain;background:#100f14}
+#originalHands.compare{width:min(1350px,96vw,calc((96dvh - 162px)*16/9))}
+#originalHands.compare #oStage{max-height:max(210px,calc(96dvh - 162px))}
+#wPair{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#221e25;color:var(--gold);line-height:30px;font-weight:600}
+#originalHands.compare .oField{position:relative}
+#originalHands.compare .oField::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,transparent calc(50% - 1px),#15131a 0 calc(50% + 1px),transparent 0),
+    linear-gradient(transparent calc(50% - 1px),#15131a 0 calc(50% + 1px),transparent 0)}
+#originalHands.compare :is(#wStrip,#wMark,#wZoom,#wHands){display:none}
+@media(max-width:940px),(max-height:710px){#wBar output{display:none}}
+@media(max-width:840px),(max-height:590px){
+  #originalHands.motion{width:96vw}
+  #originalHands.motion .oHead{padding:7px 10px}
+  #originalHands.motion #oStage{max-height:max(210px,calc(95dvh - 215px))}
+  #originalHands #wStrip canvas{height:auto;aspect-ratio:1.55}
+  #wTools{padding:8px}
+  #wBar .oGroup,#wStrip{gap:4px}
+  #originalHands #wTools button,#originalHands #wTools select{padding-left:7px;font-size:12px}
+  #originalHands #wTools button{padding-right:7px}
+  #originalHands #wStrip button{padding-inline:0;font-size:11px}
+  #originalHands #oTabs{gap:3px}
+  #originalHands #oMotion{margin-left:0}
+}
+@media(max-width:690px){
+  #originalHands #oTabs{width:100%;flex-wrap:nowrap;justify-content:space-between}
+  #originalHands #oTabs button{flex:auto;font-size:11px;padding-inline:3px;gap:3px}
+  #originalHands #oMotion svg{display:none}
+  #wStrip button span{display:none}
+  #wBar{justify-content:center}
+}
+</style>
+<dialog id="originalHands" aria-labelledby="oTitle">
+  <div class="oHead">
+    <div><small>The Hollow Choir</small><h2 id="oTitle">Original hands</h2></div>
+    <div id="oTabs" class="oGroup" role="group" aria-label="Original pose">
+      <button>Idle</button><button>Clasp</button><button>Push</button><button>Channel</button>
+      <button id="oMotion" hidden title="Godot windup in the dungeon"><svg aria-hidden="true"><use href="#i-strip"/></svg>Idle → Clasp</button>
+    </div>
+    <button id="oClose" title="Close (Esc)">Close</button>
+  </div>
+  <div id="wPair" hidden><span>Idle · 14 ms</span><span>Clasp · 15 ms</span></div>
+  <div class="oField"><canvas id="oStage" width="1024" height="490" role="img" aria-label="Original left and right hands"></canvas></div>
+  <div id="wTools" hidden>
+    <div id="wBar">
+      <div class="oGroup">
+        <button id="wPlay" class="gold" title="Play or pause (Space)">Play</button>
+        <select id="wRate" aria-label="Playback speed"><option value="8">⅛× slow</option><option value="4">¼× slow</option><option value="1">1× real time</option></select>
+      </div>
+      <div class="oGroup" role="group" aria-label="Casting hand" id="wHands">
+        <button id="wL" title="Left cast (L)">Left</button><button id="wR" title="Right cast (R)">Right</button>
+      </div>
+      <output id="wMark" aria-live="off"></output>
+      <button id="wCompare" title="Compare both hands at 14 and 15 ms (C)">Compare</button>
+      <div class="oGroup">
+        <button id="wGear" title="Toggle six trial rings and two cuffs (G)">Gear</button>
+        <button id="wRetro" title="Godot Retro (V)">Retro</button>
+        <button id="wZoom" title="Focus on the active hand (Z)">Zoom</button>
+      </div>
+    </div>
+    <div id="wStrip" role="group" aria-label="Godot samples in milliseconds. Use left and right arrows to step."></div>
+  </div>
+  <div class="oFoot" id="oSlots">
+    <div class="oGroup" role="group" aria-label="Left jewelry"><b style="color:var(--mint)">Left</b></div>
+    <button id="oAll" class="gold" title="Toggle all painted pieces (G)">Show set</button>
+    <div class="oGroup" role="group" aria-label="Right jewelry"><b style="color:var(--purple)">Right</b></div>
+  </div>
+  <div class="oNote" id="oIdleNote"><span>G</span> &nbsp;Toggle the set &nbsp; · &nbsp; The original Idle has five rings and two cuffs. The right index is free.</div>
+  <div class="oNote" id="oPoseNote" hidden style="padding-top:16px">Fixed violet sleeves &nbsp; · &nbsp; Use ← and → to compare the four poses. Individual pieces are available in Idle.</div>
+</dialog>
+<script type="application/json" id="wFrames">__WINDUP__</script>
+<script>
+(() => {
+  const panel=document.querySelector('#originalHands'), nav=document.querySelector('header nav');
+  if(!nav || !panel) return;
+  const openButton=document.createElement('button');
+  openButton.id='originalsOpen'; openButton.textContent='Originals';
+  openButton.setAttribute('aria-haspopup','dialog');
+  openButton.title='Original poses with fixed violet sleeves';
+  nav.appendChild(openButton);
+  const el=id=>panel.querySelector('#'+id);
+  const canvas=el('oStage'), ctx=canvas.getContext('2d');
+  const tabs=[...el('oTabs').querySelectorAll('button:not(#oMotion)')], groups=el('oSlots').querySelectorAll('.oGroup');
+  /*WINDUP_PLAYER*/
+  const motion=wireWindup();
+  const originals=['__HANDS__','__CHANNEL__','__ORIGINAL__'];
+  // Idle art regions share the original atlas's pixel coordinates. They never
+  // move, stretch, mirror a finger or sample the tattoos between the pieces.
+  const pieces=[
+    [1,'Index','M322 110 L330 99 L362 95 L363 164 L339 159 L332 124 L322 112 Z'],
+    [2,'Middle','M265 107 L272 72 L313 69 L324 101 L322 112 L304 115 L282 119 Z'],
+    [3,'Thumb','M333 186 L364 163 L382 182 L376 224 L343 241 Z'],
+    [4,'Cuff','M0 217 L166 198 L193 230 C215 227 253 242 260 290 L290 450 H0 Z'],
+    [6,'Middle','M711 108 L718 62 L769 64 L772 124 L744 135 L719 124 Z'],
+    [7,'Thumb','M670 199 L696 185 L718 204 L700 254 L661 238 Z'],
+    [8,'Cuff','M778 311 Q798 243 851 239 L888 214 L1024 232 V450 H727 Z']
+  ].map(([key,title,d])=>({key,title,path:new Path2D(d),bit:1<<(key-1)}));
+  const allPieces=pieces.reduce((v,p)=>v|p.bit,0);
+  let pose=0, mask=0, images, loading;
+  const requestImages=()=>Promise.all(originals.map(async src=>{
+    const img=new Image(); img.src=src; await img.decode(); return img;
+  }));
+  function render() {
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(!motion.active&&i===pose)));
+    el('oSlots').hidden=el('oIdleNote').hidden=motion.active||pose!==0;
+    el('oPoseNote').hidden=motion.active||pose===0;
+    if(motion.active)return;
+    for(const piece of pieces) piece.button.setAttribute('aria-pressed',String(!!(mask&piece.bit)));
+    el('oAll').textContent=mask?'Clear set':'Show set';
+    canvas.setAttribute('aria-label',tabs[pose].textContent+' · original hands with fixed violet sleeves');
+    if(!images)return;
+    const channel=pose===3, w=channel?1672:1024, h=[490,490,530,941][pose];
+    canvas.width=w; canvas.height=h;
+    ctx.drawImage(images[channel?1:0],0,channel?0:pose*500,w,h,0,0,w,h);
+    if(pose===0)for(const piece of pieces)if(mask&piece.bit){
+      ctx.save();ctx.clip(piece.path);
+      ctx.clearRect(0,0,w,h);
+      ctx.drawImage(images[2],0,0);
+      ctx.restore();
+    }
+  }
+  for(const p of pieces){
+    const button=document.createElement('button');
+    p.button=button; button.dataset.originalPiece=p.key;
+    button.innerHTML='<kbd>'+p.key+'</kbd>'+p.title;
+    button.onclick=()=>{mask^=p.bit;render()};
+    groups[p.key<5?0:1].appendChild(button);
+  }
+  el('oAll').onclick=()=>{mask=mask?0:allPieces;render()};
+  tabs.forEach((b,i)=>b.onclick=()=>{motion.close();pose=i;render()});
+  panel.addEventListener('keydown',e=>{
+    e.stopPropagation();
+    if(motion.active){motion.key(e);return}
+    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+    const p=pieces.find(p=>String(p.key)===e.key);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft') {
+      pose=(pose+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;render();tabs[pose].focus();
+    }else if(!pose&&e.key.toLowerCase()==='g')el('oAll').click();
+    else if(!pose&&p)p.button.click();
+    else return;
+    e.preventDefault();
+  });
+  async function show(study=false){
+    if(!panel.open)panel.showModal();
+    if(study)motion.open();
+    else motion.close();
+    render();
+    try {
+      images=await (loading??=requestImages());
+      panel.dataset.loaded='true';render();
+    }catch(error){el('oTitle').textContent='Could not load original hand art';console.error(error)}
+  }
+  openButton.onclick=()=>show();
+  el('oClose').onclick=()=>panel.close();
+  const originalHash=()=>['#originals','#originals/windup'].includes(location.hash);
+  panel.onclose=()=>{
+    motion.close();
+    if(originalHash())history.replaceState(null,'',location.pathname+location.search);
+  };
+  window.addEventListener('hashchange',()=>{
+    if(originalHash())show(location.hash.endsWith('/windup'));
+    else if(panel.open)panel.close();
+  });
+  if(originalHash())show(location.hash.endsWith('/windup'));
+})();
+</script>

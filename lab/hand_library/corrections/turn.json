@@ -1,0 +1,222 @@
+{
+  "tool": "image_gen",
+  "status": "owner_approved_paintings",
+  "scope": "Turn Edge and Turn Palm on both sides. Gear fits and motion are reviewed separately.",
+  "master": "lab/hand_library/source/rest.png",
+  "masterSha256": "ca396e91e89722382638e8919cf96bb27db506ade2c0f717aeb519efa170471f",
+  "registration": "register_turn.gd",
+  "paintings": [
+    {
+      "output": "edge_pair.png",
+      "references": [
+        "lab/hand_library/source/rest.png",
+        "https://www.psychosenet.nl/assets/2024/08/In-gesprek-blijven-872-432px.png",
+        "proof/hand_axes/turn-reach/edge.png (layout study)"
+      ],
+      "prompt": "Create an in-between sprite for this first person dark fantasy witch. Image 1 is the absolute identity and hand-painted art master, exact skin palette, natural thin proportions, edge lights, nails. Photo 2 is a gesture guide only. Image 3 is a layout guide only. ONLY paint a pair of posed hands: Turn Edge. Her left hand belongs on the left side, her right hand on the right, two separate transparent sprites on ONE two-cell, wide landscape 2:1 sprite sheet.\nPose: we look from her eyes down her forearms as she is turning both hands from an outstretched reach to a cupped palms up gesture. Freeze at the instant they are almost edge-on, a narrow slice of palm visible. Follow the real anatomy of photo 2 especially the shorter thumb in front, distinct from the index. Use the same composition as 3, but SHORTEN AND RELAX EACH THUMB, LOWER IT to the level of the proximal joint of the index and give the four fingers a slight spread as in photo 2. Hands are long, elegant, relaxed with slender fingers reaching AWAY diagonally towards the upper center. Fingers stagger in depth, curl very slightly inward and spread apart just a bit. Index highest, middle slightly longer behind, ring a bit shorter, pinkie distinctly shorter and slightly curved. The thumb on top nearest the camera grows organically from the HEEL of the palm close to the wrist. Its nail is visible in three-quarter view and points diagonally up. Keep the thumb much shorter than the extended fingers. It is not a fifth finger. Keep the wrist straight, slim and unbroken flowing from the forearm. No parallel rigid fan or clapping pose.\nMatch the first image's crisp hand painted angular planes of grey-lilac, dusty pink and cold aubergine shadow, pale broken painterly flecks on raised edges. Same curved dark purple slim pointed stiletto nails in the first image, deep violet with a tiny brush of pale lavender highlight, visible in profile along the back of the fingertips. No nail beds on pads. Hairline mint rim along outside of left hand and fine violet line on right only. Subtle forearm brush texture and NO raised veins. No PBR, glossy skin, photography or airbrush. Bare skin only. No rings, tattoos, bracelets, fabric, spell effects or glow.\nMaintain the same frame and perspective as 3, arm entering from each outer bottom corner with wrist at 55% of image height. Fingertips of left point diagonally up-right and of right up-left. Keep every nail inside its own half, transparent space in the middle and above fingertips. No shadows outside silhouette, no lettering or other objects. True transparent background."
+    },
+    {
+      "output": "palm_pair.png",
+      "references": [
+        "lab/hand_library/source/rest.png",
+        "https://static.wixstatic.com/media/11062b_b4a20b8f07844f77b5b09584c042b619~mv2_d_5184_2916_s_4_2.jpg/v1/fill/w_1000%2Ch_563%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/11062b_b4a20b8f07844f77b5b09584c042b619~mv2_d_5184_2916_s_4_2.jpg",
+        "lab/hand_library/undertow_v2/poses/palm_open_left.png"
+      ],
+      "prompt": "Edit illustration 1 into the next sprite pair of this original first-person witch's spell animation. Exactly the same witch and exact painted art direction as 1. This is the TURN PALM keyframe. Rotate both of her forearms to show her palms, scooping a spell up from below. Use photo 2 as the anatomical reference ONLY for the left hand gesture seen in foreshortening. Mirror the gesture on the right. Image 3 shows where the LEFT hand will be in the NEXT frame and is a guide for screen placement only. Base the whole painting on image 1 including nails, shapes, edge lights, colors and brush marks.\nWide horizontal 2:1, two equally sized square cells, one LEFT hand on the left half, one RIGHT hand on the right half. Exactly 2 hands, non-touching, transparent gap at center. First person, wrists extend from lower outside corners of image 1, each hand reaches AWAY from the viewer diagonally UP and INWARDS. Wrist centers halfway up each cell, about 38% inward from outside. Both palms tilted up in three quarter view, slightly cupped as in photo 2. Fingertips of middle and index come up a little higher in the picture than in 3. Fingers are slim, long, graceful, softly bent and naturally staggered in depth. Left hand has thumb on viewer's LEFT and four fingers reaching upper RIGHT, little finger nearest to the center of the whole canvas. Reverse on right. Hold the thumbs slightly out and back, visibly shorter than the index. Show the heel of each palm flowing from the wrist to its four finger bases with a natural palm arch. Few sharply painted creases. The wrists are slim and straight, not broken backwards.\nAs the hands turn, we see the undersides of those same long curved, pointed, dark aubergine stiletto nails extending BEYOND the fingertips as elegant thin pointed slivers. The pads of the fingers face us and partially occlude the bases of the nails, especially on the fingers most facing the viewer. Nail rooted on the back of each digit on its own axis. NO nail polish on finger pads, NO full nail beds on palms, no floating tips or oversized hooks.\nPreserve the exact high contrast angular painterly illustration of reference 1 with broken, irregular sharp-edged brush facets of pale dusty lilac and warm grey rose, soft violet and deep plum occlusion at finger webs. Short, crisp pale flecks of paint across palm, same brush size as ref 1. Thin mint accent on the outer left contour, violet on the right. Keep the forearms gently painted without prominent veins. No blur, smooth gradients, waxy 3D surfaces, no airbrushing, no photo rendering. No clothing, jewelry, markings or magic. ONLY these 2 isolated character sprites on true transparent alpha, no background, no text, fully visible claw tips within respective cells, leave some margin above nails."
+    }
+  ],
+  "frames": [
+    {
+      "id": "turn_edge-left",
+      "file": "turn_edge_left.png",
+      "base": "3720275a9c8c6cedb6bacd80707875f651081448612a5005dd81aa0b06fdea59",
+      "sha256": "ddf9d7bee163d68a44f384b29ad8db0931e87c0aaca4eadc0388ec6f31d674c2",
+      "fits": {
+        "index": {
+          "from": [364, 173],
+          "to": [404, 104],
+          "radius": 22,
+          "roll": -80,
+          "tilt": -23,
+          "t": 0.57,
+          "hidden": false
+        },
+        "middle": {
+          "from": [387, 182],
+          "to": [451, 113],
+          "radius": 18.5,
+          "roll": -102,
+          "tilt": -26,
+          "t": 0.65,
+          "hidden": false,
+          "clip": [
+            [395, 168],
+            [406, 146],
+            [423, 123],
+            [441, 106],
+            [459, 125],
+            [438, 148],
+            [421, 161],
+            [408, 178]
+          ]
+        },
+        "thumb": {
+          "from": [286, 272],
+          "to": [334, 216],
+          "radius": 25,
+          "roll": 5,
+          "tilt": 16,
+          "t": 0.47,
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "turn_edge-right",
+      "file": "turn_edge_right.png",
+      "base": "e2bb134551a1209c0a5e2e72301ef062278a6bf30da1767a4e953d9d937f62bb",
+      "sha256": "e3148a97d3c4d7616df68a3c87ebe6489dd61df0f0580e84129ffabba0cb127f",
+      "fits": {
+        "index": {
+          "from": [262, 174],
+          "to": [223, 105],
+          "radius": 22,
+          "roll": 80,
+          "tilt": -23,
+          "t": 0.57,
+          "hidden": false
+        },
+        "middle": {
+          "from": [239, 183],
+          "to": [176, 114],
+          "radius": 18.5,
+          "roll": 102,
+          "tilt": -26,
+          "t": 0.65,
+          "hidden": false,
+          "clip": [
+            [231, 169],
+            [220, 147],
+            [204, 124],
+            [186, 107],
+            [168, 126],
+            [189, 149],
+            [205, 162],
+            [218, 179]
+          ]
+        },
+        "thumb": {
+          "from": [339, 273],
+          "to": [292, 217],
+          "radius": 25,
+          "roll": -5,
+          "tilt": 16,
+          "t": 0.47,
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "turn_palm-left",
+      "file": "turn_palm_left.png",
+      "base": "c9b314abc0c1289d41844681a7fe51e606d0e65573e0f6c4f41460c515ff5592",
+      "sha256": "450fe1a73a63244fc18eaad8c914d92036cbbaaa6679be8e4b3ae1e291128596",
+      "fits": {
+        "index": {
+          "from": [345, 159],
+          "to": [394, 124],
+          "radius": 18.5,
+          "roll": 180,
+          "tilt": -25,
+          "t": 0.69,
+          "hidden": false,
+          "clip": [
+            [329, 140],
+            [389, 111],
+            [419, 131],
+            [388, 165],
+            [374, 161],
+            [359, 149]
+          ]
+        },
+        "middle": {
+          "from": [390, 184],
+          "to": [441, 151],
+          "radius": 16,
+          "roll": 180,
+          "tilt": -30,
+          "t": 0.62,
+          "hidden": false,
+          "clip": [
+            [385, 167],
+            [439, 128],
+            [467, 151],
+            [429, 184],
+            [411, 186],
+            [393, 170]
+          ]
+        },
+        "thumb": {
+          "from": [230, 156],
+          "to": [246, 92],
+          "radius": 23,
+          "roll": 145,
+          "tilt": 12,
+          "t": 0.55,
+          "hidden": false
+        }
+      }
+    },
+    {
+      "id": "turn_palm-right",
+      "file": "turn_palm_right.png",
+      "base": "85b2373e19eccdf2b5352f3f495f156d5e8aa22fdc39e36a8e5aad4b3638ff80",
+      "sha256": "3b58de63cac70c424618ab202656bc6a042d265c77441d3e1d5d93e463d8c25c",
+      "fits": {
+        "index": {
+          "from": [282, 160],
+          "to": [233, 125],
+          "radius": 18.5,
+          "roll": 180,
+          "tilt": -25,
+          "t": 0.69,
+          "hidden": false,
+          "clip": [
+            [298, 141],
+            [238, 112],
+            [208, 132],
+            [239, 166],
+            [253, 162],
+            [268, 150]
+          ]
+        },
+        "middle": {
+          "from": [237, 185],
+          "to": [186, 152],
+          "radius": 16,
+          "roll": 180,
+          "tilt": -30,
+          "t": 0.62,
+          "hidden": false,
+          "clip": [
+            [242, 168],
+            [188, 129],
+            [160, 152],
+            [198, 185],
+            [216, 187],
+            [234, 171]
+          ]
+        },
+        "thumb": {
+          "from": [396, 157],
+          "to": [381, 93],
+          "radius": 23,
+          "roll": -145,
+          "tilt": 12,
+          "t": 0.55,
+          "hidden": false
+        }
+      }
+    }
+  ]
+}

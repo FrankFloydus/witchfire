@@ -1,0 +1,33 @@
+{
+  "purpose": "Candidate fingertip and thumb corrections for Undertow. The existing hand library remains the source of the approved forearms.",
+  "tool": "image_gen",
+  "transparent_background": true,
+  "turn0": {
+    "output": "lab/hand_library/undertow_v2/turn0.png",
+    "inputs": [
+      {
+        "path": "lab/hand_library/masters/rest_pair.png",
+        "role": "Image 1. Approved style, nail and forearm reference."
+      },
+      {
+        "path": "lab/hand_library/source/turn0.png",
+        "role": "Image 2. Editable source and exact two by two layout for Turn Back and Turn Edge."
+      }
+    ],
+    "prompt": "Use case: precise-object-edit. Two-dimensional painted sprite atlas for a fantasy first-person game. EDIT IMAGE 2, the square 2 by 2 sheet. Image 1, the wide Rest pair, is the mandatory reference for exactly this woman's hands, elegant slim nail shape, palette, edge light and painting technique only. Return only the revised square sheet from Image 2 with genuine transparent alpha.\n\nPreserve Image 2's canvas, positions, proportions and four distinct drawings. Four equal quadrants in a square 1254 by 1254 canvas, 627 pixels each. Upper row is a left and a right hand with the BACKS toward the viewer, in the same spread reaching attitude as Image 2. Lower row is the hands rotated EDGE ON, thumb nearest and raised, four fingertips in profile beyond it. Match all knuckles and wrists and the spread and tilt of each finger precisely to Image 2. Bare forearms run diagonally from the outer lower corners of their own cells. The top pair of arms must end flush at the horizontal midpoint, bottom pair flush at the bottom of the sheet. No crossover between rows, no floating stumps, generous clear center between left and right, every fingertip inside frame, NO border, labels or grid lines.\n\nMain correction: replace the thick hooked fake talons on ALL four hands with the SAME sophisticated slender low-profile pointed dark plum lacquer fingernails as Image 1. Each terminal phalanx continues straight through the last joint. The nail grows flush along the top of the finger, thin and almost flat in profile, with a slim taper to a fine straight point in line with the fingertip. A short pointed free edge, roughly one half the length of the nail bed. Dark aubergine polish, restrained tiny lilac brush glint. No pale purple, no chunky bulbous gloss, no upward banana hooks or curved beaks. Top row show five distinct elegant natural nail plates per hand. Lower row show a slim thumbnail aligned with the terminal thumb segment, the other four nails in narrow side profile with the fleshy pads visible beneath them.\n\nPreserve the hand-painted faceted mauve gouache of Image 1, slender feminine articulation, short broken highlights on fingers and subtle joint creases, deep muted ink shadows. Smooth, lean forearms with only subtle veins under the paint. Sharp narrow saturated mint rim light on the outer left hand contours and violet on the right, continuing down the arms. No halo or floating particles. Absolutely bare skin from nails to frame edge, NO clothing, tattoos, rings, bracelets or props. Transparent negative spaces around and between each finger and every arm. No background, no checkerboard, no floor, no shadow."
+  },
+  "palm1": {
+    "output": "lab/hand_library/undertow_v2/palm1.png",
+    "inputs": [
+      {
+        "path": "lab/hand_library/masters/rest_pair.png",
+        "role": "Image 1. Approved style, nail and forearm reference."
+      },
+      {
+        "path": "lab/hand_library/source/palm1.png",
+        "role": "Image 2. Editable source and exact two by two layout for Palm Closing and Palm Closed."
+      }
+    ],
+    "prompt": "Use case: precise-object-edit. Return only the corrected square 2 by 2 transparent game sprite sheet from Image 2. Image 1, the wide Rest pair, is the mandatory reference for the same woman's hand-painted mauve skin, dark plum manicure, rim light and restrained forearm anatomy. EDIT IMAGE 2, using its same camera, layout, forearm shapes, placement and scale. The two rows are consecutive frames as the same slender adult hands close, viewed from the PALM SIDE facing the player. Keep the existing hand size. Correct only the terminal fingers, thumb opposition and nail visibility.\n\nTOP ROW: palms facing viewer, closing halfway, wrists exactly in place, same angle and spacing of knuckles as Image 2. Show the flesh of the four rounded fingertip pads facing the viewer as they curl in towards the palm. Show small creases on the pads and convincing overlapping skin, the tips flexed naturally together, pinky tucked below. All four nail plates are on the reverse side of those fingers, turned AWAY and out of sight. NO dark nail plates, pointed claw shapes or colored lacquer on any finger pad. Keep the opening between index finger and thumb. The raised thumb begins to oppose the index, rotated naturally inward, so its prominent fleshy pad faces the closing fingers, with only a tiny, near-black plum line of nail edge seen in profile if anatomically visible. Two mirrored left and right hands, five digits each.\n\nBOTTOM ROW: same two fully closed fists in Image 2, palm side to viewer. Keep the four folded fingers, fingertips tucked against the palm and every finger nail concealed inside the fist. The thumb folds across the OUTSIDE of the index and middle fingers in a natural opposed position, over the fingers. Flatten the hook. Its thin nail must sit flush along the last thumb bone, small low-profile tapered near-black aubergine sliver like Image 1, pointing straight in line with its terminal segment. No banana-shaped, protruding, thick, light purple or glossy talons, no painted nails on the undersides of fingers.\n\nRetain the strong precise silhouette, feminine delicate knuckles, short broken highlights and ink shadows in the original angular gouache brushwork. Subtle veins under the mauve paint of lean bare forearms. Sharp narrow saturated mint green outer edge lighting on the screen-left limbs and violet on the screen-right limbs, to the bottom. No glow outside the contour. Omit all clothing, tattoos, rings, cuffs, props or symbols. Genuine transparent alpha everywhere else including finger gaps. No text, grid, extra sprites, cast shadows, background or checkerboard. Square 1254x1254, four equal 627x627 cells. Fill each cell as in Image 2. Top row arms exit their outer bottom corners flush at the sheet's horizontal midpoint and bottom row arms continue off the bottom corners of the sheet. No gap under the arms, no row bleed, no cropped fingers."
+  }
+}

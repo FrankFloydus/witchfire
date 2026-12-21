@@ -1,10 +1,10 @@
 [gd_resource type="ShaderMaterial" format=4 uid="uid://ynm6j47afaro"]
 
 [ext_resource type="Shader" uid="uid://cvb5siscb08hl" path="res://player/hands/materials/hand.gdshader" id="1"]
-[ext_resource type="Texture2D" uid="uid://krpfn7h77jrq" path="res://player/hands/art/hands.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://bf0fxnf024pwj" path="res://player/hands/art/hands-relief.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://bdnx235nwwbyu" path="res://player/hands/art/channel.png" id="4"]
-[ext_resource type="Texture2D" uid="uid://c5866sm6b08uo" path="res://player/hands/art/channel-relief.png" id="5"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/hands.png" id="2"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/hands-relief.png" id="3"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/channel.png" id="4"]
+[ext_resource type="Texture2D" path="res://player/hands/art/bare/channel-relief.png" id="5"]
 [ext_resource type="Texture2D" uid="uid://qu0gj8vxspta" path="res://player/hands/art/hellfire.png" id="6"]
 
 [resource]

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Atelier · The Hollow Choir</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+<!--LICENSE-->
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-draw" viewBox="0 0 24 24"><path d="m3 21 3-7L18 2l4 4L10 18ZM14 6l4 4M6 14l4 4M14 21h7"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="i-strip" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 8h20M2 16h20M6 4v4m6-4v4m6-4v4M6 16v4m6-4v4m6-4v4M10 8v8"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM5 12h3m8 0h3m-7-6v2m0 8v2"/><path d="m12 10 2 2-2 2-2-2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M4 10a8.3 8.3 0 0 1 16-1M20 14a8.3 8.3 0 0 1-16 1"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v6h16v-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 7h12v14H8zM4 17H3V3h12v1"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16m10-16v16" stroke-width="4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M6 5v14m12-13L9 12l9 6Z" fill="currentColor"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6Z" fill="currentColor"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8m-4-4v8"/></symbol>
+<symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8M6 6l2.5-2.5L11 6 8.5 8.5ZM13 12l2.5-2.5L18 12l-2.5 2.5ZM8 18l2.5-2.5L13 18l-2.5 2.5Z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/><path d="m17 2 1.3 3.7L22 7l-3.7 1.3L17 12l-1.3-3.7L12 7l3.7-1.3Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 66" aria-hidden="true" fill="none">
+      <g stroke="currentColor" stroke-width=".92"><circle cx="32" cy="32" r="24" opacity=".58"/><circle cx="32" cy="32" r="20" opacity=".35"/>
+      <path d="M32 2 56 32 32 62 8 32Z" opacity=".6"/><path d="M32 1v13m0 36v15M1 32h12m38 0h12"/></g>
+      <path d="M32 8l3 15 9 4-9 3-3 12-3-12-9-3 9-4Z" fill="#ecc893"/>
+      <path d="M13 25q9 31 38 0c-1 14-9 20-16 21l-3 10-3-10c-9-2-15-9-16-21Z" fill="#d2af77"/>
+      <path d="M11 19 7 25l4 4 4-4Z" fill="#89d4b8"/><path d="M53 19l-4 6 4 4 4-4Z" fill="#c49be9"/>
+    </svg>
+    <div><small>The Hollow Choir</small><h1>Hand Atelier</h1></div>
+  </div>
+  <nav aria-label="View">
+    <button id="gridMode" aria-pressed="true" data-icon="grid">Grid</button>
+    <button id="drawingsMode" aria-pressed="false" data-icon="draw" title="Base drawings and finger axes">Drawings</button>
+    <button id="bookMode" aria-pressed="false" data-icon="strip">Flipbook</button>
+    <button id="gameMode" aria-pressed="false" data-icon="game" aria-controls="gameView" title="Preview animations in the dungeon">Game</button>
+    <button id="screenMode" aria-pressed="false" data-icon="full" title="Fullscreen (F)">Fullscreen</button>
+  </nav>
+  <div class="actions">
+    <span id="saveState" role="status">Saved locally</span>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+    <button id="import" data-icon="import" title="Import and merge Atelier JSON" aria-label="Import JSON"></button>
+    <button id="copy" data-icon="copy" title="Copy Atelier JSON" aria-label="Copy JSON"></button>
+    <button id="export" data-icon="export" class="gold">Export JSON</button>
+  </div>
+</header>
+<div id="loading" role="status">Opening the atelier…</div>
+<main id="gallery" hidden>
+  <div class="bar">
+    <div class="filters" role="group" aria-label="Filter by hand">
+      <button data-side="all" aria-pressed="true">All hands</button>
+      <button data-side="left" aria-pressed="false"><i class="gem left"></i>Left</button>
+      <button data-side="right" aria-pressed="false"><i class="gem right"></i>Right</button>
+      <button data-side="both" aria-pressed="false"><i class="gem both"></i>Both</button>
+    </div>
+    <div class="controls">
+      <div class="retroPair" role="group" aria-label="Retro preview">
+        <button data-toggle-retro aria-pressed="false" aria-keyshortcuts="V" title="Toggle retro preview (V)">Retro</button>
+        <button data-retro-settings data-icon="adjust" aria-expanded="false" aria-controls="retroPanel" aria-label="Retro settings" title="Retro settings"></button>
+      </div>
+      <button id="gridGear" data-toggle-gear aria-pressed="true" title="Toggle all gear (G)">Gear on</button>
+      <button data-robe aria-keyshortcuts="R" title="Switch robe (R)">No robe</button>
+      <button id="pauseGrid" aria-label="Pause all"></button>
+      <select class="speed" aria-label="Grid speed"></select>
+    </div>
+  </div>
+  <section id="grid" aria-label="Animation gallery"></section>
+  <div id="empty" hidden>No animations match these filters. <button id="reset">Show all</button></div>
+</main>
+<main id="book" hidden>
+  <section class="workspace">
+    <div id="stage" class="matte">
+      <canvas id="large" aria-label="Selected animation"></canvas>
+      <div class="headup">
+        <button id="back" data-icon="grid" title="Grid (Esc)" aria-label="Back to grid"></button>
+        <div class="switcher">
+          <button id="previous" data-icon="prev" title="Previous animation (↑)" aria-label="Previous animation"></button>
+          <select id="animation" aria-label="Animation"></select>
+          <button id="next" data-icon="next" title="Next animation (↓)" aria-label="Next animation"></button>
+        </div>
+        <div class="tools">
+          <button id="clipGear" data-toggle-gear aria-pressed="true" title="Toggle all gear (G)">Gear on</button>
+          <button data-robe aria-keyshortcuts="R" title="Switch robe (R)">No robe</button>
+          <select id="framing" aria-label="Framing" title="Wrists shows the full cuff outside the game view"><option value="hands">Hands</option><option value="wrists">Wrists</option><option value="pov">16:9</option></select>
+          <button id="zoom" data-icon="zoom" title="Zoom in. Drag the painting to pan. Double click to reset.">1×</button>
+          <button id="expand" data-icon="full" title="Fullscreen (F)" aria-label="Fullscreen"></button>
+        </div>
+      </div>
+      <div class="footnote"><label class="phaseJump" title="Jump to phase"><span id="phase"></span><select id="phases" aria-label="Jump to phase"></select></label><span id="clock"></span></div>
+    </div>
+    <div class="clipSources">
+      <div id="drawingLinks" aria-label="Open source drawings"></div>
+      <button id="screenExport" data-icon="export">Export JSON</button>
+    </div>
+    <div class="playbar">
+      <button id="play" class="gold" title="Play or pause (Space)" aria-label="Play"></button>
+      <button id="stepBack" data-icon="back" title="Previous frame (←)" aria-label="Previous frame"></button>
+      <button id="stepForward" data-icon="forward" title="Next frame (→)" aria-label="Next frame"></button>
+      <span class="time" id="time"></span>
+      <input id="seek" type="range" min="0" step="1" value="0" aria-label="Animation frame">
+      <select class="speed" aria-label="Playback speed"></select>
+      <div class="retroPair" role="group" aria-label="Retro preview">
+        <button data-toggle-retro aria-pressed="false" aria-keyshortcuts="V" title="Toggle retro preview (V)">Retro</button>
+        <button data-retro-settings data-icon="adjust" aria-expanded="false" aria-controls="retroPanel" aria-label="Retro settings" title="Retro settings"></button>
+      </div>
+      <button id="toggleFilm" data-icon="strip" aria-pressed="true" title="Show or hide filmstrip" aria-label="Filmstrip"></button>
+    </div>
+    <div id="film" aria-label="Frames" role="group"></div>
+  </section>
+</main>
+<main id="gameView" aria-label="Game preview" hidden>
+  <section class="gamePlayer" aria-label="Dungeon playback">
+    <div id="gameStage">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="First-person view of the hands in the dungeon"></canvas>
+    </div>
+    <div class="gameTransport" role="group" aria-label="Playback controls">
+      <button id="gamePlay" class="gold" title="Play or pause" aria-label="Play or pause"></button>
+      <button id="gamePrev" data-icon="back" title="Previous frame" aria-label="Previous frame"></button>
+      <button id="gameNext" data-icon="forward" title="Next frame" aria-label="Next frame"></button>
+      <output id="gameFrame" for="gameSeek" aria-live="off" aria-label="Current frame"></output>
+      <input id="gameSeek" type="range" min="0" step="1" value="0" aria-label="Animation frame">
+      <select id="gameSpeed" aria-label="Playback speed">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+      <button id="gameDrawing" data-icon="draw" title="Open the active drawing" aria-label="Open the active drawing"><span>Drawing</span></button>
+      <button id="gameFull" data-icon="full" title="Fullscreen" aria-label="Fullscreen"></button>
+    </div>
+  </section>
+  <aside class="gameClips" aria-labelledby="gameListTitle">
+    <h2 id="gameListTitle">Animations</h2>
+    <div id="gameList" role="group" aria-labelledby="gameListTitle"></div>
+    <div class="gameSource">
+      <span id="gameStatus" role="status"></span>
+      <button id="gameSync" data-icon="sync" title="Reload the current hand settings from Godot">Sync with Godot</button>
+      <input id="gameFile" type="file" accept=".json,application/json" hidden>
+      <button id="gameLoad" data-icon="import" title="Load an offline copy of the Godot settings">Load tuning.json</button>
+    </div>
+  </aside>
+</main>
+<main id="library" hidden>
+  <section class="drawList" aria-label="All base paintings">
+    <details id="drawingPreview" open>
+      <summary>Game preview<span id="drawingPovStatus"></span></summary>
+      <canvas id="drawingPov" width="640" height="360" aria-label="Live dungeon preview"></canvas>
+      <div class="drawingTransport">
+        <button id="drawingPovPlay" title="Play or pause" aria-label="Play or pause preview"></button>
+        <select id="drawingPovClip" aria-label="Preview animation"></select>
+        <button id="drawingPovOpen" data-icon="game" title="Open in Game" aria-label="Open in Game" aria-controls="gameView">Game</button>
+      </div>
+    </details>
+    <div class="listTop"><h2>Drawings</h2><span id="drawingTotal"></span></div>
+    <div id="sheets" aria-label="Choose a drawing"></div>
+    <a target="_blank" rel="noopener" id="archive" href="#legacy">Original poses · archive ↗</a>
+  </section>
+  <section class="workspace">
+    <div class="drawingBar">
+      <button id="leaveDrawing" data-icon="grid" title="Return (Esc)" aria-label="Return"></button>
+      <button id="prevDrawing" data-icon="prev" title="Previous drawing (←)" aria-label="Previous drawing"></button>
+      <select id="drawing" aria-label="Drawing"></select>
+      <button id="nextDrawing" data-icon="next" title="Next drawing (→)" aria-label="Next drawing"></button>
+      <div class="retroPair" role="group" aria-label="Retro preview">
+        <button data-toggle-retro aria-pressed="false" aria-keyshortcuts="V" title="Toggle retro preview (V)">Retro</button>
+        <button data-retro-settings data-icon="adjust" aria-expanded="false" aria-controls="retroPanel" aria-label="Retro settings" title="Retro settings"></button>
+      </div>
+      <button id="fullDrawing" data-icon="full" title="Fullscreen (F)" aria-label="Fullscreen drawing"></button>
+    </div>
+    <div id="canvasArea" class="matte"><canvas id="tracePad" aria-label="Select, trace or fit the left and right hands"></canvas></div>
+    <div class="drawingBar bottomBar">
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <button id="fitDrawing" title="Fit both hands">100%</button>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+      <span class="dragHelp">Wheel to zoom · Space + drag to pan</span>
+      <button id="drawingGear" data-toggle-gear aria-pressed="true" title="Toggle all gear (G)">Gear on</button>
+      <button data-robe aria-keyshortcuts="R" title="Switch robe (R)">No robe</button>
+      <button id="lines" title="Show or hide axes">Hide lines</button>
+    </div>
+  </section>
+  <aside class="drawingPanel" aria-label="Drawing tools">
+    <div class="editingHand" role="group" aria-label="Active hand">
+      <h2>Editing</h2>
+      <button data-hand-select="left" aria-pressed="false" title="Edit the left hand"><i class="gem left"></i>Left</button>
+      <button data-hand-select="right" aria-pressed="false" title="Edit the right hand"><i class="gem right"></i>Right</button>
+    </div>
+    <div class="tabs">
+      <button id="artTab" data-icon="draw" aria-pressed="true">Drawing</button>
+      <button id="gearTab" data-icon="adjust" aria-pressed="false">Gear</button>
+    </div>
+    <section id="gearPanel" hidden>
+      <div class="pieceTabs" id="pieceTabs"></div>
+      <div class="designBar">
+        <button id="browseGear" aria-haspopup="dialog" aria-controls="collection" data-icon="grid">Collection</button>
+        <span id="designMeta"></span>
+      </div>
+      <div class="itemLine">
+        <select id="robeStyle" aria-label="Robe to adjust" hidden></select>
+        <select id="cuffStyle" aria-label="Bracelet design for this wrist" hidden></select>
+        <select id="ringStyle" aria-label="Ring design for this finger"></select>
+        <button id="worn" title="Show or hide on this hand across all poses" aria-pressed="true">Shown</button>
+      </div>
+      <div id="pieceLabel"></div>
+      <div class="fitScope" role="group" aria-label="Fit adjustments">
+        <button id="poseFit" aria-pressed="true">This pose</button>
+        <button id="allPoses" aria-pressed="false">All poses</button>
+        <button id="resetFit">Reset fit</button>
+      </div>
+      <div id="fitSettings"></div>
+      <div id="rollHint" hidden title="Positive roll turns the fabric toward the thumb on either hand. Total roll is limited to ±60° across both scopes.">
+        <span>+ toward the thumb</span>
+        <span>Total <output id="rollTotal" for="fit-roll">0°</output></span>
+      </div>
+      <div id="relicControls" hidden>
+        <label for="relicMode">Legendary</label>
+        <select id="relicMode">
+          <option value="original">Original</option>
+          <option value="motion">Animated</option>
+          <option value="glow">+Glow</option>
+        </select>
+        <button id="relicPause">Pause</button>
+      </div>
+      <label id="robeGlowControl" hidden>Robe glow
+        <input id="robeGlow" type="range" min="0" max="100" step="1" value="45">
+        <output for="robeGlow" id="robeGlowValue">45%</output>
+      </label>
+      <button id="vigilToggle" hidden></button>
+      <p id="scopeHint" hidden>Adjust this model across all poses. Dragging edits just this pose.</p>
+      <p id="legendPalette" hidden></p>
+      <div id="jewelPanel" role="group" aria-label="Jewelry colors" hidden>
+        <label>Metal<select id="metalColor"></select></label>
+        <label>Gemstone<select id="gemColor"></select></label>
+      </div>
+      <div id="dyePanel" role="group" aria-label="Robe dye" hidden>
+        <div class="dyeLine">
+          <label for="dyeMode" title="Applies to this robe in every pose">Dye</label>
+          <select id="dyeMode">
+            <option value="painted" title="Shade the folds, cloth and highlights separately">Painted</option>
+            <option value="multiply" title="Multiply the original cloth by the chosen color">Multiply</option>
+            <option value="original" title="Show the undyed cloth">Original</option>
+          </select>
+          <label class="customDye" title="Choose a custom dye">
+            <input id="dyeColor" type="color" value="#9340bd" aria-label="Custom dye color">
+            <span id="dyeHex">#9340BD</span>
+          </label>
+        </div>
+        <div class="swatches" role="group" aria-label="Dye presets">
+          <button data-dye="#9340bd" aria-label="Violet" title="Violet"></button>
+          <button data-dye="#ad263b" aria-label="Blood" title="Blood"></button>
+          <button data-dye="#268882" aria-label="Teal" title="Teal"></button>
+          <button data-dye="#ba8035" aria-label="Ochre" title="Ochre"></button>
+          <button data-dye="#e5d6b7" aria-label="Bone" title="Bone"></button>
+          <button data-dye="original" aria-label="Original cloth" title="Original cloth"></button>
+        </div>
+        <div class="dyeScope"><span>This robe only</span><button id="resetDye">Default colors</button></div>
+      </div>
+      <p class="axisHelp" id="fitStatus"></p>
+      <div id="copyFitRow" hidden>
+        <select id="copyFitFrom" aria-label="Copy fit from another pose"></select>
+        <button id="copyFit" disabled title="Replace only this pose’s fit.">Copy fit</button>
+      </div>
+      <button id="wearAll" title="Equip six Domani settings and both cuffs. Keep all fit edits.">Show six gems &amp; both cuffs</button>
+    </section>
+    <section id="artPanel">
+    <div class="marksTitle"><h3>Finger axes</h3><span id="axisCount"></span></div>
+    <p class="axisHelp">Choose a finger and drag from the base knuckle to the first bend.</p>
+    <div class="fingerButtons">
+      <button data-finger="index" title="Index (1)">Index</button>
+      <button data-finger="middle" title="Middle (2)">Middle</button>
+      <button data-finger="thumb" title="Thumb (3)">Thumb</button>
+    </div>
+    <div class="axisActions">
+      <button id="occluded" title="Mark the selected finger as hidden">Occluded</button>
+      <button id="clearLine" title="Clear the selected axis">Clear</button>
+      <button id="undoLine" title="Undo the last axis edit (Ctrl+Z)">Undo</button>
+    </div>
+    </section>
+    <div class="marksTitle"><h3>Used in</h3><span id="useCount"></span></div>
+    <div id="uses"></div>
+    <div class="drawingExport"><span id="artSave"></span><button class="gold" id="artExport" data-icon="export">Export JSON</button></div>
+  </aside>
+</main>
+<section id="retroPanel" aria-labelledby="retroTitle" hidden>
+  <div class="retroHeading">
+    <h2 id="retroTitle">Retro filter</h2>
+    <span id="retroState"></span><kbd>V</kbd>
+    <button id="retroClose" data-icon="close" aria-label="Close retro settings" title="Close (Esc)"></button>
+  </div>
+  <div class="retroRange">
+    <label for="retroPixels">Pixel size</label><output for="retroPixels"></output>
+    <input id="retroPixels" data-retro-value="pixels" type="range" min="1" max="10" step="1" value="2">
+  </div>
+  <div class="retroRange">
+    <label for="retroLevels">Color levels</label><output for="retroLevels"></output>
+    <input id="retroLevels" data-retro-value="levels" type="range" min="2" max="32" step="1" value="20">
+  </div>
+  <div class="retroRange">
+    <label for="retroDither">Dithering</label><output for="retroDither"></output>
+    <input id="retroDither" data-retro-value="dither" type="range" min="0" max="1" step=".01" value=".24">
+  </div>
+  <div class="retroRow" role="group" aria-label="Retro presets">
+    <button data-preset="Fine" aria-pressed="false">Fine</button>
+    <button data-preset="Classic" aria-pressed="false">Classic</button>
+    <button data-preset="Coarse" aria-pressed="false">Coarse</button>
+  </div>
+  <div class="retroRow">
+    <button id="retroGame" title="Reload the game's retro settings">Game settings</button>
+    <button id="retroDefaults" title="Restore the default values">Defaults</button>
+  </div>
+  <p id="retroFeedback" role="status" hidden></p>
+  <div class="retroRow" id="retroOffline" hidden>
+    <button id="retroLoad">Load tuning.json</button>
+    <input id="retroFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div id="retroView" class="retroRow" hidden>
+    <button id="retroPov" aria-pressed="false">Game view · 16:9</button>
+    <select id="retroWidth" aria-label="Game view resolution" hidden>
+      <option value="1280">1280 × 720</option>
+      <option value="1920" selected>1920 × 1080</option>
+    </select>
+  </div>
+</section>
+<div id="toast" role="status" hidden></div>
+<dialog id="collection" aria-labelledby="collectionTitle">
+  <div class="panelTitle">
+    <h2 id="collectionTitle">Equipment</h2>
+    <span id="collectionCount" role="status"></span>
+    <button id="dismissCollection" data-icon="close" aria-label="Close collection" title="Close (Esc)"></button>
+  </div>
+  <div class="collectionTools">
+    <div role="group" aria-label="Filter designs">
+      <button data-grade-filter="all" aria-pressed="true">All</button>
+      <button data-grade-filter="base" aria-pressed="false">Bases</button>
+      <button data-grade-filter="legendary" aria-pressed="false">Legendary</button>
+      <button data-grade-filter="new" aria-pressed="false">New</button>
+      <button data-grade-filter="gothic" aria-pressed="false" hidden>Gothic</button>
+    </div>
+    <input id="collectionSearch" type="search" placeholder="Search name, base or level" aria-label="Search by name, base or level" autocomplete="off">
+  </div>
+  <div id="collectionGrid" role="group" aria-label="Choose a design"></div>
+  <div id="collectionEmpty" hidden>
+    <p>No matching designs.</p>
+    <button id="clearCollection">Show all designs</button>
+  </div>
+</dialog>
+<dialog id="mirrorDialog" aria-labelledby="mirrorTitle">
+  <div class="panelTitle"><h2 id="mirrorTitle">Mirror positions</h2><span id="mirrorRoute"></span></div>
+  <div id="mirrorModes" class="mirrorModes" role="group" aria-label="What to mirror">
+    <button data-mirror="item" autofocus>This piece</button>
+    <button data-mirror="pose">Entire pose</button>
+    <button data-mirror="all">All poses</button>
+  </div>
+  <div class="mirrorModes" id="propagateModes" role="group" aria-label="Where to apply the ring position" hidden>
+    <button data-propagate="rings">All rings · All poses</button>
+    <button data-propagate="ring">This ring · All poses</button>
+    <button data-propagate="finger">All rings · This pose</button>
+    <label id="propagateZoom"><input type="checkbox" id="ringDetail" checked> Ring detail</label>
+  </div>
+  <div class="mirrorBody">
+    <div class="mirrorImages">
+      <figure><figcaption id="mirrorSourceLabel"></figcaption><canvas id="mirrorSource" width="600" height="600" aria-labelledby="mirrorSourceLabel"></canvas></figure>
+      <figure><figcaption id="mirrorTargetLabel"></figcaption><canvas id="mirrorTarget" width="600" height="600" aria-labelledby="mirrorTargetLabel"></canvas></figure>
+    </div>
+    <section class="mirrorInfo">
+      <h3 id="mirrorHeading"></h3>
+      <select id="propagatePose" aria-label="Preview pose" hidden></select>
+      <div id="mirrorList"></div>
+    </section>
+  </div>
+  <p id="mirrorHint"></p>
+  <div id="mirrorBottom">
+    <div>
+      <div id="mirrorSummary" role="status"></div>
+      <label id="mirrorProtect"><input type="checkbox" id="mirrorOverwrite" autocomplete="off"><span id="mirrorRisk"></span></label>
+    </div>
+    <div class="mirrorActions"><button id="mirrorCancel">Cancel</button><button class="gold" id="mirrorApply">Apply mirror</button></div>
+  </div>
+  <p id="mirrorError" role="alert" hidden></p>
+</dialog>
+<dialog id="transfer"><form method="dialog">
+  <h2 id="modalHeading">Atelier JSON</h2><p id="modalText"></p><textarea id="manual" readonly></textarea>
+  <div><button id="modalCancel" value="cancel">Cancel</button><button id="modalOk" class="gold" value="ok">Done</button></div>
+</form></dialog>
+<!--PAYLOAD-->
+</body></html>

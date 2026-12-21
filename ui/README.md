@@ -8,6 +8,7 @@ Open `res://ui/hud.tscn` to see the in-game layout. Open an individual scene to 
 | Normal, hover, pressed, hover-pressed, disabled and focus styles | `choir.tres` → Button |
 | Shortcut badge and smaller preset buttons | `choir.tres` → Keycap and Preset |
 | Slider caption, value readout and track | `slider.tscn` and `choir.tres` → HSlider |
+| Hand height, inward angle, spacing, reset and save status | [hand_settings.tscn](hand_settings.tscn) |
 | Panel border and inset brass rule | `frame.tscn`, inherited by `map.tscn` and `settings.tscn` |
 | Header and keyboard hints | `header.tscn` and `hints.tscn` |
 | Health gradient and reticle | `health.tscn` and `reticle.tscn` |
@@ -16,5 +17,7 @@ Open `res://ui/hud.tscn` to see the in-game layout. Open an individual scene to 
 On a button instance, set **Text**, **Icon**, **Key Text**, **Key On Right** and **Toggle Mode** in the Inspector. An empty **Key Text** hides the shortcut badge. For a toggle, enable **Button Pressed** to preview its active style. Sliders expose their range, step, default value, caption and suffix. The dither slider stores a fraction and displays a percentage.
 
 The HUD sits on CanvasLayer 10. Only buttons and sliders receive pointer input. Open the HUD root Inspector to edit sight colors and result titles. The map uses X and Z grid coordinates, with negative Z at the top. Only discovered squares are painted and the exit stays hidden until its tile is known.
+
+**R → Hand position** shares height, angle and spacing across the classic and Atelier wrists. F5 and F6 save edits to [the project profile](../game/tuning.json). The [Game preview](../tools/hand_axes/README.md#game-preview) reads these settings even while playback is paused. Use Expressive idle to see the complete adjustment.
 
 The bundled Cinzel SemiBold font uses the SIL Open Font License in `fonts/Cinzel-OFL.txt`.

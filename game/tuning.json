@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "video": {
+    "low": true,
+    "nearest": true,
+    "retro": true,
+    "pixels": 4.0,
+    "levels": 17.0,
+    "dither": 0.56
+  },
+  "channel": {
+    "fov_pull": 5.0,
+    "shake": 0.26,
+    "shake_rate": 11.0,
+    "finger_speed": 1.65,
+    "finger_noise": 0.6,
+    "motion": "expressive"
+  },
+  "grasp_camera": {
+    "fov_pull": 3.0,
+    "shake": 0.14,
+    "shake_rate": 11.0
+  },
+  "sights": {
+    "id": "E2"
+  },
+  "hands": {
+    "height": 41.0,
+    "angle": -5.0,
+    "spacing": 80.0
+  },
+  "robe_glow": {
+    "vest127": 0.46,
+    "vest144": 0.67,
+    "vest136": 0.84,
+    "vest145": 1.0,
+    "vest142": 0.86,
+    "vest140": 0.64
+  }
+}

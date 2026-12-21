@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://lab/painted_casts/compare.tscn" id="desk"]
+[ext_resource type="Script" path="res://lab/hand_rig/casts/compare.gd" id="code"]
+[ext_resource type="PackedScene" path="res://lab/hand_rig/casts/arm.tscn" id="arm"]
+
+[node name="CastStudy" instance=ExtResource("desk")]
+script = ExtResource("code")
+
+[node name="Left" parent="Stage/Study" index="1" instance=ExtResource("arm")]
+
+[node name="Model" parent="Desk" index="2"]
+text = "Blender to 2D    ·    Middle finger"
+
+[node name="Hint" parent="Desk" index="5"]
+offset_left = 28
+text = "Space    Play / Pause       ·       Arrows    Step       ·       M    Release       ·       Home    First pose       ·       V    Both hands"
+
+[node name="FullSet" parent="Desk"]
+visible = false

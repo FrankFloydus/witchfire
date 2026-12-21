@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/atelier/focus.gd" id="code"]
+[ext_resource type="PackedScene" path="res://lab/fingers/sustained/flame.tscn" id="beam"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/binding/captive.tscn" id="victim"]
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/veil/veil.tscn" id="veil"]
+[ext_resource type="AudioStream" path="res://lab/fingers/grasp/sound/seize.wav" id="seize"]
+[ext_resource type="AudioStream" path="res://lab/fingers/grasp/sound/crack.wav" id="crack"]
+
+[node name="Focus" type="Node3D"]
+script = ExtResource("code")
+
+[node name="Beam" parent="." instance=ExtResource("beam")]
+
+[node name="Captive" parent="." instance=ExtResource("victim")]
+
+[node name="Veil" parent="." instance=ExtResource("veil")]
+
+[node name="Seize" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("seize")
+volume_db = -11.0
+
+[node name="Crack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("crack")
+volume_db = -9.0

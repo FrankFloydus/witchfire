@@ -12,10 +12,16 @@
 process_mode = 3
 script = ExtResource("1")
 
+[node name="SaveTuning" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+ignore_time_scale = true
+
 [node name="Stage" type="Node3D" parent="." unique_id=936340946]
 process_mode = 1
 
 [node name="Ambience" parent="Stage" unique_id=1927711780 instance=ExtResource("3")]
+world_energy = 0.77
 
 [node name="Dungeon" parent="Stage" unique_id=1784042572 instance=ExtResource("2")]
 

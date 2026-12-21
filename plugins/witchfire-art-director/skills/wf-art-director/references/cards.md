@@ -28,6 +28,10 @@ Use dark mottled leather, two fine brass rules and small lower corner diamonds. 
 
 Scale a 1472 × 872 composition as a unit. Place an original 1330 × 738 leather binding behind two 587 × 600 parchment pages. Anchor both to the center fold. Arrange five rows of five mounts on the left and a large inspection area on the right. Use brown ink `#321E12`, wine tabs `#601913` and a shallow fan below. Lift the hovered face while its hit area stays fixed. The optional private `docs/private/album.jpg` is for local comparison only. Never copy or distribute third-party artwork. The dimensions and bundled examples suffice on a clean clone.
 
+## Draw a sight for Sustained and Grasp
+
+Use one transparent 512 × 512 SVG in [art](../../../../../lab/fingers/sustained/sights/art/) per design, with mipmaps. Keep a clean center, dark keyline and separated ivory, brass, jade or violet shapes. Keep collection IDs stable. Match the physical footprint in both modes at 24 px for 720p and 32 px for 1080p. Let the ornament pick up ambient light in the world pass. Use B2 Evil Eye to check that the outline and saturated accents recede on a dark wall. [PixelArt](../../../../../lab/fingers/sustained/sights/pixel_art.gd) derives 24 and 32 px versions from stroke coverage. Set the appropriate silhouette symmetry there and preserve the center and its outline. Compare the same design with V from the picker and in play. Inspect the center against the Warden, a dim wall and Witchfire with 2, 4 and 8 px world blocks. Aiming at the Cantor must change even the plain dot. Run the [sight checks](../../../../../docs/verification.md).
+
 ## Verify in context
 
 Follow the [HUD guide](../../../../../ui/README.md). Instance `button.tscn` and `slider.tscn`. Inherit `frame.tscn` for panels. Edit shared states in `choir.tres`. Check the icon at 48 px, the card in a crowded hand and the enlarged view. Test focus, hover, pressed and disabled states, longer labels and retro on and off at 1280 × 720 and 1024 × 768. Reject clipped text, neighboring pixels and indistinguishable silhouettes.

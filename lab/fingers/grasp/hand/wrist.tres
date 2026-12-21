@@ -1,0 +1,146 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="clutch"]
+resource_name = "crush"
+length = 1.28
+step = 0.005
+markers = [{
+"color": Color(0.5, 0.82, 1, 1),
+"name": &"Reach",
+"time": 0.115
+}, {
+"color": Color(0.24, 0.93, 0.66, 1),
+"name": &"Catch",
+"time": 0.18
+}, {
+"color": Color(0.66, 0.32, 0.94, 1),
+"name": &"Curl",
+"time": 0.43
+}, {
+"color": Color(0.83, 0.4, 0.94, 1),
+"name": &"Squeeze",
+"time": 0.68
+}, {
+"color": Color(1, 0.52, 0.12, 1),
+"name": &"Crush",
+"time": 0.855
+}, {
+"color": Color(0.86, 0.8, 0.74, 1),
+"name": &"Recover",
+"time": 1.01
+}]
+tracks/0/type = "value"
+tracks/0/path = NodePath("Wrist:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.08, 0.115, 0.18, 0.225, 0.31, 0.397, 0.46, 0.61, 0.708, 0.79, 0.824, 0.855, 0.884, 0.965, 1.018, 1.09, 1.156, 1.205, 1.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(563.22, -68), Vector2(580, -45), Vector2(547, -57), Vector2(462, -91), Vector2(367, -123), Vector2(352, -126), Vector2(366, -118), Vector2(365, -117), Vector2(376, -124), Vector2(395, -146), Vector2(407, -154), Vector2(413, -158), Vector2(416, -155), Vector2(384, -123), Vector2(380, -121), Vector2(407, -136), Vector2(411, -138), Vector2(446, -106), Vector2(528, -45), Vector2(573, -51), Vector2(563.22, -68)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Wrist:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.08, 0.115, 0.18, 0.225, 0.31, 0.397, 0.46, 0.61, 0.708, 0.79, 0.824, 0.855, 0.884, 0.965, 1.018, 1.09, 1.156, 1.205, 1.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.06, 0.028, -0.017, -0.092, -0.118, -0.082, -0.07, -0.012, 0.074, 0.123, 0.152, 0.148, -0.013, -0.051, 0.014, 0.037, 0.076, 0.081, 0.035, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Wrist:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.08, 0.115, 0.18, 0.225, 0.31, 0.397, 0.46, 0.61, 0.708, 0.79, 0.824, 0.855, 0.884, 0.965, 1.018, 1.09, 1.156, 1.205, 1.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.0, 1.0), Vector2(1.016, 1.016), Vector2(1.0, 1.0), Vector2(0.953, 0.953), Vector2(0.913, 0.913), Vector2(0.919, 0.919), Vector2(0.945, 0.945), Vector2(0.945, 0.945), Vector2(0.965, 0.965), Vector2(0.995, 0.995), Vector2(1.013, 1.013), Vector2(1.03, 1.03), Vector2(1.038, 1.038), Vector2(0.99, 0.99), Vector2(0.982, 0.982), Vector2(1.0, 1.0), Vector2(1.0, 1.0), Vector2(1.027, 1.027), Vector2(1.018, 1.018), Vector2(1.004, 1.004), Vector2(1.0, 1.0)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:reach")
+tracks/3/interp = 2
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.08, 0.115, 0.18, 0.225, 0.31, 0.397, 0.46, 0.61, 0.708, 0.79, 0.824, 0.855, 0.884, 0.965, 1.018, 1.09, 1.156, 1.205, 1.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.03, 0.13, 0.6, 0.965, 1.0, 0.95, 0.93, 0.93, 0.94, 0.92, 0.72, 0.78, 0.96, 0.97, 0.82, 0.79, 0.61, 0.23, 0.05, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Wrist/Paint:material:shader_parameter/heat")
+tracks/4/interp = 2
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.08, 0.115, 0.18, 0.225, 0.31, 0.397, 0.46, 0.61, 0.708, 0.79, 0.824, 0.855, 0.884, 0.965, 1.018, 1.09, 1.156, 1.205, 1.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.008, 0.06, 0.11, 0.32, 0.39, 0.23, 0.29, 0.37, 0.46, 0.58, 0.72, 0.77, 1.0, 0.94, 0.39, 0.27, 0.16, 0.069, 0.009, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Wrist/Paint:material:shader_parameter/pose")
+tracks/5/interp = 0
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.115, 1.11, 1.18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 1, 0]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Wrist/Cels:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.115, 1.11),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Wrist/Paint:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.115, 1.11),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Wrist/Cels:frame")
+tracks/8/interp = 0
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.43, 0.68, 0.855, 1.025, 1.075),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 2, 1]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Wrist/Cels:offset")
+tracks/9/interp = 0
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.43, 0.68, 0.855, 1.025, 1.075),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-426, -408), Vector2(-426, -408), Vector2(-426, -382), Vector2(-426, -382), Vector2(-426, -382), Vector2(-426, -408)]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Wrist/Cels:material:shader_parameter/power")
+tracks/10/interp = 2
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.08, 0.115, 0.18, 0.225, 0.31, 0.397, 0.46, 0.61, 0.708, 0.79, 0.824, 0.855, 0.884, 0.965, 1.018, 1.09, 1.156, 1.205, 1.28),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.008, 0.06, 0.11, 0.32, 0.39, 0.23, 0.29, 0.37, 0.46, 0.58, 0.72, 0.77, 1.0, 0.94, 0.39, 0.27, 0.16, 0.069, 0.009, 0.0]
+}
+
+[resource]
+_data = {
+&"crush": SubResource("clutch")
+}

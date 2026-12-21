@@ -1,0 +1,65 @@
+/* Batch placement and layer controls follow the sliders for the active piece. */
+#positionTools,#cuffLayerTools{display:grid;gap:4px;min-width:0;font-size:12px}
+#gearPanel .positionRow{display:flex;gap:4px}
+#gearPanel .positionRow button{flex:1;min-height:29px;padding-inline:5px;font-size:12px}
+#gearPanel #resetCuffLayer{flex:0 0 auto;padding-inline:8px}
+#positionSource,#cuffLayerTitle,#cuffLayerHint{line-height:1.35;overflow-wrap:anywhere}
+#positionSource{color:var(--mint)}
+#fitSettings .robeDimension{position:relative}
+.robeDimension [role=tooltip]{display:none;position:absolute;bottom:calc(100% + 4px);left:0;right:0;z-index:2;pointer-events:none;padding:7px 10px;background:var(--bg);border:1px solid var(--gold-line);color:#e4d8c6;line-height:1.4;box-shadow:0 3px 8px #000a}
+.robeDimension:is(:hover,:focus-within) [role=tooltip]{display:block}
+#cuffPairTitle{color:var(--gold);line-height:1.35;overflow-wrap:anywhere}
+#cuffLayerTitle{color:#d5c9c1;border-top:1px solid var(--line);padding-top:7px;margin-top:3px}
+#cuffLayerHint{color:var(--mint)}
+#gearPanel #pairAuto{flex:0 0 auto;padding-inline:12px}
+#cuffLayerHint:empty{display:none}
+@media(pointer:coarse){#gearPanel .positionRow button{min-height:36px}}
+#gearPanel #mirrorOpen,#mirrorRoute{color:var(--gold)}
+#gearPanel #propagateOpen{min-height:30px;font-size:12px;color:var(--gold);background:#29221e;border-color:var(--gold-line)}
+#gearPanel #propagateOpen:hover{background:#3a2f24}
+#propagateModes button{flex:0 1 173px;white-space:normal;min-height:37px}
+#propagateZoom{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}
+#propagateModes{display:grid;grid-template-columns:repeat(3,minmax(0,170px)) 1fr}
+#mirrorRoute{white-space:nowrap}
+#mirrorTitle{overflow-wrap:anywhere}
+#propagatePose{margin:0 0 6px;width:100%;font-size:13px}
+#mirrorDialog[data-propagate=true] #mirrorList span{overflow-wrap:anywhere}
+#mirrorDialog[data-propagate=true] #mirrorRisk{color:var(--fix)}
+#mirrorResult,#mirrorSummary{color:var(--mint)}
+#mirrorDialog{width:1020px;max-width:95vw;max-height:94dvh;padding:clamp(12px,2vw,22px);background:linear-gradient(180deg,#211c25,var(--bg) 260px)}
+#mirrorDialog[open]{display:grid;gap:12px}
+#mirrorRoute{margin-left:auto;font-size:13px;font-weight:600;letter-spacing:.04em}
+.mirrorModes,.mirrorActions,#mirrorBottom,#mirrorProtect{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mirrorModes button{font-size:13px;flex:0 1 124px;padding:0 6px}
+.mirrorBody{display:grid;grid-template-columns: minmax(0,2.1fr) minmax(260px,1fr);gap:14px}
+.mirrorImages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mirrorImages figure{margin:0;align-self:start;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse,#342d3b,#1b1922)}
+.mirrorImages figcaption{color:var(--paper);font:var(--serif);font-size:13px;padding:9px 10px;background:#1a171f;border-bottom:1px solid var(--line)}
+.mirrorImages canvas{display:block;width:100%;height:auto}
+.mirrorInfo{display:flex;flex-direction:column;min-height:0;min-width:0}
+#mirrorHeading{font:var(--serif);color:var(--gold);font-size:14px;margin:6px 0 10px}
+#mirrorList{height:0;flex:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#mirrorList>*{display:flex;justify-content:space-between;align-items:center;white-space:normal;line-height:1.35;gap:6px;padding:7px 8px;width:100%;text-align:left;font-size:13px;border:1px solid transparent;border-bottom-color:var(--line);background:transparent}
+#mirrorList>button:hover,#mirrorList>button[aria-pressed=true]{background:#2c2420;border-color:var(--gold-line)}
+#mirrorList small{font-size:12px;color:var(--mint);white-space:nowrap}
+#mirrorList [data-status=skip] small,#mirrorHint{color:var(--muted)}
+#mirrorList [data-status=keep] small{color:var(--gold)}
+#mirrorList [data-status=replace] small,#mirrorError{color:var(--fix)}
+#mirrorProtect{cursor:pointer;margin-top:5px;color:#edbf99;width:fit-content}
+#mirrorProtect:has(:checked){color:var(--fix)}
+#mirrorDialog p{margin:0;font-size:13px}
+#mirrorBottom{justify-content:space-between;font-size:13px;border-top:1px solid var(--gold-line);padding-top:12px}
+#mirrorApply:disabled{opacity:.42;cursor:default}
+@media(max-width:760px){
+  #propagateModes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #propagateZoom{grid-column:1/-1;margin-left:0}
+  #mirrorDialog[data-propagate=true] .mirrorActions button{padding-inline:8px;font-size:12px}
+  .mirrorBody{grid-template-columns:minmax(0,1fr);gap:6px}
+  #mirrorList{height:auto;max-height:20dvh}
+  .mirrorModes{flex-wrap:nowrap;gap:4px}
+  .mirrorModes button{flex:1;font-size:12px}
+  .mirrorImages figcaption{padding:7px;font-size:11px}
+  #mirrorDialog .panelTitle{flex-wrap:wrap;gap:2px}
+  #mirrorDialog h2{font-size:16px}
+  #mirrorRoute{font-size:12px}
+}

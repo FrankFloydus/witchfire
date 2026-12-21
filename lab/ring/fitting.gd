@@ -31,12 +31,29 @@ func setup() -> void:
 		for key in existing:
 			if existing[key] != null:
 				paint.set_shader_parameter(key, existing[key])
-		paint.set_shader_parameter("bare_sheet", hands_sheet)
-		paint.set_shader_parameter("bare_cupped", casting_sheet)
-		paint.set_shader_parameter("bare_detail", hands_volume)
-		paint.set_shader_parameter("bare_cupped_detail", casting_volume)
+		bind_sheets(paint)
 	if setting: setting.bind_to(rig.ink[0])
 	refresh()
+
+# Historical studies sample the artist's original emerald at its painted UVs.
+# Wardrobe keeps the live base and samples these sheets only under the cuffs.
+static func bind_original(paint: ShaderMaterial, as_layer := false) -> void:
+	assert(paint.resource_local_to_scene)
+	paint.set_shader_parameter(&"bare_sheet" if as_layer else &"illustration",
+			preload("res://player/hands/art/hands.png"))
+	paint.set_shader_parameter(&"bare_cupped" if as_layer else &"cupped",
+			preload("res://player/hands/art/channel.png"))
+	paint.set_shader_parameter(&"bare_detail" if as_layer else &"relief",
+			preload("res://player/hands/art/hands-relief.png"))
+	paint.set_shader_parameter(&"bare_cupped_detail" if as_layer else &"cupped_relief",
+			preload("res://player/hands/art/channel-relief.png"))
+
+func bind_sheets(paint: ShaderMaterial) -> void:
+	bind_original(paint)
+	paint.set_shader_parameter("bare_sheet", hands_sheet)
+	paint.set_shader_parameter("bare_cupped", casting_sheet)
+	paint.set_shader_parameter("bare_detail", hands_volume)
+	paint.set_shader_parameter("bare_cupped_detail", casting_volume)
 
 func _input(event: InputEvent) -> void:
 	if game.panel or game.atlas or game.ended: return

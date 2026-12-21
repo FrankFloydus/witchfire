@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://lab/fingers/grasp/hand/cels.tscn" id="1"]
+[ext_resource type="ShaderMaterial" path="res://lab/fingers/grasp/hand/left_ink.tres" id="2"]
+
+[node name="LeftCels" instance=ExtResource("1")]
+scale = Vector2(-0.78, 0.78)
+material = ExtResource("2")

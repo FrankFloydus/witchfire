@@ -1,0 +1,11 @@
+{
+  "tool": "image_gen",
+  "transparent_background": true,
+  "inputs": [
+    "lab/hand_library/masters/rest_pair.png",
+    "proof/hand_axes/right-reference.png"
+  ],
+  "reference": "docs/images/undertow-pose.png via pose_reference.gd",
+  "output": "lab/hand_library/undertow_v2/open-right-detail.png",
+  "prompt": "Precise-object-edit. Make a transparent PNG cutout of the ONE palm-up RIGHT hand in reference 2. Image 2 is the target to be edited directly. Preserve its hand exactly, tracing the entire silhouette, each finger overlap, perspective, direction, shadows and the five existing fingernails in their precise positions and shapes. This is a shallow grazing view from the player's eyes almost parallel to the palm. Keep this exact foreshortening. Preserve the soft pad in front of each nail, the dark flat underside barely projecting from behind each fingertip and that little plum bevel exactly as drawn, including on the thumb. Keep the existing long slender fingers and the gap between the thumb and index. No rotation or reposing.\nEdits to reference 2 only: remove all four rings, remove the wrist cuff, remove the effect in the palm and isolate the hand on transparent alpha. Restore bare skin under the jewelry. The bare wrist exits the lower right edge exactly like the existing cuff. No sleeve or long forearm. No tattoo. All fingertips comfortably inside the canvas.\nReference 1 is only the paint and color sample for the restored skin: its cool mauve broken brush planes and thin violet rim highlight on the outer edge of the right wrist and thumb. Keep it painted, softly angular, subtly lit. No glow outside the hand. The delivered asset is the single isolated right hand of reference 2, same landscape 1.52:1 canvas as reference 2, same crop, no other hand, no scene, no objects, no text."
+}

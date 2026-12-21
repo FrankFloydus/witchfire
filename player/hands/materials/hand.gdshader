@@ -12,6 +12,7 @@ uniform vec3 radiance[23];
 uniform float clock = 0.;
 uniform float radius = 94.;
 uniform float pixel_scale = 1.;
+uniform float sleeve_extra = 0.;
 uniform bool classic = false;
 uniform bool right_hand = false;
 uniform int pose : hint_enum("Rest", "Clasp", "Push", "Channel") = 0;
@@ -74,11 +75,22 @@ float fingers(vec2 p) {
          + tongue(p-e,vec2(87.,104.),.12,2.);
 }
 
+// Add room below the cuff for high wrist settings. Preserve the mapping
+// above the sleeve and keep the last texel row beyond the camera.
+void vertex() {
+    VERTEX.y += UV.y * sleeve_extra;
+    UV.y *= 1. + sleeve_extra / 840.;
+}
+
 void fragment() {
     bool channel = pose == 3;
     vec2 local = UV * vec2(800.,840.) - vec2(400.,550.);
     vec2 claw = wrist() + vec2(right_hand ? -local.x : local.x, local.y);
     float h = channel ? 941.*1024./1672. : (pose == 2 ? 530. : 490.);
+    if (sleeve_extra > 0.) {
+        float hem = h - 126.;
+        claw.y -= max(0., claw.y - hem) * sleeve_extra / (126. + sleeve_extra);
+    }
     float margin = step(.001,heat);
     if (claw.x<0. || claw.x>=512.+68.*margin || claw.y< -135.*margin || claw.y>=h) discard;
     vec2 pixel = vec2(right_hand ? 1024.-claw.x : claw.x, claw.y);

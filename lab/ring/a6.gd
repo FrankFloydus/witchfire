@@ -16,7 +16,7 @@ func _ready():
 			var src: String = ["hands","hands-relief","channel","channel-relief"][j]
 			paint.set_shader_parameter(["illustration","relief","cupped","cupped_relief"][j],load("res://player/hands/art/"+src+".png"))
 			paint.set_shader_parameter(["bare_sheet","bare_detail","bare_cupped","bare_cupped_detail"][j],[kit.hands_sheet,kit.hands_volume,kit.casting_sheet,kit.casting_volume][j])
-		kit.bind_skin(paint)
+		kit.bind_skin(paint,true)
 		kit.left.bind_to(paint, 15 if i<3 else 8)
 		var rect: Vector4 = [kit.ink_rest,kit.ink_clasp,kit.ink_push,kit.ink_channel][pose]
 		var focus := Vector2(rect.x,rect.y)/(1672./1024. if pose==3 else 1.)
