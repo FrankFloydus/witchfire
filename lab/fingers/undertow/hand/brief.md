@@ -1,6 +1,6 @@
 # Palm-up Grasp paintings
 
-[The chosen pose](../../../../docs/images/undertow-pose.png) is a first-person composition study. The owner selected the open right palm with the other hand visible. Judge the moving sequence separately in the [playable trial](../play.tscn) at normal field of view, in Retro and native rendering. For captures see [verification](../../../../docs/verification.md).
+[The chosen pose](../../../../docs/images/undertow-pose.png) is a first-person composition study. The owner selected the open right palm with the other hand visible. Judge the moving sequence separately in the [playable trial](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/undertow/play.tscn) at normal field of view, in Retro and native rendering. For captures see [verification](../../../../docs/verification.md).
 
 ## Registration
 

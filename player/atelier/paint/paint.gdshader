@@ -7,6 +7,13 @@ uniform vec3 cast_tint = vec3(0.);
 uniform float cast_light = 0.;
 uniform sampler2D glove_art : source_color, filter_linear, repeat_disable;
 uniform vec4 glove_cell = vec4(0.,0.,1.,1.);
+#include "res://player/atelier/paint/gloves.gdshaderinc"
+uniform float sleeve_shadow_strength : hint_range(0., 1.) = .26;
+uniform sampler2D sleeve_page : filter_linear, repeat_disable;
+uniform vec4 sleeve_region = vec4(0.);
+uniform vec3 sleeve_x = vec3(0.);
+uniform vec3 sleeve_y = vec3(0.);
+varying vec2 sleeve_px;
 uniform bool opening = false;
 uniform bool hook = false;
 uniform float arm_extra = 0.;
@@ -25,6 +32,32 @@ void vertex() {
 	margin.x += (right_hand ? UV.x : UV.x - 1.) * .57 * arm_extra;
 	VERTEX += margin;
 	UV += margin * TEXTURE_PIXEL_SIZE;
+	// Both fits already include handedness. Use the original sprite coordinates.
+	vec3 pixel = vec3(UV / TEXTURE_PIXEL_SIZE, 1.);
+	sleeve_px = vec2(dot(pixel, sleeve_x), dot(pixel, sleeve_y));
+}
+
+float cloth_alpha(vec2 p) {
+	vec2 texel = clamp(p, vec2(.5), sleeve_region.zw - .5);
+	vec2 uv = (sleeve_region.xy + texel) / vec2(textureSize(sleeve_page, 0));
+	return step(0., p.y) * textureLod(sleeve_page, uv, 0.).a;
+}
+
+float sleeve_shadow(float stride) {
+	// Look down the fabric for up to three screen pixels beyond its upper edge.
+	if (sleeve_px.x < 0. || sleeve_px.x >= sleeve_region.z ||
+			sleeve_px.y < -3. * stride || sleeve_px.y >= sleeve_region.w) {
+		return 0.;
+	}
+	vec2 down = vec2(0., stride);
+	float cover = cloth_alpha(sleeve_px);
+	if (cover >= .99) {
+		return 0.;
+	}
+	float nearby = .5 * cloth_alpha(sleeve_px + down * .8)
+			+ .33 * cloth_alpha(sleeve_px + down * 1.7)
+			+ .17 * cloth_alpha(sleeve_px + down * 2.8);
+	return sleeve_shadow_strength * max(0., nearby - cover);
 }
 
 vec2 unrotate(vec2 p, vec2 pivot, vec2 cs) {
@@ -46,7 +79,9 @@ vec4 read_skin(vec4 ink, vec2 p, vec2 size) {
 	// Both wrists share the same left painting. p is already in its local
 	// space, including the finger joints and palm opening motion.
 	vec2 uv = p / size;
-	if (gloved && uv.y - uv.x < .56) {
+	if (gloved && !wraps && ink.a > 0.) {
+		ink.rgb = fingerless(ink.rgb, p * .5);
+	} else if (wraps && gloved && uv.y - uv.x < .56) {
 		vec4 gear = texture(glove_art, (glove_cell.xy + uv) / glove_cell.zw);
 		// Isolate the painted mint edge, never tint the serpent scales.
 		float mint = max(0., min(gear.g, gear.b) - gear.r);
@@ -146,5 +181,10 @@ void fragment() {
 		vec2 d = (p - vec2(687., 498.)) / vec2(485., 440.);
 		float reflected = max(0., 1. - dot(d, d) * .68);
 		COLOR.rgb += cast_tint * cast_light * reflected * (.09 + ink.rgb * .29);
+	}
+	float stride = length(vec2(dFdx(sleeve_px.y), dFdy(sleeve_px.y)));
+	if (sleeve_region.z > 0. && sleeve_shadow_strength > 0. && ink.a > .0) {
+		float skin = wraps ? smoothstep(.47, .56, (p.y - p.x) / size.y) : 1.;
+		COLOR.rgb *= 1. - skin * sleeve_shadow(stride);
 	}
 }

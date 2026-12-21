@@ -1,5 +1,7 @@
 # Hand fitting lab
 
+> Archived study at `0d917c1`. For current gameplay open [Play](../../game/main.tscn) with F5. The instructions below document the old study.
+
 ## Review the Bare paintings
 
 Open [Hand Atelier](../../tools/hand_axes/README.md) and compare the two hands in **Drawings → Gear**. Each of the [15 paintings](../hand_library/painted_rig/README.md) supplies a mint left and a mirrored violet right. The [120 anchors](../../tools/hand_axes/pose-fits.json) cover index, middle, thumb and cuff on all 30 drawings, including hidden pieces. The two sides can be adjusted independently.
@@ -10,7 +12,7 @@ Export the JSON before changing browser origins or baking the [playable Atelier]
 
 ## Godot trials with fixed violet sleeves
 
-Open [Wardrobe](wardrobe_trial.tscn) with **F6** to try all eight pieces on the clean gameplay hands. Use **I** to see the base and check that the cloth stays in place. The main game's four paintings keep their violet sleeves and stay free of ink. The original cuff and its relief are sampled only at the wrist. The A6 study remains separate.
+Open [Wardrobe](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/wardrobe_trial.tscn) with **F6** to try all eight pieces on the clean gameplay hands. Use **I** to see the base and check that the cloth stays in place. The main game's four paintings keep their violet sleeves and stay free of ink. The original cuff and its relief are sampled only at the wrist. The A6 study remains separate.
 
 Originals and the Idle → Clasp test remain separate from the active page. Originals showed the seven pieces painted in Idle. The eighth slot, the right index, is a fitting trial. All new placements remain provisional.
 
@@ -28,12 +30,12 @@ Press **F6** in any of these scenes.
 
 | Scene | Controls and scope |
 | --- | --- |
-| [Ring Atelier](bench/bench.tscn) | Fit all six fingers. Drag to move, use the 3D model to turn the ring, or draw the long axis of the stone. |
-| [Wardrobe](wardrobe_trial.tscn) | **1–4** left, **5–8** right. In each group the order is index, middle, thumb, cuff. **I** clears or restores the set. Edit [left](slots/left.tres) and [right](slots/right.tres) to swap designs. |
-| [Finger guide](guide.tscn) | Left middle finger. **1** Vesper, **2** Domani, **3** band. **G** shows the local bone, band and projected seat. |
-| [Vesper](vesper_trial.tscn), [Domani](domani_trial.tscn) or [silver band](band_trial.tscn) | Equip with **I**. Test a new silhouette, cut stone or shank alone. |
-| [Mark book](marks.tscn) | 81 glyphs. Inspect a candidate before painting it. |
-| [A6](a6.tscn) | [Left-hand study](../../docs/images/a6.png) under a fixed light, with close-ups. The artist's usable master is the bottom-left Push region in [the ink sheet](art/ink-a6.md). |
+| [Ring Atelier](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/bench/bench.tscn) | Fit all six fingers. Drag to move, use the 3D model to turn the ring, or draw the long axis of the stone. |
+| [Wardrobe](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/wardrobe_trial.tscn) | **1–4** left, **5–8** right. In each group the order is index, middle, thumb, cuff. **I** clears or restores the set. Edit [left](slots/left.tres) and [right](slots/right.tres) to swap designs. |
+| [Finger guide](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/guide.tscn) | Left middle finger. **1** Vesper, **2** Domani, **3** band. **G** shows the local bone, band and projected seat. |
+| [Vesper](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/vesper_trial.tscn), [Domani](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/domani_trial.tscn) or [silver band](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/band_trial.tscn) | Equip with **I**. Test a new silhouette, cut stone or shank alone. |
+| [Mark book](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/marks.tscn) | 81 glyphs. Inspect a candidate before painting it. |
+| [A6](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/a6.tscn) | [Left-hand study](../../docs/images/a6.png) under a fixed light, with close-ups. The artist's usable master is the bottom-left Push region in [the ink sheet](art/ink-a6.md). |
 
 Use the [fitting recipe](../../plugins/witchfire-art-director/skills/wf-art-director/references/wearables.md) to add a model. Compare [the guide](../../docs/images/fitting.png), [one stone on six fingers](../../docs/images/kit-match.png), [left attack](../../docs/images/kit-left.png) and [Channel](../../docs/images/kit-channel.png). Run the [rendered checks](../../docs/verification.md) after changing a fit.
 

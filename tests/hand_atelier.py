@@ -947,7 +947,8 @@ def run(browser, url):
     check_robe_roll(page)
     original = js("exportReview().equipment")
     untinted = js("$('tracePad').toDataURL()")
-    click('[data-dye="#ad263b"]')
+    page.fill("#dyeHex","#ad263b")
+    key("Enter")
     assert js("gear.dye().custom && gear.dye().color==='#ad263b'")
     assert js("$('tracePad').toDataURL()") != untinted
     click("#resetDye")
@@ -976,19 +977,27 @@ def run(browser, url):
     assert js("exportReview().equipment.sleeves") == fitted["sleeves"]
     click("#resetFit")
     assert js("!currentPiece().fit && effectiveFit(drawingId,piece).dx===0")
-    violet = js("$('tracePad').toDataURL()")
+    native = js("$('tracePad').toDataURL()")
+    assert page.input_value("#dyeMode") == "original"
+    assert page.input_value("#dyeColor") == js("robePigment('vest1').toLowerCase()")
+    assert page.is_disabled("#resetDye")
+    assert page.input_value("#dyeHex") == js("robePigment('vest1').toUpperCase()")
     page.select_option("#dyeMode","multiply")
-    assert js("$('tracePad').toDataURL()") != violet
-    click('[data-dye="original"]')
+    assert js("$('tracePad').toDataURL()") != native
+    page.select_option("#dyeMode","original")
     assert js("gear.dye().mode==='original'")
-    click('[data-dye="#9340bd"]')
-    assert js("$('tracePad').toDataURL()") == violet
+    assert js("$('tracePad').toDataURL()") == native
+    page.fill("#dyeHex","#9340bd")
+    key("Enter")
+    violet = js("$('tracePad').toDataURL()")
+    assert violet != native
     page.select_option("#robeStyle","vest118")
     assert page.is_visible("#legendPalette") and page.is_hidden("#dyePanel")
     fixed_cloth = js("$('tracePad').toDataURL()")
     page.select_option("#robeStyle","vespers")
     assert js("piece==='vespers'&&gear.robe()==='vespers'&&!currentPiece().fit")
-    click('[data-dye="#268882"]')
+    page.fill("#dyeHex","268882")
+    key("Enter")
     assert js("gear.dye('vest1').color==='#9340bd' && gear.dye('vespers').color==='#268882'")
     assert js("gear.dye('vest1').custom && !gear.dye('ragged').custom")
     assert js("!Object.hasOwn(gear.outfit().clothDyes,'vest118')")
@@ -996,7 +1005,12 @@ def run(browser, url):
     assert js("$('tracePad').toDataURL()") == fixed_cloth
     page.select_option("#robeStyle","vest1")
     assert js("$('tracePad').toDataURL()") == violet
+    click("#worn")
     click("#resetDye")
+    assert js("gear.robe()==='none' && !gear.dye('vest1').custom")
+    click("#worn")
+    assert js("$('tracePad').toDataURL()") == native
+    assert page.input_value("#dyeMode") == "original"
     page.select_option("#robeStyle","vespers")
     assert page.input_value("#dyeColor") == "#268882"
     click("#resetDye")
@@ -1012,6 +1026,18 @@ def run(browser, url):
     for name,dye in restored["clothDyes"].items():
         assert name in ("ragged","vest1","vespers") and dye == original["fallbackDye"]
     assert restored == {**original, "clothDyes":restored["clothDyes"]}
+    # A legacy shared tint can have the same hex as the placeholder. A
+    # Multiply choice remains intentional, including after an explicit reset.
+    assert js("""()=>{
+        const saved=gear.outfit();
+        gear.restore({robe:'vest1',clothDyes:{},dye:{color:'#9340bd',mode:'multiply'}});
+        gear.resetDye();
+        gear.restore(JSON.parse(JSON.stringify(gear.outfit())));
+        const shared=gear.dye('vest2');
+        const ok=!gear.dye().custom && shared.custom && shared.mode==='multiply' && shared.color==='#9340bd';
+        gear.restore(saved);
+        return ok;
+    }""")
     key("4")
     assert js("!$('fit-tilt').parentElement.hidden && $('rollHint').hidden && +$('fit-roll').max===180")
     js("()=>{const el=$('fit-angle');el.value=18;el.dispatchEvent(new Event('input'))}")

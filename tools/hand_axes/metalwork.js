@@ -150,7 +150,7 @@ const metalProfiles={
 // shank, rotated the bone toward -Y and scaled the context by the radius.
 function paintMetal(ctx,design,f,right,cuff,heads){
   if(f.hidden||!design.motif)return;
-  const {motif,half:h}=design, body=metalTones[design.metal], trim=metalTones[design.inlay];
+  const {motif,half:h}=design, body=finishRamp(design.metal), trim=finishRamp(design.inlay);
   const roll=f.roll*Math.PI/180, tilt=f.tilt*Math.PI/180;
   const co=Math.cos(tilt), si=Math.sin(tilt), limit=Math.PI*.5;
   const ink='#170f1c', line=cuff ? .026:.048, n=cuff?48:32;

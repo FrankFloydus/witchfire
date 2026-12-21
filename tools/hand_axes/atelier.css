@@ -331,9 +331,7 @@ body:has(#library.focus) header{display:none}
 #browseGear svg{width:14px}
 #designMeta{color:var(--grade)}
 #legendPalette,#scopeHint{font-size:12px;line-height:1.4;color:var(--gold);margin:0}
-#jewelPanel{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(42%,1fr))}
-#jewelPanel label{display:grid;gap:3px;color:var(--muted);font-size:12px}
-#jewelPanel select,#copyFitFrom{font-size:12px;min-width:0;min-height:30px;padding-left:7px;text-overflow:ellipsis;color:var(--paper)}
+.colorLine select,.paletteLine select,#copyFitFrom{font-size:12px;min-width:0;min-height:30px;padding-left:7px;text-overflow:ellipsis;color:var(--paper)}
 #copyFitFrom{flex:1}
 .fitScope{border-top:1px solid var(--line);padding-top:8px}
 .fitScope button{flex:1}
@@ -377,22 +375,26 @@ body:has(#library.focus) header{display:none}
 [data-robe]{display:block;min-width:82px;padding-inline:8px;max-width:108px;overflow:hidden;text-overflow:ellipsis}
 [data-robe][data-style=ragged]{color:#e2c9f8;border-color:#956ca9}
 [data-robe][data-style=vespers]{color:#ffc1ab;border-color:#ad5d50}
-#dyePanel{display:grid;gap:6px;padding:7px 0;border-block:1px solid var(--line);font-size:12px}
-.dyeLine{display:flex;align-items:center;gap:7px}
-.dyeLine>label:first-child{color:var(--gold);font:var(--serif);font-size:13px}
-#dyeMode{min-height:29px;min-width:0;padding-left:8px;flex:1}
-.customDye{display:flex;align-items:center;gap:6px;cursor:pointer;font:12px Consolas,monospace}
-#dyeColor{width:29px;height:29px;border:1px solid #78614b;border-radius:4px;padding:3px;background:var(--bg);cursor:pointer}
-#dyeColor::-webkit-color-swatch-wrapper{padding:0}
-#dyeColor::-webkit-color-swatch{border:0;border-radius:2px}
-#dyeColor::-moz-color-swatch{border:0;border-radius:2px}
-#dyePanel .swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-#dyePanel [data-dye]{min-height:28px;padding:4px;box-shadow:inset 0 0 0 2px var(--bg)}
-#dyePanel [data-dye]:before{content:"";width:100%;height:17px;border-radius:2px;background:var(--cloth,#929098);box-shadow:inset 0 0 0 1px #fff2}
-#dyePanel [data-dye][aria-pressed=true]{border-color:var(--gold);background:var(--gold)}
-#dyePanel [data-dye]:hover{border-color:var(--paper)}
-#dyePanel [data-dye=original]:before{background:linear-gradient(135deg,#99969b 46%,#454249 47% 53%,#99969b 54%)}
-@media(pointer:coarse){#dyePanel [data-dye],#dyeMode{min-height:36px}}
+#jewelPanel,#dyePanel,#palettePanel{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-top:1px solid var(--line);padding-top:7px;font-size:12px}
+.colorLine{display:grid;align-items:center;gap:5px;grid-template-columns:43px minmax(0,1fr) 33px 72px}
+.colorLine label,.paletteLine label{color:var(--gold);font:var(--serif);font-size:12px}
+.colorLine input,.paletteLine input{min-width:0;min-height:30px;border:1px solid #665445;border-radius:2px;padding:4px 6px;background:var(--bg)}
+.colorLine input[type=text]{text-align:center;font:13px Consolas,monospace}
+.colorLine input[type=color]{width:100%;cursor:pointer;padding:3px}
+.colorLine input::-webkit-color-swatch-wrapper{padding:0}
+.colorLine input::-webkit-color-swatch{border:0}
+.colorLine input::-moz-color-swatch{border:0}
+.paletteLine{display:flex;align-items:center;gap:5px;margin:0}
+.paletteLine input,.paletteLine select,#paletteCount{flex:1}
+#palettePanel button{min-height:29px;padding:0 8px}
+#newPalette,#savePalette,#addColor{color:var(--gold)}
+#paletteCount{color:var(--muted)}
+#paletteColors{display:grid;grid-template-columns:repeat(auto-fill,minmax(31px,1fr));gap:5px;max-height:132px;overflow:auto;scrollbar-width:thin}
+#paletteColors:empty{display:none}
+#paletteColors button{padding:0;border:1px solid var(--line);background:var(--swatch);box-shadow:inset 0 0 0 2px var(--bg)}
+#paletteColors button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 3px var(--bg)}
+#paletteColors button:hover,#paletteColors button:focus-visible{border-color:var(--paper);outline:1px solid var(--paper);outline-offset:-3px}
+@media(pointer:coarse){#palettePanel button,.colorLine input,.colorLine select,.paletteLine select{min-height:36px}}
 .itemLine strong{font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:15px}
 #pieceLabel{font-size:12px;color:var(--active);overflow-wrap:anywhere}
 #relicControls{display:flex;align-items:center;gap:7px;color:var(--gold);font-size:13px}

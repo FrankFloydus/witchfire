@@ -1,7 +1,6 @@
 extends SceneTree
 ## Real settings and renderer. A pair of save/load passes uses a disposable file.
-const ATELIER := preload("res://game/atelier.tscn")
-const CLASSIC := preload("res://game/main.tscn")
+const PLAY := preload("res://game/main.tscn")
 const OUT := "res://proof/hand_axes/game/"
 const HEIGHT := 76.0
 const ANGLE := 7.0
@@ -49,7 +48,7 @@ func _close() -> void:
 func _settings(open: bool) -> void:
 	game.request(&"settings")
 	_check(paused == open and panel.is_visible_in_tree() == open, "Hand settings visibility or pause")
-	_check(game.get_node("HUD/Play/Settings").is_visible_in_tree() == open, "Retro panel out of sync")
+	_check(game.get_node("HUD/Play/CastControls").is_visible_in_tree() == open, "Camera panel out of sync")
 
 func _shot(label: String) -> void:
 	if DisplayServer.get_name() == "headless":
@@ -65,21 +64,15 @@ func _robe(id: String) -> void:
 			return
 	_check(false, "Missing robe " + id)
 
-# Measure the actual wrist pivot. The classic hand rotates its parent around Wrist.
 func _wrists() -> Array[Transform2D]:
 	var result: Array[Transform2D] = []
-	if game.atelier:
-		for side in ["Left", "Right"]:
-			var sprite: Node2D = game.atelier.paint.get_node(side)
-			result.append(sprite.global_transform)
-	else:
-		for hand in [game.player.hands.left, game.player.hands.right]:
-			var pivot: Node2D = hand.get_node("Wrist")
-			result.append(Transform2D(hand.rotation, pivot.global_position))
+	for side in ["Left", "Right"]:
+		var sprite: Node2D = game.atelier.paint.get_node(side)
+		result.append(sprite.global_transform)
 	return result
 
 func _compare(before: Array[Transform2D], after: Array[Transform2D], lift: float, turn: float, context: String, inward := 0.0) -> void:
-	var view: Vector2 = game.atelier.paint.size if game.atelier else game.player.hands.size
+	var view: Vector2 = game.atelier.paint.size
 	var unit := minf(view.x / 1280.0, view.y / 720.0)
 	for i in 2:
 		var delta := after[i].origin - before[i].origin
@@ -94,8 +87,9 @@ func _values(lift: float, turn: float, inward := 0.0) -> void:
 	_check(saved.get("height") == lift and saved.get("angle") == turn and saved.get("spacing") == inward, "Unexpected saved hand settings %s" % saved)
 
 func _atelier() -> void:
-	await _open(ATELIER)
+	await _open(PLAY)
 	_values(0, 0)
+	_robe("none")
 	var bare := _wrists()
 	_robe("vest119")
 	for slot in [3, 7]:
@@ -138,9 +132,9 @@ func _atelier() -> void:
 	spacing.value = SPACING
 	await _close()
 
-func _classic() -> void:
-	await _open(CLASSIC)
-	_check(game.atelier == null and game.player.hands.visible, "Classic hands unavailable")
+func _reload_settings() -> void:
+	await _open(PLAY)
+	_check(game.atelier.enabled and not game.player.hands.visible, "Play hands unavailable")
 	_values(HEIGHT, ANGLE, SPACING)
 	_settings(true)
 	var restored := _wrists()
@@ -150,31 +144,21 @@ func _classic() -> void:
 	var video: Dictionary = game.tuning.section("video")
 	panel.get_node("Reset").pressed.emit()
 	var neutral := _wrists()
-	_compare(neutral, restored, HEIGHT, ANGLE, "Classic restored settings", SPACING)
+	_compare(neutral, restored, HEIGHT, ANGLE, "Restored settings", SPACING)
 	_values(0, 0)
 	_check(game.display.retro == retro and game.tuning.section("video") == video, "Reset changed Retro")
 	height.value = HEIGHT
-	_compare(neutral, _wrists(), HEIGHT, 0, "Classic height while paused")
+	_compare(neutral, _wrists(), HEIGHT, 0, "Restored height while paused")
 	angle.value = ANGLE
-	_compare(neutral, _wrists(), HEIGHT, ANGLE, "Classic angle while paused")
+	_compare(neutral, _wrists(), HEIGHT, ANGLE, "Restored angle while paused")
 	spacing.value = SPACING
-	_compare(neutral, _wrists(), HEIGHT, ANGLE, "Classic spacing while paused", SPACING)
+	_compare(neutral, _wrists(), HEIGHT, ANGLE, "Restored spacing while paused", SPACING)
 	_settings(false)
-	if DisplayServer.get_name() != "headless":
-		await _limits("classic")
-	var key := InputEventKey.new()
-	key.keycode = KEY_B
-	key.pressed = true
-	root.push_input(key, true)
-	await _wait(5)
-	_check(game.atelier != null and game.atelier.enabled, "B failed to load Atelier")
 	_settings(true)
-	var trial := _wrists()
 	panel.get_node("Reset").pressed.emit()
-	_compare(_wrists(), trial, HEIGHT, ANGLE, "B restored settings", SPACING)
 	_settings(false)
 	await _close()
-	await _open(ATELIER)
+	await _open(PLAY)
 	_values(0, 0)
 	_check(game.display.retro == retro, "Video lost on reload")
 	await _close()
@@ -208,7 +192,7 @@ func _run() -> void:
 	if path.is_empty() or saving:
 		await _atelier()
 	if not saving:
-		await _classic()
+		await _reload_settings()
 		if not path.is_empty() and not errors:
 			_check(DirAccess.remove_absolute(path) == OK, "Could not remove test profile")
 	# Allow the dummy audio mixer to release queued sounds.

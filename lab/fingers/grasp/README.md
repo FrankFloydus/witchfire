@@ -1,6 +1,8 @@
 # Grasp
 
-Run [play.tscn](play.tscn) with **F6** in Godot 4.8. The mouse buttons stay attached to the wrists. Press **X** or click **Swap spells** to exchange Grasp and [Sustained Witchfire](../sustained/README.md). The main game retains the combined spell.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+
+Run [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/grasp/play.tscn) with **F6** in Godot 4.8. The mouse buttons stay attached to the wrists. Press **X** or click **Swap spells** to exchange Grasp and [Sustained Witchfire](../sustained/README.md). The main game retains the combined spell.
 
 | Assignment | Right hand · LMB | Left hand · RMB |
 | --- | --- | --- |

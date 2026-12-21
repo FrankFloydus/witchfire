@@ -38,7 +38,7 @@ func _run() -> void:
 			var a: Array = track.motion[index]
 			var b: Array = track.glow[index]
 			_check(a.slice(1) == b.slice(1) and b[0] == a[0] + a[2] + 4, item.id + " unmatched cel")
-	game = preload("res://game/atelier.tscn").instantiate()
+	game = preload("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	trial = game.atelier

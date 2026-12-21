@@ -1,5 +1,5 @@
 extends Node3D
-## Runtime trial. Keep the existing Witch, dungeon, sight, post pass and spellbook.
+## Controls both painted wrists, their wardrobe and spell effects.
 const Motion := preload("res://player/atelier/motion.gd")
 const FITS := preload("res://player/atelier/paint/wardrobe.json")
 const HANDS := ["left", "right"]
@@ -15,8 +15,8 @@ const GLOVES := {
 const KINDS := ["cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow"]
 const TITLES := ["Quick Cast", "Charged Cast", "Invocation", "Snap", "Ward", "Sustained", "Grasp", "Undertow"]
 const HELP := ["Hold to repeat", "Hold and release", "Tap to invoke", "Tap to snap", "Hold to guard", "Hold to stream", "Tap to crush", "Hold to lift, release to crush"]
-@export_enum("cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow") var left_spell := "ward"
-@export_enum("cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow") var right_spell := "snap"
+@export_enum("cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow") var left_spell := "cast"
+@export_enum("cast", "single", "invocation", "snap", "ward", "sustained", "grasp", "undertow") var right_spell := "cast"
 @export var left_magic: Resource
 @export var right_magic: Resource
 @export_group("Casting effects")
@@ -41,17 +41,18 @@ var enabled := false
 var selecting := false
 var game
 var hero
-var _resume := false
-var _hints := ""
 var _charging := {}
 var _combo_buttons := false
-# Preview only. Each bit corresponds to a numbered slot, left hand first.
-var _robes: Array = [{"id": "none", "name": "None", "rarity": ""}] + FITS.data.catalog.robes
+var _preview := false
+var _robes: Array = FITS.data.catalog.robes.duplicate()
+var _first_legendary: int
 const EFFECT_MODES := ["", "original", "motion", "glow"]
 var _effect_mode := 0
-var _robe := 0
+var _robe := 1
+var _restore_robe := 1
 var robe: String:
 	get: return _robes[_robe].id
+# Preview only. Each bit corresponds to a numbered slot, left hand first.
 var _worn := 0
 var _restore := ALL_PIECES
 var _styles: Array[Dictionary] = []
@@ -86,6 +87,10 @@ func _ready() -> void:
 	picker.glove_chosen.connect(choose_glove)
 	picker.robe_glow_changed.connect(_adjust_glow)
 	picker.setup_gloves(GLOVES)
+	_robes.sort_custom(picker.robe_before)
+	# Index zero is for removing the robe in Tab, outside both cycles.
+	_robes.push_front({"id": "none", "name": "None", "rarity": ""})
+	_first_legendary = _robes.find_custom(func(item): return item.rarity == "legendary")
 	for slot in HANDS.size() * SLOTS.size():
 		_styles.append(_options(slot).front())
 	_dress()
@@ -97,25 +102,13 @@ func bind(owner_game: Node) -> void:
 	hero = game.player
 	for side in HANDS:
 		focus[side].beam.bind_emitter(hero, focus[side], _anchor(side, "Beam"))
-	_hints = game.hud.get_node("Play/Hints/Controls").text
-	set_enabled(true)
-
-func set_enabled(value: bool) -> void:
-	_last_heading = NAN
-	if selecting:
-		_menu(false)
 	hero.cancel()
-	hero.gestures = self if value else null
-	hero.hands.visible = not value
-	enabled = value
-	set_physics_process(value)
-	$View.visible = value
-	picker.visible = value
-	var hints: Label = game.hud.get_node("Play/Hints/Controls")
-	hints.text = "WASD Move   ·   F Mouse look   ·   Tab Spells   ·   X Swap   ·   C Combined   ·   B Original hands" if value else _hints
-	if value:
-		_refresh()
-		_draw_hands()
+	hero.gestures = self
+	hero.hands.hide()
+	enabled = true
+	set_physics_process(true)
+	_refresh()
+	_draw_hands()
 
 func _refresh() -> void:
 	picker.refresh(KINDS.find(left_spell), KINDS.find(right_spell), TITLES, HELP)
@@ -143,6 +136,8 @@ func _browse(slot: int) -> void:
 
 func _wear(slot: int, item: Dictionary) -> void:
 	if slot == -1:
+		if item.id == "none" and _robe != 0:
+			_restore_robe = _robe
 		_robe = _robes.find(item)
 	elif item.is_empty():
 		_worn &= ~(1 << slot)
@@ -186,8 +181,15 @@ func _adjust_glow(amount: float) -> void:
 	game.tuning.set_section("robe_glow", _glow_overrides)
 	game._tuning_changed()
 
-func cycle_robe() -> void:
-	_robe = (_robe + 1) % _robes.size()
+func cycle_robe(step := 1) -> void:
+	var current := _robe if _robe != 0 else _restore_robe
+	_robe = wrapi(current + step, 1, _robes.size())
+	_dress()
+
+func _next_legendary() -> void:
+	if _first_legendary == -1:
+		return
+	_robe = _first_legendary if _robe < _first_legendary else wrapi(_robe + 1, _first_legendary, _robes.size())
 	_dress()
 
 func choose_glove(id: String) -> void:
@@ -246,13 +248,10 @@ func equip(side: String, index: int) -> void:
 
 func _menu(open: bool) -> void:
 	if open:
-		_resume = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 		game._release()
 	selecting = open
 	picker.menu(open)
 	game._sync()
-	if not open and _resume and game.get_window().has_focus() and not game.ended:
-		game.request(&"look")
 
 func shortcut(event: InputEventKey) -> bool:
 	# Routed by game.gd only during Atelier play and its paused spellbook.
@@ -280,7 +279,10 @@ func shortcut(event: InputEventKey) -> bool:
 			toggle_jewelry()
 			return true
 		if key == KEY_L:
-			cycle_robe()
+			if event.shift_pressed:
+				_wear(-1, _robes[_restore_robe if _robe == 0 else 0])
+			else:
+				_next_legendary()
 			return true
 		if key == KEY_H:
 			toggle_gloves()
@@ -321,7 +323,7 @@ func shortcut(event: InputEventKey) -> bool:
 	return true
 
 func trigger(side: String, down: bool) -> void:
-	if selecting or not enabled:
+	if _preview or selecting or not enabled:
 		return
 	if down:
 		var other := "right" if side == "left" else "left"
@@ -337,8 +339,19 @@ func trigger(side: String, down: bool) -> void:
 	else:
 		playback.release(side)
 
-func cancel() -> void:
-	playback.cancel()
+func preview_charge() -> void:
+	cancel()
+	_preview = true
+	playback.press("both", "charge")
+
+func preview_grasp() -> void:
+	cancel()
+	_preview = true
+	playback.press("right", "undertow")
+
+func cancel(immediate := false) -> void:
+	_preview = false
+	playback.cancel(immediate)
 	for aura in auras.values():
 		aura.clear()
 	_charging.clear()
@@ -349,6 +362,8 @@ func cancel() -> void:
 		effect.clear()
 	for orb in orbs.values():
 		orb.hide()
+	if immediate:
+		_draw_hands()
 
 func block_hit() -> bool:
 	for effect in focus.values():
@@ -365,6 +380,9 @@ func glow(side: String) -> float:
 	return maxf(maxf(steady, charge), effect.flare)
 
 func _marked(side: String, kind: String, marker: String) -> void:
+	# Rehearsals can light the hands but must not fire, seize or crush.
+	if _preview and marker != "Gather":
+		return
 	if marker in ["Release", "Snap", "Invoke", "Crush", "Ward", "Emit", "Catch"]:
 		for wrist in HANDS:
 			if side == "both" or side == wrist:

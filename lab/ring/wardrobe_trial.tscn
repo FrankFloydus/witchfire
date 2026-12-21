@@ -1,8 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://game/main.tscn" id="game"]
-[ext_resource type="PackedScene" path="res://lab/ring/dressing.tscn" id="kit"]
-
-[node name="WardrobeTrial" instance=ExtResource("game")]
-
-[node name="Fitting" parent="." instance=ExtResource("kit")]

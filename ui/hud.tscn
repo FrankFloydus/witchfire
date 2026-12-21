@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/cast_controls.tscn" id="tuning"]
 [ext_resource type="Theme" path="res://ui/choir.tres" id="theme"]
 [ext_resource type="Script" path="res://ui/hud.gd" id="code"]
 [ext_resource type="PackedScene" path="res://ui/header.tscn" id="header"]
@@ -45,6 +46,9 @@ visible = false
 visible = false
 
 [node name="HandSettings" parent="Play" instance=ExtResource("hand_settings")]
+visible = false
+
+[node name="CastControls" parent="Play" instance=ExtResource("tuning")]
 visible = false
 
 [node name="Outcome" parent="." instance=ExtResource("end")]

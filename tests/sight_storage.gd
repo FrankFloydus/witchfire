@@ -1,10 +1,6 @@
 extends SceneTree
 ## Two instances share a disposable disk file. Neither touches the live profile.
-const Collection = preload("res://lab/fingers/sustained/sights/collection.gd")
-class Events extends Node:
-	signal void_hit(target: Node)
-	signal scorched(target: Node, point: Vector3)
-
+const Collection = preload("res://ui/sights/collection.gd")
 var failures := 0
 
 func _initialize() -> void:
@@ -15,12 +11,10 @@ func _check(ok: bool, message: String) -> void:
 		push_error(message)
 		failures += 1
 
-func _instance() -> Collection:
+func _instance(id := "") -> Collection:
 	var book := Collection.new()
 	root.add_child(book)
-	var events := Events.new()
-	book.add_child(events)
-	book.bind(events, events)
+	book.load_progress(id)
 	return book
 
 func _run() -> void:
@@ -32,8 +26,9 @@ func _run() -> void:
 		quit(3)
 		return
 	set_meta(&"sight_collection_test_file", path)
-	var first := _instance()
-	var second := _instance()
+	var first := _instance("E2")
+	first.save_carried()
+	var second := _instance("B2")
 	var enemy := preload("res://enemies/warden/warden.tscn").instantiate()
 	root.add_child(enemy)
 	first.rewards.kill(enemy)
@@ -50,6 +45,8 @@ func _run() -> void:
 	_check(FileAccess.file_exists(path), "No disposable profile")
 	_check(fresh.rewards.is_open("E3") and fresh.rewards.is_open("A1"), "A window lost an unlock")
 	_check(data["void"] == 2 and data["mixed"] == 1 and data["kills"] == 1, "Stale counts or duplicate write")
+	_check(fresh.rewards.is_open("E2") and fresh.rewards.is_open("B2"), "Lost a carried selection")
+	_check(data["wardens"] == 1 and data["cantors"] == 0, "A carried mark credited imaginary kills")
 	fresh.free()
 	enemy.free()
 	_check(DirAccess.remove_absolute(path) == OK, "Could not remove temporary file")

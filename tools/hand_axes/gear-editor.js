@@ -38,11 +38,12 @@ function invalidateGear(id){
   else {redraw();thumbWindow()}
 }
 
+function persistOutfit(){
+  try{localStorage.setItem(outfitKey,JSON.stringify(gear.outfit()))}
+  catch{flash('Could not save your outfit locally. Export JSON to keep it.')}
+}
 function displayGear(persist=true){
-  if(persist){
-    try{localStorage.setItem(outfitKey,JSON.stringify(gear.outfit()))}
-    catch{flash('Could not save your outfit locally. Export JSON to keep it.')}
-  }
+  if(persist)persistOutfit();
   if(isRobe()&&gear.robe()!=='none'&&gear.robe()!==piece){
     tracing.cancel();
     piece=gear.robe();
@@ -78,36 +79,173 @@ function updateDye(selected){
   }
   refreshRelics(selected.id);
   $('legendPalette').hidden=!fixed;
+  $('palettePanel').hidden=fixed;
   $('jewelPanel').hidden=fixed||isRobe();
   $('dyePanel').hidden=fixed||!isRobe();
   if(fixed){
     $('legendPalette').textContent='Fixed palette · Based on '+baseName(selected);
     return;
   }
-  if(!isRobe()){
-    const {metal,gem}=gear.colors(selected.id);
-    $('metalColor').value=metal;
-    $('gemColor').value=gem;
-    $('gemColor').parentElement.hidden=selected.id==='band'||selected.head===-1;
-    return;
+  if(isRobe()){
+    // The legacy default stores violet as a placeholder. Show the garment's
+    // own pigment, including when its sleeves are temporarily hidden.
+    const {color,mode,custom}=gear.dye(selected.id),original=!custom||mode==='original';
+    $('dyeMode').value=original?'original':mode;
+    showColor('dye',original?robePigment(selected.id):color);
+    $('resetDye').disabled=!custom;
+  }else{
+    const finish=gear.colors(selected.id);
+    for(const channel of ['metal','gem']){
+      const value=finish[channel];
+      $(channel+'Color').value=value.startsWith('#')?'custom':value;
+      showColor(channel,finishHex(channel,value));
+    }
+    const solid=selected.id==='band'||selected.head===-1;
+    $('gemColor').parentElement.hidden=solid;
+    if(solid)$('paletteTarget').value='metal';
   }
-  const {color,mode,custom}=gear.dye();
-  $('dyeMode').value=mode;
-  $('dyeColor').value=color;
-  $('dyeHex').textContent=mode==='original'?'Custom':color.toUpperCase();
-  $('resetDye').disabled=!custom;
-  for(const btn of all('[data-dye]'))
-    pressed(btn,custom&&btn.dataset.dye===(mode==='original'?mode:color.toLowerCase()));
+  updatePalettes();
 }
 function setDye(color,mode){
-  const current=gear.dye();
+  const current=gear.dye(piece);
   if(current.custom&&current.color===color&&current.mode===mode)return;
-  gear.setDye(color,mode);
+  if(!current.custom&&mode==='original')return;
+  gear.setDye(color,mode,true,piece);
   displayGear();
 }
 function chooseDye(color){
-  const {mode}=gear.dye();
-  setDye(color,mode==='original'?'painted':mode);
+  const {mode,custom}=gear.dye(piece);
+  setDye(color,!custom||mode==='original'?'painted':mode);
+}
+function chooseDyeMode(mode){
+  const {color,custom}=gear.dye(piece);
+  setDye(custom?color:robePigment(piece),mode);
+}
+
+const colorPicker=channel=>$(channel==='dye'?'dyeColor':channel+'Picker');
+function showColor(channel,hex){
+  colorPicker(channel).value=hex;
+  $(channel+'Hex').value=hex.toUpperCase();
+}
+function applyColor(channel,value){
+  if(channel==='dye')return chooseDye(value);
+  $('paletteTarget').value=channel;
+  if(gear.colors(currentDesign())[channel]===value)return updatePalettes();
+  gear.setColors(currentDesign(),{[channel]:value});
+  displayGear();
+}
+function initColor(channel){
+  const picker=colorPicker(channel),field=$(channel+'Hex');
+  picker.oninput=()=>applyColor(channel,picker.value);
+  picker.onchange=()=>{applyColor(channel,picker.value);picker.blur()};
+  field.title='Enter a hex color, for example #A03B52';
+  function target(){
+    if(channel==='dye')return;
+    $('paletteTarget').value=channel;
+    updatePalettes();
+  }
+  picker.onfocus=target;
+  field.onfocus=()=>{target();field.select()};
+  field.onkeydown=e=>{
+    if(e.key==='Escape')field.value=picker.value.toUpperCase();
+    if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();field.blur()}
+  };
+  field.onblur=()=>{
+    const raw=field.value.trim().replace(/^#/,'').toLowerCase();
+    if(!/^[a-f\d]{6}$/.test(raw))flash('Use six hex digits, for example #A03B52.');
+    else if('#'+raw!==picker.value)applyColor(channel,'#'+raw);
+    field.value=picker.value.toUpperCase();
+  };
+}
+
+// Keep the target local to the editor. Swatches belong to the outfit and
+// can be reused across jewelry, robes and hands without changing any fit.
+const paletteChannel=()=>isRobe()?'dye':$('paletteTarget').value;
+const paletteColor=()=>colorPicker(paletteChannel()).value;
+function updatePalettes(preferred=$('paletteSelect').value){
+  const list=gear.palettes(),select=$('paletteSelect');
+  const active=list.find(p=>p.name===preferred)||list[0];
+  if(!list.length){
+    if(!select.disabled)select.replaceChildren(new Option('No palettes',''));
+  }else if(select.length!==list.length||list.some((p,i)=>select.options[i].value!==p.name)){
+    select.replaceChildren(...list.map(p=>new Option(p.name,p.name)));
+  }
+  if(active)select.value=active.name;
+  select.disabled=!active;
+  $('paletteTools').hidden=$('paletteActions').hidden=!active;
+  $('paletteTarget').hidden=isRobe()||$('gemColor').parentElement.hidden;
+  const colors=active?.colors||[],value=paletteColor(),grid=$('paletteColors');
+  $('paletteCount').textContent=colors.length===1?'1 color':colors.length+' colors';
+  $('addColor').disabled=colors.includes(value);
+  $('removeColor').disabled=!colors.includes(value);
+  // Keep keyboard focus on a swatch after applying it.
+  if(grid.childElementCount!==colors.length||colors.some((hex,i)=>grid.children[i].dataset.color!==hex)){
+    grid.replaceChildren(...colors.map(hex=>{
+      const button=document.createElement('button');
+      button.dataset.color=hex;
+      button.style.setProperty('--swatch',hex);
+      button.title=hex.toUpperCase();
+      button.setAttribute('aria-label','Use '+button.title);
+      button.onclick=()=>applyColor(paletteChannel(),hex);
+      return button;
+    }));
+  }
+  for(const button of grid.children)pressed(button,button.dataset.color===value);
+}
+function initPalettes(){
+  const select=$('paletteSelect'),form=$('paletteForm'),name=$('paletteName');
+  function save(list,selected){
+    gear.setPalettes(list);
+    updatePalettes(selected);
+    persistOutfit();
+  }
+  function edit(previous=''){
+    form.hidden=false;
+    form.dataset.previous=previous;
+    name.value=previous;
+    name.focus();
+    name.select();
+  }
+  function close(){
+    form.hidden=true;
+    (select.disabled?$('newPalette'):select).focus();
+  }
+  select.onchange=()=>{form.hidden=true;updatePalettes()};
+  $('paletteTarget').onchange=()=>updatePalettes();
+  $('newPalette').onclick=()=>edit();
+  $('renamePalette').onclick=()=>edit(select.value);
+  $('cancelPalette').onclick=close;
+  name.onkeydown=e=>{if(e.key==='Escape')close()};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const list=gear.palettes(),previous=form.dataset.previous,next=name.value.trim();
+    if(!next||list.some(p=>p.name!==previous&&p.name.toLowerCase()===next.toLowerCase())){
+      flash(next?'That palette name is already in use.':'Enter a palette name.');
+      name.focus();
+      return;
+    }
+    if(previous){
+      const palette=list.find(p=>p.name===previous);
+      if(!palette)return close();
+      palette.name=next;
+    }else list.push({name:next,colors:[]});
+    save(list,next);
+    close();
+  };
+  $('deletePalette').onclick=()=>{
+    if(!confirm('Delete “'+select.value+'” and its saved colors? Applied colors will stay.'))return;
+    form.hidden=true;
+    save(gear.palettes().filter(p=>p.name!==select.value));
+  };
+  function changeColor(add){
+    const list=gear.palettes(),palette=list.find(p=>p.name===select.value),hex=paletteColor();
+    if(!palette)return;
+    if(add)palette.colors.push(hex);
+    else palette.colors=palette.colors.filter(color=>color!==hex);
+    save(list,palette.name);
+  }
+  $('addColor').onclick=()=>changeColor(true);
+  $('removeColor').onclick=()=>changeColor(false);
 }
 
 function pickGear([x,y],id=drawingId){
@@ -574,21 +712,18 @@ function initGearEditor(){
   for(const [channel,options] of [['metal',metalOptions],['gem',gemOptions]]){
     const select=$(channel+'Color');
     for(const [id,name] of Object.entries(options))select.add(new Option(name,id));
+    const custom=new Option('Custom','custom');
+    custom.disabled=true;
+    select.add(custom);
     select.onchange=()=>{
-      gear.setColors(currentDesign(),{[channel]:select.value});
-      displayGear();
+      applyColor(channel,select.value);
       select.blur();
     };
   }
-  $('resetDye').onclick=()=>{gear.setDye('#9340bd','painted',false);displayGear()};
-  $('dyeMode').onchange=e=>{setDye(gear.dye().color,e.target.value);e.target.blur()};
-  $('dyeColor').oninput=e=>chooseDye(e.target.value);
-  $('dyeColor').onchange=e=>{chooseDye(e.target.value);e.target.blur()};
-  for(const btn of all('[data-dye]')){
-    const color=btn.dataset.dye;
-    if(color!=='original')btn.style.setProperty('--cloth',color);
-    btn.onclick=()=>color==='original'?setDye(gear.dye().color,'original'):chooseDye(color);
-  }
+  $('resetDye').onclick=()=>{gear.resetDye(piece);displayGear()};
+  $('dyeMode').onchange=e=>{chooseDyeMode(e.target.value);e.target.blur()};
+  for(const channel of ['metal','gem','dye'])initColor(channel);
+  initPalettes();
   for(const [i,name] of [...slotNames,'robe'].entries()){
     const btn=document.createElement('button');
     btn.dataset.piece=name;

@@ -31,9 +31,10 @@
   // Never read a different browser's private choices or include notes in the game.
   const outfit=review?review.equipment:previous?.palette;
   if(outfit)gear.restore(outfit);
-  const snapshot=model.exportData(), {finishes,fallbackDye,clothDyes,relicModes,robeGlow}=gear.outfit();
+  const snapshot=model.exportData(), {finishes,fallbackDye,clothDyes,relicModes,robeGlow,palettes}=gear.outfit();
   const manifest={revision:artRevision,catalog:publicCatalog(),modelFits:snapshot.modelFits,
     palette:{finishes,fallbackDye,clothDyes,relicModes,robeGlow},relics:{},corrections:{},cloth:{},poses:{}}, tiles=[];
+  if(palettes.length)manifest.palette.palettes=palettes;
   if(snapshot.modelCuffLayers)manifest.modelCuffLayers=snapshot.modelCuffLayers;
   if(snapshot.modelCuffPairs)manifest.modelCuffPairs=snapshot.modelCuffPairs;
   const rolled=new Map(),registrations=new Map();

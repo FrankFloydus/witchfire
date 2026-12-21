@@ -1,10 +1,12 @@
 # The Emerald archive
 
-Use [Painted casts](../painted_casts/README.md) for current gameplay work. The owner rejected the visible 3D hand because of the change in pose and contrast. The [two-spell study](casts/README.md), [rig dungeon](casts/rig_play.tscn) and [comparison](casts/compare.tscn) remain available for reference. [LeftCasts.blend](source/LeftCasts.blend) contains the two editable Actions described in that guide.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../game/main.tscn) with F5. The instructions below document the old study.
+
+Use [Painted casts](../painted_casts/README.md) for current gameplay work. The owner rejected the visible 3D hand because of the change in pose and contrast. The [two-spell study](casts/README.md), [rig dungeon](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/hand_rig/casts/rig_play.tscn) and [comparison](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/hand_rig/casts/compare.tscn) remain available for reference. [LeftCasts.blend](source/LeftCasts.blend) contains the two editable Actions described in that guide.
 
 ## Idle study
 
-Open [study.tscn](study.tscn) in Godot 4.8 and press F6. This scene compares an unchanged left-hand illustration with a separate rig and its two baked layers. The left panel is a still Rest reference. Only the right panel animates. The game still uses the original hands.
+Open [study.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/hand_rig/study.tscn) in Godot 4.8 and press F6. This scene compares an unchanged left-hand illustration with a separate rig and its two baked layers. The left panel is a still Rest reference. Only the right panel animates. The game still uses the original hands.
 
 | Key | Effect |
 | --- | --- |
@@ -43,6 +45,6 @@ Alignment measures four visible nail tips against hand-picked Rest coordinates a
 
 ## How the 2D layers work
 
-[bake.gd](bake.gd) samples the imported Blender action in Godot using the study camera. It renders bare, equipped and a depth-aware jewelry mask. The finger hides the rear of the band. The two lossless 6 × 6 sheets use 600 × 478 cells over three seconds at 12 fps. Every frame has the same origin. The final repeated pose is excluded. [sprites.tscn](sprites.tscn) plays [the hand](sheets/palm.png) and [the ring](sheets/emerald.png) without a 3D scene. Each new clip still needs a bake. Future equipment that overlaps other pieces will need a shared occlusion rule. The idle study is independent of casting and inventory.
+[bake.gd](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/hand_rig/bake.gd) samples the imported Blender action in Godot using the study camera. It renders bare, equipped and a depth-aware jewelry mask. The finger hides the rear of the band. The two lossless 6 × 6 sheets use 600 × 478 cells over three seconds at 12 fps. Every frame has the same origin. The final repeated pose is excluded. [sprites.tscn](sprites.tscn) plays [the hand](sheets/palm.png) and [the ring](sheets/emerald.png) without a 3D scene. Each new clip still needs a bake. Future equipment that overlaps other pieces will need a shared occlusion rule. The idle study is independent of casting and inventory.
 
 The scan is Dan Ulrich's `Hand  - Realistic` from [Blender Studio Human Base Meshes 1.2.0](https://download.blender.org/demo/asset-bundles/human-base-meshes/), identified as [CC0](https://creativecommons.org/publicdomain/zero/1.0/) in Blender asset metadata. Only the hand is included. The illustration, wearables, controls, weights, UVs and action belong to the study.

@@ -1,6 +1,6 @@
 ---
 name: wf-art-director
-description: Create or review Witchfire art in its Godot project. Use for inventory and ability icons, cards, grimoire, HUD, textures and props, enemy sprite sheets, hand animations, VFX and painted rings, cuffs or hand tattoos. Skip unrelated projects.
+description: Create or review Witchfire art in its Godot project. Use for inventory and ability icons, cards, grimoire, HUD, textures and props, enemy sprite sheets, hand animations, VFX and fingerless gloves, painted rings, cuffs or hand tattoos. Skip unrelated projects.
 ---
 
 # Witchfire Art Director
@@ -18,6 +18,7 @@ Use the current Witchfire checkout. The shipped skill and its references live at
 | world, props | [Stone, props, texture and UV](references/world.md) |
 | sprites | [Enemies and animation](references/sprites.md) |
 | hands, vfx | [Gestures and spell effects](references/hands.md) |
+| gloves | [Fingerless overlay workflow and checks](../../../../player/atelier/gloves/README.md) |
 | rings, cuffs, marks | [Finger and wrist equipment](references/wearables.md) |
 
 Use `python tools/wf.py prompt NAME` for one historical prompt from [the prompt library](references/prompts.json), or consult [the original blade and device briefs](references/card-source.md). Old prompts describe raw generations. Where those disagree with the final scene, follow the final scene and the recorded failure. Never import another game's assets.

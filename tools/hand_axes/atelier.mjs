@@ -60,8 +60,8 @@ const robeSources = Object.fromEntries(['ragged','vespers'].map(name=>[name,
   'data:image/png;base64,'+fs.readFileSync(path.join(root,'lab/robes/art',name+'.png')).toString('base64')]));
 const wideSources = Object.fromEntries(['raven','shroud','choir','moth','pelt'].map(name=>[name,
   'data:image/png;base64,'+fs.readFileSync(path.join(root,'lab/robes/wide',name+'.png')).toString('base64')]));
-const vestSources = Object.fromEntries(['linen','hide','ash','braid','veil','hunt','quill','choircloth','penance','mail','briar','brocade','relic','legendA','legendB','legendC','legendD','legendE','legendF','legendG','legendH','legendI'].map(name=>[name,
-  'data:image/png;base64,'+fs.readFileSync(path.join(root,'lab/robes/wide/sheets',name+'.png')).toString('base64')]));
+const vestSources = Object.fromEntries(['linen','hide','ash','braid','veil','hunt','quill','choircloth','penance','ritual','briar','brocade','relic','legendA','legendB','legendC','legendD','legendE','legendF','legendG','legendH','legendI'].map(name=>[name,
+  'data:image/png;base64,'+fs.readFileSync(path.join(root,'lab/robes/wide/sheets',name.startsWith('legend')?'':'native',name+'.png')).toString('base64')]));
 const order = ['idle-both','idle-left','idle-right','charge','cast-left','cast-right',
   'single-left','single-right','sustained-left','sustained-right',
   'grasp-left','grasp-right','undertow-left','undertow-right','invocation-left','invocation-right',
@@ -222,7 +222,7 @@ const bundle = ['"use strict";', 'const clips = '+JSON.stringify(clips)+';', 'co
   'const fittings = '+JSON.stringify(fits)+';', 'const ornaments = '+JSON.stringify(ornaments)+';', 'const artRevision = '+JSON.stringify(artRevision)+';',
   'const robeSources = '+JSON.stringify(robeSources)+';',
   'const vestSources = '+JSON.stringify(vestSources)+';',code('vestments.js'),code('settings.js'),
-  'const wideSources = '+JSON.stringify(wideSources)+';',code('wide-cloth.js'),code('sleeve-finish.js'),code('sleeve-roll.js'),code('metalwork.js'),
+  'const wideSources = '+JSON.stringify(wideSources)+';',code('robe-seams.js'),code('wide-cloth.js'),code('sleeve-finish.js'),code('sleeve-roll.js'),code('metalwork.js'),
   code('ring-legends.js'),code('cuff-legends.js'),
   code('reviews.js'),contours,code('painting.js'),retroBundle(root,out),code('retro.js'),code('retro-panel.js'),
   'const vigilSource = '+JSON.stringify(vigilSource)+';',code('vigil.js'),code('ossuary.js'),

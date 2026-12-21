@@ -10,6 +10,7 @@ signal glove_chosen(id: String)
 signal slot_pressed(slot: int, cycle: bool)
 
 const BUTTON := preload("res://ui/button.tscn")
+const LEGENDARY_COLOR := Color("#ffc071")
 const LEVELS := ["1–20", "21–40", "41–60", "61–80", "81–100"]
 const LEGENDARY := len(LEVELS)
 const GOTHIC := LEGENDARY + 1
@@ -19,6 +20,7 @@ const GOTHIC_ROBES := [
 	"vest141", "vest142", "vest143", "vest144", "vest145",
 ]
 @onready var wardrobe := $Shade/Wardrobe/Body
+@onready var equipped_robe: Label = $EquippedRobe
 @onready var glow := $Shade/Wardrobe/Body/Heading/RobeGlow/Slider
 @onready var gloves := $Shade/Wardrobe/Body/Gloves
 @onready var catalog := $Shade/Wardrobe/Catalog
@@ -126,6 +128,13 @@ func show_catalog(slot: int, title: String, options: Array, current: Dictionary)
 	catalog.show()
 	_show_group(GOTHIC if current in _groups[GOTHIC] else _group(current))
 
+func robe_before(a: Dictionary, b: Dictionary) -> bool:
+	if a.rarity != b.rarity:
+		return a.rarity == "base"
+	if a.level == b.level:
+		return String(a.id).naturalnocasecmp_to(b.id) < 0
+	return a.level < b.level
+
 func _show_group(index: int) -> void:
 	for tab in tabs.get_children():
 		tab.set_pressed_no_signal(tab.get_index() == index)
@@ -134,7 +143,10 @@ func _show_group(index: int) -> void:
 		child.queue_free()
 	items.get_parent().scroll_vertical = 0
 	var group := _groups[index]
-	group.sort_custom(func(a, b): return a.get("level", 0) < b.get("level", 0))
+	if _slot == -1:
+		group.sort_custom(robe_before)
+	else:
+		group.sort_custom(func(a, b): return a.get("level", 0) < b.get("level", 0))
 	for item: Dictionary in group:
 		var button := _button(items, item.name)
 		button.name = item.id
@@ -171,9 +183,15 @@ func _describe(item: Dictionary, shortcut: String) -> String:
 
 func refresh_equipment(robe: Dictionary, worn: int, styles: Array[Dictionary]) -> void:
 	close_catalog()
+	equipped_robe.text = "" if robe.id == "none" else "%s   ·   Level %d" % [robe.name, robe.level]
+	if robe.rarity == "legendary":
+		equipped_robe.text += "   ·   LEGENDARY"
+		equipped_robe.add_theme_color_override("font_color", LEGENDARY_COLOR)
+	else:
+		equipped_robe.remove_theme_color_override("font_color")
 	var garment: Button = wardrobe.get_node("Robe")
 	garment.text = "Robe   ·   " + robe.name
-	garment.tooltip_text = _describe(robe, "L")
+	garment.tooltip_text = _describe(robe, "") + "\nShift + wheel in play   ·   Up for next, down for previous\nL   ·   Next legendary\nShift + L   ·   Hide or restore robe"
 	garment.set_pressed_no_signal(robe.id != "none")
 	var count := 0
 	for slot in _toggles.size():
@@ -201,4 +219,5 @@ func refresh(left: int, right: int, names: Array, hints: Array) -> void:
 func menu(open: bool) -> void:
 	close_catalog()
 	$Bar.visible = not open
+	equipped_robe.visible = not open
 	$Shade.visible = open

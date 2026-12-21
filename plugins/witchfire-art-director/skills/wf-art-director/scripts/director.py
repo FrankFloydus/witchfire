@@ -14,13 +14,14 @@ ROUTES = {
     "grimoire": ("cards", "ui", "cards", "ui/frame.tscn", SAMPLES+"draw-preview.png", "docs/images/settings.png"),
     "ui": ("cards", "ui", None, "ui/choir.tres", "docs/images/settings.png"),
     "world": ("world", "world", "masonry", "world/architecture/ashlar.tscn", "world/architecture/textures/masonry.png", "docs/images/arrival.png"),
-    "props": ("world", "world", "ornaments", "world/props/showcase.tscn", "world/props/maps/ornaments.png", "docs/images/props-side.png"),
+    "props": ("world", "world", "ornaments", "world/props/barrel_and_jug.tscn", "world/props/maps/ornaments.png", "docs/images/props-side.png"),
     "sprites": ("sprites", "sprites", "walking", "enemies/warden/warden.tscn", "enemies/warden/sentinel.png", "enemies/cantor/cantor.png"),
-    "vfx": ("hands", "vfx", "surge", "effects/preview.tscn", "effects/textures/surge.png", "docs/images/impacts.png"),
-    "hands": ("hands", "hands", "channel", "player/hands/hands.tscn", "player/hands/art/hands.png", "player/hands/art/channel.png"),
-    "rings": ("wearables", "jewelry", "vesper", "lab/ring/bench/bench.tscn", "docs/images/ring-bench.png", "docs/images/vesper-compare.png"),
-    "cuffs": ("wearables", "jewelry", None, "lab/ring/wardrobe_trial.tscn", "docs/images/kit-rest.png", "docs/images/kit-channel.png"),
-    "marks": ("wearables", "jewelry", None, "lab/ring/marks.tscn", "docs/images/marks.png", "docs/images/a6.png")
+    "vfx": ("hands", "vfx", "surge", "effects/witchfire/impact.tscn", "effects/textures/surge.png", "docs/images/impacts.png"),
+    "hands": ("hands", "hands", "channel", "player/atelier/atelier.tscn", "player/hands/art/hands.png", "player/hands/art/channel.png"),
+    "gloves": ("wearables", "hands", None, "player/atelier/gloves/cuts.gd", "player/atelier/art/rest-left.png", "docs/images/glove-overlay.png"),
+    "rings": ("wearables", "jewelry", "vesper", "player/atelier/paint/wardrobe.tscn", "docs/images/ring-bench.png", "docs/images/vesper-compare.png"),
+    "cuffs": ("wearables", "jewelry", None, "player/atelier/wardrobe_hand.tscn", "docs/images/kit-rest.png", "docs/images/kit-channel.png"),
+    "marks": ("wearables", "jewelry", None, "player/atelier/paint/paint.tscn", "docs/images/marks.png", "docs/images/a6.png")
 }
 
 def prompts():

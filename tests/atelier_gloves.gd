@@ -75,7 +75,7 @@ func _menu(game: Node) -> void:
 	_check(not paused, "Cannot leave glove picker")
 
 func _run() -> void:
-	var game := preload("res://game/atelier.tscn").instantiate()
+	var game := preload("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	trial = game.atelier
@@ -96,12 +96,15 @@ func _run() -> void:
 	_key(KEY_J)
 	_expect("chapel")
 	var outfit := [trial.robe, trial.jewelry("left"), trial.jewelry("right")]
+	trial.equip("left", trial.KINDS.find("ward"))
 	trial.trigger("left", true)
 	for i in 30:
 		await physics_frame
 	_expect("chapel")
 	var ward: Texture2D = trial.paint.get_node("Left").material.get_shader_parameter(&"glove_art")
-	_check(ward != null and ward.resource_path.ends_with("chapel-ward.png"), "Ward retained idle glove")
+	_check(ward != null and ward.resource_path.ends_with("chapel-idle.png"), "Ward changed material")
+	var cut = trial.paint.get_node("Left").material.get_shader_parameter(&"glove_cut")
+	_check(cut == preload("res://player/atelier/gloves/cuts.gd").mask_for("ward_seal"), "Ward retained idle cut")
 	_key(KEY_H)
 	_expect("")
 	_key(KEY_H)
@@ -113,18 +116,12 @@ func _run() -> void:
 	await _menu(game)
 	_check(outfit == [trial.robe, trial.jewelry("left"), trial.jewelry("right")], "Gloves changed gear")
 	_key(KEY_B)
-	_key(KEY_H)
-	_key(KEY_Y)
-	_key(KEY_B)
 	_expect("kid")
 	game.queue_free()
 	await process_frame
 	game = preload("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
-	_key(KEY_Y)
-	_check(game.atelier == null, "Glove key activated the trial")
-	_key(KEY_B)
 	trial = game.atelier
 	_expect("")
 	_key(KEY_Y)

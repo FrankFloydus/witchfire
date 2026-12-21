@@ -240,31 +240,57 @@
       <p id="scopeHint" hidden>Adjust this model across all poses. Dragging edits just this pose.</p>
       <p id="legendPalette" hidden></p>
       <div id="jewelPanel" role="group" aria-label="Jewelry colors" hidden>
-        <label>Metal<select id="metalColor"></select></label>
-        <label>Gemstone<select id="gemColor"></select></label>
+        <div class="colorLine">
+          <label for="metalColor">Metal</label>
+          <select id="metalColor"></select>
+          <input id="metalPicker" type="color" aria-label="Metal color">
+          <input id="metalHex" type="text" aria-label="Metal HEX" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="colorLine">
+          <label for="gemColor">Stone</label>
+          <select id="gemColor"></select>
+          <input id="gemPicker" type="color" aria-label="Stone color">
+          <input id="gemHex" type="text" aria-label="Stone HEX" spellcheck="false" autocomplete="off">
+        </div>
       </div>
       <div id="dyePanel" role="group" aria-label="Robe dye" hidden>
-        <div class="dyeLine">
+        <div class="colorLine">
           <label for="dyeMode" title="Applies to this robe in every pose">Dye</label>
           <select id="dyeMode">
+            <option value="original" title="Show this robe’s own colors and details">Base paint</option>
             <option value="painted" title="Shade the folds, cloth and highlights separately">Painted</option>
             <option value="multiply" title="Multiply the original cloth by the chosen color">Multiply</option>
-            <option value="original" title="Show the undyed cloth">Original</option>
           </select>
-          <label class="customDye" title="Choose a custom dye">
-            <input id="dyeColor" type="color" value="#9340bd" aria-label="Custom dye color">
-            <span id="dyeHex">#9340BD</span>
-          </label>
+          <input id="dyeColor" type="color" aria-label="Custom dye color">
+          <input id="dyeHex" type="text" aria-label="Dye HEX" spellcheck="false" autocomplete="off">
         </div>
-        <div class="swatches" role="group" aria-label="Dye presets">
-          <button data-dye="#9340bd" aria-label="Violet" title="Violet"></button>
-          <button data-dye="#ad263b" aria-label="Blood" title="Blood"></button>
-          <button data-dye="#268882" aria-label="Teal" title="Teal"></button>
-          <button data-dye="#ba8035" aria-label="Ochre" title="Ochre"></button>
-          <button data-dye="#e5d6b7" aria-label="Bone" title="Bone"></button>
-          <button data-dye="original" aria-label="Original cloth" title="Original cloth"></button>
+        <div class="dyeScope"><span>This robe only</span><button id="resetDye" title="Clear the dye and restore this robe’s base paint">Reset dye</button></div>
+      </div>
+      <div id="palettePanel" role="group" aria-label="Personal palettes" hidden>
+        <div class="paletteLine">
+          <label for="paletteSelect">Palette</label>
+          <select id="paletteSelect"></select>
+          <button id="newPalette">New</button>
         </div>
-        <div class="dyeScope"><span>This robe only</span><button id="resetDye">Default colors</button></div>
+        <form id="paletteForm" class="paletteLine" hidden>
+          <input id="paletteName" aria-label="Palette name" placeholder="Palette name" maxlength="48" autocomplete="off" required>
+          <button id="savePalette">Save</button>
+          <button id="cancelPalette" type="button">Cancel</button>
+        </form>
+        <div class="paletteLine" id="paletteTools" hidden>
+          <select id="paletteTarget" aria-label="Apply palette colors to">
+            <option value="metal">Metal</option>
+            <option value="gem">Stone</option>
+          </select>
+          <button id="addColor">+ Add color</button>
+          <button id="removeColor" title="Remove the selected color from this palette">Remove</button>
+        </div>
+        <div id="paletteColors" role="group" aria-label="Saved colors"></div>
+        <div class="paletteLine" id="paletteActions" hidden>
+          <span id="paletteCount"></span>
+          <button id="renamePalette">Rename</button>
+          <button id="deletePalette">Delete</button>
+        </div>
       </div>
       <p class="axisHelp" id="fitStatus"></p>
       <div id="copyFitRow" hidden>

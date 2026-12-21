@@ -22,10 +22,11 @@
     "shake_rate": 11.0
   },
   "sights": {
-    "id": "E2"
+    "id": "B2",
+    "size": 1.5
   },
   "hands": {
-    "height": 41.0,
+    "height": 80.0,
     "angle": -5.0,
     "spacing": 80.0
   },

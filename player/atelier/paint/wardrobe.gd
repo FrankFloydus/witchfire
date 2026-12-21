@@ -120,6 +120,20 @@ func dress(pose: String, side: String, robe: String, parts: Dictionary) -> void:
 	visible = not _layers.is_empty()
 	queue_redraw()
 
+func bind_sleeve_shadow(ink: ShaderMaterial) -> void:
+	if _cloth_index < 0:
+		ink.set_shader_parameter(&"sleeve_region", Vector4.ZERO)
+		ink.set_shader_parameter(&"sleeve_page", null)
+		return
+	# The cloth and hand share an origin. Only the fitted tile changes on dress.
+	var cloth := _layers[_cloth_index]
+	var region: Rect2 = cloth.region
+	var uv: Transform2D = cloth.placement.affine_inverse()
+	ink.set_shader_parameter(&"sleeve_page", pages.textures[cloth.page])
+	ink.set_shader_parameter(&"sleeve_region", Vector4(region.position.x, region.position.y, region.size.x, region.size.y))
+	ink.set_shader_parameter(&"sleeve_x", Vector3(uv.x.x, uv.y.x, uv.origin.x))
+	ink.set_shader_parameter(&"sleeve_y", Vector3(uv.x.y, uv.y.y, uv.origin.y))
+
 func _add_piece(cel: Dictionary, slot: String, parts: Dictionary) -> void:
 	var key: String = slot + "-" + parts.get(slot, "")
 	# Covered fingers have no atlas layer for this drawing.

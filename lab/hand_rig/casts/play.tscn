@@ -1,5 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://lab/painted_casts/play.tscn" id="painted"]
-
-[node name="Witchfire" instance=ExtResource("painted")]

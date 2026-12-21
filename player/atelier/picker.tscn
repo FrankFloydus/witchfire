@@ -58,6 +58,25 @@ theme_override_constants/outline_size = 4
 text = "LMB   ·   Snap    E"
 horizontal_alignment = 1
 
+[node name="EquippedRobe" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -476.0
+offset_top = -45.0
+offset_right = -24.0
+offset_bottom = -17.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_type_variation = &"ShortcutText"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0.046, 0.026, 0.052, 0.96)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="Shade" type="ColorRect" parent="."]
 visible = false
 anchor_right = 1.0
@@ -371,9 +390,9 @@ layout_mode = 2
 focus_mode = 0
 toggle_mode = true
 text = "Robe   ·   None"
-tooltip_text = "Next robe   ·   L"
+tooltip_text = "Browse robes"
 alignment = 1
-key_text = "L"
+key_text = "Shift + L"
 
 [node name="Gloves" type="GridContainer" parent="Shade/Wardrobe/Body"]
 layout_mode = 2
@@ -444,7 +463,7 @@ horizontal_alignment = 1
 [node name="Hint" type="Label" parent="Shade/Wardrobe/Body"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "Click a robe, ring or cuff name to browse by level or rarity."
+text = "Shift + wheel   Cycle robes in play     ·     L   Next legendary"
 horizontal_alignment = 1
 
 [node name="Catalog" type="VBoxContainer" parent="Shade/Wardrobe"]

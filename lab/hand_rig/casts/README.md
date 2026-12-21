@@ -1,14 +1,16 @@
 # The Emerald in motion archive
 
-The owner chose [painted 2D hands](../../painted_casts/README.md) after comparing pose and contrast in a dark room. The old [gameplay link](play.tscn) now opens the painted version. Use the scenes below only for the archived study. The game continues to open its original hands. This experiment changes the visible left hand and keeps the existing right hand, player, encounter and projectile code.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+
+The owner chose [painted 2D hands](../../painted_casts/README.md) after comparing pose and contrast in a dark room. The old [gameplay link](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/hand_rig/casts/play.tscn) now opens the painted version. Use the scenes below only for the archived study. The game continues to open its original hands. This experiment changes the visible left hand and keeps the existing right hand, player, encounter and projectile code.
 
 ## Play the dungeon
 
-Open [rig_play.tscn](rig_play.tscn) and press F6. Right mouse casts green Witchfire. Hold both mouse buttons, then release to cast the combined spell. **K** swaps the left hand between the two-layer sprites and the original drawing at the current animation time. **E** toggles the emerald on the experimental hand. **V** toggles Retro. **R** opens the normal Retro settings. The map and new dungeon commands still work.
+Open [rig_play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/hand_rig/casts/rig_play.tscn) and press F6. Right mouse casts green Witchfire. Hold both mouse buttons, then release to cast the combined spell. **K** swaps the left hand between the two-layer sprites and the original drawing at the current animation time. **E** toggles the emerald on the experimental hand. **V** toggles Retro. **R** opens the normal Retro settings. The map and new dungeon commands still work.
 
 ## Compare the two performances
 
-Run [compare.tscn](compare.tscn) with F6. The left pane uses [the original player hands](../../../player/hands/hands.tscn). The right pane attaches [arm.tscn](arm.tscn) under the left wrist. Both panes sample the actual wrist tracks, the same time and the same lighting reference. The small outgoing orb previews handoff at the gameplay marker. Use the dungeon for projectile flight, partial charge and collision.
+Run [compare.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/hand_rig/casts/compare.tscn) with F6. The left pane uses [the original player hands](../../../player/hands/hands.tscn). The right pane attaches [arm.tscn](arm.tscn) under the left wrist. Both panes sample the actual wrist tracks, the same time and the same lighting reference. The small outgoing orb previews handoff at the gameplay marker. Use the dungeon for projectile flight, partial charge and collision.
 
 | Control | Effect in the comparison |
 | --- | --- |

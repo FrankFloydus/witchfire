@@ -6,6 +6,13 @@ const Data := preload("res://player/atelier/paint/pose_data.gd")
 const ART := Data.ART
 const JOINTS := Data.JOINTS
 const OPEN := Data.OPEN
+const Cuts := preload("res://player/atelier/gloves/cuts.gd")
+const MATERIALS := {
+	"kid": [Color("583831"), Color("d79a5a")],
+	"lace": [Color("57243d"), Color("d6b68e")],
+	"scale": [Color("234942"), Color("cfae73")],
+	"chapel": [Color("302d45"), Color("d8c6a9")],
+}
 
 @onready var _sprites: Array[Sprite2D] = [$Left, $Right]
 @onready var _wardrobes := [$Left/Wardrobe, $Right/Wardrobe]
@@ -29,9 +36,11 @@ func set_glove(id: String) -> void:
 	# Resolve just the equipped painting set. No file loads on cast or pose changes.
 	_glove_art.clear()
 	_glove = id
-	if not id.is_empty():
+	if id == "linen":
 		for sheet in ["idle", "push", "clasp", "palm", "ward", "actions"]:
 			_glove_art[sheet] = load("res://player/atelier/gloves/%s-%s.png" % [id, sheet])
+	elif MATERIALS.has(id):
+		_glove_art.idle = load("res://player/atelier/gloves/%s-idle.png" % id)
 	for side in 2:
 		_fit_glove(_sprites[side].material, _active[side])
 
@@ -39,8 +48,19 @@ func set_glove(id: String) -> void:
 func _fit_glove(ink: ShaderMaterial, pose: String) -> void:
 	var enabled := not _glove.is_empty() and not pose.is_empty()
 	ink.set_shader_parameter(&"gloved", enabled)
+	ink.set_shader_parameter(&"wraps", _glove == "linen")
+	ink.set_shader_parameter(&"glove_cut", null)
 	if not enabled:
 		ink.set_shader_parameter(&"glove_art", null)
+		return
+	if _glove != "linen":
+		ink.set_shader_parameter(&"glove_cut", Cuts.mask_for(pose))
+		ink.set_shader_parameter(&"glove_panel", Cuts.CUTS[pose][1])
+		var fabric: Color = MATERIALS[_glove][0]
+		var thread: Color = MATERIALS[_glove][1]
+		ink.set_shader_parameter(&"glove_fabric", Vector3(fabric.r, fabric.g, fabric.b))
+		ink.set_shader_parameter(&"glove_thread", Vector3(thread.r, thread.g, thread.b))
+		ink.set_shader_parameter(&"glove_art", _glove_art.idle)
 		return
 	var frame := ACTIONS.find(pose)
 	var region := Vector4(0, 0, 1, 1)
@@ -71,6 +91,7 @@ func set_hand_framing(height_px: float, angle_deg: float, spacing_px := 0.0) -> 
 func _dress(side: int) -> void:
 	_wardrobes[side].position = _sprites[side].offset
 	_wardrobes[side].dress(_active[side], "right" if side else "left", _robe, _jewelry[side])
+	_wardrobes[side].bind_sleeve_shadow(_sprites[side].material)
 
 
 func _fit() -> void:

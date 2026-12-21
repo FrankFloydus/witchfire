@@ -28,7 +28,7 @@ func _shot(label: String) -> void:
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
-	game = preload("res://game/atelier.tscn").instantiate()
+	game = preload("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	trial = game.atelier
@@ -37,7 +37,7 @@ func _run() -> void:
 	var left = trial.auras.left
 	var right = trial.auras.right
 	_check(not left.visible and not right.visible, "Idle must be unlit")
-	trial.cycle_robe()
+	_check(trial.robe == "ragged", "Missing starting robe")
 	trial.toggle_jewelry()
 	for id in trial.GLOVES:
 		trial.choose_glove(id)

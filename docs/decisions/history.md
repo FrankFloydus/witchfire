@@ -1,5 +1,19 @@
 # How The Hollow Choir became a first-person spellcaster
 
+## Fitted glove material
+
+Swapping in entire glove paintings shifted the wrist and changed the exposed fingers. The [fitted glove method](../../player/atelier/gloves/README.md) keeps the same source sample and alpha through finger articulation. [Glove cuts](../../player/atelier/gloves/cuts.gd) define the fabric coverage and the back panel in each pose. Linen Wraps remain the original comparison by request.
+
+## Original sleeve paint and optional dye
+
+The wrist is inside the sleeve. A painted rear rim drawn over the arm reads as an empty tube. Clip the opening along its front lip before dye and roll, then judge it on a bare wrist. The nine Mail IDs now carry ritual fabrics with small dark iron fasteners to fit the witch. Existing placements and legendary references keep their IDs.
+
+The shared violet ramp and repeated collars hid most of the differences between bases in first person. Keep a distinct wrist detail on each [base painting](../../lab/robes/wide/sheets/native/briefs.json). Retain IDs and owner corrections when changing the registration. The legacy violet swatch with `custom: false` means no tint. An explicit violet remains a dye. The original source stays separate from the temporary fabric tile. Test both looks at the same pose and framing. See [robe checks](../../lab/robes/wide/README.md#verification).
+
+## One Play scene
+
+The experimental hands, crosshairs and camera previously lived in different playable scenes. F5 could read a profile without applying its lens. Keep the equipped wrists, sight collection and render-only lens together in `game/main.tscn`. The unshaken Eye owns aiming. Rehearsals in R advance the wrists and camera while combat stays paused. A visible pointer cannot cast. Preserve the browser fitting workflow and the editable assets used to export motion. Historical trial instructions below refer to revision `0d917c1` or earlier.
+
 ## Legendary sleeve light and liquid
 
 The owner found the first glows too dim, then the stronger pass overwhelmed the painted details. Give every legendary robe its own continuous light control. Keep the unlit motion and static painting available. Avoid symbols floating over the design. Animate its existing metalwork and fabric. Blood Reliquary originally sampled tilt and bubbles from one frame index, so reversing direction made the blood read as rigid. Use independent time and gravity in the shared fluid shader. Verify with the [robe guide](../robe-effects.md) and `tests/robe_glow.gd`.
@@ -36,7 +50,7 @@ The [ring fitting trial](../../lab/ring/README.md) is separate from the main han
 
 ## Hand calibration
 
-Screen-space rotation alone left the same face on top of differently tilted fingers. [Ring Atelier](../../lab/ring/bench/bench.tscn) uses a 3D finger segment for orientation and the wardrobe shader for the actual illustrated result. A stroke on the artwork places the stone using its projected centre. The rig stays in the calibration scene. The lab stores a reusable fit for each of the 24 finger and pose combinations.
+Screen-space rotation alone left the same face on top of differently tilted fingers. [Ring Atelier](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/bench/bench.tscn) uses a 3D finger segment for orientation and the wardrobe shader for the actual illustrated result. A stroke on the artwork places the stone using its projected centre. The rig stays in the calibration scene. The lab stores a reusable fit for each of the 24 finger and pose combinations.
 
 The first [left-hand study](../../lab/hand_rig/README.md) shaped the anatomy from a single painted outline. It looked plausible from one angle and failed from the side. The replacement uses the open anatomical mesh as the bind and fits the drawing by posing the joints. Bake the hand and occluded ring separately so toggling equipment needs no extra animation. The rig remains available as a study.
 
@@ -82,7 +96,7 @@ Changing the silhouettes invalidated old judgments. The [migration](../../tools/
 
 ## Equipment identity and the wrist
 
-The first repeated flared cut made different robes look alike in first person. Compare every new family on the same wrist with the bracelet removed. Keep broad cuts, fitted wraps, puffed linen, fur, mail and articulated leather distinct under a single dye. Legendary garments need their own structure, colors and shape at the wrist. The [full collection](../../tools/hand_axes/README.md) uses 40 ring bases, 40 wrist bases and 124 robe bases, with 40 legendary rings, 25 legendary cuffs and 30 legendary robes. The [PoE body armour list](https://poedb.tw/us/Body_Armours) informed the count alone. Magic and rare versions may retain a base visual. Legendary entries link back through `baseId`. The item levels are design placeholders.
+The first repeated flared cut made different robes look alike in first person. Compare every new family on the same wrist with the bracelet removed. Keep broad cuts, fitted wraps, puffed linen, fur, ritual cloth and articulated leather distinct under a single dye. Legendary garments need their own structure, colors and shape at the wrist. The [full collection](../../tools/hand_axes/README.md) uses 40 ring bases, 40 wrist bases and 124 robe bases, with 40 legendary rings, 25 legendary cuffs and 30 legendary robes. The [PoE body armour list](https://poedb.tw/us/Body_Armours) informed the count alone. Magic and rare versions may retain a base visual. Legendary entries link back through `baseId`. The item levels are design placeholders.
 
 Corrections now belong to the model. A shared adjustment follows it across poses, and a local adjustment follows one model, slot and drawing. Old shared slot values are fallback data. The [bake](../../tools/hand_axes/export_game.py) includes selected base dyes and geometry on separate texture pages. The trial uses all pieces without changing classic hands or assigning item stats. Sleeve Roll projects the visible front over the arm without moving its outline or rotating the cuff. The game bakes a distinct tile for each adjusted roll so different poses can still share one design.
 

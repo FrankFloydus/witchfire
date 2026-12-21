@@ -3,7 +3,12 @@ extends SceneTree
 const HANDS := preload("res://player/hands/hands.tscn")
 const WEAR := preload("res://lab/ring/hand.gdshader")
 const DIAL := preload("res://lab/ring/bench/plate.gd")
-const GUIDES := preload("res://tests/painted_comparison.gd").THUMB_BONES
+const GUIDES := [
+	Vector4(273.29,229.72,436.29,170.43),
+	Vector4(301.81,241.55,415.59,224.95),
+	Vector4(361,279,406,266),
+	Vector4(425,518.5,500,472.5),
+]
 const GEM := preload("res://lab/ring/domani.tres")
 const BAND := preload("res://lab/ring/band.tres")
 const POSES := ["Rest", "Clasp", "Push", "Channel"]

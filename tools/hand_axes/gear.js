@@ -19,9 +19,31 @@ function publicCatalog(){
 const metalOptions={original:'Original',iron:'Iron',silver:'Silver',brass:'Brass',gold:'Gold',copper:'Copper',coal:'Blackened',moss:'Verdigris',night:'Indigo',wine:'Blood iron',bone:'Bone'};
 const gemOptions={original:'Original',ruby:'Ruby',emerald:'Emerald',amethyst:'Amethyst',sapphire:'Sapphire',opal:'Opal',amber:'Amber',onyx:'Onyx'};
 const stoneTones={ruby:[.95,.11,.21],emerald:[.08,.78,.47],amethyst:[.65,.25,.91],sapphire:[.14,.42,1],opal:[.56,.84,.96],amber:[1,.52,.09],onyx:[.23,.19,.3]};
+function dyeHex(value){
+  return typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value)?value.toLowerCase():null;
+}
+function dyeRGB(hex){
+  return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+}
+function rgbHex(rgb){
+  return '#'+rgb.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+}
+function finishHex(channel,value){
+  if(dyeHex(value))return dyeHex(value);
+  if(channel==='metal')return (metalTones[value]||metalTones.silver)[2];
+  return rgbHex((stoneTones[value]||stoneTones.opal).map(v=>255*v));
+}
+// Make a four-step lighting ramp from one worn metal color. Keep custom
+// values out of the named preset table as the pointer crosses the picker.
+function finishRamp(value){
+  if(!dyeHex(value))return metalTones[value];
+  const rgb=dyeRGB(value);
+  const mix=(base,t)=>rgbHex(rgb.map((v,i)=>v*(1-t)+base[i]*t));
+  return [mix([10,6,16],.86),mix([18,12,24],.53),value,mix([255,246,221],.55)];
+}
 // Only tint coloured facets. Leave neutral metal, ink and glints visible.
 function colorStone(source,tint){
-  const tone=stoneTones[tint],tile=surface(source.width,source.height);
+  const tone=stoneTones[tint]||dyeRGB(tint).map(v=>v/255),tile=surface(source.width,source.height);
   const c=tile.getContext('2d');
   c.drawImage(source,0,0);
   const p=c.getImageData(0,0,tile.width,tile.height),a=p.data;
@@ -94,17 +116,43 @@ function fitting(id,slot,original=false,preview=null){
     clip:traced?.from||Math.hypot(fit.dx,fit.dy)>base.radius?null:base.clip};
 }
 
+function validatedPalettes(rows){
+  if(!Array.isArray(rows))return null;
+  const next=[],names=new Set();
+  for(const entry of rows){
+    const name=typeof entry?.name==='string'?entry.name.trim():'';
+    if(!name||name.length>48||names.has(name.toLowerCase())||!Array.isArray(entry.colors))return null;
+    const colors=entry.colors.map(dyeHex);
+    if(colors.includes(null))return null;
+    names.add(name.toLowerCase());
+    next.push({name,colors:[...new Set(colors)]});
+  }
+  return next;
+}
+
 function makeGear(){
   const stamps={},cache=new Map(),disabled=new Set();
   const sleeves=makeSleeves();
   const finishes=new Map(),tinted=new Map();
+  let library=[];
+  function palettes(){
+    return library.map(({name,colors})=>({name,colors:[...colors]}));
+  }
+  function setPalettes(rows){
+    const next=validatedPalettes(rows);
+    if(!next)return false;
+    library=next;
+    return true;
+  }
   function colors(id){return {...(finishes.get(id)||{metal:'original',gem:'original'})}}
   function setColors(id,update){
     const d=designIndex.get(id);
     if(!d||d.rarity!=='base'||!d.metal||!update)return false;
     const finish=colors(id);
-    if(Object.hasOwn(metalOptions,update.metal))finish.metal=update.metal;
-    if(d.head!==-1 && id!=='band' && Object.hasOwn(gemOptions,update.gem))finish.gem=update.gem;
+    if(typeof update.metal==='string' && (Object.hasOwn(metalOptions,update.metal)||dyeHex(update.metal)))
+      finish.metal=dyeHex(update.metal)||update.metal;
+    if(d.head!==-1 && id!=='band' && typeof update.gem==='string' && (Object.hasOwn(gemOptions,update.gem)||dyeHex(update.gem)))
+      finish.gem=dyeHex(update.gem)||update.gem;
     if(finish.metal==='original' && finish.gem==='original')finishes.delete(id);
     else finishes.set(id,finish);
     cache.clear();
@@ -166,9 +214,12 @@ function makeGear(){
     if(name===vigil.robe)vigil.preview(tile);
     return tile;
   }
-  function setDye(...args){
-    registerDye(robe,...args);
-    selectDye(robe);
+  function setDye(color,mode,custom=true,name=robe){
+    registerDye(name,color,mode,custom);
+    selectDye(name);
+  }
+  function resetDye(name=robe){
+    setDye(initial.color,initial.mode,initial.custom,name);
   }
   function setRobe(name){
     if(name!=='none'&&!robeNames.includes(name))return;
@@ -198,17 +249,20 @@ function makeGear(){
         worn[side][s]=on(side,s);
       }
     }
-    return {relicModes:relics.modes(),robeGlow:relics.levels(),styles:designs,cuffs:{left:style('left','cuff'),right:style('right','cuff')},worn,robe,dye:dye(),fallbackDye:{...fallbackDye},clothDyes:Object.fromEntries(clothDyes),finishes:Object.fromEntries(finishes)};
+    return {palettes:palettes(),relicModes:relics.modes(),robeGlow:relics.levels(),styles:designs,cuffs:{left:style('left','cuff'),right:style('right','cuff')},worn,robe,dye:dye(),fallbackDye:{...fallbackDye},clothDyes:Object.fromEntries(clothDyes),finishes:Object.fromEntries(finishes)};
   }
   function restore(data){
     if(!data)return;
+    // Older reviews lack this field. Leave the local library intact.
+    if(data.palettes!==undefined)setPalettes(data.palettes);
     relics.restore(data.relicModes,data.robeGlow);
     setRobe(data.robe);
     // A legacy review knows only the shared swatch. Retain marks made on
     // individual models since that file was exported.
     if(data.clothDyes)clothDyes.clear();
     const saved=data.fallbackDye||data.dye;
-    if(saved)registerDye('none',saved.color,saved.mode,saved.custom??saved.color!=='#9340bd');
+    if(saved)registerDye('none',saved.color,saved.mode,
+      saved.custom??(saved.mode!==initial.mode||String(saved.color).toLowerCase()!==initial.color));
     for(const [name,value] of Object.entries(data.clothDyes||{}))
       if(value&&name!=='none')registerDye(name,value.color,value.mode,value.custom);
     if(data.finishes)finishes.clear();
@@ -310,7 +364,7 @@ function makeGear(){
     ctx.lineJoin='round';
     const side=right?'right':'left', design=sample?.design||style(side,slot);
     const metal=designIndex.get(design);
-    const finish=colors(design),heads=painted(metal,finish.gem,cuff),tone=metalTones[finish.metal];
+    const finish=colors(design),heads=painted(metal,finish.gem,cuff),tone=finishRamp(finish.metal);
     if(metal.motif){
       const chosen=tone?{...metal,metal:finish.metal,inlay:metal.inlay===metal.metal?finish.metal:metal.inlay}:metal;
       const anchor=paintMetal(ctx,chosen,f,right,cuff,heads);
@@ -494,7 +548,7 @@ function makeGear(){
     for(const l of list)if(!below||l.slot!=='cuff')put(l);
   }
   return {advance,draw,load,on,style,colors,setColors,thumbnail,setStyle,renderSlot:render,active:()=>active,toggle(){active=!active;cache.clear()},
-    setRobe,robe:()=>robe,cloth,robeMotion,drawRobe,outfit,restore,dye,setDye,
+    setRobe,robe:()=>robe,cloth,robeMotion,drawRobe,outfit,restore,dye,setDye,resetDye,palettes,setPalettes,
     set(side,slot,value){const k=side+'-'+slot;value?disabled.delete(k):disabled.add(k);cache.clear()},
     reset(){disabled.clear();cache.clear();active=true},
     invalidate(id){id?cache.delete(id):cache.clear()}};

@@ -8,6 +8,7 @@ Open `res://ui/hud.tscn` to see the in-game layout. Open an individual scene to 
 | Normal, hover, pressed, hover-pressed, disabled and focus styles | `choir.tres` → Button |
 | Shortcut badge and smaller preset buttons | `choir.tres` → Keycap and Preset |
 | Slider caption, value readout and track | `slider.tscn` and `choir.tres` → HSlider |
+| Crosshair Size, preview and collection | [sights.tscn](sights/sights.tscn) and [PlaySights](sights/play_sights.gd) |
 | Hand height, inward angle, spacing, reset and save status | [hand_settings.tscn](hand_settings.tscn) |
 | Panel border and inset brass rule | `frame.tscn`, inherited by `map.tscn` and `settings.tscn` |
 | Header and keyboard hints | `header.tscn` and `hints.tscn` |

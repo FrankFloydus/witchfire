@@ -57,6 +57,9 @@ def impact(paths):
             targets.add("rings, cuffs or marks")
         if any(f.startswith("lab/fingers/") for f in paths):
             targets.add("hands")
+        if any(f.startswith(("player/atelier/gloves/", "player/atelier/paint/gloves.gdshaderinc",
+                             "tests/glove_overlay.gd", "tests/atelier_gloves.gd")) for f in paths):
+            targets.add("gloves")
         if any(f.startswith(("player/witch.", "player/locomotion.", "audio/")) for f in paths):
             targets.add("docs/architecture.md")
         print("Review", ", ".join(sorted(targets)) or "docs/index.md")

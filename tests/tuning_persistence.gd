@@ -1,7 +1,7 @@
 extends SceneTree
 ## Use --test-no-mouse-capture. Add --save-pass=ID and --load-pass=ID on
 ## separate invocations to test a real process exit. ID is a fresh number.
-class RecordingSession extends "res://lab/fingers/motion/tuning/session.gd":
+class RecordingSession extends "res://game/game.gd":
 	var copied := ""
 	func _copy_text(text: String) -> bool:
 		copied = text
@@ -25,7 +25,7 @@ func _wait(frames: int) -> void:
 	_check(Input.mouse_mode != Input.MOUSE_MODE_CAPTURED, "Mouse captured")
 
 func _open(motion := true) -> void:
-	game = (preload("res://lab/fingers/motion/play.tscn") if motion else preload("res://game/main.tscn")).instantiate()
+	game = preload("res://game/main.tscn").instantiate()
 	if motion:
 		# Exercise the real button without changing the owner's clipboard.
 		game.set_script(RecordingSession)
@@ -64,7 +64,8 @@ func _save() -> void:
 	fields.shake_rate.value = 14.
 	fields.finger_speed.value = 1.8
 	fields.finger_noise.value = .77
-	game.trial._set_mode(1)
+	game.controls._cycle_motion()
+	game.controls._cycle_motion()
 	var retro = game.hud.get_node("Play/Settings")
 	retro._preset(4., 13., .37)
 	for key in ["nearest", "textures", "retro"]:
@@ -79,7 +80,7 @@ func _save() -> void:
 	_click(game.controls.get_node("Footer/Copy"))
 	_check(game.controls.get_node("Footer/Copy").text == "Copied", "Copy feedback")
 	_check(game.copied != "" and game.copied == FileAccess.get_file_as_string(path), "Copy missed pending values")
-	_check(game.previewing and game.player._charging, "Copy interrupted preview")
+	_check(game.previewing and game.atelier.playback.held("both"), "Copy interrupted preview")
 	_click(game.controls.get_node("Tabs/Retro"))
 	await _wait(4)
 	await _snap("copied")
@@ -95,10 +96,10 @@ func _save() -> void:
 func _load() -> void:
 	await _open()
 	var r = game.hud.get_node("Play/Settings")
-	_check(not game.panel and not game.previewing and not game.player._charging, "Restored transient UI")
-	_check(game.trial.mode == 1 and game.trial.left._mode == 1 and game.trial.right._mode == 1, "Motion mode")
-	_check(game.camera.fov_pull == 8.5 and is_equal_approx(game.camera.shake,.42) and game.camera.shake_rate == 17., "Lens or immediate exit")
-	_check(is_equal_approx(game.trial.left.finger_speed,1.8) and is_equal_approx(game.trial.right.finger_noise,.83), "Grip")
+	_check(not game.panel and not game.previewing and not game.atelier.playback.held("both"), "Restored transient UI")
+	_check(game.controls.channel.motion == "subtle", "Motion mode")
+	_check(game.controls.channel.fov_pull == 8.5 and is_equal_approx(game.controls.channel.shake,.42) and game.controls.channel.shake_rate == 17., "Lens or immediate exit")
+	_check(is_equal_approx(game.controls.channel.finger_speed,1.8) and is_equal_approx(game.controls.channel.finger_noise,.83), "Grip")
 	_check(not game.display.low and not game.display.nearest and not game.display.retro, "Video switches")
 	_check(r.get_node("Pixels").value == 4. and r.get_node("Levels").value == 13. and is_equal_approx(r.get_node("Dither").value, .37), "Retro UI")
 	_check(game.display.post.get_shader_parameter("levels") == 13 and not game.display.post.get_shader_parameter("retro"), "Inactive filter parameters")
@@ -124,7 +125,7 @@ func _load() -> void:
 		_check(disk.video.levels == 21 and disk.channel.finger_speed == speed, "Stale window replaced external settings")
 		_check(copied.video.levels == 13 and copied.channel.finger_speed == speed, "Copy lost local values")
 	await _close()
-	# The main game shares video settings and never replaces the lab effects.
+	# Changing video settings must preserve camera tuning.
 	await _open(false)
 	_check(not game.display.retro and not game.display.nearest and not game.display.low, "Main game video settings")
 	game.request("settings")
@@ -133,26 +134,26 @@ func _load() -> void:
 	_check(paused and not game._unsaved, "Paused settings prevented saving")
 	await _close()
 	await _open()
-	_check(game.camera.shake_rate == 17. and game.trial.mode == 1, "Main game replaced channel")
+	_check(game.controls.channel.shake_rate == 17. and game.controls.channel.motion == "subtle", "Main game replaced channel")
 	_check(game.display.retro and game.hud.get_node("Play/Settings/Classic").button_pressed, "Shared preset")
 	game.request("settings")
 	_click(game.controls.get_node("Channel/Reset"))
 	await _close()
 	await _open()
-	_check(game.camera.shake_rate == 11. and game.display.retro and game.trial.mode == 1, "Reset persistence")
+	_check(game.controls.channel.shake_rate == 11. and game.display.retro and game.controls.channel.motion == "expressive", "Reset persistence")
 	await _close()
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	file.store_string('{"version":1,"video":{"retro":"yes","pixels":6,"levels":128},"channel":{"shake":0,"finger_speed":-1,"motion":false}}')
 	file.close()
 	await _open()
 	_check(game.display.retro and game.display.post.get_shader_parameter("pixels") == 6 and game.display.post.get_shader_parameter("levels") == 20, "Video fallback")
-	_check(game.trial.mode == 2 and game.camera.shake == 0. and game.trial.left.finger_speed == 1.65, "Channel fallback")
+	_check(game.controls.channel.motion == "expressive" and game.controls.channel.shake == 0. and game.controls.channel.finger_speed == 1.65, "Channel fallback")
 	await _close()
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string('{"video":')
 	file.close()
 	await _open()
-	_check(game.display.retro and game.camera.fov_pull == 5., "Damaged file")
+	_check(game.display.retro and game.controls.channel.fov_pull == 5., "Damaged file")
 	_check(game.tuning.save() == ERR_PARSE_ERROR and FileAccess.get_file_as_string(path) == '{"video":', "Replaced malformed profile")
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string('{"version":2}')

@@ -1,6 +1,7 @@
 extends Node3D
 ## Projectile art and impacts are ordinary independent PackedScenes.
 ## This script owns flight and contact, never their visual node structure.
+signal enemy_hit(enemy: Node, kind: StringName)
 signal struck
 signal slain
 
@@ -89,7 +90,10 @@ func _physics_process(delta: float) -> void:
 func _contact(flight: Flight, hit: Dictionary) -> void:
 	var collider: Node = hit.collider
 	if collider.has_method(&"take_hit"):
+		var health: int = collider.hp if collider.is_in_group(&"enemies") else 0
 		collider.take_hit(flight.damage, hit.position)
+		if health > 0 and collider.hp < health:
+			enemy_hit.emit(collider, flight.spell.id)
 	var normal: Vector3 = hit.normal
 	if normal.length_squared() < 0.9:
 		normal = -flight.velocity.normalized()

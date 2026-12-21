@@ -1,8 +1,10 @@
 # Painted casts
 
-This historical trial studies the left-hand emerald. [The main game](../../game/main.tscn) now uses unmarked hands with fixed violet sleeves. Use [Wardrobe](../ring/wardrobe_trial.tscn) for the eight independent gear slots. The two panes of [compare.tscn](compare.tscn) load the original painted atlases locally to keep the stone visible as a reference.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../game/main.tscn) with F5. The instructions below document the old study.
 
-Open [play.tscn](play.tscn) in Godot 4.8 and press **F6**. It shares the gameplay wrist tracks, light field and Release markers.
+This historical trial studies the left-hand emerald. [The main game](../../game/main.tscn) now uses unmarked hands with fixed violet sleeves. Use [Wardrobe](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/ring/wardrobe_trial.tscn) for the eight independent gear slots. The two panes of [compare.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/compare.tscn) load the original painted atlases locally to keep the stone visible as a reference.
+
+Open [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/play.tscn) in Godot 4.8 and press **F6**. It shares the gameplay wrist tracks, light field and Release markers.
 
 | In the dungeon | Action |
 | --- | --- |
@@ -15,7 +17,7 @@ Open [play.tscn](play.tscn) in Godot 4.8 and press **F6**. It shares the gamepla
 
 ## Inspect the same instant
 
-Open [compare.tscn](compare.tscn) with **F6**. The left pane shows the raw source, including its misplaced index stone. The right uses the playable binding. Press **K** or click **Full set** for all three rings. Both players sample one clock. The outgoing light marks the launch. The dungeon runs the actual projectile.
+Open [compare.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/compare.tscn) with **F6**. The left pane shows the raw source, including its misplaced index stone. The right uses the playable binding. Press **K** or click **Full set** for all three rings. Both players sample one clock. The outgoing light marks the launch. The dungeon runs the actual projectile.
 
 Select **1** for Witchfire or **2** for Charged. Pause with **Space**, scrub the bar or use **← / →** for 1/60 s steps. **M** jumps to the Release marker, **S** selects quarter speed and **Home** returns to the first pose. **E** toggles the stone in single-ring mode. **F** hides the effects. Use **V** for both hands, **R** for Retro and **L** for a warm key over the dark ambient light.
 
@@ -40,6 +42,6 @@ Reuse drawings until a gesture changes finger overlap. Grasp adds four right-han
 
 ## Keep the ink
 
-The [scene binding](play.gd) preserves the left material instance used by the animation tracks. The [fitting shader](../ring/hand.gdshader) replaces just the other jewelry and matching relief in the source UVs. In Rest, Clasp and Push preserve the original middle finger including the stone, band and contour. During Channel the index passes in front. The [occlusion mask](../ring/middle.gdshaderinc) removes the original misplaced index stone and reveals the small visible part of the middle ring behind it. The right material and both cuffs stay intact.
+The [scene binding](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/painted_casts/play.gd) preserves the left material instance used by the animation tracks. The [fitting shader](../ring/hand.gdshader) replaces just the other jewelry and matching relief in the source UVs. In Rest, Clasp and Push preserve the original middle finger including the stone, band and contour. During Channel the index passes in front. The [occlusion mask](../ring/middle.gdshaderinc) removes the original misplaced index stone and reveals the small visible part of the middle ring behind it. The right material and both cuffs stay intact.
 
-Edit movement on the [existing hands](../../player/hands/README.md). Every new drawing needs a fit in its own coordinates. Multiple clips can reuse a pose. Check the original and the equipped render with [the pixel comparison](../../tests/painted_comparison.gd) and the [gameplay test](../../tests/painted_casts.gd). See [verification](../../docs/verification.md) for run flags. The older [mesh experiment](../hand_rig/casts/README.md) is archived.
+Edit movement on the [existing hands](../../player/hands/README.md). Every new drawing needs a fit in its own coordinates. Multiple clips can reuse a pose. Check the original and the equipped render with [the pixel comparison](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/tests/painted_comparison.gd) and the [gameplay test](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/tests/painted_casts.gd). See [verification](../../docs/verification.md) for run flags. The older [mesh experiment](../hand_rig/casts/README.md) is archived.

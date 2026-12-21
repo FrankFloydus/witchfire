@@ -1,6 +1,8 @@
 # Sustained Witchfire
 
-Open [play.tscn](play.tscn) in Godot 4.8 and press **F6**. This trial uses the painted hands, the crypt and the [Motion controls](../motion/README.md). The main scene and Motion still use the combined sphere.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+
+Open [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/sustained/play.tscn) in Godot 4.8 and press **F6**. This trial uses the painted hands, the crypt and the [Motion controls](../motion/README.md). The main scene and Motion still use the combined sphere.
 
 | Control | Action |
 | --- | --- |
@@ -23,7 +25,7 @@ Try sweeping from the Warden to the caster, then release either button while hol
 
 ## Crosshairs
 
-C2 New Moon is the starting sight and the fallback for a retired or locked ID. In the [picker](sights/sights.tscn), hover or focus to see the goal. The marked tile stays equipped during a trial. Clicking it ends the preview early. Pausing the dungeon suspends the timer. Unlocking a sight during a trial lets you equip it from the collection.
+C2 New Moon is the starting sight and the fallback for a retired or locked ID. In the [picker](../../../ui/sights/sights.tscn), hover or focus to see the goal. The marked tile stays equipped during a trial. Clicking it ends the preview early. Pausing the dungeon suspends the timer. Unlocking a sight during a trial lets you equip it from the collection.
 
 | Cumulative goal | Sights in threshold order |
 | --- | --- |
@@ -35,8 +37,8 @@ C2 New Moon is the starting sight and the fallback for a retired or locked ID. I
 | Hit 2, 5 enemies with both spells | E1 Twinflame, E4 Sunder |
 | Escape once | E3 Eclipse |
 
-[Rewards](sights/rewards.gd) counts a target once per goal in each dungeon. Both spell orders work. The [collection](sights/collection.gd) saves progress to `user://sustained_sights.cfg`. Only the equipped `sights.id` goes into Copy tuning and the tuning profile. Editor playtests write [game/tuning.json](../../../game/tuning.json) and exported games use `user://tuning.json`.
+[Rewards](../../../ui/sights/rewards.gd) counts a target once per goal in each dungeon. Both spell orders work. The [collection](../../../ui/sights/collection.gd) saves progress to `user://sustained_sights.cfg`. Only the equipped `sights.id` goes into Copy tuning and the tuning profile. Editor playtests write [game/tuning.json](../../../game/tuning.json) and exported games use `user://tuning.json`.
 
-Edit the [SVG masters](sights/art/) and keep their IDs in [marks.gd](sights/marks.gd). The shared tile, frame and button use the game theme. In the dungeon the sight occupies a square of 24 px at 720p or 32 px at 1080p in both modes. The [world finish](../../../presentation/retro.gdshader) samples the 512 px master at native resolution or the coverage-based [pixel art](sights/pixel_art.gd) in Retro. Side accents pick up the room light. A dark rim preserves the center over Witchfire. The point turns amber over a target. At coarse world settings the sight keeps its own finer pixel grid. The picker and labels stay outside the world pass. [Grasp](../grasp/README.md) shares this collection.
+Edit the [SVG masters](../../../ui/sights/art/) and keep their IDs in [marks.gd](../../../ui/sights/marks.gd). The shared tile, frame and button use the game theme. In the dungeon the sight occupies a square of 24 px at 720p or 32 px at 1080p in both modes. The [world finish](../../../presentation/retro.gdshader) samples the 512 px master at native resolution or the coverage-based [pixel art](../../../ui/sights/pixel_art.gd) in Retro. Side accents pick up the room light. A dark rim preserves the center over Witchfire. The point turns amber over a target. At coarse world settings the sight keeps its own finer pixel grid. The picker and labels stay outside the world pass. [Grasp](../grasp/README.md) shares this collection.
 
 See the [verification guide](../../../docs/verification.md) for the automated checks.

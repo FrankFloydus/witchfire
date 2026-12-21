@@ -156,7 +156,7 @@ func run() -> void:
 		enemy.active = false
 	var warden = game.get_node("Stage/Dungeon/Entrance/Warden")
 	player.rotation.y = -atan2(warden.global_position.x - player.global_position.x, player.global_position.z - warden.global_position.z)
-	player.hands.fired.connect(func(kind): fired.append(kind))
+	player.launch.connect(func(kind, _origin, _direction, _power): fired.append(kind))
 	player.trigger(1, true)
 	await frames(55)
 	player.trigger(1, false)

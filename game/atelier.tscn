@@ -1,8 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://game/main.tscn" id="game"]
-[ext_resource type="PackedScene" path="res://player/atelier/atelier.tscn" id="gestures"]
-
-[node name="Witchfire" instance=ExtResource("game")]
-
-[node name="Atelier" parent="Stage" instance=ExtResource("gestures")]

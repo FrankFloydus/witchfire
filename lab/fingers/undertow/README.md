@@ -1,6 +1,8 @@
 # Grasp · Hold and release
 
-Play [the dungeon](play.tscn) with **F6** in Godot 4.8. This is a separate timing study. [Original Grasp](../grasp/README.md) still closes automatically, with an early release to drop.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+
+Play [the dungeon](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/undertow/play.tscn) with **F6** in Godot 4.8. This is a separate timing study. [Original Grasp](../grasp/README.md) still closes automatically, with an early release to drop.
 
 | Input | Result |
 | --- | --- |
@@ -15,7 +17,7 @@ Play [the dungeon](play.tscn) with **F6** in Godot 4.8. This is a separate timin
 | 1 / 2 / 3 | Original, Subtle or Expressive. Original disables the added tremor. |
 | V | Switch Retro on or off. |
 
-Each wrist keeps its color through a swap. In [play.tscn](play.tscn), edit Left Magic (green) and Right Magic (violet) on the root. The [palette](palette.gd) follows each hand through the light, bindings on the captive, jet, contact and final magical flash. Blood stays red. A jet that kills the captive first earns one kill and its own flash.
+Each wrist keeps its color through a swap. In [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/undertow/play.tscn), edit Left Magic (green) and Right Magic (violet) on the root. The [palette](palette.gd) follows each hand through the light, bindings on the captive, jet, contact and final magical flash. Blood stays red. A jet that kills the captive first earns one kill and its own flash.
 
 The grip breaks behind cover, outside reach or when turning away. It never acquires a second creature mid-cast. Only a fresh press can catch a new victim. A successful crush consumes the target's remaining HP for this experiment. Keep that prototype rule separate from damage balance in the main game.
 
@@ -23,7 +25,7 @@ The grip breaks behind cover, outside reach or when turning away. It never acqui
 
 Once the hand catches a creature, press **R**. You can release the mouse to move the sliders. Closing the panel then drops the captive unharmed. Keep the original mouse button down through closing if you want to finish the cast with a normal release. Opening the panel before Catch starts a harmless rehearsal.
 
-The [camera](../motion/tuning/channel_camera.gd) tightens during the lift and keeps a continuous rhythm across Hold loops. The other wrist can fire without doubling the effect. On release the shake fades over 75 ms and the field of view returns over 200 ms. The player's aiming ray stays fixed. Set either effect to zero to disable it.
+The [camera](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/channel_camera.gd) tightens during the lift and keeps a continuous rhythm across Hold loops. The other wrist can fire without doubling the effect. On release the shake fades over 75 ms and the field of view returns over 200 ms. The player's aiming ray stays fixed. Set either effect to zero to disable it.
 
 The three camera settings save separately from Charged under `grasp_camera` in [game/tuning.json](../../../game/tuning.json) during editor playtests and in `user://tuning.json` in exported games. Both wrists use that profile. Finger controls and motion level remain shared.
 

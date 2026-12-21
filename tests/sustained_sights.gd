@@ -1,8 +1,8 @@
 extends SceneTree
-## Click real controls on the inherited dungeon. No mouse capture, profile or clipboard.
+## Click real controls on the main Play dungeon. No mouse capture, profile or clipboard.
 const CATALOG := ["A1", "A2", "A3", "A4", "B2", "C2", "C4", "D2", "E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4"]
-const PixelArt = preload("res://lab/fingers/sustained/sights/pixel_art.gd")
-const Marks = preload("res://lab/fingers/sustained/sights/marks.gd")
+const PixelArt = preload("res://ui/sights/pixel_art.gd")
+const Marks = preload("res://ui/sights/marks.gd")
 var failures := 0
 var game
 
@@ -32,7 +32,7 @@ func _click(control: Control) -> void:
 		root.push_input(event, true)
 
 func _open() -> void:
-	game = preload("res://lab/fingers/sustained/play.tscn").instantiate()
+	game = preload("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	for i in 12:
@@ -41,7 +41,7 @@ func _open() -> void:
 func _check_sprites() -> void:
 	for id in CATALOG:
 		var master := Marks.texture(id)
-		for side in [24, 32]:
+		for side in [18, 24, 28, 30, 32, 36, 40, 42]:
 			var sprite := PixelArt.texture(id, side)
 			_check(sprite == PixelArt.texture(id, side), "Uncached sight " + id)
 			_check(sprite.get_width() == side and master.get_width() == 512, "Resampled master " + id)
@@ -95,6 +95,11 @@ func _check_pinprick() -> void:
 		_check(colors[0].g > .64 and colors[0].g - colors[1].g > .21 and colors[1].r > .7, "A1 target feedback %s %s" % [block, colors])
 	game.display.post.set_shader_parameter("pixels", previous)
 
+func _proof(label: String) -> void:
+	await RenderingServer.frame_post_draw
+	var path := "res://proof/play-sight-%s-%d.png" % [label, root.size.x]
+	_check(root.get_texture().get_image().save_png(path) == OK, "Could not save " + path)
+
 func _run() -> void:
 	if "--test-no-mouse-capture" not in OS.get_cmdline_user_args():
 		quit(2)
@@ -103,11 +108,13 @@ func _run() -> void:
 	# Simulate a pre-selection profile that has a retired mark equipped.
 	set_meta(preload("res://game/tuning_store.gd").CACHE, {"version": 1, "sights": {"id": "D4"}})
 	await _open()
-	var sights = game.sights
+	var sights = game.sights.picker
 	_check(game.tuning.section("sights").get("id") == "C2", "Stale profile selection")
 	var aim: TextureRect = sights.get_node("Ink/Aim")
 	var grid := sights.get_node("Picker/Book/Grid") as GridContainer
-	_check(not game.hud.get_node("Play/Reticle").visible, "Stock sight still visible")
+	for part in ["Sight", "Heart", "HeartShadow"]:
+		_check(not game.hud.get_node("Play/Reticle/" + part).visible, "Stock sight still visible")
+	_check(game.hud.get_node("Play/Reticle/Charge").is_visible_in_tree(), "Charge ring hidden")
 	_check(sights.selected_id == "C2", "Removed sight should fall back to New Moon")
 	_check(Marks.NAMES.keys() == CATALOG and Marks.ART.keys() == CATALOG, "Wrong crosshair catalog")
 	var ids := grid.get_children().map(func(tile): return String(tile.name))
@@ -125,10 +132,12 @@ func _run() -> void:
 		var expected := 32 if root.size.x == 1920 else 24
 		if root.size.x in [1024, 1280, 1920]:
 			_check(active.get_width() == expected and post.get_shader_parameter("sight_pitch") == 1., "Wrong sight size for " + str(root.size))
-	_key(KEY_C)
+	_key(KEY_K)
 	await process_frame
-	_check(paused and grid.is_visible_in_tree() and not aim.visible, "C opens and pauses")
+	_check(paused and grid.is_visible_in_tree() and not aim.visible, "K opens and pauses")
 	_check(post.get_shader_parameter("sight_pitch") == 0., "Duplicate sight in the collection")
+	if DisplayServer.get_name() != "headless":
+		await _proof("grid-retro")
 	var toggle := sights.get_node("Picker/Book/Retro") as Button
 	_check(toggle.button_pressed and grid.get_node("C2/Glyph").texture == active, "Grid has wrong style")
 	_click(toggle)
@@ -139,7 +148,7 @@ func _run() -> void:
 	_check(paused and game.display.retro and toggle.button_pressed, "Retro keyboard toggle")
 	_key(KEY_ESCAPE)
 	_check(not paused and not aim.visible and post.get_shader_parameter("sight_pitch") > 0., "No sight after dismiss")
-	_key(KEY_C)
+	_key(KEY_K)
 	_key(KEY_V)
 	await process_frame
 	_check(paused and not game.display.retro and aim.texture == normal_art, "Retro must use the same source")
@@ -147,19 +156,23 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://proof/fire-picker-%d.png" % root.size.x)
 	_key(KEY_ESCAPE)
-	_check(not paused and not game.choosing, "Escape did not resume")
+	_check(not paused and not game.sights.choosing, "Escape did not resume")
 	_check(not aim.visible and post.get_shader_parameter("sight_pitch") < 0. and post.get_shader_parameter("sight_ink") == normal_art, "Native sight missing or drawn twice")
 	if DisplayServer.get_name() != "headless" and root.size.x in [1024, 1280, 1920]:
 		_check(post.get_shader_parameter("sight_pitch") == -float(active.get_width()), "Switching Retro resized the sight")
-	_click(game.get_node("Crosshairs/Open"))
+	_key(KEY_ESCAPE)
+	_check(paused, "Free cursor must pause play")
+	_click(game.get_node("PlaySights/Open"))
 	await process_frame
-	_check(game.choosing, "Header did not open")
+	_check(game.sights.choosing, "Header did not open")
 	_click(sights.get_node("Picker/Book/Close"))
-	_check(not paused and not game.choosing, "Close did not resume")
+	_check(paused and not game.sights.choosing, "Close discarded free cursor state")
+	_key(KEY_ESCAPE)
+	_check(not paused, "Free cursor did not resume")
 	for button in grid.get_children():
 		var id := String(button.name)
-		_check(game.collection.rewards.is_open(id) == (id == "C2"), "Initial access " + id)
-		_key(KEY_C)
+		_check(game.sights.collection.rewards.is_open(id) == (id == "C2"), "Initial access " + id)
+		_key(KEY_K)
 		await process_frame
 		_click(button)
 		await process_frame
@@ -167,13 +180,27 @@ func _run() -> void:
 		_check(post.get_shader_parameter("sight_ink") == aim.texture and post.get_shader_parameter("sight_pitch") < 0., "Missing native trial " + id)
 		_check(sights.selected_id == "C2" and game.tuning.section("sights").get("id") == "C2", "Trial was equipped")
 		_check(game.player._buttons == 0 and not game.player.awake, "Tile fired a spell")
-		sights.set_state(true, game.display.retro, 2.)
+		if id == "B2" and DisplayServer.get_name() != "headless":
+			await _proof("trial-native")
+			_key(KEY_V)
+			await _proof("trial-retro")
+			_key(KEY_V)
+		sights.set_state(true, game.display.retro)
 		_check(aim.material.get_shader_parameter("targeting") == true and post.get_shader_parameter("sight_target") == true, "No target change on " + id)
 	_check(sights.trying == "F4", "No preview")
 	_key(KEY_V)
 	await process_frame
 	active = post.get_shader_parameter("sight_ink")
 	_check(active == PixelArt.texture("F4", active.get_width()), "Lost trial on toggle")
+	for key in [KEY_TAB, KEY_M, KEY_R]:
+		_key(key)
+		_check(paused and post.get_shader_parameter("sight_pitch") == 0., "Crosshair over a panel")
+		_key(KEY_K)
+		_check(not game.sights.choosing and not game.sights.get_node("Open").visible, "Overlapping menus")
+		sights._process(20.)
+		_check(sights.trying == "F4", "Paused trial expired")
+		_key(KEY_ESCAPE)
+		_check(not paused and post.get_shader_parameter("sight_pitch") > 0., "Sight did not return after panel")
 	sights._process(14.5)
 	_check(sights.trying == "F4", "Preview ended early")
 	sights._process(.6)
@@ -181,36 +208,36 @@ func _run() -> void:
 	# Stay behind cover for the interface checks, with the original opponents asleep.
 	game.player.awakened.disconnect(game._start)
 	game.player._turn(Vector2(-1.3, .12))
+	var hands = game.atelier
+	hands.equip("left", hands.KINDS.find("sustained"))
+	hands.equip("right", hands.KINDS.find("snap"))
 	game.player.trigger(2, true)
-	for i in 24:
-		await process_frame
-	_check(game.grip.emitting, "No emission to cancel")
-	_key(KEY_C)
+	for i in 33:
+		await physics_frame
+	_check(hands.focus.left.jet.visible, "No emission to cancel")
+	_key(KEY_K)
 	await process_frame
-	_check(paused and not game.grip.active and not game.flame.jet.visible, "Spell in menu")
-	_key(KEY_C)
-	_key(KEY_R)
-	_click(game.controls.get_node("Tabs/Preview"))
-	await process_frame
-	_check(game.previewing, "Preview failed")
-	_key(KEY_C)
-	_check(paused and game.choosing and not game.panel and not game.previewing, "Preview overlap")
-	_key(KEY_ESCAPE)
-	_check(not paused and not game.player._charging, "Resumed casting")
-	var counts: Dictionary = game.collection.rewards.snapshot()
+	_check(paused and not hands.focus.left.emitting and not hands.focus.left.jet.visible, "Spell in menu")
+	_key(KEY_TAB)
+	_check(game.sights.choosing and not hands.selecting and not hands.picker.visible, "Spellbook over the grid")
+	_key(KEY_K)
+	_check(not paused and hands.picker.visible and not hands.focus.left.emitting, "Resumed casting")
+	var counts: Dictionary = game.sights.collection.rewards.snapshot()
 	_check(counts["witchfire"] == 0 and counts["void"] == 0, "Preview or wall counted as hit")
 	var warden = game.dungeon.get_node("Entrance/Warden")
-	game.player.look_at(warden.global_position)
-	game.player._pitch = -.055
+	var direction: Vector3 = warden.get_node("Chest").global_position - game.player.eye.global_position
+	game.player._turn(Vector2(game.player.rotation.y - atan2(-direction.x, -direction.z),
+			game.player._pitch - atan2(direction.y, Vector2(direction.x, direction.z).length())))
+	for i in 4: await physics_frame
 	game.player.trigger(2, true)
-	for i in 33: await process_frame
+	for i in 33: await physics_frame
 	game.player.trigger(1, true)
-	for i in 65: await process_frame
+	for i in 90: await physics_frame
 	game.player.cancel()
-	counts = game.collection.rewards.snapshot()
+	counts = game.sights.collection.rewards.snapshot()
 	_check(counts["wardens"] == 1 and counts["mixed"] == 1 and counts["kills"] == 1, "Real hit and death signals %s" % counts)
-	_check(game.collection.rewards.is_open("A1") and sights.get_node("Unlock").visible, "Pinprick reward missing")
-	_key(KEY_C)
+	_check(game.sights.collection.rewards.is_open("A1") and sights.get_node("Unlock").visible, "Pinprick reward missing")
+	_key(KEY_K)
 	await process_frame
 	_click(grid.get_node("A1"))
 	await process_frame
@@ -219,16 +246,42 @@ func _run() -> void:
 		await _check_pinprick()
 	var video: Dictionary = game.tuning.section("video")
 	game._finish(true)
-	_check(game.collection.rewards.is_open("E3") and not aim.visible and post.get_shader_parameter("sight_pitch") == 0., "Escape grant or hidden reticle")
+	_check(game.sights.collection.rewards.is_open("E3") and not aim.visible and post.get_shader_parameter("sight_pitch") == 0., "Escape grant or hidden reticle")
 	paused = false
 	game.queue_free()
 	for i in 3:
 		await process_frame
 	await _open()
-	_check(game.sights.selected_id == "A1" and game.collection.rewards.is_open("E3") and video == game.tuning.section("video"), "Reload lost tuning")
+	_check(game.sights.picker.selected_id == "A1" and game.sights.collection.rewards.is_open("E3") and video == game.tuning.section("video"), "Reload lost tuning")
 	_check(Input.mouse_mode != Input.MOUSE_MODE_CAPTURED, "Mouse captured")
 	game.queue_free()
 	for i in 6:
 		await process_frame
-	print("Sustained sights, 16 masters, Retro, trial, mixed kill, escape and reload. Errors = ", failures)
+	# A portable profile may have a valid choice before this PC has any progression.
+	remove_meta(preload("res://ui/sights/collection.gd").CACHE)
+	set_meta(preload("res://game/tuning_store.gd").CACHE, {"version": 1, "sights": {"id": "E2"}})
+	await _open()
+	_check(game.sights.picker.selected_id == "E2" and game.sights.collection.rewards.is_open("E2"), "Missing saved Thornbind")
+	if DisplayServer.get_name() != "headless":
+		await _proof("saved")
+	_check(not game.sights.collection.rewards.is_open("F4"), "Carried mark granted unrelated Ward")
+	_key(KEY_K)
+	await process_frame
+	_click(game.sights.picker.get_node("Picker/Book/Grid/C2"))
+	await process_frame
+	_check(game.sights.picker.selected_id == "C2" and not paused, "Failed to change carried sight")
+	_key(KEY_K)
+	game._finish(false)
+	_check(not game.sights.choosing and not game.sights.collection.rewards.is_open("E3"), "Defeat or paused picker leak")
+	game.queue_free()
+	paused = false
+	for i in 3: await process_frame
+	await _open()
+	_check(game.sights.picker.selected_id == "C2" and game.sights.collection.rewards.is_open("E2"), "Lost portable mark after switch")
+	game.queue_free()
+	# Retire the last dungeon's real-time audio on fast Forward+ runs.
+	for i in 15:
+		await process_frame
+		OS.delay_msec(10)
+	print("Play sights, 16 masters, Retro, trial, mixed kill, escape and reload. Errors = ", failures)
 	quit(1 if failures else 0)

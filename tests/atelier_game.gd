@@ -88,10 +88,11 @@ func _pair(left: String, right: String) -> void:
 	trial.equip("right", trial.KINDS.find(right))
 
 func _wear_robe(id: String) -> void:
-	for i in FITS.data.catalog.robes.size() + 1:
-		if trial.robe == id:
+	for item in trial._robes:
+		if item.id == id:
+			trial.picker.chosen.emit(-1, item)
+			_check(trial.robe == id, "Cannot wear " + id)
 			return
-		_key(KEY_L)
 	_check(false, "Unreachable robe " + id)
 
 func _wear_piece(slot: int, id: String) -> void:
@@ -156,12 +157,12 @@ func _atlas(textures: Array[Texture2D]) -> void:
 func _wardrobe() -> void:
 	var left = trial.paint.get_node("Left/Wardrobe")
 	var right = trial.paint.get_node("Right/Wardrobe")
-	_check(not left.visible and not right.visible, "Atelier must start bare")
+	_check(trial.robe == "ragged" and left.visible and right.visible, "Start with Ragged Violet")
+	_check(left._layers.size() == 1 and right._layers.size() == 1, "Start without jewelry")
 	_check(left.material != right.material, "Shared wrist lighting")
 	_check(left.pages == right.pages, "Duplicated atlas")
 	_atlas(left.pages.textures)
 	_key(KEY_G)
-	_wear_robe("ragged")
 	var all_gems := {"index":"domani","middle":"domani","thumb":"domani","cuff":"cuff"}
 	for slot in 8:
 		_wear_piece(slot, "cuff" if slot % 4 == 3 else "domani")
@@ -226,14 +227,12 @@ func _catalog() -> void:
 		_pick(id)
 		_check(trial.jewelry(side)[piece] == id, "Cannot pick " + id)
 		_wear_piece(slot, "cuff" if piece == "cuff" else "domani")
-	_wear_robe("none")
-	_key(KEY_L)
 	for robe in catalog.robes:
-		_check(trial.robe == robe.id, "Skipped robe " + robe.id)
+		_wear_robe(robe.id)
 		_label(wardrobe.get_node("Robe"), robe)
 		for side in ["Left", "Right"]:
 			_check(trial.paint.get_node(side + "/Wardrobe")._layers.size() == 5, "Missing sleeve on " + side)
-		_key(KEY_L)
+	_key(KEY_L, true, true)
 	_check(trial.robe == "none", "Missing bare robe option")
 	wardrobe.get_node("Robe").pressed.emit()
 	_check(trial.picker.catalog.visible, "Cannot browse robes")
@@ -418,7 +417,7 @@ func _ossuary() -> void:
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
-	game = preload("res://game/atelier.tscn").instantiate()
+	game = preload("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	hero = game.player
@@ -427,7 +426,17 @@ func _run() -> void:
 	hero.launch.connect(func(kind, _origin, _aim, power): shots.append([kind, power]))
 	await _ticks(12)
 	_check(trial.enabled and hero.gestures == trial and not hero.hands.visible, "Atelier disabled")
+	_check(trial.left_spell == "cast" and trial.right_spell == "cast", "Default Quick Cast pair")
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	_mouse(MOUSE_BUTTON_RIGHT, true)
+	_key(KEY_C)
+	await _ticks(3)
+	_check(not hero.awake and not trial.playback.active("both") and not trial.playback.held("right") and not trial.playback.held("left"), "Free cursor started combat")
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	_mouse(MOUSE_BUTTON_RIGHT, false)
+	_key(KEY_C, false)
 	await _shot("arrival")
+	_pair("ward","snap")
 	await _wardrobe()
 	_key(KEY_TAB)
 	_check(paused and trial.selecting, "Spellbook did not open")
@@ -450,18 +459,18 @@ func _run() -> void:
 	_key(KEY_TAB)
 	_key(KEY_X)
 	_check(not paused and trial.left_spell == "ward" and trial.right_spell == "snap", "Swap")
-	_mouse(MOUSE_BUTTON_RIGHT, true)
-	_mouse(MOUSE_BUTTON_LEFT, true)
+	hero.trigger(2, true)
+	hero.trigger(1, true)
 	await _ticks(23)
 	_check(trial.focus.left.guarding and shots.size() == 1 and shots[0][0] == &"void", "Ward and Snap")
 	hero.take_hit(5, Vector3.ZERO)
 	_check(hero.hp == hero.max_hp, "Ward did not protect")
 	await _shot("ward-snap")
 	_check(trial.paint.get_node("Left/Wardrobe").visible, "Missing gear on Ward")
-	_mouse(MOUSE_BUTTON_LEFT, false)
+	hero.trigger(1, false)
 	await _ticks(80)
 	_check(trial.focus.left.guarding and shots.size() == 1, "One-shot repeated or guard expired")
-	_mouse(MOUSE_BUTTON_RIGHT, false)
+	hero.trigger(2, false)
 	await _ticks(12)
 	_check(not trial.focus.left.guarding, "Guard stuck")
 	await _shot("return")
@@ -495,13 +504,17 @@ func _run() -> void:
 	game.request(&"settings")
 	_check(paused and not trial.focus.right.jet.visible, "Settings did not cancel")
 	game.request(&"settings")
-	_key(KEY_C)
+	var combo := InputEventKey.new()
+	combo.keycode = KEY_C
+	combo.pressed = true
+	trial.shortcut(combo)
 	await _ticks(68)
 	await _shot("combined")
 	_check(trial.jewelry("left").middle == "domani" and trial.jewelry("right").index == "domani", "Changed slot during combined")
 	_key(KEY_G)
 	_wear_robe("none")
-	_key(KEY_C, false)
+	combo.pressed = false
+	trial.shortcut(combo)
 	await _ticks(24)
 	_check(shots.size() == 4 and shots.back()[0] == &"combined", "Combined release")
 	_pair("cast","cast")
@@ -525,9 +538,7 @@ func _run() -> void:
 	await _ossuary()
 	_check(trial.focus.left.guarding and trial.focus.right.guarding, "Changing gear broke Ward")
 	_key(KEY_B)
-	_check(hero.hands.visible and not trial.enabled and hero.gestures == null, "Original hands")
-	_key(KEY_B)
-	_check(trial.enabled and not trial.block_hit(), "Old guard on reentry")
+	_check(trial.enabled and hero.gestures == trial and not hero.hands.visible, "Legacy switch returned")
 	_key(KEY_TAB)
 	await _shot("wardrobe")
 	trial.picker.wardrobe.get_node("Robe").pressed.emit()
@@ -569,12 +580,10 @@ func _run() -> void:
 	root.add_child(game)
 	current_scene = game
 	await _ticks(2)
-	_check(game.atelier == null, "Original launch")
-	_key(KEY_B)
-	_check(game.atelier != null and game.atelier.enabled, "B from main")
+	_check(game.atelier.enabled and game.atelier.left_spell == "cast" and game.atelier.right_spell == "cast", "New run defaults")
 	_key(KEY_Q)
 	_key(KEY_E)
-	_check(game.atelier.left_spell == "sustained" and game.atelier.right_spell == "ward", "Q and E shortcuts")
+	_check(game.atelier.left_spell == "single" and game.atelier.right_spell == "single", "Q and E shortcuts")
 	hero = game.player
 	trial = game.atelier
 	hero.awakened.disconnect(game._start)
@@ -584,20 +593,20 @@ func _run() -> void:
 	hero._turn(Vector2(hero.rotation.y - atan2(-direction.x, -direction.z), hero._pitch - atan2(direction.y, Vector2(direction.x, direction.z).length())))
 	await _ticks(4)
 	_pair("grasp", "grasp")
-	_mouse(MOUSE_BUTTON_LEFT, true)
-	_mouse(MOUSE_BUTTON_RIGHT, true)
+	hero.trigger(1, true)
+	hero.trigger(2, true)
 	await _ticks(22)
 	_check(trial.focus.right.captive.target == victim and not trial.focus.left.captive.target, "One owner per target")
-	_mouse(MOUSE_BUTTON_LEFT, false)
-	_mouse(MOUSE_BUTTON_RIGHT, false)
+	hero.trigger(1, false)
+	hero.trigger(2, false)
 	await _ticks(55)
 	_check(victim.hp == 60 - trial.focus.right.captive.damage and victim.is_physics_processing(), "Grasp hit and release")
 	_pair("cast", "ward")
 	shots.clear()
 	hero.launch.connect(func(kind, _origin, _aim, power): shots.append([kind, power]))
-	_mouse(MOUSE_BUTTON_RIGHT, true)
+	hero.trigger(2, true)
 	await _ticks(62)
-	_mouse(MOUSE_BUTTON_RIGHT, false)
+	hero.trigger(2, false)
 	_check(shots.size() >= 2 and shots[0][0] == &"witchfire", "Quick cast repeated fire")
 	# Allow a pending release to finish before checking for further shots.
 	await _ticks(26)

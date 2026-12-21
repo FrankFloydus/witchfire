@@ -10,7 +10,13 @@ const SHORTCUTS := [&"look", &"free_cursor", &"settings", &"map", &"retro", &"ne
 @onready var display = $Display
 @onready var _save_timer: Timer = $SaveTuning
 @onready var _hand_settings = $HUD/Play/HandSettings
-@onready var _has_hand_settings := scene_file_path in ["res://game/main.tscn", "res://game/atelier.tscn"]
+@onready var controls = $HUD/Play/CastControls
+@onready var camera = $CastCamera
+@onready var sights = $PlaySights
+@onready var atelier = $Stage/Atelier
+var previewing := false
+var _cursor_free := false
+var _focused := true
 var _framing := Vector3.ZERO
 var tuning := preload("res://game/tuning_store.gd").new()
 var _tuning_ready := false
@@ -22,7 +28,6 @@ var atlas := false
 var _revealed := {}
 var _here := Vector2i.MAX
 var _last_yaw := INF
-var atelier: Node
 
 func _ready() -> void:
 	if DisplayServer.get_name() != "headless":
@@ -31,32 +36,69 @@ func _ready() -> void:
 		enemy.shoot.connect(spells.shoot)
 		enemy.died.connect(spells.explode)
 	_save_timer.timeout.connect(_flush_tuning)
-	if _has_hand_settings:
-		_hand_settings.adjusted.connect(_hand_adjusted)
-		save_status_changed.connect(_hand_save_status)
-		$HUD/Play/Header/Retro.text = "Tuning"
-		$HUD/Play/Header/Retro.tooltip_text = "Hand position and Retro settings (R)"
+	_hand_settings.adjusted.connect(_hand_adjusted)
+	save_status_changed.connect(_hand_save_status)
+	$HUD/Play/Header/Retro.text = "Tuning"
+	$HUD/Play/Header/Retro.tooltip_text = "Camera, hands and Retro (R)"
 	tuning.load_settings(get_tree())
+	atelier.bind(self)
+	camera.bind(player)
+	controls.attach(hud.get_node("Play/Settings"))
+	controls.changed.connect(_camera_changed)
+	controls.preview_requested.connect(_preview)
+	controls.profile_changed.connect(_preview_profile)
+	controls.copy_requested.connect(_copy_tuning)
+	controls.close_requested.connect(request.bind(&"settings"))
+	save_status_changed.connect(controls.set_save_status)
 	_restore_tuning()
 	_collect_tuning()
+	sights.bind(self)
 	_tuning_ready = true
 	_sync()
-	if has_node("Stage/Atelier"):
-		atelier = $Stage/Atelier
-		atelier.bind(self)
-		_apply_hand_framing()
-	elif scene_file_path == "res://game/main.tscn":
-		$HUD/Play/Hints/Controls.text += "   ·   B Atelier"
+
+func _camera_changed() -> void:
+	camera.configure(controls.channel, controls.grasp)
+	atelier.playback.configure(controls.channel)
+	_tuning_changed()
+
+func _preview_profile() -> void:
+	if previewing:
+		_preview(true)
+
+func _preview(on: bool) -> void:
+	previewing = on and panel and not ended
+	controls.set_preview(previewing)
+	# Rehearse the same clips and lens while the dungeon and player stay paused.
+	atelier.process_mode = PROCESS_MODE_ALWAYS if previewing else PROCESS_MODE_INHERIT
+	camera.process_mode = PROCESS_MODE_ALWAYS if previewing else PROCESS_MODE_PAUSABLE
+	camera.cancel()
+	if not previewing:
+		atelier.cancel(true)
+	elif controls.lifting:
+		atelier.preview_grasp()
+	else:
+		atelier.preview_charge()
+
+func _copy_tuning() -> void:
+	_flush_tuning()
+	controls.show_copy_result(_copy_text(tuning.as_json()))
+
+func _copy_text(text: String) -> bool:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD) or "--test-no-mouse-capture" in OS.get_cmdline_user_args():
+		return false
+	DisplayServer.clipboard_set(text)
+	return DisplayServer.clipboard_get().replace("\r\n", "\n") == text
 
 func _restore_tuning() -> void:
-	if _has_hand_settings:
-		var hands := tuning.section("hands")
-		_framing = Vector3(
-			_slider_value(_hand_settings.get_node("Height"), hands.get("height"), 0.0),
-			_slider_value(_hand_settings.get_node("Angle"), hands.get("angle"), 0.0),
-			_slider_value(_hand_settings.get_node("Spacing"), hands.get("spacing"), 0.0))
-		_hand_settings.set_values(_framing.x, _framing.y, _framing.z)
-		_apply_hand_framing()
+	controls.restore(self)
+	_camera_changed()
+	var hands := tuning.section("hands")
+	_framing = Vector3(
+		_slider_value(_hand_settings.get_node("Height"), hands.get("height"), 0.0),
+		_slider_value(_hand_settings.get_node("Angle"), hands.get("angle"), 0.0),
+		_slider_value(_hand_settings.get_node("Spacing"), hands.get("spacing"), 0.0))
+	_hand_settings.set_values(_framing.x, _framing.y, _framing.z)
+	_apply_hand_framing()
 	var video := tuning.section("video")
 	if video.is_empty():
 		return
@@ -77,9 +119,10 @@ func _slider_value(slider: Range, value: Variant, fallback: float) -> float:
 	return fallback
 
 func _collect_tuning() -> void:
-	if _has_hand_settings:
-		tuning.set_section("hands", {"height": _framing.x, "angle": _framing.y,
-				"spacing": _framing.z}, _tuning_ready)
+	tuning.set_section("channel", controls.channel, _tuning_ready)
+	tuning.set_section("grasp_camera", controls.grasp, _tuning_ready)
+	tuning.set_section("hands", {"height": _framing.x, "angle": _framing.y,
+			"spacing": _framing.z}, _tuning_ready)
 	var video := {"low": display.low, "nearest": display.nearest, "retro": display.retro}
 	for key in ["pixels", "levels", "dither"]:
 		video[key] = display.post.get_shader_parameter(key)
@@ -87,8 +130,7 @@ func _collect_tuning() -> void:
 
 func _apply_hand_framing() -> void:
 	player.hands.set_hand_framing(_framing.x, _framing.y, _framing.z)
-	if atelier:
-		atelier.paint.set_hand_framing(_framing.x, _framing.y, _framing.z)
+	atelier.paint.set_hand_framing(_framing.x, _framing.y, _framing.z)
 
 func _hand_adjusted(height_px: float, angle_deg: float, spacing_px: float) -> void:
 	_framing = Vector3(height_px, angle_deg, spacing_px)
@@ -141,30 +183,43 @@ func _slain() -> void:
 	$Stage/Witch/Audio/Shatter.play()
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST] and is_node_ready():
+	if not is_node_ready():
+		return
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_focused = true
+		_sync()
+	elif what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
 		_flush_tuning()
 		if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_focused = false
 			_release()
+			_sync()
 
 func _release() -> void:
-	player.cancel()
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if previewing:
+		_preview(false)
+	camera.cancel()
+	player.cancel(true)
+	_set_capture(false)
 	hud.set_aiming(false)
 
 func _input(event: InputEvent) -> void:
-	if not (ended or panel or atlas) and event is InputEventKey and not event.echo:
-		if event.pressed and event.keycode == KEY_B and scene_file_path in ["res://game/main.tscn", "res://game/atelier.tscn"]:
-			if not atelier:
-				atelier = load("res://player/atelier/atelier.tscn").instantiate()
-				$Stage.add_child(atelier)
-				atelier.bind(self)
-				_apply_hand_framing()
-			else:
-				atelier.set_enabled(not atelier.enabled)
+	if event is InputEventMouseButton and event.shift_pressed and not get_tree().paused:
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			if event.pressed:
+				atelier.cycle_robe(1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
 			get_viewport().set_input_as_handled()
 			return
-		if atelier and atelier.enabled and atelier.shortcut(event):
+	if not (ended or panel or atlas) and event is InputEventKey and not event.echo:
+		if event.keycode == KEY_C and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			get_viewport().set_input_as_handled()
+			return
+		if sights.shortcut(event):
+			get_viewport().set_input_as_handled()
+			return
+		if sights.choosing:
+			return # Let the focused tile receive ordinary GUI navigation.
+		if atelier.shortcut(event):
 			get_viewport().set_input_as_handled()
 			return
 	# Jump is polled in physics. A focused HUD button also accepts Space.
@@ -193,15 +248,9 @@ func request(action: StringName) -> void:
 	if ended:
 		return
 	match action:
-		&"look":
-			var grab := Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
-			panel = false
-			atlas = false
-			_release()
-			if grab and not "--test-no-mouse-capture" in OS.get_cmdline_user_args() and DisplayServer.get_name() != "headless":
-				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-				hud.set_aiming(true)
-		&"free_cursor":
+		&"look", &"free_cursor":
+			if not panel and not atlas:
+				_cursor_free = not _cursor_free
 			panel = false
 			atlas = false
 			_release()
@@ -230,18 +279,29 @@ func request(action: StringName) -> void:
 func _sync() -> void:
 	if not panel and _hand_settings.visible:
 		_flush_tuning()
-	get_tree().paused = panel or atlas or (atelier != null and atelier.selecting)
+	var paused: bool = ended or panel or atlas or atelier.selecting or sights.choosing or _cursor_free or not _focused
+	get_tree().paused = paused
+	_set_capture(not paused)
+	hud.set_aiming(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
 	hud.set_options(display.low, display.nearest, display.retro, panel, atlas)
-	_hand_settings.visible = _has_hand_settings and panel
-	if atelier:
-		atelier.picker.visible = atelier.enabled and not (panel or atlas or ended)
+	_hand_settings.visible = panel
+	controls.present(panel)
+	atelier.picker.visible = not (panel or atlas or ended or sights.choosing)
+	sights.sync()
+
+func _set_capture(capture: bool) -> void:
+	if DisplayServer.get_name() == "headless" or "--test-no-mouse-capture" in OS.get_cmdline_user_args():
+		return
+	var mode := Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
+	if Input.mouse_mode != mode:
+		Input.mouse_mode = mode
 
 func _finish(won: bool) -> void:
 	if ended:
 		return
 	ended = true
-	if atelier:
-		atelier.picker.hide()
+	sights.finish(won)
+	atelier.picker.hide()
 	_release()
 	hud.show_result(won, kills)
 	$Stage/Witch/Audio.process_mode = PROCESS_MODE_ALWAYS

@@ -1,6 +1,6 @@
 # Spell effects in The Hollow Choir
 
-Each spell has an editable `bolt.tscn` and `impact.tscn`. The [preview scene](preview.tscn) turns the bolts side-on and front-on, repeats the impacts every 0.92 s and loops after 5.52 s. Scrub a spell’s own `AnimationPlayer` to inspect its light and painted frames.
+Each spell has an editable `bolt.tscn` and `impact.tscn`. Use [Play](../game/main.tscn) and open Tab to switch spells. Check repeated impacts with [the surface test](../tests/impacts.gd). Scrub a spell’s own `AnimationPlayer` to inspect its light and painted frames.
 
 | Folder | Caster | Color |
 | --- | --- | --- |

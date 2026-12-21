@@ -1,6 +1,5 @@
 extends RefCounted
-## Each scene owns its settings section. A save keeps changes made to the
-## other sections since this scene was opened.
+## Merge sections edited in another window and keep the JSON order stable.
 
 const PROJECT := "res://game/tuning.json"
 const PLAYER := "user://tuning.json"
@@ -55,7 +54,15 @@ func set_section(key: String, data: Dictionary, changed := true) -> void:
 
 
 func as_json() -> String:
-	return JSON.stringify(_settings, "  ", false)
+	return _serialize(_settings)
+
+
+func _serialize(data: Dictionary) -> String:
+	var ordered := {"version": data.version}
+	for key in SECTIONS:
+		if data.has(key):
+			ordered[key] = data[key]
+	return JSON.stringify(ordered, "  ", false)
 
 
 func save() -> Error:
@@ -127,7 +134,7 @@ func _merge(dest: Dictionary, data: Variant) -> Error:
 func _write(merged: Dictionary) -> Error:
 	var temp := "%s.%d.tmp" % [_path, OS.get_process_id()]
 	var backup := _path + ".bak"
-	var bytes := JSON.stringify(merged, "  ", false).to_utf8_buffer()
+	var bytes := _serialize(merged).to_utf8_buffer()
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if not file:
 		return FileAccess.get_open_error()

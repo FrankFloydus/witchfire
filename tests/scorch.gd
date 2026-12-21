@@ -42,7 +42,7 @@ func _bolt(target: Vector3) -> void:
 	await _ticks(51)
 
 func _run() -> void:
-	game = preload("res://game/atelier.tscn").instantiate()
+	game = preload("res://game/main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
 	hero = game.player

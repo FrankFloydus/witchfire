@@ -1,6 +1,8 @@
 # Painted hands and spell effects
 
-Use `player/hands/hands.tscn` as the playable reference. Match `docs/images/arrival.png` and `docs/images/charge.png` at 1280 × 720 before changing the artwork. The original Three.js calculations live in `atelier/catacombs/palms.js`, `bolt.js` and `shaders.js`. For rings and bracelets, follow [wearables.md](wearables.md).
+Use `game/main.tscn` for Play. Its active wrists live in `player/atelier/atelier.tscn`. The earlier hand rig remains an animation export source. Match `docs/images/arrival.png` and `docs/images/charge.png` at 1280 × 720 before changing the artwork. The original Three.js calculations live in `atelier/catacombs/palms.js`, `bolt.js` and `shaders.js`. For rings and bracelets, follow [wearables.md](wearables.md).
+
+For fingerless gloves run `python tools/wf.py brief gloves` and follow the [Godot overlay procedure](../../../../../player/atelier/gloves/README.md) before changing any art.
 
 ## Review the Bare paintings
 
@@ -11,7 +13,7 @@ One painting supplies both wrists. [Orientation](../../../../../tools/hand_axes/
 - In [Ward](../../../../../lab/hand_library/README.md#ward), preserve the tall index and hooked middle finger at frame 10. Rotate the same sign at the wrist with Index locked on 46–52. Let Middle and Thumb relax independently. Check the nail and wrist silhouette as Rest returns at 53.
 - In [Snap](../../../../../lab/hand_library/README.md#snap), compare Press and Strike at a common wrist transform on 11–13. Check the thumb and nail profile, the gap under the index, the middle finger dropping behind the thumb and its disappearing ring.
 - In [Invocation](../../../../../lab/hand_library/README.md#invocation), roll through Turn Edge in both directions. Use one Turn Palm for 8–45. Articulate only the four fingers beyond the rings. Compare 24–25 and 33–34 against a rigid stamp. The thumb and palm must retain their volume.
-- In [Undertow](../../../../../lab/hand_library/README.md#undertow-revision), enter through Grasp Reach and Turn Edge. Keep Turn Palm rigid from Catch at 0.150 s until Palm Closing at 1.759 s and reuse it on return. Compare the projected thumb, palm heel and little fingernail with the [original hold](../../../../../lab/fingers/undertow/play.tscn) at 1280 × 720. Run [wrist playback](../../../../../tests/atelier_motion.gd) and check the middle finger, fittings and cuff underside in Retro.
+- In [Undertow](../../../../../lab/hand_library/README.md#undertow-revision), enter through Grasp Reach and Turn Edge. Keep Turn Palm rigid from Catch at 0.150 s until Palm Closing at 1.759 s and reuse it on return. Compare the projected thumb, palm heel and little fingernail with the [original hold](../../../../../docs/images/undertow-pose.png) at 1280 × 720. Run [wrist playback](../../../../../tests/atelier_motion.gd) and check the middle finger, fittings and cuff underside in Retro.
 
 The [24 timelines](../../../../../tools/hand_axes/animation_export.gd) and [22 paired clips](../../../../../tools/hand_axes/game_preview.gd) share the same 30 drawings. Verify both sides with [the browser tests](../../../../../tests/hand_atelier.py). Keep the [classic gameplay hands](../../../../../player/hands/art/bare/hands.png) asymmetric with fixed violet sleeves. The [two-robe trial](../../../../../lab/robes/README.md) remains archived.
 
@@ -40,21 +42,15 @@ Only revisit the archived rig on explicit request. See `lab/hand_rig/README.md`.
 
 For the two archived Actions use `lab/hand_rig/casts/README.md`. Export edits from `LeftCasts.blend` with `casts_export.py`. Compare the full proximal and middle segments of the index in Channel and the curled thumb in Clasp. Matching the nail tip alone can hide a kink. The cloth uses a compensating forearm bone. Keep the crescent in dorsal UVs and the glint on the posed outer edge. Let the index obscure the mounted emerald. Use the same wrist track once, then check a 40 ms tap, a sustained charge, release and repeated attacks in `tests/play_casts.gd`. Compare `proof/cast-push.png` and `proof/cast-retro.png` after running `tests/hand_casts.gd` in Forward+.
 
-## Animate the handoff
+## Source animation for the exporter
 
 Edit the AnimationPlayers in `left_hand.tscn` and `right_hand.tscn`. Key wrist position, rotation and uniform scale, switch pose discretely and animate heat. Left click drives violet Void on the right. Right click drives green Witchfire on the left. Each independent cast lasts 0.30 s. Holding both gathers one mint and violet sphere over 0.83 s. Both arms thrust forward during the 0.35 s release.
 
 Move the orange `Release` marker from its default 0.115 s to change launch timing alone. For combined fire, use `Convergence` and `animation/orb.tres`. A missing marker or disabled `follow_release_marker` selects the method key. Read `get_launch_position(kind)` inside `fired(kind)` after the pose is applied. Check that the held orb disappears on that same frame.
 
-## Finger study and jumps
+## Play and camera
 
-For the keyed Rest trial, edit `lab/fingers/idle/bones.tscn` and `right_bones.tscn` on their own painted crops. Keep ring seats weighted to Palm. Vary the leading finger and pauses as well as loop length. Compare 1.63 s and 3.17 s in `compare.tscn`, then check each cast leaves the other idle running in `play.tscn`. Run `tests/idle_fingers.gd` and `tests/idle_play.gd`. See `lab/fingers/idle/README.md` for the different equipment controls in the desk and dungeon.
-
-For charge and movement use `lab/fingers/motion/README.md`. Preserve the two separate Channel drawings and their flame margins. Fade weights beyond each claw and keep the settings fixed to Palm. Follow the keyed gather, then alternate pressure on independent loops until release. Fade the grip by Open. Sample the walking and running fingers from actual ground travel. Follow Locomotion for lift, flight and contact. Check `tests/motion_mesh.gd` and `tests/hand_motion.gd`. In the motion dungeon press R for Preview charge. Compare the keyed grip at 100% speed and 0% tremor with the live default of 165% and 60%. Keep jewelry stationary and verify the release with `tests/channel_tuning.gd`.
-
-Keep the older fingertip trial under `lab/fingers/`. Use **K** to switch in the same scene. Only exposed tips have calibrated distal joints. Preserve nail length, gaps, palm and jewelry. Check `tests/fingers.gd` with Retro and normal sampling. Jump anticipation, suspension and landing use the separate `player/locomotion.tres`. Adjust the Head and the hand rig there. Use the wrist tracks for actual casting. Ground contact controls playback of the landing sound.
-
-For independent casts, use `lab/fingers/sustained/hand/preview.tscn` and the Push pressure loop. Keep the left Emit and right Release markers independent. Reproject both palms through the visible camera even under a 15° FoV pull. Aim from Eye. Verify both input orders in `tests/sustained.gd`.
+Check both Quick Cast hands in F5, then tap Tab to equip independent spells. Use R for the separate Charged and Grasp camera profiles and the motion settings. Keep aiming on Eye and the visible effect on CastCamera. K selects the crosshair. Check V with native and Retro rendering. Verify hand poses after leaving the paused preview, both input orders and cancellation with `tests/play_camera.gd`, `tests/play_input.gd` and `tests/atelier_game.gd`. Jump and landing use `player/locomotion.tres`.
 
 When fingers disappear behind the knuckles, commission separate poses. The [Grasp brief](../../../../../lab/fingers/grasp/hand/brief.md) registers four paintings at the cuff. Keep a single visible hand layer including on a reversed release. Compare finger overlap and sleeve edges at Reach, Curl, Squeeze, Crush and the return to Clasp. Move gameplay markers and drawing keys together. Test each hand independently and while the other is held.
 

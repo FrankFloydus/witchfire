@@ -1,6 +1,8 @@
 # Hand motion in the dungeon
 
-Open [play.tscn](play.tscn) in Godot 4.8 and press **F6**. This standalone trial defaults to Expressive, remembers the selected motion mode and inherits the [painted casts](../../painted_casts/README.md) dungeon. The main game and [idle desk](../idle/README.md) are separate.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+
+Open [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/play.tscn) in Godot 4.8 and press **F6**. This standalone trial defaults to Expressive, remembers the selected motion mode and inherits the [painted casts](../../painted_casts/README.md) dungeon. The main game and [idle desk](../idle/README.md) are separate.
 
 - Hold both mouse buttons for five seconds. Watch the grip pass from left to right, then release. Try a short charge as well.
 - Walk with **WASD**, hold **Shift** to run and press **Space** to jump. The fingers extend near the apex and curl on contact. When carrying the orb, both hands keep shaping it. A single cast leaves the free hand following the movement.
@@ -26,7 +28,7 @@ Both pages show **Autosave**. Changes are saved after a brief pause in editing a
 
 Editor playtests store the profile in [game/tuning.json](../../../game/tuning.json). Exported builds use `user://tuning.json`. Retro, texture resolution and filtering also apply to [the main dungeon](../../../game/main.tscn). Finger motion and the channel camera remain specific to this trial. Preview, cursor capture, equipment and the current encounter are transient.
 
-Edit the [Camera3D controller](tuning/channel_camera.tscn) for the lens defaults and recovery, and the [panel](tuning/controls.tscn) for the controls. The [trial session](tuning/session.gd) connects the existing HUD and both hands. The player's Eye remains the source of aim and projectile rays.
+Edit the [Camera3D controller](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/channel_camera.tscn) for the lens defaults and recovery, and the [panel](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/controls.tscn) for the controls. The [trial session](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/motion/tuning/session.gd) connects the existing HUD and both hands. The player's Eye remains the source of aim and projectile rays.
 
 ## Edit in AnimationPlayer
 

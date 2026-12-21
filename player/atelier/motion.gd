@@ -60,10 +60,17 @@ class Clip:
 		return {"pose": a.pose, "side": a.side, "matrix": matrix, "bones": bones,
 			"stance": lerpf(a.get("stance", 1.0), b.get("stance", 1.0), weight)}
 
+class Grip:
+	var speed := 1.0
+	var noise := 1.0
+	var strength := 1.0
+
 class Playback:
 	var side: String
 	var kind: String
 	var clip: Clip
+	var grip: Grip
+	var finger_offset := 0.0
 	var markers: Array
 	var next := 0
 	var age := 0.0
@@ -73,10 +80,11 @@ class Playback:
 	var loop_end := INF
 	var minimum := 0.0
 
-	func _init(wrist: String, action: String, source: Clip) -> void:
+	func _init(wrist: String, action: String, source: Clip, settings: Grip) -> void:
 		side = wrist
 		kind = action
 		clip = source
+		grip = settings
 		markers = clip.marks.keys()
 		if kind in LOOPS:
 			var bounds: Array = LOOPS[kind]
@@ -100,15 +108,41 @@ class Playback:
 			return Clip.blend(hand, clip.hand(side_name, loop_start), weight)
 		return hand
 
+	func held_pose(side_name: String, time: float) -> Dictionary:
+		var hand := held_frame(side_name, time)
+		if kind not in ["charge", "single", "sustained"] or hand.bones.is_empty():
+			return hand
+		if finger_offset == 0.0 and grip.strength == 1.0 and grip.noise == 1.0:
+			return hand
+		# Only retime the fingers. The wrist, release and markers keep their
+		# original clock. Never change a frame in the shared clip.
+		var phase := time + finger_offset
+		var bones: Dictionary = hand.bones if finger_offset == 0.0 else held_frame(side_name, phase).bones
+		var tuned := bones.duplicate()
+		if grip.noise != 1.0:
+			# Tremor is baked into the samples. Scale the deviation from a
+			# short local average, preserving the slower curl of the fingers.
+			var before: Dictionary = held_frame(side_name, maxf(0., phase - .06)).bones
+			var after: Dictionary = held_frame(side_name, phase + .06).bones
+			for joint in bones:
+				var v: float = bones[joint]
+				var smooth: float = (before.get(joint, v) + 2.0 * v + after.get(joint, v)) * .25
+				tuned[joint] = lerpf(smooth, v, grip.noise)
+		for joint in tuned:
+			tuned[joint] *= grip.strength
+		hand = hand.duplicate()
+		hand.bones = tuned
+		return hand
+
 	func sample(side_name: String) -> Dictionary:
 		if age < exit_at:
-			return held_frame(side_name, age)
+			return held_pose(side_name, age)
 		var elapsed := age - exit_at
 		var hand := clip.hand(side_name, loop_end + elapsed)
 		# Match the held wrist into the windup, even on a partial charge.
 		var settle := 0.03 if kind == "ward" else 0.075
 		if elapsed < settle:
-			return Clip.blend(hand, held_frame(side_name, exit_at), 1.0 - elapsed / settle)
+			return Clip.blend(hand, held_pose(side_name, exit_at), 1.0 - elapsed / settle)
 		return hand
 
 var _clips: Dictionary[String, Clip] = {}
@@ -118,6 +152,13 @@ var _clock := 0.0
 var _gait := ""
 var _phase := 0.0
 var _settling := {}
+var _grip := Grip.new()
+
+func configure(channel: Dictionary) -> void:
+	# The exported clips already contain the default expressive grip.
+	_grip.speed = roundf(channel.get("finger_speed", 1.65) * 100.) / 165.
+	_grip.noise = roundf(channel.get("finger_noise", .60) * 100.) / 60.
+	_grip.strength = {"original": 0.0, "subtle": .46}.get(channel.get("motion", ""), 1.0)
 
 func _init() -> void:
 	for source: Dictionary in LIBRARY.data:
@@ -137,6 +178,24 @@ func power(side: String) -> float:
 		return 0.0
 	return minf(1.0, minf(take.age, take.released) / take.clip.marks.Charged)
 
+## Strongest charge and grip respectively. Negative means ease back to rest.
+func lens_progress() -> Vector2:
+	var progress := Vector2(-1., -1.)
+	for take: Playback in _playing.values():
+		var marks := take.clip.marks
+		match take.kind:
+			"charge", "single":
+				if held(take.side):
+					progress.x = maxf(progress.x, power(take.side))
+			"undertow":
+				if held(take.side) and take.age >= marks.Catch:
+					progress.y = maxf(progress.y, minf(1., inverse_lerp(marks.Catch, marks.Hold, take.age)))
+			"grasp":
+				# This tap plays through the squeeze even after mouse-up.
+				if take.age >= marks.Catch and take.age < marks.Squeeze:
+					progress.y = maxf(progress.y, minf(1., inverse_lerp(marks.Catch, marks.Curl, take.age)))
+	return progress
+
 func press(side: String, kind: String) -> void:
 	var id := "charge" if side == "both" else kind + "-" + side
 	if side == "both":
@@ -152,7 +211,7 @@ func press(side: String, kind: String) -> void:
 			_down[side] = true
 		return
 	_down[side] = true
-	var take := Playback.new(side, kind, _clips[id])
+	var take := Playback.new(side, kind, _clips[id], _grip)
 	_playing[side] = take
 	_advance(take, 0.0)
 
@@ -181,9 +240,11 @@ func cancel_wrist(side: String) -> void:
 		_playing.erase(side)
 	_down.erase(side)
 
-func cancel() -> void:
+func cancel(immediate := false) -> void:
+	if immediate:
+		_settling.clear()
 	for side in ["left", "right"]:
-		if active(side):
+		if not immediate and active(side):
 			_settle(side)
 	_playing.clear()
 	_down.clear()
@@ -215,6 +276,9 @@ func advance(delta: float) -> void:
 
 func _advance(take: Playback, delta: float) -> void:
 	var target := take.age + delta
+	if take.kind in ["charge", "single", "sustained"] and take.age < take.exit_at:
+		var held_time := maxf(0., minf(target, take.exit_at) - maxf(take.age, take.loop_start))
+		take.finger_offset += held_time * (_grip.speed - 1.0)
 	while _playing.get(take.side) == take:
 		if take.next < take.markers.size():
 			var marker: String = take.markers[take.next]

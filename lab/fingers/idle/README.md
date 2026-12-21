@@ -1,6 +1,8 @@
 # Painted idle hands
 
-Open [compare.tscn](compare.tscn) in Godot 4.8 and press **F6**. Both hands start in Expressive with fixed wrists. The left index leads a six-second cycle. The right middle finger leads a separate 7.37-second cycle with three uneven bends. Watch the left index at 1.63 s and the right at 3.17 s. The timeline moves to a new 15-second window without restarting either gesture.
+> Archived study at `0d917c1`. For current gameplay open [Play](../../../game/main.tscn) with F5. The instructions below document the old study.
+
+Open [compare.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/idle/compare.tscn) in Godot 4.8 and press **F6**. Both hands start in Expressive with fixed wrists. The left index leads a six-second cycle. The right middle finger leads a separate 7.37-second cycle with three uneven bends. Watch the left index at 1.63 s and the right at 3.17 s. The timeline moves to a new 15-second window without restarting either gesture.
 
 | Desk | Control |
 | --- | --- |
@@ -10,7 +12,7 @@ Open [compare.tscn](compare.tscn) in Godot 4.8 and press **F6**. Both hands star
 | Inspect lighting | **L** switches the lamp. **R** switches Retro. |
 | Check timing | **Space** pauses. **S** selects quarter speed. Drag the timeline or step with **Left** and **Right**. **Home** rewinds. |
 
-Open [play.tscn](play.tscn) with **F6** for the dungeon. Use **1**, **2** or **3** as above. **K** toggles the left set from [Painted casts](../../painted_casts/README.md) and single-emerald mode. **E** equips or removes the emerald in that mode. The right hand keeps its original amethyst layout. **V** switches Retro. Each hand returns to its own idle after casting. A single cast leaves the other gesture running. The original wrist sway, spell markers and combat remain active.
+Open [play.tscn](https://github.com/FrankFloydus/witchfire/blob/0d917c1b9268d403e712f676869023070ed01228/lab/fingers/idle/play.tscn) with **F6** for the dungeon. Use **1**, **2** or **3** as above. **K** toggles the left set from [Painted casts](../../painted_casts/README.md) and single-emerald mode. **E** equips or removes the emerald in that mode. The right hand keeps its original amethyst layout. **V** switches Retro. Each hand returns to its own idle after casting. A single cast leaves the other gesture running. The original wrist sway, spell markers and combat remain active.
 
 ## Edit the gestures
 

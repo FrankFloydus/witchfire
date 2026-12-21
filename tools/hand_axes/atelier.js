@@ -339,9 +339,18 @@ async function importReviews(){
     const data=JSON.parse(await file.text());
     // Test the whole file in memory before offering the merge.
     createReviews(clips,version,{getItem(){return null},setItem(){}},drawingSizes,artKey).importData(data);
-    const message = data.artRevision===artRevision?
+    let message = data.artRevision===artRevision?
       'Incoming settings replace matching entries. Empty gear settings keep your local fit.':
       'Only compatible entries will transfer. Check the fit on the current drawings before baking.';
+    if(data.equipment?.palettes!==undefined){
+      const current=gear.palettes();
+      const incoming=validatedPalettes(data.equipment.palettes);
+      if(!incoming)throw Error('Invalid palette names or colors.');
+      // Keep other locally created palettes when merging an older review.
+      const names=new Set(incoming.map(p=>p.name.toLowerCase()));
+      data.equipment.palettes=[...incoming,...current.filter(p=>!names.has(p.name.toLowerCase()))];
+      if(incoming.length)message+=' Imported palettes replace matching names. Other palettes stay local.';
+    }
     if(!await dialog('Import Atelier JSON','Merge “'+file.name+'” with this workspace? '+message))return;
     model.importData(data);
     gear.restore(data.equipment);

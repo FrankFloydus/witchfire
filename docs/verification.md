@@ -1,26 +1,34 @@
 # Verification
 
-Run from the repository root with the Godot 4.8 editor executable available as `godot`. Keep project arguments after the standalone `--`. The capture guard prevents the game from locking the pointer.
+Run from the repository root with the Godot 4.8 editor executable available as `godot`. Start with [import and gameplay checks](#headless-checks). Keep project arguments after the standalone `--`. Use `--test-no-mouse-capture` for every gameplay test to keep the pointer free and isolate saved settings.
 
 ## Playable Hand Atelier
 
-Run the following checks with the same flags as the dungeon test below. Use Forward+ for visual proof.
-
-- [Glove selector](../tests/atelier_gloves.gd) checks F5/B, F6, H, Y, tab selection, simultaneous equipment and Ward.
-- [Hand effects](../tests/hand_cast_fx.gd) checks held single and combined casts, all gestures, cancellation and five model sets. Compare single-held, both, both-bare, both-alt and release under proof/hand_axes/glove-study/game/.
-- [Scorch](../tests/scorch.gd) checks projectile contact, beam path, release between damage ticks, two wrists, recycling and fade. See [visual checks](scorch.md).
-
-Run the [wrist test](../tests/atelier_motion.gd), then the [dungeon test](../tests/atelier_game.gd). Use the third command for Forward+ screenshots in `proof/hand_axes/game/`. The test keeps the pointer free and the entrance enemies stationary for repeatable aiming.
+**F5** and the local **Play.lnk** shortcut use [game/main.tscn](../game/main.tscn). Run the [input](../tests/play_input.gd), [camera](../tests/play_camera.gd), [wrist](../tests/atelier_motion.gd) and [dungeon](../tests/atelier_game.gd) checks. The final command captures the dungeon in Forward+ under `proof/hand_axes/game/`.
 
 ```sh
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/play_input.gd -- --test-no-mouse-capture
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/play_camera.gd -- --test-no-mouse-capture
 godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/atelier_motion.gd -- --test-no-mouse-capture
 godot --headless --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/atelier_game.gd -- --test-no-mouse-capture
-godot --minimized --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/atelier_game.gd -- --test-no-mouse-capture
+godot --minimized --rendering-method forward_plus --resolution 1280x720 --path . --fixed-fps 60 --audio-driver Dummy --script res://tests/atelier_game.gd -- --test-no-mouse-capture
 ```
 
-In [the trial](../game/atelier.tscn), check `geared.png`, `geared-native.png`, `crimson.png` and `spells.png`. Verify left and right selection separately and switch robes with jewelry hidden. Compare Ward on release with Retro on and off, pair Invocation with a charged hand, and try Sustained on both sides. Check that Q leaves a right-hand charge or stream active. B should restore the original controls in the same room. Compare `lift.png` and `lift-right.png` against their `-native` captures. Check the palm heel above the bottom edge through Hold and inspect `lift-crush.png` for the fist at impact.
+The input test records requested capture without moving the desktop pointer. Check that Play requests capture and starts with Quick Cast on both wrists. **Esc** and **F** toggle pause. Opening R, M, Tab or K releases the pointer. Closing the panel restores the previous state. Verify that clicks, mouse motion and C leave the player idle with a free pointer and that losing focus cancels a held cast.
 
-Run `tests/hand_settings.gd` with the same launch flags. Inspect `hands-panel.png`, `hands-neutral.png`, `hands-tuned.png` and `hands-native.png`. Check the corners in the `hands-*-in.png` and `hands-*-out.png` captures at maximum height and spacing. Compare both wrists before and after B, changing a robe, and resetting with Retro disabled. For a fresh process, run with `--save-pass=ID` then `--load-pass=ID` using one fresh numeric ID after the capture guard. The two passes use a disposable profile. Check that the normal editor writes [game/tuning.json](../game/tuning.json) and that tests leave this file untouched.
+In **R**, check **Preview charge** and **Preview lift** while the player and enemies stay paused. Adjust FoV reduction, shake and frequency separately on Charged and Grasp. Verify single and combined charges, Grasp and Undertow, recovery and simultaneous effects with a fixed aiming ray. Changing Charged finger speed, tremor or motion should preserve the wrist transform.
+
+Inspect `geared.png`, `geared-native.png`, `crimson.png` and `spells.png`. Verify left and right selection separately and switch robes with jewelry hidden. Compare Ward on release with Retro on and off, pair Invocation with a charged hand and try Sustained on both sides. Check that Q leaves a right-hand charge or stream active. Compare `lift.png` and `lift-right.png` against their `-native` captures. Check the palm heel above the bottom edge through Hold and inspect `lift-crush.png` for the fist at impact.
+
+Run these scripts with the same Godot flags. Use Forward+ for visual checks.
+
+- [Hand position](../tests/hand_settings.gd) checks bare and dressed wrists, changing robes, extreme height and spacing, and reset with Retro disabled. Compare `hands-panel.png`, `hands-neutral.png`, `hands-tuned.png`, `hands-native.png` and the `hands-*-in.png` and `hands-*-out.png` corners.
+- [Robe cycle](../tests/robe_cycle.gd) covers the initial level 1 robe, both wheel directions, legendary jump, hidden state, menus and HUD. Compare `proof/hand_axes/game/robe-hud-*.png` at 1280 × 720 and 1024 × 768 with Retro on and off.
+- [Base colors and seams](../tests/atelier_native_robes.py) checks 124 bases and dye migration. Compare the shadow before and after at the same time in the four shadow sheets under `proof/robe_bases/`. Inspect catalog and worn pages, then [render Rest and Ward](../tests/robe_bases.gd) for both wrists including the nine Ritual replacements. Follow [the robe checks](../lab/robes/wide/README.md#verification).
+- Follow the [glove guide](../player/atelier/gloves/README.md) for the [overlay test](../tests/glove_overlay.gd) in minimized Forward+ with the capture guard. Compare each model sheet with `proof/glove_overlay/bare.png` and review the labeled crops in `comparison.png`. Require zero alpha differences across 120 static and 40 flexed drawings and unchanged nail samples on the static drawings. Linen Wraps stay outside this test.
+- [Glove selector](../tests/atelier_gloves.gd) checks H, Y, Tab, simultaneous equipment and Ward. [Gothic robes](../tests/gothic_picker.gd) and [robe glow](../tests/robe_glow.gd) cover the catalog and per-robe settings.
+- The [hand effects test](../tests/hand_cast_fx.gd) checks holds, gestures, cancellation and five glove sets. Compare `single-held`, `both`, `both-bare`, `both-alt` and `release` in `proof/hand_axes/glove-study/game/`.
+- [Scorch](../tests/scorch.gd) checks projectile contact, beam path, release between damage ticks, two wrists, recycling and fade. See [visual checks](scorch.md).
 
 ## Hand Atelier
 
@@ -59,6 +67,8 @@ python -B tests/atelier_relics.py
 ```
 
 Use [paired drawings](../tests/paired_drawings.py) to drag, zoom and switch wrists. Verify the small preview and undo. In [the motion test](../tests/atelier_relics.py), check both browser tabs after pressing G, then export and inspect per-design preferences. Expect 186 loops and 112 roll checks. The equipment round trip checks a shared projected sleeve and the default and custom palettes. In Godot, J cycles the effect override while keeping the loadout. Verify the original, animated and luminous drawings in the Forward+ capture and check pause/resume.
+
+Run `python -B tests/atelier_palettes.py` against the built Atelier. Check free HEX, picker and preset changes in the rendered art, palette management, reload, legacy data, canceled import and a confirmed JSON merge. The equipment round trip checks saved palettes in the game manifest.
 
 In Collection, **New** shows 30 rings, 15 bracelets or 20 robes. [The legendary gallery test](../tests/atelier_legends.py) captures all three galleries and compares the same Ward frame with two profiles loaded through Game. Check `proof/hand_axes/legends-native.png` and `legends-retro.png`. Game uses its own profile, independent of the Drawings Retro switch.
 
@@ -119,66 +129,25 @@ godot --headless --path . --fixed-fps 60 --script res://tests/verify.gd -- --tes
 
 After replacing architecture, prop or enemy textures, regenerate the derived `small/` and `point/` folders with `godot --headless --path . --script res://presentation/bake_variants.gd`. Repeat import and verification. Reduced enemy frames are 256 × 256 each within a 1024 × 512 atlas.
 
-For jump, steps, fingers and surface contacts use the same headless command with `tests/locomotion.gd`, `tests/fingers.gd` and `tests/impacts.gd` in place of `tests/verify.gd`. Allow at least 1,400 ticks for the locomotion test. It checks floor seams, contact timing, a wall, flight, casting and a low ceiling.
+Use the same headless flags with the following scripts.
 
-For [hand motion](../lab/fingers/motion/README.md) run `tests/motion_mesh.gd` to check both palms, ring seats, seams and triangle winding. Run `tests/hand_motion.gd` at 60 fps, headless and in Forward+, with the capture guard. It checks walk and sprint phase, takeoff, apex, impact, switching modes during a charge, holding through movement, release in the air, early release, cancellation and single casts. The test selects 100% finger speed and 0% tremor for the authored timing checks.
+- [Locomotion](../tests/locomotion.gd) checks floor seams, footfalls, jumping, a wall, a low ceiling and casting in flight. Allow at least 1,400 ticks.
+- The [impact test](../tests/impacts.gd) checks flight, wall, floor and corner contact, impact orientation and cleanup. [Undertow burst](../tests/undertow_burst.gd) checks burst placement and simultaneous kills.
+- [Tuning persistence](../tests/tuning_persistence.gd) checks autosave, independent profiles, concurrent edits, copy, reset and recovery. To check a process restart with this script or `tests/hand_settings.gd`, append `--save-pass=ID` after the capture guard and rerun with `--load-pass=ID`. Use a fresh numeric ID for each pair. The two passes use a disposable profile. Verify that [game/tuning.json](../game/tuning.json) stays unchanged.
+- [Crosshair size](../tests/sight_size.gd) checks K, the six scale steps, preview, timed trial and reload. For a disk round trip append `--save-pass=12345` after the no-capture flag, then `--load-pass=12345` in a fresh process. Choose an unused numeric ID. Inspect `proof/play-sight-size-*.png` in native and Retro.
+- The [crosshair test](../tests/sustained_sights.gd) exercises K, all 16 designs, C2 fallback, the timed trial, V, mixed hits, victory and reload. The [reward test](../tests/sight_rewards.gd) checks the 15 unlocks and duplicate hit prevention. The [storage test](../tests/sight_storage.gd) checks interleaved writes to a disposable profile.
 
-For [Grasp](../lab/fingers/grasp/README.md) run `tests/grasp_captive.gd` and `tests/grasp.gd` at 60 fps with the capture guard. Repeat the latter in Forward+ at 1280 × 720, 1024 × 768 and 1920 × 1080. Check the four paintings and cuff position in both modes. Release before Crush, press again during the return, try the preview, move Crush, cancel into the collection, alternate the hands and let the flame kill a bound target. Confirm one hand layer per frame, no stranded effect and one credit per hit.
-
-Run `tests/right_sustain.gd` for the right Push mesh and `tests/grasp_swap.gd` for the playable pair. Repeat the latter at the same three Forward+ sizes. Check X and the header button, remapping under pressure, dropping the victim, resuming the rehearsal, recovery of ReleasePoint and alignment of the visible jet with both palms at maximum zoom.
-
-For [Grasp on release](../lab/fingers/undertow/README.md) run `tests/undertow_pose.gd` to scrub both F6 previews at one millisecond intervals. Check the three rotation and four squeeze paintings, the full sleeve margin, lighting and Hold to Release continuity. Run `tests/undertow.gd` at 8, 12, 30, 60 and 144 fps headless and at 60 fps in the three Forward+ sizes above. Hold through three loops, tap, cancel, swap and fire the other hand. Check the first closed fist against the single death on Crush. Run `tests/undertow_burst.gd` for the first visible splatter, two simultaneous bursts and the contact heights. Use `tests/undertow_color.gd` to check both wrist palettes after swapping, including the bindings, jet and lethal hit.
-
-Run `tests/undertow_tremor.gd` at 60 fps for a three-loop lift on each wrist. Check sleeve motion, a steady 3° FoV reduction, continuous lens shake with a fixed aiming ray, finger tremor at zero and back to 60%, and a steady fist at impact. With `--video` the test records both wrists at their default intensity without the slider check. Run `tests/hand_motion.gd` and `tests/channel_tuning.gd` if changing the shared grip waveform.
-
-Run `tests/undertow_camera.gd` at 60 fps with the capture guard. It opens R on a live lift, drags the FoV slider, isolates both camera effects and checks safe release, rehearsal, defeat and separate saved settings for Charged. Forward+ writes `proof/channel-grasp-<width>.png`. Check the live captive and Camera tab together.
-
-Run rendered trials one at a time. Focus changes can interrupt a held input. The following replay writes full gameplay frames under `proof/`. Check 151 → 152 and 280 → 281 for the first closed fist and the onset of the burst together. Check 93 for the open palm and 251 for the opposite wrist firing at the same time. Retro starts on the right. Native starts on the left.
-
-```sh
-godot --path . --rendering-method forward_plus --fixed-fps 60 --script res://tests/undertow_reel.gd -- --test-no-mouse-capture
-```
-
-For a movie, add `--write-movie proof/undertow.avi` before `--script` and `--video` after the capture guard.
-
-For [Sustained](../lab/fingers/sustained/README.md) run `tests/sustained.gd` and `tests/sustained_sights.gd` at 60 fps with the capture guard. Repeat in Forward+ at 1280 × 720 and 1024 × 768. Check both input orders, both marker positions including maximum FoV reduction, early release, damage, cover and safe preview. The sight check exercises all 16 masters, both pixel sizes, C2 fallback, the preview timer, the V key and button, resume, real mixed damage, victory and reload. Also run that test at 1920 × 1080 in Forward+. It measures A1 against a real target in both modes and renders `proof/fire-picker-WIDTH.png`. Check the center, outline and accents against the Warden and green flame with 2, 4 and 8 px Retro blocks. Compare B2 in the dark hallway in both modes. Its footprint must stay at 24 px at 720p or 32 px at 1080p when toggling V.
-
-Use the same headless command for `tests/sight_rewards.gd` and `tests/sight_storage.gd`. These check all 15 unlocks, duplicate hit prevention, both spell orders and interleaved writes to a disposable profile.
-
-Run `tests/channel_tuning.gd` with the same 60 fps flags, headless and in Forward+. It checks the live grip defaults, half and full zoom with a longer cast, continuous shake, unchanged aim, dragging beyond the panel, Retro presets, quick recasting, movement, normal fire, safe cancellation and the settings retained after a retry or new dungeon. Compare `proof/channel-camera-1280.png` and `proof/channel-retro-1024.png` after rendering at 1280 × 720 and 1024 × 768.
-
-Run `tests/tuning_persistence.gd` with the same flags to verify autosave, the shared video options, separate camera controls, two open windows, copied JSON, reset and recovery from invalid input. To test a full shutdown, append `--save-pass=ID` after the capture guard and rerun with `--load-pass=ID`. Use the same fresh numeric ID for both. The test only uses a disposable `user://tuning-test-ID.json` and substitutes a recording function for the operating system clipboard. With the capture guard, ordinary tests use memory only.
-
-For the [left Idle robe study](../lab/robes/README.md), run `tests/robe_fit.gd` and `tests/robes.gd` at 60 fps with the capture guard. The first checks the shared wrist, mint edge, loose threads and full Violet outfit against the painted Rest. The second checks live swaps, frozen comparison, Retro and recovery from a cast. Render the latter with Forward+ to compare `proof/robes-skin-1280.png`, `proof/robes-violet-1280.png` and `proof/robes-crimson-1280.png` at one instant.
-
-For the [painted idle study](../lab/fingers/idle/README.md) run `tests/idle_fingers.gd` and `tests/idle_play.gd` headless at 60 fps. Allow 1,500 ticks for the dungeon test. The desk checks both meshes, travel, triangle winding, loop seams and continuous playback across the timeline boundary. The dungeon checks independent phase, equipment and return from single, combined and cancelled casts. Repeat `tests/idle_fingers.gd` with Forward+ at 1280 × 720. Compare `proof/idle-pair-left.png`, `proof/idle-pair-right.png` and `proof/idle-pair-right-retro.png`. Keep both cuffs and ring settings still at peak curl.
-
-Run `tests/ring_proxy.gd`, `tests/ring_session.gd` and `tests/ring_bench.gd` with the headless flags above for the ring workbench. Check mirrored rotation, depth, reversible edits and the projected tip-to-tip trace in all 24 cases. Save tests must use temporary fits. With the rendering flags below, the bench test also captures the main view and a right-hand Channel view under `proof/`.
-
-For [painted hands](../lab/painted_casts/README.md), run `tests/painted_casts.gd` headless to check both hands, K and E during casts, both single casts, full charge and early release. Run `tests/painted_comparison.gd` with Forward+ at 1280 × 720, 60 fps and the capture guard. Compare the original in-game material and the trial in a fixed viewport at 11 frozen instants and light settings. Expect zero changed pixels outside the jewelry and its glow, and zero inside the sampled stone in the nine unobstructed views. Inspect the partial band behind the index in `proof/painted-channel.png` and `proof/painted-channel-retro.png`. The two casts must use the same wrist motion, pose, release time and lighting in both panes. For the eight full-set captures, turn spell light off before sampling the index band and thumb gem. Before bloom, Rest must match the original outside the thumb patch. Check the rendered emerald centre within 1.5 screen pixels of each local guide. Compare `proof/painted-thumb-axis.png` and its `-clasp`, `-push` and `-channel` views. Rest and Clasp trace the two owner annotations. Push and Channel still use provisional axes. A passing test confirms registration against a guide, which still needs a visual check. Inspect `proof/painted-set-channel.png` and `proof/painted-set-channel-retro.png` for the index overlap. The original source stays visible on the left.
-
-For [the archived Blender hand study](../lab/hand_rig/README.md), follow the export and bake steps in that guide. Run `tests/hand_rig.gd` both headless and with Forward+. Compare the still drawing with the rig and the two-layer playback. Review the open palm and the view from the side before approving a pose. Append `--video` after the no-capture flag to record 180 comparison frames under `proof/left-frames/`.
-
-For [the archived cast Actions](../lab/hand_rig/casts/README.md), run `tests/play_casts.gd`, `tests/hand_casts.gd` and `tests/cast_bake.gd` using the headless flags above. Use Forward+ for the last two to compare both panels, ring occlusion, all 76 reloaded frames and all 380 nail anchors against the skinned mesh. Append `--video` after the safety argument on `tests/hand_casts.gd` for a 60 fps review sequence under `proof/cast-frames/`. The sequence includes regular and quarter-speed playback, spell light off and on, native and Retro. The ring may be partially hidden by the index during Channel. Check the transition to early release while playing.
+Git revision `0d917c1` preserves the old standalone trials and their test commands.
 
 ## Rendered checks
 
-These commands open a rendering window and write local PNGs under `proof/`. They need a Forward+ display. Use the fixed resolution and frame rate for repeatable pose crops.
+Run one test at a time with a Forward+ display. These commands write local PNGs under `proof/`. Use the same flags for `tests/hand_settings.gd`, `tests/tuning_persistence.gd` and `tests/sustained_sights.gd`. Check the panels and crosshair at 1024 × 768 and 1920 × 1080 as well.
 
 ```sh
-godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps 60 --script res://tests/capture.gd -- --test-no-mouse-capture
-godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps 60 --script res://tests/props.gd -- --test-no-mouse-capture
-godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps 60 --script res://tests/ring.gd -- --test-no-mouse-capture
+godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps 60 --audio-driver Dummy --script res://tests/capture.gd -- --test-no-mouse-capture
+godot --path . --rendering-method forward_plus --resolution 1280x720 --fixed-fps 60 --audio-driver Dummy --script res://tests/impacts.gd -- --test-no-mouse-capture
 ```
 
-Run the last command three more times, appending `--domani`, `--vesper` and `--band` separately. The default tests the emerald. In each `*-compare.png`, read the rows as original, bare and equipped. Check alignment through rest, clasp, push and channel.
+Compare `startup.png`, `arrival.png` and `retro.png`. Inspect `settings.png` and `map.png` and confirm that the charged hit defeats the Warden. Check `impacts.png` and `impacts-surfaces.png` against the [impact sequences](images/impacts.png) and [surface references](images/impacts-surfaces.png). To review a prop such as the [barrel and jug](../world/props/barrel_and_jug.tscn) in context, use **F5** and inspect its placement in the dungeon.
 
-For the separate fitting lab, use the same rendering flags with `tests/fitting.gd` for the left middle finger projections, `tests/wardrobe.gd` for eight isolated slot toggles and casts, and `tests/ink.gd` for the A6 study. In Wardrobe the empty set must match the clean gameplay hands pixel for pixel in all four poses in Native and Retro. Use `tests/marks.gd` at 1500 × 1500 for the complete 9 × 9 book. Compare the bare and equipped wrists and the ink at both full size and gameplay scale.
-
-For the animated tips and impact sheets run `tests/fingers.gd` and `tests/impacts.gd` in Forward+. Check `proof/fingers-compare.png`, `proof/impacts.png` and `proof/impacts-surfaces.png`. For a repeatable recording of a running jump, wall and floor shots, and charged release, use the following command. This test uses the finger lab and leaves the enemies still to make comparison easier. Append `--native` to compare unfiltered artwork.
-
-```sh
-godot --path . --rendering-method forward_plus --fixed-fps 60 --write-movie proof/take.avi --script res://tests/showcase.gd -- --test-no-mouse-capture
-```
-
-Review logs and images even after a clean exit. Compare `startup.png`, `arrival.png` and `retro.png`, inspect `props-side.png` and confirm the charged hit defeats the Warden. The earlier WebGL prototype lives separately. Sampling, glow, frame timing and font rendering can differ.
+For tuning and sights, compare `tuning-camera-1280.png`, `play-sight-grid-retro-1280.png` and the native and Retro trial captures. Check the center, outline and accents against the Warden and green flame with 2, 4 and 8 px Retro blocks. Confirm the equipped design returns when a locked preview ends.

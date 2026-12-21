@@ -14,7 +14,17 @@ Press **1–5** for index, middle, thumb, cuff or robe. Open **Collection** to b
 | [Cuffs](../../lab/ring/art/README.md) | 40 | 25 | 15 |
 | [Robes](../../lab/robes/wide/README.md) | 124 | 30 | 20 |
 
-Select a metal and, where available, a stone tint for base jewelry. Base robes remember their own dye. **Original** shows the source, **Multiply** scales RGB and **Painted** preserves highlights and deep folds. **All poses** adjusts the same model on every hand and slot. **This pose** applies an extra offset to one drawing and slot. Position and angles add, scales multiply. Dragging edits the local fit. **Copy fit** copies a local adjustment across poses on that side. **Reset fit** clears only the selected scope.
+Ritual textiles with small dark iron details use the former Mail slots (`vest82`–`vest90`). Check the wrist without a cuff before adjusting Roll. [Front seams](robe-seams.js) clip the hollow behind the wrist in both the collection and the fitted view.
+
+### Custom colors and palettes
+
+In **Drawings → Gear**, choose a base robe, ring or cuff. Click the color field or type six HEX digits and press Enter. **Metal** and **Stone** apply separately where available. Named jewelry presets still work. Legendary palettes stay fixed.
+
+Use **Palette → New**, give it a name and choose **Save**. Use **+ Add color** to store the current swatch and click a swatch to apply it to the active channel. **Remove** forgets a swatch. **Rename** and **Delete** manage the collection. Deleting a palette leaves equipped colors intact.
+
+The same browser address saves the outfit automatically. **Export JSON** includes an ordered `equipment.palettes` list of `{name, colors}` entries with six-digit HEX strings. Confirming an import replaces matching palette names, ignoring case, and keeps other local palettes. Older reviews without palettes leave the library intact. The game export carries the library in `palette.palettes` for future use and bakes applied colors into the artwork. Dye consumables are still a design proposal.
+
+Select a metal and, where available, a stone tint for base jewelry. Base robes remember their own dye. **Base paint** shows the native model and remembers the last custom swatch. **Reset dye** clears the tint for this model alone. **Multiply** darkens cloth from its tonal values and **Painted** preserves highlights and deep folds. **All poses** adjusts the same model on every hand and slot. **This pose** applies an extra offset to one drawing and slot. Position and angles add, scales multiply. Dragging edits the local fit. **Copy fit** copies a local adjustment across poses on that side. **Reset fit** clears only the selected scope.
 
 ## Legendary effects
 
@@ -50,7 +60,7 @@ Open [Undertow Left](http://127.0.0.1:8731/#flip/undertow-left) or [Right](http:
 
 Open [Game](http://127.0.0.1:8731/#game/idle-both) for 22 gameplay clips. Both wrists move even when only one casts. Left and Right identify the casting hand. Use Space to play, arrows to step or select another clip, and F for fullscreen. **Drawing** pauses at the visible frame. In **Drawings** the small player lists animations using the selected painting. Expand it with **Game** to keep the same frame and equipment. Collapse the preview to stop its work while editing.
 
-Play the dungeon from Godot with F5 or F6. **R → Hand position** saves height, inward angle and spacing to [game/tuning.json](../../game/tuning.json). With the server running, the small and large Game previews poll `/preview.json` about once a second. **Godot** means live settings. **Sync with Godot** forces a refresh. Check Expressive idle to see the full change. A casting hand eases out of the offset to reach its spell anchor. The large editing canvas keeps its native drawing coordinates.
+Play the dungeon with F5 or the Play shortcut. **R → Hand position** saves height, inward angle and spacing to [game/tuning.json](../../game/tuning.json). With the server running, the small and large Game previews poll `/preview.json` about once a second. **Godot** means live settings. **Sync with Godot** forces a refresh. Check Expressive idle to see the full change. A casting hand eases out of the offset to reach its spell anchor. The large editing canvas keeps its native drawing coordinates.
 
 **Load tuning.json** uses a private file snapshot until the next sync or reload. If the server is offline, the packaged page retains its last available settings. A local HTML tab can read the same seven preview fields from the loopback server where browser policy allows. Browser storage remains separate for file tabs, localhost and 127.0.0.1. Use one address and export before switching. The preview has no write access to Godot.
 

@@ -72,6 +72,8 @@ def review():
           model.setGear('rest-left','vest119',{fit:{...gearDefaults,roll:12}});
           model.setGear('turn_edge-left','middle',{fit:{...gearDefaults,dx:-90}});
           model.setDrawing('rest-right',{axes:{index:'occluded',middle:null,thumb:null}});
+          gear.setPalettes([{name:'Catacombs',colors:['#abbc45','#361340']}]);
+          gear.setColors('domani',{metal:'#abbc45',gem:'#361340'});
           return exportReview();
         }""")
         browser.close()
@@ -193,6 +195,8 @@ def run():
         assert result["palette"]["clothDyes"]["vest1"]["color"] == "#477098"
         assert result["palette"]["clothDyes"]["vest2"]["color"] == "#ba4731"
         assert result["palette"]["finishes"]["ashband"]["metal"] == "gold"
+        assert result["palette"]["palettes"] == [{"name": "Catacombs", "colors": ["#abbc45", "#361340"]}]
+        assert result["palette"]["finishes"]["domani"] == {"metal": "#abbc45", "gem": "#361340"}
         assert "index-domani" not in result["poses"]["rest-right"]["layers"]
         # A large offset moves the jewel outside the overlap with the index.
         # Its bounding box grows, so test the seat and the real rescued pixels.

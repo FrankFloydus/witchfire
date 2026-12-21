@@ -1,6 +1,6 @@
 extends SceneTree
 ## Exercise real enemy types and a ConfigFile round trip entirely in memory.
-const Rewards := preload("res://lab/fingers/sustained/sights/rewards.gd")
+const Rewards := preload("res://ui/sights/rewards.gd")
 const WARDEN := preload("res://enemies/warden/warden.tscn")
 const CANTOR := preload("res://enemies/cantor/cantor.tscn")
 const IDS := ["A1", "A2", "A3", "A4", "B2", "C4", "D2", "E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4"]

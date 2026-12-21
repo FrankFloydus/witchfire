@@ -41,7 +41,6 @@ var targeting := false
 var _buttons := 0
 var _charging := false
 var _releasing := false
-var _free_look := false
 var _delays := [0.0, 0.0]
 var _stride := PI * 0.5
 var _pace := 0.0
@@ -50,7 +49,7 @@ var _in_flight := false
 var _clock := 0.0
 var _kick := 0.0
 var _shock := 0.0
-## Assigned only while the playable Atelier owns both wrists.
+## Play binds both wrists here. Offline clip exporters also use this controller.
 var gestures: Node
 
 func _wake() -> void:
@@ -58,13 +57,12 @@ func _wake() -> void:
 		awake = true
 		awakened.emit()
 
-func cancel() -> void:
+func cancel(immediate := false) -> void:
 	if gestures:
-		gestures.cancel()
+		gestures.cancel(immediate)
 	_buttons = 0
 	_charging = false
 	_releasing = false
-	_free_look = false
 	charge = 0.0
 	hands.cancel_charge()
 	$Audio/Summon.stop()
@@ -72,24 +70,14 @@ func cancel() -> void:
 	_flame.light_energy = 0.0
 
 func _input(event: InputEvent) -> void:
-	# A release over a UI control must still stop an attack started in the world.
-	if event.is_action_released("mouselook"):
-		_free_look = false
-	if event.is_action_released("cast_void"):
-		trigger(1, false)
-	if event.is_action_released("cast_witchfire"):
-		trigger(2, false)
-
-func _unhandled_input(event: InputEvent) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
 	if event is InputEventMouseMotion:
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or _free_look:
-			_turn(event.screen_relative * sensitivity)
-	elif event.is_action_pressed("mouselook"):
-		_free_look = true
-	elif event.is_action_pressed("cast_void"):
-		trigger(1, true)
-	elif event.is_action_pressed("cast_witchfire"):
-		trigger(2, true)
+		_turn(event.screen_relative * sensitivity)
+	elif event.is_action("cast_void"):
+		trigger(1, event.is_pressed())
+	elif event.is_action("cast_witchfire"):
+		trigger(2, event.is_pressed())
 
 func _turn(offset: Vector2) -> void:
 	rotation.y -= offset.x
